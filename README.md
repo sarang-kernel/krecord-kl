@@ -1,0 +1,66 @@
+# krecord-kl
+
+This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the referee review of that paper and its full verification.
+
+## The idea in one line
+
+With s = −k ln F̄(t), the paper's residual measure is
+
+  H(f_{n,k}/f_{m,k}; t) = D_{n,m}(s) = ln[Γ(m, s)/Γ(n, s)] + (n − m) J_n(s)/Γ(n, s),
+
+the KL divergence between Gamma(n, 1) and Gamma(m, 1), both truncated below at s. This holds whatever the parent distribution F is (Proposition A). Everything else follows from this:
+
+- D is strictly decreasing in s (Proposition B).
+- H determines F (Corollary C).
+- The past and k-versus-l measures, and the unconditional divergence, have closed forms.
+- Several printed results of the paper are false; the corrected forms are in `docs/corrections.md`.
+
+## Quick start
+
+```python
+from krecord_kl import Exponential, power2x, residual_kl, total_kl, paper
+
+residual_kl(Exponential(1.5), n=3, m=1, k=2, t=0.7)                  # 0.21463040543632...
+residual_kl(Exponential(1.5), 3, 1, 2, "0.7", backend="mp", dps=55)  # 55 digits; t as a string is exact
+total_kl(3, 1)                                                        # 1.15242148963699...
+paper.bound3_claim(power2x(), 3, 1, 2, "0.3").holds                   # False: Bound 3 is refuted
+```
+
+From the command line:
+
+```text
+python -m krecord_kl kl --parent exp:1.5 --n 3 --m 1 --k 2 --t 0.7
+python -m krecord_kl values            # Appendix A of the referee report, recomputed
+python -m krecord_kl verify --out results/
+python -m krecord_kl figures --out results/figures
+```
+
+## What is in the repository
+
+| Path | Contents |
+|---|---|
+| `src/krecord_kl/` | the library: gamma-scale core with double-precision and arbitrary-precision backends, parents, records, measures, corrected bounds, inversion, estimator, the paper's printed formulas, the verification suite, figures, command line |
+| `tests/` | 138 tests (131 fast, 7 slow) and the regression fixtures |
+| `docs/` | theory with proofs, corrections, numerics, verification, methodology, decisions, API, reproducibility; start at `docs/index.md` |
+| `results/` | the latest verification run, calibration tables and figures |
+| `scripts/review_verify_kl_krecords.py` | the review's original verification script, kept unchanged |
+| `reference/` | the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) |
+| `examples/` | `quickstart.py`, `reproduce_paper.py`, `estimation_demo.py` |
+
+## Installation and tests
+
+```text
+pip install -e .[plot,test]
+pytest -q            # fast tests (about 40 s)
+pytest -q -m slow    # slow tests (about 8 minutes), including the full suite against the review table
+```
+
+The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only for figures.
+
+## Accuracy
+
+The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.4 × 10⁻¹² for the past measure and 2.2 × 10⁻¹¹ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸]. See `docs/numerics.md`.
+
+## Licence
+
+MIT (see `LICENSE`). The paper's source in `reference/` belongs to its authors and is not covered by this licence. Remove it before publishing this repository unless they agree.

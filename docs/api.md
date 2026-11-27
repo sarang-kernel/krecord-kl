@@ -1,0 +1,175 @@
+# API reference
+
+Everything listed here is importable from `krecord_kl`, unless a module is named.
+
+## Conventions
+
+**Backends.**
+- Functions with a `backend` argument accept `"float"` (the default: vectorised double precision) or `"mp"` (mpmath, at `dps` significant digits).
+- The mp backend returns `mpmath.mpf` values. For array input it returns a list of them.
+- The mp functions never work below the caller's current precision, so they can be differentiated with `mpmath.diff`.
+
+**Exact decimal inputs.** A Python float such as `0.7` is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example `t="0.7"`.
+
+**Errors and warnings.**
+- Domain errors raise `ValueError`. Examples: non-positive orders, negative s, F̄(t) = 0 on the t-scale, and F(t) = 0 for the past measure.
+- `ConditioningWarning` (a `UserWarning`) flags a poorly conditioned inversion or standard error.
+
+**Symbols.**
+- s = −k ln F̄(t) is the gamma-scale point.
+- d = n − m.
+- h_a and ρ_a are the hazard and reverse hazard of Gamma(a, 1).
+
+## Gamma-scale core (`krecord_kl.divergence`)
+
+| Function | Returns | Notes |
+|---|---|---|
+| `D(n, m, s, backend="float", dps=30)` | D_{n,m}(s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) left-truncated at s | s may be an array or `inf`; D(n, n, ·) = 0 |
+| `D_prime(n, m, s, backend="float", dps=30)` | dD/ds = h_n[D − (r − 1 − ln r)], r = h_m/h_n | at s = 0, returns the right limit: 0 if n, m > 1, −1 if m = 1 < n, −inf otherwise |
+| `D_past(n, m, s, backend="float", dps=30)` | D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s) | s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot |
+| `D_past_prime(n, m, s, backend="float", dps=30)` | dD̄/ds | s > 0 |
+| `D_kvl(n, k, l, s, backend="float", dps=30)` | k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) | s = −k ln F̄(t) |
+| `total_kl(n, m, backend="float", dps=30)` | H_tot = ln Γ(m) − ln Γ(n) + d ψ(n) | free of k and the parent |
+| `past_kl_limit_at_zero(n, m, ...)` | ln(n/m) + m/n − 1 | |
+| `gamma_hazard(a, s, backend="float", dps=30)` | h_a(s) = 1/Z_a(s) | |
+| `gamma_reverse_hazard(a, s, backend="float", dps=30)` | ρ_a(s) | |
+| `asymptotic_coeffs(n, m, order=12)` | tuple of mpf c_0 … c_order of D ~ Σ c_j s^{−j} | c₂ = d²/2, c₃ = d²(n − 3) − d³/3 |
+| `asymptotic_threshold(n, m, order=12, tol=1e-15)` | s from which the float backend uses the series | |
+| `asymptotic_D(n, m, s, order=12)` | the truncated series (float) | |
+
+Module constants:
+- `S_SMALL = 1.0`: the upper end of the closed-form regime.
+- `GL_MAX_ORDER = 60`: the largest order handled by Gauss–Laguerre; larger orders use adaptive quadrature.
+- `NEAR_DIAGONAL = 0.25`: below this |n − m|, the small-s regime uses the centred Gauss–Legendre rule.
+- `ASYM_ORDER = 12`, `ASYM_TOL = 1e-15`.
+
+## Special functions (`krecord_kl.special`)
+
+These are scalar double-precision routines plus mpmath helpers.
+
+- `log_upper_gamma(a, x)`, `log_lower_gamma(a, x)`: ln Γ(a, x) and ln γ(a, x), without underflow.
+- `log_scaled_upper_gamma(a, x)`, `scaled_upper_gamma(a, x)`: ln Z_a(x) and Z_a(x), with Z_a(x) = eˣ x^{1−a} Γ(a, x).
+- `scaled_upper_gamma_minus_one(a, x)`: Z_a(x) − 1, without cancellation.
+- `cond_log_mean_upper(a, x)` = E[ln U | U > x] and `cond_log_mean_lower(a, x)` = E[ln U | U < x], for U ~ Gamma(a, 1).
+- `phi2(y)`: eʸ − 1 − y without cancellation (vectorised).
+- `gauss_laguerre(N=80)`: Gauss–Laguerre nodes and log-weights (cached, read-only).
+- `gauss_legendre(N=256)`: Gauss–Legendre nodes and weights (cached, read-only).
+- `mp_upper_gamma`, `mp_lower_gamma`, `mp_upper_log_moment` (J_a), `mp_lower_log_moment` (L_a).
+
+## Parents (`krecord_kl.parents`)
+
+| Class | Parameters | F̄(x) | `density_shape` |
+|---|---|---|---|
+| `Exponential(rate=1.0)` | rate > 0 | e^{−rate·x} | decreasing |
+| `Weibull(c, scale=1.0)` | c, scale > 0 | exp(−(x/scale)^c) | decreasing if c ≤ 1, else neither |
+| `FiniteRange(a, b)` | a, b > 0; support [0, b) | (1 − x/b)^a | decreasing / constant / increasing for a > 1 / = 1 / < 1 |
+| `Uniform(b=1.0)` | = FiniteRange(1, b) | 1 − x/b | constant |
+| `PowerFunction(c, b=1.0)` | support [0, b) | 1 − (x/b)^c | increasing / constant / decreasing for c > 1 / = 1 / < 1 |
+| `power2x()` | — | PowerFunction(2, 1), i.e. f(x) = 2x | increasing |
+| `FromScipy(frozen, density_shape="neither", name=None)` | a frozen scipy.stats law | its logsf | given; double precision only |
+
+`PAPER_PARENTS` is the tuple of the review's five parents.
+
+**Common methods.** All vectorised over x.
+- `log_sf`, `log_cdf`, `sf`, `cdf`, `pdf`, `cumhaz` (Λ), `hazard`, `reverse_hazard`.
+- `cumhaz_inv(y)` (Λ⁻¹) and `neglogcdf_inv(y)` (the inverse of −ln F).
+- `support()`.
+- `rvs(size, rng=None)`: draws Λ⁻¹(E) with E ~ Exp(1).
+- `s_of_t(t, k, backend="float", dps=30)` = −k ln F̄(t), and `u_of_t(t, k, ...)` = −k ln F(t).
+- mp versions: `mp_log_sf`, `mp_log_cdf`, `mp_pdf`, `mp_sf` and `mp_cdf`.
+
+**Adding a parent.** Subclass `Parent` and implement:
+- `_log_sf`, `_log_cdf`, `_pdf`, `_cumhaz_inv` and `_neglogcdf_inv`, each on the interior of the support (numpy arrays);
+- optionally `mp_log_sf`, `mp_log_cdf` and `mp_pdf`;
+- the attributes `name`, `lower`, `upper` and `density_shape`.
+
+Set `mp_capable = False` if there is no mp implementation.
+
+## Records (`krecord_kl.records`)
+
+`KRecord(parent, n, k=1, kind="upper"|"lower")`: the nth upper or lower k-record.
+
+**Methods:**
+- `pdf`, `logpdf`, `sf`, `cdf`;
+- `hazard` = k λ_F(x) h_n(s) for upper records, and k r_F(x) ρ_n(u) for lower records;
+- `reverse_hazard`;
+- `to_gamma_scale(x)`: kΛ(x) for upper records, −k ln F(x) for lower records;
+- `sample(size, rng=None)`: exact draws by the gamma representation.
+
+## Measures on the t-scale (`krecord_kl.measures`, upper records)
+
+| Function | Value |
+|---|---|
+| `residual_kl(parent, n, m, k, t, backend="float", dps=30)` | H(f_{n,k}/f_{m,k}; t) = D_{n,m}(s) |
+| `past_kl(parent, n, m, k, t, ...)` | H̄(t) = D̄_{n,m}(s) (needs F(t) > 0) |
+| `k_vs_l_kl(parent, n, k, l, t, ...)` | H(f_{n,k}/f_{n,l}; t) |
+| `residual_kl_derivative(parent, n, m, k, t, ...)` | dH/dt = D′(s) · k λ_F(t) |
+| `hazard_ratio(parent, n, m, k, t, ...)` | λ_{n,k}/λ_{m,k} = s^{n−m}Γ(m, s)/Γ(n, s) (the correct c(t)) |
+| `reverse_hazard_ratio(parent, n, m, k, t, ...)` | r_{n,k}/r_{m,k} = s^{n−m}γ(m, s)/γ(n, s) |
+| `gamma_scale_point(parent, k, t, ...)` | s; raises `ValueError` if F̄(t) = 0 |
+| `total_kl(n, m)` | as in the core |
+
+## Corrected bounds (`krecord_kl.bounds`)
+
+Each function returns `Bound(statement, bound, value, holds, informative)`.
+
+| Function | Statement |
+|---|---|
+| `residual_hazard_bound(parent, n, m, k, t)` | H ≤ ln(λ_n/λ_m) for n < m (informative); H ≥ ln(λ_n/λ_m) for n > m (vacuous) |
+| `past_reverse_hazard_bound(parent, n, m, k, t)` | H̄ ≤ ln(r_n/r_m) for n > m (informative); H̄ ≥ ln(r_n/r_m) for n < m (vacuous) |
+| `residual_derivative_bound(parent, n, m, k, t)` | Corollary D: H ≤ ρ − 1 − ln ρ, ρ = λ_m/λ_n, for every n ≠ m |
+
+## Characterisation (`krecord_kl.characterization`)
+
+- `invert_D(n, m, h, s_cap=1e12)`: the s with D_{n,m}(s) = h, for 0 < h ≤ H_tot.
+- `recover_survival(h_values, n, m, k, cond_warn=1e6)`: returns `Recovery(sf, s, cond)`, with cond = κ = h/(k|D′(s)|).
+- `condition_number(n, m, k, s, h)`.
+- `ConditioningWarning`.
+
+## Estimation (`krecord_kl.estimation`)
+
+`estimate_residual_kl(sample, n, m, k, t, level=0.95)` returns `Estimate(value, ci_low, ci_high, level, se_delta, s_hat, sf_hat, n_exceed, n_sample)`.
+- The interval is the exact Clopper–Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
+
+## Printed formulas (`krecord_kl.paper`)
+
+Every function returns `Claim(statement, claimed, true, holds, note, extra)`.
+- `holds` is `True`, `False`, or `None` when the statement makes no claim for the given inputs.
+- All functions evaluate in the mp backend at `dps=30` by default.
+
+| Function | Printed item |
+|---|---|
+| `c_printed`, `c_true`, `c_claim(P, n, m, k, t)` | c(t), line 211 |
+| `f_ty_printed`, `f_ty_corrected` | f(t, y), line 231 |
+| `theorem_2_2_proof_checks(P, n, m, k, t)` | dict of Claims: first-derivative identity, (2.5) printed and with the bracket restored, f(t, y) printed and corrected |
+| `lemma_4_1(P, n, m, k, t)` | Lemma 4.1 |
+| `lemma_4_2(P, n, k, l, t)` | Lemma 4.2, (4.3) |
+| `eq_4_2(P, n, m, k, t, reading)`, `eq_4_4(...)`, `E_READINGS` | (4.2) and (4.4) under each reading of E(ln ν*) |
+| `eq_4_5(a, b, n, k, l, t)` | (4.5) |
+| `eq_4_6(P, n, m, k, t)` | (4.6) |
+| `eq_5_3_rhs(P, n, m, k, t)` | right side of (5.3) |
+| `bound1_claim`, `bound2_claim`, `bound3_claim(P, n, m, k, t)` | Bounds 1–3 with the paper's f-monotonicity rules |
+| `bound3_threshold(n)` | e^{ψ(n)} |
+| `example_5_1(n, m, k, a, t)`, `example_5_2(n, m, k, t)` | the two displays of each example |
+| `example_thresholds(n=2, k=1, a=1)` | the exact failure thresholds |
+| `property3_claim(P, n1, n2, n3, k, t, rates="reverse"\|"hazard")` | Property 3 as printed and corrected |
+
+## Verification (`krecord_kl.verification`)
+
+`run_all(out_dir="results", quick=False, verbose=False)` runs checks C1–C24, writes `verification_results.csv` and `verification_log.txt`, and returns the rows. `FIELDS` lists the CSV columns.
+
+## Plotting (`krecord_kl.plotting`, needs matplotlib)
+
+- `write_all(out_dir)` writes `fig_collapse.png`, `fig_D_curves.png`, `fig_example_5_1.png`, `fig_bounds.png` and `fig_numerics.png`.
+- Each figure function (`fig_collapse()` and so on) returns a matplotlib Figure.
+
+## Command line
+
+```text
+python -m krecord_kl verify [--quick] [--out DIR] [--verbose]
+python -m krecord_kl values
+python -m krecord_kl figures [--out DIR]
+python -m krecord_kl kl --parent SPEC --n N --m M [--k K] --t T [--mp DPS]
+```
+
+SPEC is one of `exp:RATE`, `weibull:C[,SCALE]`, `finite:A,B`, `uniform:B` or `power:C[,B]`. The same commands are installed as the `krecord-kl` console script.

@@ -1,0 +1,61 @@
+krecord-kl 1.0.0; Python 3.11.16; numpy 2.4.6; scipy 1.17.1; mpmath 1.3.0; quick=False
+C1  simulation of upper and lower k-records (definition, eqs 1.4 and 1.5)
+    n=1 k=2: mean upper 1.0017, mean lower 0.9960 (Gamma mean 1); KS p upper 0.447, lower 0.459
+    n=3 k=2: mean upper 3.0165, mean lower 3.0052 (Gamma mean 3); KS p upper 0.085, lower 0.252
+    n=4 k=3: mean upper 3.9966, mean lower 4.0066 (Gamma mean 4); KS p upper 0.650, lower 0.829
+C2  Lemma 4.1 vs direct integration; H(t) = psi(s(t)) for every parent
+    max |direct - Lemma4.1|, |direct - psi(s)| = 2.17e-31
+C3  (4.2) and (4.4): which reading of E(ln nu*) reproduces H
+    partial expectation (1/Gamma(n)) int_s^inf u^(n-1)e^-u ln u: (4.2)=0.4442937083 (4.4)=-0.6074618044 direct=0.4442937083
+    conditional E[ln U | U>s], U~Gamma(n,1): (4.2)=0.657961438 (4.4)=-0.5006279396 direct=0.4442937083
+    E ln V, V~Gamma(shape n, scale s): (4.2)=0.5080317187 (4.4)=-0.5755927992 direct=0.4442937083
+    E ln V, V~Gamma(shape n, rate s): (4.2)=0.2396045753 (4.4)=-0.7098063709 direct=0.4442937083
+    (4.4) holds only if E(ln nu*) = int_s^inf u^(n-1) e^-u ln u du (no 1/Gamma(n)): 0.4442937083
+C4  Lemma 4.2 (k-record vs l-record, same n) vs direct integration
+C5  characterization proof ingredients
+C6  psi_{n,m}(s): monotone in s?  limits s->0 and s->inf
+    n=2 m=1: decreasing on grid=True; psi(0.001)=0.42178875 vs KL total 0.42278434; s^2 psi at 100 = 0.486983
+    n=3 m=1: decreasing on grid=True; psi(0.001)=1.1514215 vs KL total 1.1524215; s^2 psi at 100 = 1.97315
+    n=5 m=2: decreasing on grid=True; psi(0.001)=1.3402987 vs KL total 1.3402992; s^2 psi at 100 = 4.58609
+    n=10 m=3: decreasing on grid=True; psi(0.001)=3.6535878 vs KL total 3.6535878; s^2 psi at 100 = 26.8786
+    n=1 m=2: decreasing on grid=True; psi(0.001)=0.57088071 vs KL total 0.57721566; s^2 psi at 100 = 0.483886
+    n=1 m=3: decreasing on grid=True; psi(0.001)=1.8339096 vs KL total 1.8475785; s^2 psi at 100 = 1.94802
+    n=2 m=5: decreasing on grid=True; psi(0.001)=1.9096896 vs KL total 1.9097008; s^2 psi at 100 = 4.49756
+    n=3 m=10: decreasing on grid=True; psi(0.001)=5.6491899 vs KL total 5.64919; s^2 psi at 100 = 25.6502
+C6b dense grid: psi decreasing in s for all 1 <= n, m <= 6, n != m; s in [1e-4, 1e4]
+    pairs=30, non-decreasing steps=0, derivative-condition violations=0
+C7  Property 2: Y = phi(X)
+C8  Property 3 specialised to k-records: n3 <= n1 <= n2 (non-trivial for n3 < n1)
+C9  Bound 1: H(t) >= ln(lambda_n/lambda_m) if f increasing, reversed if decreasing
+C10 Bound 2: past KL <= ln(r_n/r_m) if f increasing, reversed if decreasing
+C11 decomposition (4.6) and total KL
+C12 Bound 3: total KL <= ln(f_n(t)/f_m(t)) if f increasing, reversed if decreasing
+C1b larger simulation, 100000 replicates, new seed (upper k-records, Exp(1) parent)
+    n=1 k=2: mean 1.0038 (Gamma mean 1), KS p 0.155
+    n=3 k=2: mean 3.0079 (Gamma mean 3), KS p 0.054
+    n=4 k=3: mean 4.0029 (Gamma mean 4), KS p 0.750
+C13 k-vs-l measure for n = 1 is constant in t (proportional hazards)
+C14 failure thresholds of Examples 5.1 and 5.2 (n=2, m=1, k=1)
+    Example 5.1 fails for t > 1.5262051; Example 5.2 fails for t < 0.88467002
+C15 closed form of the past-lifetime measure (not in the paper)
+C16 Bound 3 holds exactly when s = -k ln Fbar(t) >= exp(digamma(n)) (n > m)
+C1c n=3 k=2, 1,000,000 replicates, seed 777
+    mean 2.99986 (z=-0.08), var 2.9991, KS p 0.982
+C17 gamma-scale form of Lemma 4.2
+C18 reverse hazard rates of k-records increase with n (premise of the Property 3 counterexample)
+C19 integer-n recurrence for J_n and two-term large-s expansion
+C20 double-precision stable form (shifted variable) against the 30-digit value
+C21 Property 3 with reverse hazard rates: counterexample with distinct indices (3, 2, 1)
+C22 limits of the past measure: s -> 0 gives ln(n/m) + m/n - 1; s -> inf gives H_tot
+C23 derivative D'(s) = lambda_n(s)[D(s) - (r - 1 - ln r)] near s = 0 (conditioning of the inversion)
+C24 double-precision backend against the mp backend (calibration grid)
+    D: max relative error 1.25e-12 over 672 points (at (1, 0.5, 1))
+    D_prime: max relative error 1.20e-11 over 672 points (at (0.5, 1, 100))
+    D_past: max relative error 1.41e-12 over 630 points (at (20, 10, 0.1))
+    D_kvl: max relative error 2.53e-13 over 448 points (at (0.5, (1, 2), 1))
+C24b closed form with the exact scaled recurrence in double precision, (n, m) = (3, 1)
+    s=100: closed form rel. error 1.5e-12; library 2.7e-16
+    s=1000: closed form rel. error 8.4e-10; library 2.1e-16
+    s=10000: closed form rel. error 2.0e-07; library 0.0e+00
+    s=1e+06: closed form rel. error 1.7e-03; library 0.0e+00
+rows: 249; wall time 363.2 s

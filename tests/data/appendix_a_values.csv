@@ -1,0 +1,29 @@
+id,quantity,parameters,value,abs_tol
+H_exp,"H(t) = D_{n,m}(s)","exponential(a=1.5),n=3,m=1,k=2,t=0.7",0.214630405436,1e-12
+H_fr,"H(t) = D_{n,m}(s)","finite-range(a=2,b=3),n=3,m=1,k=2,t=0.7",0.444293708275,1e-12
+H_weib,"H(t) = D_{n,m}(s)","weibull(c=2),n=2,m=5,k=1,t=1.4",0.598229129266,1e-12
+H_2x,"H(t) = D_{n,m}(s)","f(x)=2x on (0,1],n=4,m=2,k=3,t=0.2",0.713607802862,1e-12
+D_large,"D_{n,m}(s), large s","n=3,m=1,s=100.0",0.000197315039002593,1e-18
+kvl_exp,"k vs l, Lemma 4.2","exponential(a=1.5),n=2,k=1,l=3,t=0.7",1.48365371985,1e-11
+kvl_weib,"k vs l, Lemma 4.2","weibull(c=2),n=3,k=4,l=2,t=1.4",0.310922456946,1e-12
+kvl_fr,"k vs l, (4.5)","finite-range(a=2,b=3),n=3,k=2,l=5,t=0.9",1.39793556125,1e-11
+kvl_n1,"k vs l, n = 1 (constant)","exponential(a=1.5),k=2,l=5,t=0.1/0.5/0.9",0.583709268126,1e-12
+past_exp,past measure,"exponential(a=1.5),n=3,m=1,k=2,t=0.8",0.755238562816,1e-12
+past_weib,past measure,"weibull(c=2),n=2,m=5,k=1,t=0.3",0.59884521743,1e-11
+tot_31,total KL H_tot,"exponential(a=1.5),n=3,m=1,k=2",1.15242148964,1e-11
+c_weib,hazard ratio c(t),"weibull(c=2),n=3,m=1,k=2,t=0.7",0.19518738314,1e-11
+tot_21,total KL H_tot,"n=2,m=1 (any parent, any k)",0.4227843351,1e-10
+bound3_s2,Bound 3 threshold e^psi(n),n=2,1.5262051,1e-7
+bound3_s3,Bound 3 threshold e^psi(n),n=3,2.5162868,1e-7
+bound3_s5,Bound 3 threshold e^psi(n),n=5,4.5091906,1e-7
+ex51_t,Example 5.1 second display fails above,"n=2,m=1,k=a=1",1.5262051,1e-7
+ex52_t,Example 5.2 second display fails below,"n=2,m=1,k=1",0.88467002,1e-8
+past_lim0,past measure limit s -> 0,"n=3,m=1",0.431945622,1e-9
+Dp_32,D'(1e-6),"n=3,m=2",-9.9999113e-7,1e-13
+Dp_13,D'(1e-6),"n=1,m=3",-25.476618,1e-6
+prop3_31,Property 3 counterexample D_31(1),"n=3,m=1,s=1",0.4676399774,1e-10
+prop3_21,Property 3 counterexample D_21(1),"n=2,m=1,s=1",0.1050265006,1e-10
+s2D_21_100,s^2 D(s),"n=2,m=1,s=100",0.48698278,1e-8
+s2D_21_1000,s^2 D(s),"n=2,m=1,s=1000",0.49866991,1e-8
+s2D_31_100,s^2 D(s),"n=3,m=1,s=100",1.9731504,1e-7
+s2D_31_1000,s^2 D(s),"n=3,m=1,s=1000",1.9973314,1e-7
