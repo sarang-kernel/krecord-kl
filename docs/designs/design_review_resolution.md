@@ -12,7 +12,7 @@
 | **R** | Implementation readiness: could a new implementer execute the plan without guessing? |
 
 - **C** ran its own numerical checks.
-- **Z** and **R** could not start a numerical kernel, so their accuracy figures are error-propagation estimates. They label these as provisional.
+- **Z** and **R** could not run numerical checks, so their accuracy figures are error-propagation estimates. They label these as provisional.
 
 **Resolutions.** Each finding is listed with the reviewer's id: Z-F1 is finding 1 of reviewer Z. It is marked:
 - **accepted**: the design changed;

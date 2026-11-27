@@ -117,7 +117,8 @@ def total_kl(n, m, backend="float", dps=30):
     n, m = _orders(n, m)
     if backend == "mp":
         with mp.workdps(_wdps(dps)):
-            r = mp.loggamma(m) - mp.loggamma(n) + (n - m) * mp.digamma(n)
+            nn, mm = mp.mpf(n), mp.mpf(m)
+            r = mp.loggamma(mm) - mp.loggamma(nn) + (nn - mm) * mp.digamma(nn)
         return _rounded(r, outp)
     return float(sc.gammaln(m) - sc.gammaln(n) + (n - m) * sc.digamma(n))
 
@@ -128,7 +129,8 @@ def past_kl_limit_at_zero(n, m, backend="float", dps=30):
     n, m = _orders(n, m)
     if backend == "mp":
         with mp.workdps(_wdps(dps)):
-            r = mp.log(mp.mpf(n) / m) + mp.mpf(m) / n - 1
+            nn, mm = mp.mpf(n), mp.mpf(m)
+            r = mp.log(nn / mm) + mm / nn - 1
         return _rounded(r, outp)
     return math.log(n / m) + m / n - 1.0
 
@@ -302,6 +304,10 @@ def _quad_moments(n, m, s):
     return Dv, mu, math.log(Z) + lw0
 
 
+#: above this value of D the large-order path uses the closed form, which is accurate when
+#: D >> 1 (the centred form needs e^D and overflows beyond about 709)
+LARGE_D = 50.0
+
 #: |n - m| below which the small-s regime uses the centred form (the closed form loses
 #: relative accuracy as eps/d^2 near the diagonal)
 NEAR_DIAGONAL = 0.25
@@ -381,8 +387,24 @@ def _float_D_and_prime(n, m, s, want_prime):
         P_out[zero] = _D_prime_zero(n, m)
         P_out[inf] = 0.0
     near = abs(n - m) < NEAR_DIAGONAL
+    big = max(n, m) > GL_MAX_ORDER
     idx = np.flatnonzero(small)
-    if near and idx.size:
+    if big and idx.size:
+        # large orders: the closed form cancels as eps ln Gamma(n)/D and the X-rule degrades,
+        # so use the adaptive centred form (closed form once D is large, where it is accurate)
+        for i in idx:
+            x = flat[i]
+            Dv, mu, lnZ = _quad_moments(n, m, x)
+            if not math.isfinite(Dv) or Dv > LARGE_D:
+                Dv = _D_small(n, m, x)
+            D_out[i] = Dv
+            if want_prime:
+                xr = (n - m) * mu - Dv
+                if near and abs(xr) < 30.0:
+                    P_out[i] = math.exp(-lnZ) * (Dv - float(sp_.phi2(np.array([xr]))[0]))
+                else:
+                    P_out[i] = _D_prime_small(n, m, x)
+    elif near and idx.size:
         Dv, mu = _centred_x_gl(n, m, flat[idx])
         D_out[idx] = Dv
         if want_prime:
@@ -404,6 +426,10 @@ def _float_D_and_prime(n, m, s, want_prime):
             Dv, mu, lnZ = _gl_moments(n, m, flat[idx])
         else:
             res = [_quad_moments(n, m, flat[i]) for i in idx]
+            # where D is large the centred form needs e^D and can overflow; the closed form
+            # is accurate there
+            res = [r if (math.isfinite(r[0]) and r[0] <= LARGE_D) else (_D_small(n, m, flat[i]),) + tuple(r[1:])
+                   for r, i in zip(res, idx)]
             Dv = np.array([r[0] for r in res])
             mu = np.array([r[1] for r in res])
             lnZ = np.array([r[2] for r in res])
@@ -436,21 +462,24 @@ def _mp_D(n, m, s, dps):
         return mp.mpf(0)
     with mp.workdps(_wdps(dps, _mp_extra(s))):
         s = mp.mpf(s)
+        nn, mm = mp.mpf(n), mp.mpf(m)       # order arithmetic in mp, not in float
         if s == 0:
-            r = mp.loggamma(m) - mp.loggamma(n) + (n - m) * mp.digamma(n)
+            r = mp.loggamma(mm) - mp.loggamma(nn) + (nn - mm) * mp.digamma(nn)
         elif mp.isinf(s):
             r = mp.mpf(0)
         else:
-            Gn, Gm = mp.gammainc(n, s), mp.gammainc(m, s)
-            r = mp.log(Gm / Gn) + (n - m) * sp_.mp_upper_log_moment(n, s) / Gn
+            Gn, Gm = mp.gammainc(nn, s), mp.gammainc(mm, s)
+            r = mp.log(Gm / Gn) + (nn - mm) * sp_.mp_upper_log_moment(nn, s) / Gn
     return _rounded(r, outp)
 
 
 def _mp_hazard(a, s):
+    a = mp.mpf(a)
     return s ** (a - 1) * mp.e ** (-s) / mp.gammainc(a, s)
 
 
 def _mp_rhazard(a, s):
+    a = mp.mpf(a)
     return s ** (a - 1) * mp.e ** (-s) / mp.gammainc(a, 0, s)
 
 
@@ -474,13 +503,14 @@ def _mp_D_past(n, m, s, dps):
         return mp.mpf(0)
     with mp.workdps(_wdps(dps)):
         s = mp.mpf(s)
+        nn, mm = mp.mpf(n), mp.mpf(m)
         if s == 0:
-            r = mp.log(mp.mpf(n) / m) + mp.mpf(m) / n - 1
+            r = mp.log(nn / mm) + mm / nn - 1
         elif mp.isinf(s):
-            r = mp.loggamma(m) - mp.loggamma(n) + (n - m) * mp.digamma(n)
+            r = mp.loggamma(mm) - mp.loggamma(nn) + (nn - mm) * mp.digamma(nn)
         else:
-            gn, gm = mp.gammainc(n, 0, s), mp.gammainc(m, 0, s)
-            r = mp.log(gm / gn) + (n - m) * sp_.mp_lower_log_moment(n, s) / gn
+            gn, gm = mp.gammainc(nn, 0, s), mp.gammainc(mm, 0, s)
+            r = mp.log(gm / gn) + (nn - mm) * sp_.mp_lower_log_moment(nn, s) / gn
     return _rounded(r, outp)
 
 
@@ -488,25 +518,30 @@ def _mp_D_past_prime(n, m, s, dps):
     outp = _wdps(dps, 0)
     if n == m:
         return mp.mpf(0)
-    with mp.workdps(_wdps(dps)):
+    if float(s) == 0:
+        raise ValueError("D_past_prime needs s > 0")
+    # the direct form cancels terms of order 1/s at small s: add -log10(s) digits
+    extra = 10 + (max(0, int(math.ceil(-math.log10(float(s))))) if float(s) < 1 else 0)
+    with mp.workdps(_wdps(dps, extra)):
         s = mp.mpf(s)
-        rn, rm = _mp_rhazard(n, s), _mp_rhazard(m, s)
-        mub = sp_.mp_lower_log_moment(n, s) / mp.gammainc(n, 0, s)
-        r = rm - rn + (n - m) * rn * (mp.log(s) - mub)
+        nn, mm = mp.mpf(n), mp.mpf(m)
+        rn, rm = _mp_rhazard(nn, s), _mp_rhazard(mm, s)
+        mub = sp_.mp_lower_log_moment(nn, s) / mp.gammainc(nn, 0, s)
+        r = rm - rn + (nn - mm) * rn * (mp.log(s) - mub)
     return _rounded(r, outp)
 
 
 def _mp_D_kvl(n, k, l, s, dps):
     outp = _wdps(dps, 0)
     with mp.workdps(_wdps(dps, _mp_extra(s))):
-        k, l, s = mp.mpf(k), mp.mpf(l), mp.mpf(s)
+        k, l, s, nn = mp.mpf(k), mp.mpf(l), mp.mpf(s), mp.mpf(n)
         if s == 0:
-            r = n * (mp.log(k / l) + l / k - 1)
+            r = nn * (mp.log(k / l) + l / k - 1)
         elif mp.isinf(s):
             r = mp.log(k / l) + l / k - 1
         else:
-            r = (mp.log(mp.gammainc(n, l * s / k) / mp.gammainc(n, s)) + n * mp.log(k / l)
-                 + (l / k - 1) * mp.gammainc(n + 1, s) / mp.gammainc(n, s))
+            r = (mp.log(mp.gammainc(nn, l * s / k) / mp.gammainc(nn, s)) + nn * mp.log(k / l)
+                 + (l / k - 1) * mp.gammainc(nn + 1, s) / mp.gammainc(nn, s))
     return _rounded(r, outp)
 
 
@@ -603,6 +638,7 @@ def D_past_prime(n, m, s, backend="float", dps=30):
     equivalent covariance form (docs/numerics.md, section 5)."""
     n, m = _orders(n, m)
     if backend == "mp":
+        _svals(np.asarray(s, dtype=float))
         return _mp_map(lambda x: _mp_D_past_prime(n, m, x, dps), s)
     s = _svals(s)
     flat = np.atleast_1d(s).ravel()
@@ -645,6 +681,7 @@ def D_kvl(n, k, l, s, backend="float", dps=30):
     (n,) = _orders(n)
     k, l = _orders(k, l)
     if backend == "mp":
+        _svals(np.asarray(s, dtype=float))
         return _mp_map(lambda x: _mp_D_kvl(n, k, l, x, dps), s)
     s = _svals(s)
     r = l / k

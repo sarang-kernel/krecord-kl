@@ -48,6 +48,10 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 | (100, 1), (1, 100), (1, 200), (150, 200), (200, 150) | ≤ 1.1 × 10⁻¹⁴ | ≤ 1.8 × 10⁻¹² |
 | (80, 79) | 7.2 × 10⁻¹² (at s = 0.5) | 4.5 × 10⁻¹³ |
 
+**Known accuracy limits outside the calibration grid** (found in code review, and kept as documented limits):
+- **D′ for orders 45–60, just below s_asym.** The centred derivative reaches 1.1–1.7 × 10⁻¹⁰, slightly above the target, for example (59.5, 60) at s = 0.999 s_asym. D itself is ≤ 3 × 10⁻¹⁴ there.
+- **The past measure for large near-diagonal orders.** D̄ and D̄′ are calibrated for orders ≤ 20. For (80, 79), D̄ has 3.6 × 10⁻¹⁰ and D̄′ has 2.1 × 10⁻⁸ at s = 10. For (60, 59) at s = 10⁻⁴, D̄ has 6 × 10⁻¹⁰, from the near-diagonal cancellation of the closed form. The past measure has no centred form.
+
 One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻³¹⁷ is subnormal, and the relative error of 2.7 × 10⁻⁷ is a consequence of subnormal arithmetic. The absolute error is below 10⁻³²⁰.
 
 **Speed.** These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in [10⁻⁴, 10⁸] (`results/calibration/timing_float.csv` and `timing_mp.csv`). Timings vary with machine load; an earlier run under load gave 31–50 µs for D.
@@ -89,10 +93,10 @@ The regime is chosen per point:
 |---|---|---|
 | exact | s = 0 | D = ln Γ(m) − ln Γ(n) + d ψ(n) |
 | exact | s = ∞ | D = 0 |
-| closed form | 0 < s ≤ S_SMALL = 1, \|d\| ≥ 0.25 | ln Γ(m, s) − ln Γ(n, s) + d E[ln U \| U > s] (below) |
-| near-diagonal | 0 < s ≤ 1, \|d\| < 0.25 | centred Gauss–Legendre on X = ln U (below) |
+| closed form | 0 < s ≤ S_SMALL = 1, \|d\| ≥ 0.25, max(n, m) ≤ 60 | ln Γ(m, s) − ln Γ(n, s) + d E[ln U \| U > s] (below) |
+| near-diagonal | 0 < s ≤ 1, \|d\| < 0.25, max(n, m) ≤ 60 | centred Gauss–Legendre on X = ln U (below) |
 | centred Gauss–Laguerre | 1 < s < s_asym(n, m), max(n, m) ≤ 60 | log1p(E_w[e^Y − 1 − Y]) with N = 80 nodes |
-| centred adaptive | 1 < s < s_asym(n, m), max(n, m) > 60 | same integrand, `scipy.integrate.quad` |
+| centred adaptive | 0 < s < s_asym(n, m), max(n, m) > 60 | same integrand, `scipy.integrate.quad`; closed form where D > 50 |
 | asymptotic | s ≥ s_asym(n, m) | Σ_{j=2}^{12} c_j s^{−j} |
 
 ### 3.1 Closed form (small s)
@@ -137,7 +141,7 @@ The regime is chosen per point:
 
 ### 3.5 Large orders
 
-For max(n, m) > 60 the centred form is integrated with `scipy.integrate.quad`.
+For max(n, m) > 60 the centred form is integrated with `scipy.integrate.quad`, for s ≤ 1 as well as in the mid-range. At small s, the closed form cancels as ε ln Γ(n)/D for large orders, giving about 1.6 × 10⁻¹⁰ for (150, 149.7). The near-diagonal Gauss–Legendre rule degrades for orders of about 10³, giving 1.9 × 10⁻⁷ for (2000, 2000.05). Where D exceeds 50 (`LARGE_D`), the closed form is used instead: the centred form needs e^D, which overflows beyond about 709. A code review found D = inf for (1, 200) at s = 1.01; the closed form is accurate there because D ≫ 1.
 - The integrand is evaluated in log space, as exp(Y + l) − (1 + Y)eˡ.
 - The range is split at 40√max(n, m) + 40 beyond the mode of the larger order, with break points at both modes.
 - The first version omitted both measures and returned NaN for (1, 100), because (1 + v/s)^{99} overflowed and the m-weighted mass lay beyond the split point.
@@ -186,7 +190,7 @@ With r = l/k:
 
 ## 7. The mp backend
 
-- **Formulas.** The closed forms are evaluated with `mpmath.gammainc`. J_n and L_n are computed by `mpmath.diff` of the incomplete gamma functions with respect to the order.
+- **Formulas.** The closed forms are evaluated with `mpmath.gammainc`. All order arithmetic (n − m, n + 1, a − 1) is done in mp numbers. A code review found that forming n − m in double precision lost up to 10 digits at large s for orders whose difference is inexact in binary, such as (0.2, 5) at s = 10⁵. It also found that the past derivative needed −log₁₀ s extra digits at small s. J_n and L_n are computed by `mpmath.diff` of the incomplete gamma functions with respect to the order.
 - **Working precision.** It is max(dps, current precision) plus 2 log₁₀ s + 10 digits, and twice that extra for D′, to absorb the cancellation at large s. The rule "never below the current precision" matters: an earlier version worked at a fixed dps, and `mpmath.diff` of the measures (used by `paper.theorem_2_2_proof_checks`) then returned 0 or about 10⁴², because the perturbed argument was rounded back.
 - **Output precision.** Results are rounded to max(dps, current precision) on return. An earlier version rounded them to the caller's current precision, so a script at mpmath's default 15 digits received a 53-bit value whatever `dps` it requested. The internal working precision was right; only the result was truncated. The example script exposed it: its "55-digit" value ended in the binary expansion of a double. Now the 55-digit value of CUJ 1, 0.21463040543633825130202384572124419198384965510518545443…, matches an independent evaluation through the exact integer recurrence for J₃ to 57 digits. `tests/test_measures.py::test_mp_results_carry_requested_precision` guards this at the default context precision.
 - **Inputs.** Pass t as a decimal string for an exact decimal input. The float 0.7 differs from 7/10 by about 4 × 10⁻¹⁷, which changes H at the 17th digit.

@@ -95,6 +95,6 @@ def residual_derivative_bound(parent, n, m, k, t):
     if s == 0:
         raise ValueError("needs Fbar(t) < 1")
     x = -_log_hazard_ratio(n, m, s)          # ln rho
-    b = float(sp_.phi2([x])[0]) if abs(x) < 700 else math.inf
+    b = float(sp_.phi2([x])[0]) if x < 700 else math.inf
     h = float(dv.D(n, m, s))
     return Bound("H(t) <= rho - 1 - ln rho,  rho = lambda_m/lambda_n", b, h, h <= b * (1 + 1e-12), True)

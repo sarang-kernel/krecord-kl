@@ -220,8 +220,23 @@ def cond_log_mean_upper(a: float, x: float) -> float:
 def cond_log_mean_lower(a: float, x: float) -> float:
     """E[ln U | U < x] = L_a(x)/gamma(a, x) for U ~ Gamma(a, 1), x > 0."""
     if x <= 2.0:
-        lg = log_lower_gamma(a, x)
-        return _series_L_over_gamma(a, x) * math.exp(float(sc.gammaln(a)) - lg)
+        # ratio of the two alternating series, so that the common factor x^a cancels:
+        # E[ln W] = -sum (-x)^j/(j! (a+j)^2) / sum (-x)^j/(j! (a+j)), with U = x W
+        num = 0.0
+        den = 0.0
+        term = 1.0
+        j = 0
+        while True:
+            b = a + j
+            num -= term / (b * b)
+            den += term / b
+            if j > 5 and abs(term) < 1e-18 * abs(den):
+                break
+            j += 1
+            term *= -x / j
+            if j > 500:
+                break
+        return math.log(x) + num / den
     q = float(sc.gammaincc(a, x))
     if q < 0.5:
         # complement: psi(a) = P E[ln U | U < x] + Q E[ln U | U > x]

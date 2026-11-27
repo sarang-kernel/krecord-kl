@@ -33,7 +33,7 @@ class Estimate:
     ci_low: float         # lower end of the exact interval
     ci_high: float        # upper end of the exact interval
     level: float
-    se_delta: float       # auxiliary delta-method standard error (nan if p_hat = 0)
+    se_delta: float       # auxiliary delta-method standard error (nan if p_hat = 0 or 1)
     s_hat: float          # -k ln p_hat
     sf_hat: float         # p_hat
     n_exceed: int         # #{x_i > t}
@@ -63,10 +63,10 @@ def estimate_residual_kl(sample, n, m, k, t, level=0.95):
 
     s_hat = math.inf if c == 0 else -k * math.log(p_hat)
     value = H_of_p(p_hat)
-    if 0 < c:
+    if 0 < c < N:
         se = abs(float(dv.D_prime(n, m, s_hat))) * k * math.sqrt((1 - p_hat) / (N * p_hat))
     else:
-        se = math.nan
+        se = math.nan          # p_hat = 0 or 1: the delta method gives no information
     if min(n, m) > 1 and s_hat < 0.5:
         warnings.warn("D' is close to 0 near s = 0 when min(n, m) > 1; the delta-method SE understates "
                       "the uncertainty there; use the exact interval", ConditioningWarning, stacklevel=2)

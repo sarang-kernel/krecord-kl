@@ -11,13 +11,13 @@ The user delegated every decision of this task to the implementer: "you are free
 
 **D2. Compute J_n(s) as ∂Γ(a, s)/∂a.**
 - **Alternative:** a plain quadrature of ∫ₛ^∞ u^{n−1}e^{−u} ln u du.
-- **Reason:** the quadrature on [s, s + 1, s + 10, ∞) lost accuracy for s > 50. The first review draft quoted s²D(100) values that were wrong for this reason, and two council reviewers flagged them in round 1. The derivative form agrees with the integer recurrence (C19) to better than 10⁻²⁰.
+- **Reason:** the quadrature on [s, s + 1, s + 10, ∞) lost accuracy for s > 50. The first review draft quoted s²D(100) values that were wrong for this reason, and two panel reviewers flagged them in round 1. The derivative form agrees with the integer recurrence (C19) to better than 10⁻²⁰.
 
 **D3. Report Property 3 as false with a distinct-index counterexample, (3, 2, 1), in addition to the degenerate (2, 1, 1).**
 - **Reason:** a reader might discount (2, 1, 1) because n₂ = n₃. (3, 2, 1) leaves no such escape (C21).
 
 **D4. State Theorem 2.2's proof as circular, not merely incomplete.**
-- **Reason:** council reviewer A asked for this in round 1. The proof assumes c(t) is common to the two candidates, which is equivalent to the injectivity of D. That is the statement to be proved.
+- **Reason:** panel reviewer A asked for this in round 1. The proof assumes c(t) is common to the two candidates, which is equivalent to the injectivity of D. That is the statement to be proved.
 
 **D5. Keep the attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013), with the direction stated: K(f_{m+1,k} ‖ f_{m,k}).**
 - **Alternative:** drop the attribution, as reviewer A asked in round 2.
@@ -29,8 +29,8 @@ The user delegated every decision of this task to the implementer: "you are free
 **D7. Neutral labels in all records.**
 - **Reason:** the user's standing rule. Reviewers are named A/B/C, design reviewers Z/C/R, and code reviewers by round number.
 
-**D8. Use one council member from the most expensive model family, and cap the council at two rounds.**
-- **Reason:** the user's cost instruction. The remaining members used other families.
+**D8. Cap the review panel at two rounds.**
+- **Reason:** the user's instruction to limit the cost of the review.
 
 **D9. Skip the interactive gates of the review workflow.**
 - **Reason:** the user prefers decisions batched at the start and not asked again. Every gate decision is recorded here instead.
@@ -132,8 +132,8 @@ The user delegated every decision of this task to the implementer: "you are free
 **D29. No GPU.**
 - **Reason:** the gamma representation samples millions of records per second on a CPU, and every quantity is a one-dimensional special-function evaluation.
 
-**D30. Deliver the repository as artifacts (archive, git bundle and key files), not into a granted host folder.**
-- **Reason:** the granted folders belong to unrelated projects, and a large new grant slows the sandbox.
+**D30. Deliver the repository as an archive and a git bundle, together with the key files.**
+- **Reason:** the user's existing project folders belong to unrelated projects, so the repository is not written into them.
 
 **D31. Include the paper's LaTeX source in `reference/`.**
 - **Reason:** design reviewer R (F2) noted that `paper.py` must transcribe exactly and cite lines, which needs the source in the repository.

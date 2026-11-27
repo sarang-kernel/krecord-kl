@@ -37,6 +37,13 @@ def test_derivative_bound_sharper_for_n_less_than_m():
         assert b.bound < a.bound
 
 
+def test_derivative_bound_finite_for_very_negative_log_rho():
+    """Code review N6: rho - 1 - ln rho is finite when ln rho < -700."""
+    b = residual_derivative_bound(Exponential(1), 1, 200, 1, 0.5)
+    assert math.isfinite(b.bound) and b.holds
+    assert b.bound == pytest.approx(995.3699587572866, rel=1e-12)
+
+
 def test_review_bound_values():
     P = Exponential(1.5)
     b = residual_hazard_bound(P, 2, 5, 2, 0.2)
@@ -79,6 +86,8 @@ def test_estimator_point_and_boundaries():
     assert e0.value == 0.0 and math.isnan(e0.se_delta)
     e1 = estimate_residual_kl(x, 3, 1, 2, -1.0)
     assert e1.value == pytest.approx(dv.total_kl(3, 1))
+    assert math.isnan(e1.se_delta)                      # p_hat = 1 (code review N8)
+    assert math.isnan(estimate_residual_kl(x, 1, 3, 2, -1.0).se_delta)
     with pytest.warns(ConditioningWarning):
         estimate_residual_kl(x, 3, 2, 1, 0.01)
 

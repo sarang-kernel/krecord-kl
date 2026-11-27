@@ -85,9 +85,10 @@ def test_near_diagonal(n, m):
         assert abs(b - rb) <= TARGET * abs(rb)
 
 
-@pytest.mark.parametrize("n,m", [(100, 1), (1, 100), (80, 79), (200, 150)])
+@pytest.mark.parametrize("n,m", [(100, 1), (1, 100), (80, 79), (200, 150), (1, 200), (0.5, 200), (150, 149.7)])
 def test_large_orders(n, m):
-    s = np.array([0.5, 1.5, 30, 100, 1e3, 1e5])
+    """Includes D > 709 (code review S2) and large near-diagonal orders at small s (N1)."""
+    s = np.array([1e-4, 0.5, 1.01, 1.2, 1.5, 30, 100, 1e3, 1e5])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         v = dv.D(n, m, s)
@@ -205,3 +206,38 @@ def test_shapes_preserved():
     assert isinstance(dv.D(3, 1, 2.0), float)
     assert isinstance(dv.D(3, 1, 2.0, backend="mp"), mp.mpf)
     assert len(dv.D(3, 1, [1.0, 2.0], backend="mp")) == 2
+
+
+@pytest.mark.parametrize("n,m,s", [(0.2, 5, 1e3), (0.2, 5, 1e5), (0.05, 1, 1e5), (0.1, 0.3, 1e3)])
+def test_mp_non_integer_orders(n, m, s):
+    """Code review S1: the mp backend forms n - m in mp, not in float, so non-integer orders
+    whose difference is inexact in binary keep full precision at large s."""
+    for f in (dv.D, dv.D_prime):
+        a = f(n, m, s, backend="mp", dps=30)
+        b = f(n, m, s, backend="mp", dps=60)
+        assert abs(a - b) < mp.mpf(10) ** -25 * abs(b)
+        assert abs(f(n, m, s) - float(b)) <= 1e-12 * abs(float(b))
+    a = dv.D_kvl(0.3, 1, 2, 1e8, backend="mp", dps=30)
+    b = dv.D_kvl(0.3, 1, 2, 1e8, backend="mp", dps=60)
+    assert abs(a - b) < mp.mpf(10) ** -25 * abs(b)
+
+
+@pytest.mark.parametrize("n,m,s", [(50, 1, 1e-6), (80, 1, 1e-3), (200, 150, 1.0), (200, 150, 1.5)])
+def test_past_large_orders_small_s(n, m, s):
+    """Code review S3: no overflow in E[ln U | U < s] for large orders at small s."""
+    ref = float(dv.D_past(n, m, s, backend="mp", dps=40))
+    assert abs(dv.D_past(n, m, s) - ref) <= 1e-12 * ref
+
+
+def test_mp_past_prime_tiny_s():
+    """Code review N4: extra working digits for the 1/s cancellation at small s."""
+    for s in ["1e-8", "1e-20", "1e-40"]:
+        a = dv.D_past_prime(3, 1, s, backend="mp", dps=30)
+        b = dv.D_past_prime(3, 1, s, backend="mp", dps=80)
+        assert abs(a - b) < mp.mpf(10) ** -25 * abs(b)
+    with pytest.raises(ValueError):
+        dv.D_past_prime(3, 1, 0.0, backend="mp")
+    with pytest.raises(ValueError):
+        dv.D_past_prime(3, 1, -1.0, backend="mp")
+    with pytest.raises(ValueError):
+        dv.D_kvl(3, 1, 2, -1.0, backend="mp")

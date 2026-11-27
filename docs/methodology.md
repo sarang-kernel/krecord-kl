@@ -5,7 +5,7 @@ This document records the process from the first reading of the paper to the del
 | Labels | Who |
 |---|---|
 | R1–R7 | the seven independent single-pass reviewers of the paper |
-| A, B, C | the three members of the review panel (council) |
+| A, B, C | the three members of the review panel |
 | Z, C, R | the three design reviewers |
 | code reviewer, rounds 1–3 | the iterative code review |
 | panel A′, B′, C′ | the final multi-reviewer round on code and documentation |
@@ -55,7 +55,7 @@ Every finding was checked numerically before it entered the report. Findings tha
 
 ### I.5 Review panel (A, B, C)
 
-A panel of three reviewers from different model families scored the report out of 10 and gave a verdict, in two rounds.
+A panel of three independent reviewers scored the report out of 10 and gave a verdict, in two rounds.
 
 | Round | A | B | C |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Three reviewers received design version 1, the referee report, the review script
 | C | numerical soundness, API and tests | 6 major, 6 nits; ran its own numerical checks |
 | R | implementation readiness | 3 blockers, 13 major, 3 nits |
 
-Z and R could not start a numerical kernel, so they labelled their accuracy figures as estimates.
+Z and R could not run numerical checks, so they labelled their accuracy figures as estimates.
 
 Every finding was resolved by acceptance, partial acceptance or a reasoned rebuttal. The resolutions are recorded in `docs/designs/design_review_resolution.md`, and design version 2 incorporates them. The most consequential:
 - the regime plan was extended to D′, D̄, D̄′ and the k-versus-l measure;
@@ -159,7 +159,7 @@ Every finding was resolved by acceptance, partial acceptance or a reasoned rebut
 
 These steps follow the implementation. Their outcome is recorded in `docs/reviews.md`:
 1. An iterative code review by one reviewer, up to three rounds. Each finding is fixed or rebutted, and the full test suite is re-run after each round.
-2. A final round by a panel of three reviewers from different model families, on the code and the documentation together.
+2. A final round by a panel of three independent reviewers, on the code and the documentation together.
 3. A drift check of every document against the code: function names, signatures, constants and quoted numbers.
 
 ### II.6 Principles applied throughout

@@ -6,7 +6,7 @@ Everything listed here is importable from `krecord_kl`, unless a module is named
 
 **Backends.**
 - Functions with a `backend` argument accept `"float"` (the default: vectorised double precision) or `"mp"` (mpmath, at `dps` significant digits).
-- The mp backend returns `mpmath.mpf` values. For array input it returns a list of them.
+- The mp backend returns `mpmath.mpf` values. For array input it returns a flat Python list of them, in C order; the shape of a multi-dimensional input is not kept.
 - The mp functions never work below the caller's current precision, so they can be differentiated with `mpmath.diff`.
 
 **Exact decimal inputs.** A Python float such as `0.7` is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example `t="0.7"`.
