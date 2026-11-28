@@ -160,7 +160,7 @@ The ids B′-… and C′-… are those of the panel review (`docs/reviews.md`).
 - **Form.** With v = ln(s/U) for U ~ Gamma(n, 1) given U < s, γ(m, s)/γ(n, s) = s^{−d} E[e^{dv}], so D̄ = ln E[e^{dv}] − d E[v] = log1p(A + B) − B. Here Y = d(v − E v), A = E[e^Y − 1 − Y] and B = E[Y]; B cancels the quadrature's own centring error. The expectations are adaptive quadratures in v (`special.lower_v_quadrature`), with the weight exp(−n v − s e^{−v}) in log space and the range split around its mode.
 - **When.** For |d| < 0.25, and wherever the closed form's cancellation factor (|ln γ(m, s)| + |ln γ(n, s)| + |d μ|)/|D̄| exceeds `CANCEL_MAX` = 10³, about three digits. A fixed threshold on |d| is not enough: at order 1000, d = 1 is effectively near the diagonal (the closed form lost 8.2 × 10⁻⁵ for (1000, 999) at s = 10⁻³⁰⁰).
 - **Alternatives considered.** Documenting the limit only (B′'s smallest fix): rejected, because the loss reached 6.3 × 10⁻⁵ at order 3. A centred Gauss–Legendre rule on X = ln U, mirroring the residual measure: rejected, because the weight's left tail decays only like e^{−n v} and a fixed window must be tuned per order.
-- **Cost.** About 1 to 7 ms per value, against 50 µs for the closed form at (3, 1). Measured over 1000 values of s in [10⁻⁴, 10⁶]: D̄(5, 4) 1.3 ms, D̄(20, 19) 5.3 ms and D̄′(20, 19) 6.4 ms per value (`results/dev_measurements.csv`, single run).
+- **Cost.** About 1 to 8 ms per value, against 43 µs for the closed form at (3, 1). Measured over 1000 values of s in [10⁻⁴, 10⁶]: D̄(5, 4) 1.3 ms, D̄(20, 19) 6.1 ms and D̄′(20, 19) 7.5 ms per value (`results/dev_measurements.csv`, single run).
 - **Which inputs pay it.** Near-diagonal pairs, large orders, and also ordinary adjacent integer orders: (n, n − 1) takes the centred form from n = 3 at s = 10⁻⁶, n = 7 at s = 0.5, n = 10 at s = 5 and n = 14 at s = 50 (`results/dev_measurements.csv`). The earlier statement that "only the near-diagonal and large-order cases pay it" was wrong (panel review round 2, A′-R2-S4). The rule is kept, because the closed form at those points cancels by more than 10³; since D50 it is not applied where D̄ exceeds `LARGE_D`.
 - **Alternative considered: a higher threshold for the past measure** (proposed by panel reviewers A′ and C′ in round 2). On integer orders n ≤ 40 with m ∈ {n − 2, n − 1, n + 1} and 21 values of s in [10⁻⁶, 10⁴], the closed form's worst error by cancellation factor is (`results/dev_measurements.csv`):
 
@@ -237,10 +237,10 @@ The ids B′-… and C′-… are those of the panel review (`docs/reviews.md`).
 
   | (n, k, l) | per value |
   |---|---|
-  | (3, 1, 2) | 31 µs |
-  | (3, 5, 6) | 21 µs |
-  | (3, 10, 11) | 29 µs |
-  | (3, 100, 101) | 4.7 ms (still centred) |
+  | (3, 1, 2) | 32 µs |
+  | (3, 5, 6) | 36 µs |
+  | (3, 10, 11) | 34 µs |
+  | (3, 100, 101) | 5.8 ms (still centred) |
 
 - **Accuracy given up.** The calibration grid's D_kvl maximum rises from 2.5 × 10⁻¹³ to 6.0 × 10⁻¹³. The new worst case is (n, k, l) = (2, 1, 1.01) at s = 10⁻⁶, with a cancellation factor of about 400; it is a factor 170 below the target.
 - **Alternative considered.** A threshold of 10² keeps the closed form's worst error at 5.0 × 10⁻¹³, but it sends 1297 of the 2464 points to the quadrature. Rejected: the gain is inside the target, and the same constant then serves the past measure and the k-versus-l measure.
@@ -275,7 +275,7 @@ The ids B′-… and C′-… are those of the panel review (`docs/reviews.md`).
   - Both are evaluated as E[Y] + log1p(A + B) − B (`special._centred_log_mean_exp`). The normaliser cancels inside the expectation, and the form is accurate both where the result is near 0 and where it is large.
   - These forms are used where the former form would cancel by more than 10³.
   - For the reverse hazards at s ≤ 1, the series γ(a, s) = (s^a/a) Σ_j (−s)^j/j! · a/(a + j) is used instead, with the difference of the two series formed term by term (`special._log_reverse_hazard_ratio_series`).
-- **Evidence.** After the change, the errors at the points above are at most 6.3 × 10⁻¹⁵. Over 21 pairs and s from 10⁻³⁰⁰ to 10³ max(n, m), the worst errors are 3.3 × 10⁻¹³ for ln(h_n/h_m) (378 points) and 4.9 × 10⁻¹⁴ for ln(ρ_n/ρ_m) (376 points). One evaluation of the quadrature form takes a few ms (6.6 ms in the recorded single run), against microseconds for the former forms; only the bounds and the t-scale ratio functions use it.
+- **Evidence.** After the change, the errors at the points above are at most 6.3 × 10⁻¹⁵. Over 21 pairs and s from 10⁻³⁰⁰ to 10³ max(n, m), the worst errors are 3.3 × 10⁻¹³ for ln(h_n/h_m) (378 points) and 4.9 × 10⁻¹⁴ for ln(ρ_n/ρ_m) (376 points). One evaluation of the quadrature form takes a few ms (6.0 ms in the recorded single run), against microseconds for the former forms; only the bounds and the t-scale ratio functions use it.
 - **Alternative considered.** Documenting the limit, which the reviewer offered: rejected, because the quadrature that the past measure already uses removes it.
 - **A note on references.** An mp reference must form n − m in mp arithmetic. For non-integer orders with n/m outside [½, 2], a double-precision n − m is inexact. A first probe made this error and showed a spurious 1.2 × 10⁻¹¹ at (65.8, 694.1, 9.2 × 10⁻²⁷⁹), where the series agrees with an independent ₁F₁ reference to 10⁻¹⁶.
 
@@ -286,6 +286,6 @@ The ids B′-… and C′-… are those of the panel review (`docs/reviews.md`).
   - The reviewer found 18 failures in a 448-point scan, all with an order ≤ 1 and a partner above 60.
 - **Rule.** For s < 1 and n ≤ 2, break points s, 10s, …, 1 are added (at most 60 intervals, spaced geometrically), and the subdivision limit grows with their number.
 - **Evidence.** The scan was rerun with orders {0.05, 0.1, 0.2, 0.4193, 0.5, 0.7, 0.9, 1, 1.1, 1.5, 2, 5} against partners {61, 65, 100, 300, 443.25, 1000}, in both orderings, at 12 values of s from 10⁻³⁰⁰ to 1: 1728 points (development observation; the probe's code was not kept). No point exceeds 10⁻¹⁰. The worst errors are 9.6 × 10⁻¹² for D, at (5, 61, 10⁻³⁰⁰), outside the changed branch, and 1.5 × 10⁻¹³ for D′. The kept checks are the group "D and D′, order ≤ 1 with a partner above 60, small s" of `results/calibration/extended_cases.csv` and `test_large_order_partner_of_small_order_tiny_s`.
-- **Cost.** These points take about 15 ms for D and D′ together. Only orders ≤ 2 with a partner above 60 at s < 1 take this path.
+- **Cost.** These points took about 15 ms for D and D′ together in the scan (development observation). Only orders ≤ 2 with a partner above 60 at s < 1 take this path.
 - **Warnings.** QUADPACK reports roundoff at some of these points although the result is accurate (≤ 4.5 × 10⁻¹³ in the calibration group). The reviewer suggested keeping the warning as the only signal of a failure; it is silenced instead, as in `special.py`, because after the fix it fires on correct values, and the calibration files are the check.
 

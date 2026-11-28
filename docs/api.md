@@ -27,9 +27,9 @@ Everything listed here is importable from `krecord_kl`, unless a module is named
 |---|---|---|
 | `D(n, m, s, backend="float", dps=30)` | D_{n,m}(s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) left-truncated at s | s may be an array or `inf`; D(n, n, ·) = 0 |
 | `D_prime(n, m, s, backend="float", dps=30)` | dD/ds = h_n[D − (r − 1 − ln r)], r = h_m/h_n | at s = 0, returns the right limit: 0 if n, m > 1, −1 if m = 1 < n, −inf otherwise |
-| `D_past(n, m, s, backend="float", dps=30)` | D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s) | s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot; centred form near the diagonal, at large orders and wherever the closed form would cancel by more than `CANCEL_MAX`, except where D̄ > `LARGE_D` (1–7 ms per value; D34, D50) |
+| `D_past(n, m, s, backend="float", dps=30)` | D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s) | s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot; centred form near the diagonal, at large orders and wherever the closed form would cancel by more than `CANCEL_MAX`, except where D̄ > `LARGE_D` (1–8 ms per value; D34, D50) |
 | `D_past_prime(n, m, s, backend="float", dps=30)` | dD̄/ds | s > 0 |
-| `D_kvl(n, k, l, s, backend="float", dps=30)` | k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) | s = −k ln F̄(t); centred form only where the closed or scaled form would cancel by more than `CANCEL_MAX`, which happens near l/k = 1 (3–5 ms per value, against about 30 µs otherwise; D48) |
+| `D_kvl(n, k, l, s, backend="float", dps=30)` | k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) | s = −k ln F̄(t); centred form only where the closed or scaled form would cancel by more than `CANCEL_MAX`, which happens near l/k = 1 (2–6 ms per value, against about 30–40 µs otherwise; D48) |
 | `total_kl(n, m, backend="float", dps=30)` | H_tot = ln Γ(m) − ln Γ(n) + d ψ(n) | free of k and the parent; the float backend takes the mp value where the terms cancel by more than 100 |
 | `past_kl_limit_at_zero(n, m, ...)` | ln(n/m) + m/n − 1 | |
 | `gamma_hazard(a, s, backend="float", dps=30)` | h_a(s) = 1/Z_a(s) | |
