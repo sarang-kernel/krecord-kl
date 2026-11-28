@@ -21,7 +21,8 @@ The user delegated every decision of this task to the implementer: "you are free
 
 **D5. Keep the attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013), with the direction stated: K(f_{m+1,k} ‖ f_{m,k}).**
 - **Alternative:** drop the attribution, as reviewer A asked in round 2.
-- **Reason:** a search excerpt of the 2013 paper shows the expression for that direction. The direction is now written out, so a reader can check it.
+- **Reason:** a search excerpt of the 2013 paper, seen during the review, showed the expression for that direction. The direction is now written out, so a reader can check it.
+- **Later qualification (28 November 2026).** The excerpt was not kept, and a later literature search confirmed only the paper's bibliographic data and abstract (KL between k-record distributions, free of the parent distribution), not the formula. The expression itself follows from H_tot. The documents therefore state the attribution as unconfirmed and ask for it to be checked against the paper before it is cited for the formula.
 
 **D6. Use printed numbers rather than LaTeX labels throughout.**
 - **Reason:** the labels (`eq:2.13` and so on) do not match the printed numbers. A reader of the PDF sees only the printed numbers.

@@ -118,7 +118,8 @@ def test_full_suite_matches_review_table(tmp_path):
     new = list(csv.DictReader(open(tmp_path / "verification_results.csv", newline="", encoding="utf-8")))
     bad = _compare(new, ref, skip_checks=("C1", "C20"))
     assert not bad, bad[:5]
-    # C20 (double-precision quadrature) within tolerance; C24 rows are all OK or info
+    # C20 (double-precision quadrature): status and identity compared, numbers not (they depend on
+    # the platform's floating point); C24 rows are all OK or info
     assert all(r["status"] in ("OK", "info") for r in new[241:])
     expected_fail = [r for r in ref if r["status"] == "FAIL"]
     assert len(expected_fail) == 33

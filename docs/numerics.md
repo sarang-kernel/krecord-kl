@@ -40,7 +40,7 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 | 10⁶ | 2.3e-16 | 3.9e-16 | 8.4e-16 | — | 1.2e-14 |
 | 10⁸ | 2.2e-16 | 1.8e-16 | — | — | 1.3e-14 |
 
-**Near-diagonal pairs and large orders.** These are tested at s ∈ {10⁻⁴, 0.5, 1.01, 1.2, 1.5, 5, 30, 100, 10³, 10⁵, 10⁸}; the data are in `results/calibration/near_diagonal_and_large_orders.csv`. The near-diagonal maxima occur at s = 1.01, just above the small-s regime. (80, 79) had 7.2 × 10⁻¹² at s = 0.5 before code review round 1 (N1); large orders now use the adaptive form at s ≤ 1. Large orders up to 1000, including (300, 1), (500, 2) and (1000, 1), are covered by the tests (`test_large_orders`, `test_large_order_closed_form_fallback`) and by the code review probe recorded in §3.5.
+**Near-diagonal pairs and large orders.** These are tested at s ∈ {10⁻⁴, 0.5, 1.01, 1.2, 1.5, 5, 30, 100, 10³, 10⁵, 10⁸}; the data are in `results/calibration/near_diagonal_and_large_orders.csv`. The maxima of D for the near-diagonal pairs occur at s = 1.01, just above the small-s regime (and for the large orders at s = 10⁻⁴); the maxima of D′ occur at s = 100, and for the large orders at s = 10³, where the centred derivative is used. (80, 79) had 7.2 × 10⁻¹² at s = 0.5 before code review round 1 (N1); large orders now use the adaptive form at s ≤ 1. Large orders up to 1000, including (300, 1), (500, 2) and (1000, 1), are covered by the tests (`test_large_orders`, `test_large_order_closed_form_fallback`) and by the code review probe recorded in §3.5.
 
 | (n, m) | D | D′ |
 |---|---|---|

@@ -243,6 +243,10 @@ def rows():
         add("decisions.md D34", f"past closed form, integer n <= 40 with m in {{n-2, n-1, n+1}}, 21 s in "
             f"[1e-6, 1e4]: worst error where {lo:g} <= factor < {hi:g} ({c} points)", w)
 
+    # reviews.md, code review round 1, S3: the past measure at the four points that overflowed
+    for n, m, s in [(50, 1, 1e-6), (80, 1, 1e-3), (60, 59, 1e-4), (200, 150, 1.5)]:
+        add("reviews.md S3", f"Dbar at ({n:g}, {m:g}, {s:g})", _rel(dv.D_past(n, m, s), dv.D_past(n, m, s, backend="mp", dps=30)))
+
     # decisions.md D48: error of the k-versus-l closed/scaled form against its cancellation factor
     ns = [0.05, 0.3, 0.5, 0.9, 1.5, 3, 7, 20, 60, 200, 1000]
     kls = [(5, 4), (4, 5), (5, 6), (10, 11), (1, 1.01), (1, 1.1), (1, 1.3), (1, 0.7), (1, 2), (2, 1),

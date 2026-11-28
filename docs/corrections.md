@@ -73,7 +73,7 @@ The LaTeX labels do not match the printed numbers. This repository uses the prin
 
 1. **Prior distribution-free results are not cited.**
    - Shakil, Singh and Kibria (2008, J. Statist. Res. 42(2)) show that the KL divergence between record-value distributions is distribution-free.
-   - Ahmadi and Mohtashami Borzadaran (2013, Commun. Stat. Appl. Methods 20(1), 1–13) do the same for k-records and give K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − ln m.
+   - Ahmadi and Mohtashami Borzadaran (2013, "Kullback–Leibler information in view of an extended version of k-records", Commun. Stat. Appl. Methods 20(1), 1–13) do the same for k-records. For two consecutive upper k-records the KL is K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − ln m (H_tot with n = m + 1, `docs/theory.md`). That the 2013 paper states this expression rests on a search excerpt seen during the review that was not kept; a later search confirmed the paper's title, journal, pages and abstract, not the formula. Check it against the paper before citing it for the formula (D5).
 
    The paper's own measure reduces to these at t = 0 (theory §2(b)).
 2. **Credit for the measures.** The residual measure is due to Ebrahimi and Kirmani (1996), and the past-lifetime measure H̄ to Di Crescenzo and Longobardi (2004, Statist. Probab. Lett. 67, 173–182).
@@ -100,6 +100,8 @@ two left-truncated gamma laws (Proposition~A). From this we obtain monotonicity 
 (Proposition~B), a characterisation by inversion (Corollary~C), closed forms for the
 past-lifetime measure of \cite{DiCrescenzoLongobardi2004}, and corrected bounds.
 ```
+
+Note on `\cite{AhmadiBorzadaran2013}` here: the expression is right (it is H_tot with n = m + 1), but its attribution to the 2013 paper is unconfirmed (see §1 and D5). If it cannot be confirmed in the paper, cite the 2013 paper only for distribution-freeness and drop the citation after the formula.
 
 ## 2. Theorem 2.1, Lemma 2.1 and Theorem 2.2 (lines 155–234)
 
@@ -328,6 +330,8 @@ H(f_{n,k}/f_{m,k})=\ln\Gamma(m)-\ln\Gamma(n)+(n-m)\,\psi(n),
 which for $n=m+1$ reduces to $\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
 ```
 
+Note on `\cite{AhmadiBorzadaran2013}` here: the expression is right (it is H_tot with n = m + 1), but its attribution to the 2013 paper is unconfirmed (see §1 and D5). If it cannot be confirmed in the paper, cite the 2013 paper only for distribution-freeness and drop the citation after the formula.
+
 ## 8. Examples 5.1 and 5.2 (lines 508–534)
 
 **Example 5.1 (exponential).**
@@ -382,5 +386,5 @@ which for $n=m+1$ reduces to $\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
 - Asha and Chacko, volume 45(16), appears to be the 2016 volume; check it.
 - Dziubdziela and Kopociński appeared in Zastosowania Matematyki (Applicationes Mathematicae) 15, 187–190.
 - Damaged characters at lines 543, 551 and 559.
-- Consider citing the authors' related k-record papers: Physica A (2018), on past entropy, and Bull. Calcutta Math. Soc. 110 (2018), 151–166, on inaccuracy.
+- Consider citing the authors' related k-record papers: R. Goel, H. C. Taneja and V. Kumar, "Measure of entropy for past lifetime and k-record statistics", Physica A 503 (2018), 623–631, doi:10.1016/j.physa.2018.02.200, on past entropy; and R. Goel, H. C. Taneja and V. Kumar, "Measure of inaccuracy and k-record statistics", Bull. Calcutta Math. Soc. 110 (2018), 151–166 (Zbl 1397.62166), on inaccuracy. Both references were confirmed by a literature search on 28 November 2026.
 - Consider adding MSC 94A17.

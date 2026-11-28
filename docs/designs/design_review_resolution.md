@@ -3,7 +3,7 @@
 - **Document reviewed:** `docs/designs/krecord_kl_design.md`, version 1 (27 Nov 2026).
 - **Result:** version 2 of the same file, which incorporates every resolution below.
 
-**Reviewers.** Three independent reviewers read version 1 together with the referee report, the review's verification script and its results table. None saw the others' reports. Neutral labels are used:
+**Reviewers.** Three independent reviewers received version 1 together with the referee report, the review's verification script and its results table. C reported that it did not open the results table itself and read the other three files; Z and R read all four. None saw the others' reports. Neutral labels are used:
 
 | Label | Brief |
 |---|---|

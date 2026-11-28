@@ -25,7 +25,7 @@ Severity scale:
 |---|---|---|---|
 | S1 | should | The mp backend formed n − m and n + 1 in double precision. For orders whose difference is inexact in binary, the 10⁻¹⁶ error is amplified by the large-s cancellation. For example D(0.2, 5, 10⁵) had relative error 1.7 × 10⁻⁶, and D′(0.02, 0.1, 10⁵) was wrong by a factor of 6. | **Fixed:** all order arithmetic in mp; test `test_mp_non_integer_orders`. After the fix: ≤ 10⁻³¹. |
 | S2 | should | For max(n, m) > 60 with D > 709, the adaptive centred form overflowed and returned inf, e.g. D(1, 200, 1.01). | **Fixed:** the closed form is used where D > 50 (`LARGE_D`); test cases added to `test_large_orders`. After the fix: 3 × 10⁻¹⁶. |
-| S3 | should | `cond_log_mean_lower` overflowed for orders of about 50 and above at small s, so D̄(50, 1, 10⁻⁶) raised OverflowError. | **Fixed:** ratio of the two alternating series; test `test_past_large_orders_small_s`. After the fix: ≤ 9 × 10⁻¹⁴. |
+| S3 | should | `cond_log_mean_lower` overflowed for orders of about 50 and above at small s, so D̄(50, 1, 10⁻⁶) raised OverflowError. | **Fixed:** ratio of the two alternating series; test `test_past_large_orders_small_s`. After the fix: ≤ 9 × 10⁻¹⁴ at three of the four failing points, but 6.0 × 10⁻¹⁰ at (60, 59, 10⁻⁴), where the closed form cancels (development observation of the fix's probe; the figure first written here omitted it). Since the centred past form of the panel review (D34) all four are ≤ 3.0 × 10⁻¹⁴ (`results/dev_measurements.csv`). |
 | S4 | should | Process and tooling wording in three documents broke the project's naming rule. | **Fixed:** reworded. |
 | N1 | nit | Large orders at s ≤ 1 used the closed form (1.6 × 10⁻¹⁰ for (150, 149.7)) or the near-diagonal rule (1.9 × 10⁻⁷ for (2000, 2000.05)). | **Fixed:** large orders use the adaptive form at s ≤ 1. |
 | N2 | nit | D′ for orders 45–60 just below s_asym was 1.1–1.7 × 10⁻¹⁰. | **Declined as code; documented** in `numerics.md` §1. |
@@ -89,7 +89,7 @@ Only divergences are listed. Every item was fixed in the same commit.
 - §1 summary: D̄ was given as 1.41 × 10⁻¹² at (20, 10, 0.1). The regenerated value is 1.2 × 10⁻¹³ at (2, 3, 2.1); the code review fix S3 lowered it. The D̄′ and hazard rows had no "worst at" entry.
 - §1 by-s table: the D̄ column at s ≤ 0.1 was 10× to 15× too high, for the same reason.
 - §1 near-diagonal table:
-  - the list of s values omitted 1.01 and 1.2, which the calibration file contains, and the near-diagonal maxima occur at s = 1.01 (1.9 × 10⁻¹³, not 8.6 × 10⁻¹⁴);
+  - the list of s values omitted 1.01 and 1.2, which the calibration file contains, and the near-diagonal maxima of D occur at s = 1.01 (1.9 × 10⁻¹³, not 8.6 × 10⁻¹⁴);
   - (80, 79) was given as 7.2 × 10⁻¹². Since N1 it is 9.8 × 10⁻¹⁵;
   - (0.5, 200) and (150, 149.7) are in the file but were missing from the table.
 - §3.4: "≤ 8.6 × 10⁻¹⁴" for the near-diagonal rule. That rule applies at s ≤ 1, where the measured maximum is 4.7 × 10⁻¹⁵.
@@ -111,7 +111,7 @@ Only divergences are listed. Every item was fixed in the same commit.
 
 ### docs/verification.md, docs/methodology.md, docs/reproducibility.md, README.md
 - Test counts were 131 fast and 138 in total; they are 155 and 162.
-- Run times were 40 s for the fast tests, about 8 minutes for the slow tests and 363 s for the suite; they are 45 s, about 6 minutes and 270 s. The earlier figures came from a run under machine load.
+- Run times were 40 s for the fast tests, about 8 minutes for the slow tests and 363 s for the suite; they are about 6 minutes for the slow tests and 270 s for the suite. For the fast tests this record first gave 45 s, a figure that traces to no recorded run; the documents now say "about 1 minute", and the recorded fast runs are 57.9 s (reviewer B′ at 25516a5), 72.8 s (B′ at a21f001) and 38.4 s (C′ at a21f001). The earlier figures came from a run under machine load.
 - `verification.md` §3 row C24 gave D̄ as 1.41 × 10⁻¹²; the regenerated suite gives 1.24 × 10⁻¹³.
 - The README quoted 1.4 × 10⁻¹² for the past measure.
 
