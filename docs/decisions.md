@@ -138,3 +138,15 @@ The user delegated every decision of this task to the implementer: "you are free
 **D31. Include the paper's LaTeX source in `reference/`.**
 - **Reason:** design reviewer R (F2) noted that `paper.py` must transcribe exactly and cite lines, which needs the source in the repository.
 - **Caution:** if the repository is published, the source should be removed unless the authors agree.
+
+## Code review fixes
+
+**D32. Orders above 60 use adaptive quadrature for the conditional log-mean E[ln U | U > s] at s > 2 (code review round 2, S5).**
+- **Reason:** the fixed 80-node Gauss–Laguerre rule has its largest node at 296.97. The weight (1 + v/s)^{a−1}e^{−v} peaks at v = a − 1 − s with width about √a, so for a above about 220 the mass lies beyond the rule. The threshold 60 matches `GL_MAX_ORDER` in `divergence`, which is where the centred rule was calibrated.
+- **Alternatives considered:**
+  - Fall back to the closed form only when the centred value is non-finite. Rejected: that leaves the D′ bulk path wrong.
+  - A larger Gauss–Laguerre rule. Rejected: any fixed rule fails for some order.
+- **Cost:** about two adaptive quadratures per evaluation, only for orders above 60, which were already on the adaptive path.
+
+**D33. The large-order fallback (D > 50) builds the closed form on the adaptive μ that `_quad_moments` returns.**
+- **Reason:** the value is identical to a second call of `cond_log_mean_upper` and saves two quadratures. If μ is non-finite, the plain closed form is used.

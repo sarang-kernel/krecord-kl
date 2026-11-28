@@ -18,3 +18,9 @@ First release.
 - **Verification suite** C1–C24, ported from the review script. It reproduces the review's 241-row table, with no mismatch over the deterministic rows.
 - **Command line**: `verify`, `values`, `figures` and `kl`. Five figures.
 - **Documentation**: theory with proofs, corrections with LaTeX replacement text, numerics, verification, methodology, decisions, API and reproducibility.
+- **Code review.** Two rounds of fixes are recorded in `docs/reviews.md`:
+  - mp order arithmetic in mp;
+  - large-order overflow, and the conditional log-mean for orders above 60;
+  - past-measure overflow at small s;
+  - input validation;
+  - estimator edge cases.

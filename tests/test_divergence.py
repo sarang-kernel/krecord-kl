@@ -85,10 +85,11 @@ def test_near_diagonal(n, m):
         assert abs(b - rb) <= TARGET * abs(rb)
 
 
-@pytest.mark.parametrize("n,m", [(100, 1), (1, 100), (80, 79), (200, 150), (1, 200), (0.5, 200), (150, 149.7)])
+@pytest.mark.parametrize("n,m", [(100, 1), (1, 100), (80, 79), (200, 150), (1, 200), (0.5, 200), (150, 149.7),
+                                 (300, 1), (500, 2)])
 def test_large_orders(n, m):
     """Includes D > 709 (code review S2) and large near-diagonal orders at small s (N1)."""
-    s = np.array([1e-4, 0.5, 1.01, 1.2, 1.5, 30, 100, 1e3, 1e5])
+    s = np.array([1e-4, 0.5, 1.01, 1.2, 1.5, 2.5, 10, 30, 100, 1e3, 1e5])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         v = dv.D(n, m, s)
@@ -220,6 +221,9 @@ def test_mp_non_integer_orders(n, m, s):
     a = dv.D_kvl(0.3, 1, 2, 1e8, backend="mp", dps=30)
     b = dv.D_kvl(0.3, 1, 2, 1e8, backend="mp", dps=60)
     assert abs(a - b) < mp.mpf(10) ** -25 * abs(b)
+    # code review round 2, N9: the precision comparison above cannot see float order
+    # arithmetic (it is wrong by the same amount at every precision); the float backend can
+    assert abs(dv.D_kvl(0.3, 1, 2, 1e8) - float(b)) <= 1e-12 * abs(float(b))
 
 
 @pytest.mark.parametrize("n,m,s", [(50, 1, 1e-6), (80, 1, 1e-3), (200, 150, 1.0), (200, 150, 1.5)])
@@ -241,3 +245,18 @@ def test_mp_past_prime_tiny_s():
         dv.D_past_prime(3, 1, -1.0, backend="mp")
     with pytest.raises(ValueError):
         dv.D_kvl(3, 1, 2, -1.0, backend="mp")
+
+
+@pytest.mark.parametrize("n,m,s", [(1000, 1, 2.5), (1000, 1, 10.0), (1000, 1, 30.0), (250, 1, 2.5)])
+def test_large_order_closed_form_fallback(n, m, s):
+    """Code review round 2, S5: n >> m with n above about 220 (D > LARGE_D)."""
+    ra = float(dv.D(n, m, s, backend="mp", dps=30))
+    assert abs(dv.D(n, m, s) - ra) <= TARGET * abs(ra)
+
+
+@pytest.mark.parametrize("n,m,s", [(300, 299, 20.0), (250, 249, 10.0), (300, 299, 50.0), (300, 1, 10.0)])
+def test_large_order_D_prime_bulk(n, m, s):
+    """Code review round 2, S5: the D' bulk path uses cond_log_mean_upper, which needs the
+    adaptive branch for orders above GL_MAX_ORDER_SPECIAL."""
+    ra = float(dv.D_prime(n, m, s, backend="mp", dps=30))
+    assert abs(dv.D_prime(n, m, s) - ra) <= 1e-10 * abs(ra)

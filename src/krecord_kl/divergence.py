@@ -344,6 +344,17 @@ def _D_small(n, m, s):
     return lnratio + d * sp_.cond_log_mean_upper(n, s)
 
 
+def _D_closed_from_mu(n, m, s, mu):
+    """Closed form ln[Gamma(m, s)/Gamma(n, s)] + (n - m)(ln s + mu), with mu = E[ln(U/s) | U > s]
+    for U ~ Gamma(n, 1) taken from _quad_moments (large orders, D > LARGE_D).  Code review
+    round 2, S5: the earlier fallback to _D_small used the fixed Gauss-Laguerre log-mean,
+    which is wrong for n above about 220."""
+    if not math.isfinite(mu):
+        return _D_small(n, m, s)
+    lnratio = sp_.log_upper_gamma(m, s) - sp_.log_upper_gamma(n, s)
+    return lnratio + (n - m) * (math.log(s) + mu)
+
+
 def _D_prime_small(n, m, s):
     hn = math.exp(-sp_.log_scaled_upper_gamma(n, s))
     hm = math.exp(-sp_.log_scaled_upper_gamma(m, s))
@@ -396,7 +407,7 @@ def _float_D_and_prime(n, m, s, want_prime):
             x = flat[i]
             Dv, mu, lnZ = _quad_moments(n, m, x)
             if not math.isfinite(Dv) or Dv > LARGE_D:
-                Dv = _D_small(n, m, x)
+                Dv = _D_closed_from_mu(n, m, x, mu)
             D_out[i] = Dv
             if want_prime:
                 xr = (n - m) * mu - Dv
@@ -426,9 +437,10 @@ def _float_D_and_prime(n, m, s, want_prime):
             Dv, mu, lnZ = _gl_moments(n, m, flat[idx])
         else:
             res = [_quad_moments(n, m, flat[i]) for i in idx]
-            # where D is large the centred form needs e^D and can overflow; the closed form
-            # is accurate there
-            res = [r if (math.isfinite(r[0]) and r[0] <= LARGE_D) else (_D_small(n, m, flat[i]),) + tuple(r[1:])
+            # where D is large the centred form needs e^D and can overflow; the closed form,
+            # built on the adaptive conditional log-mean mu, is accurate there
+            res = [r if (math.isfinite(r[0]) and r[0] <= LARGE_D)
+                   else (_D_closed_from_mu(n, m, flat[i], r[1]),) + tuple(r[1:])
                    for r, i in zip(res, idx)]
             Dv = np.array([r[0] for r in res])
             mu = np.array([r[1] for r in res])

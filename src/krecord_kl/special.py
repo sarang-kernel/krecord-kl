@@ -202,13 +202,46 @@ def _series_L_over_gamma(a: float, x: float) -> float:
     return math.exp(a * lx - sc.gammaln(a)) * tot
 
 
+#: above this order the fixed Gauss-Laguerre rule in cond_log_mean_upper is replaced by
+#: adaptive quadrature: the weight (1 + v/x)^(a-1) e^(-v) peaks at v = a - 1 - x with width
+#: about sqrt(a), and for a above about 220 its mass lies beyond the largest of the 80 nodes
+#: (296.97), which made the result wrong (code review round 2, S5)
+GL_MAX_ORDER_SPECIAL = 60.0
+
+
+def _cond_log_mean_upper_quad(a: float, x: float) -> float:
+    """E[ln(U/x) | U > x] for U ~ Gamma(a, 1) by adaptive quadrature in v = U - x, with the
+    range split around the mode of the weight (1 + v/x)^(a-1) e^(-v), evaluated in log space."""
+    from scipy import integrate
+
+    vstar = max(0.0, a - 1.0 - x)
+    lw0 = (a - 1.0) * math.log1p(vstar / x) - vstar
+    sd = math.sqrt(max(a - 1.0, 1.0))
+    b = vstar + 40.0 * sd + 40.0
+    pts = sorted({p for p in (max(vstar - sd, 0.0), vstar, vstar + sd) if 0.0 < p < b})
+
+    def w(v):
+        return math.exp((a - 1.0) * math.log1p(v / x) - v - lw0)
+
+    def q(f):
+        a1 = integrate.quad(f, 0.0, b, points=pts or None, epsabs=0, epsrel=1e-13, limit=500)[0]
+        a2 = integrate.quad(f, b, np.inf, epsabs=0, epsrel=1e-13, limit=200)[0]
+        return a1 + a2
+
+    Z = q(w)
+    return q(lambda v: math.log1p(v / x) * w(v)) / Z
+
+
 def cond_log_mean_upper(a: float, x: float) -> float:
     """E[ln U | U > x] = J_a(x)/Gamma(a, x) for U ~ Gamma(a, 1), x > 0.
 
     Small x: (psi(a) - L_a(x)/Gamma(a)) / Q(a, x).  Larger x: ln x + E_w ln(1 + V/x)
-    by Gauss-Laguerre on w(v) = (1 + v/x)^(a-1) e^(-v)."""
+    by Gauss-Laguerre on w(v) = (1 + v/x)^(a-1) e^(-v) for a <= GL_MAX_ORDER_SPECIAL, and by
+    adaptive quadrature on the same weight above it."""
     if x <= 2.0:
         return (float(sc.digamma(a)) - _series_L_over_gamma(a, x)) / float(sc.gammaincc(a, x))
+    if a > GL_MAX_ORDER_SPECIAL:
+        return math.log(x) + _cond_log_mean_upper_quad(a, x)
     xs, lw = gauss_laguerre()
     L = np.log1p(xs / x)
     lwt = lw + (a - 1.0) * L

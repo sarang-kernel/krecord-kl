@@ -141,11 +141,12 @@ The regime is chosen per point:
 
 ### 3.5 Large orders
 
-For max(n, m) > 60 the centred form is integrated with `scipy.integrate.quad`, for s ≤ 1 as well as in the mid-range. At small s, the closed form cancels as ε ln Γ(n)/D for large orders, giving about 1.6 × 10⁻¹⁰ for (150, 149.7). The near-diagonal Gauss–Legendre rule degrades for orders of about 10³, giving 1.9 × 10⁻⁷ for (2000, 2000.05). Where D exceeds 50 (`LARGE_D`), the closed form is used instead: the centred form needs e^D, which overflows beyond about 709. A code review found D = inf for (1, 200) at s = 1.01; the closed form is accurate there because D ≫ 1.
+For max(n, m) > 60 the centred form is integrated with `scipy.integrate.quad`, for s ≤ 1 as well as in the mid-range. At small s, the closed form cancels as ε ln Γ(n)/D for large orders, giving about 1.6 × 10⁻¹⁰ for (150, 149.7). The near-diagonal Gauss–Legendre rule degrades for orders of about 10³, giving 1.9 × 10⁻⁷ for (2000, 2000.05). Where D exceeds 50 (`LARGE_D`), the closed form is used instead: the centred form needs e^D, which overflows beyond about 709. A code review found D = inf for (1, 200) at s = 1.01; the closed form is accurate there because D ≫ 1. The closed form must be built on an accurate conditional log-mean. The first version of the fallback took it from the fixed 80-node Gauss–Laguerre rule, which is wrong for n above about 220: 120 % error for (1000, 1) (code review round 2, S5). The fallback now uses the adaptive μ = E[ln(U/s) | U > s] that the centred quadrature has already computed. `special.cond_log_mean_upper` likewise uses adaptive quadrature for orders above 60 (`GL_MAX_ORDER_SPECIAL`), which also covers the D′ bulk path.
 - The integrand is evaluated in log space, as exp(Y + l) − (1 + Y)eˡ.
 - The range is split at 40√max(n, m) + 40 beyond the mode of the larger order, with break points at both modes.
 - The first version omitted both measures and returned NaN for (1, 100), because (1 + v/s)^{99} overflowed and the m-weighted mass lay beyond the split point.
 - Measured: ≤ 7.2 × 10⁻¹² for D and ≤ 1.8 × 10⁻¹² for D′ up to n, m = 200. The method is slower.
+- After the S5 fix, for orders up to 1000 (15 pairs, including (300, 1), (500, 2), (1000, 1), (1, 1000) and (240, 239), at s from 10⁻⁶ to 1.01 s_asym): ≤ 6.4 × 10⁻¹⁴ for D and ≤ 1.3 × 10⁻¹² for D′ against 30-digit mp.
 
 ## 4. D′: regimes
 
