@@ -182,8 +182,8 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 
 ### Measured performance (this host, single process)
 
-- Float D: 21–26 µs per value (41 µs near the diagonal). Float D′: 44–50 µs per value (127 µs near the diagonal). Both are vectorised over 10⁴ values of s (`results/calibration/timing_float.csv`).
-- mp D at dps = 30: 1.5–33 ms per value.
+- Float D: 12–16 µs per value (30 µs near the diagonal). Float D′: 28–33 µs per value (57 µs near the diagonal). Both are vectorised over 10⁴ values of s (`results/calibration/timing_float.csv`, latest run; timings vary about twofold with machine load).
+- mp D at dps = 30: 0.9–15 ms per value.
 - An earlier run under machine load gave 31–50 µs, 58–142 µs and 2–37 ms.
 - The run time of the verification suite is recorded in `docs/reproducibility.md`.
 
@@ -213,7 +213,7 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 
 **B. A single mpmath backend.**
 - Pros: one code path.
-- Cons: 1.5–33 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
+- Cons: 0.9–15 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
 - Outcome: kept as the reference backend.
 
 **C. A double-precision closed form only.**

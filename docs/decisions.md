@@ -50,7 +50,7 @@ The user delegated every decision of this task to the implementer: "you are free
 
 **D12. Two backends behind one signature.**
 - **Reason:** the mp backend is the reference, and it reproduces the review's 30-digit values. The float backend is needed for grids, inversion and simulation.
-- **Evidence (measured):** mp takes 1.5–33 ms per value at 30 digits; float takes 21–26 µs per value for D (41 µs near the diagonal), vectorised over 10⁴ values (`results/calibration/timing_*.csv`, `docs/numerics.md` §1). Earlier runs gave 21–24 µs and 3–32 ms, and under machine load 31–50 µs and 2–37 ms.
+- **Evidence (measured):** mp takes 0.9–15 ms per value at 30 digits; float takes 12–16 µs per value for D (30 µs near the diagonal), vectorised over 10⁴ values (`results/calibration/timing_*.csv`, latest run on an idle machine, `docs/numerics.md` §1). Earlier runs gave 21–26 µs and 1.5–33 ms, and under machine load 31–50 µs and 2–37 ms.
 
 **D13. Float regimes for D.**
 - **Regimes:** closed form for s ≤ 1; centred Gauss–Laguerre with N = 80 for 1 < s < s_asym(n, m); the asymptotic series beyond.
