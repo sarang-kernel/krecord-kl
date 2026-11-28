@@ -4,7 +4,7 @@
 - `python -m krecord_kl verify --out results/` runs checks C1–C24. It writes `results/verification_results.csv`, with one row per comparison, and `results/verification_log.txt`, with a narrative log and the package versions.
 - `--quick` reduces the simulation sizes and the dense grid.
 
-**Latest full run.** 249 rows in 277 s on this host, single process, after the panel-review fixes (other runs took 270 s, 363 s and 473 s; the run time varies with machine load). 0 mismatches against the review table. The deterministic rows agree with the review's table to the printed digits (§4).
+**Latest full run.** 249 rows in 260.5 s on this host, single process, after the round-2 panel-review fixes (the wall time is the last line of `results/verification_log.txt`; other runs took 258.5 s, 270 s, 277 s, 363 s and 473 s, depending on machine load). `results/verification_results.csv` from this run is byte-identical to the one written before the round-2 fixes. 0 mismatches against the review table. The deterministic rows agree with the review's table to the printed digits (§4).
 
 ## 1. Status vocabulary
 

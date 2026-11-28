@@ -33,7 +33,7 @@ The package needs no network access at run time.
 | Command | Output | Run time on the host above |
 |---|---|---|
 | `python -m krecord_kl values` | the Appendix A table, recomputed at 30 digits | a few seconds |
-| `python -m krecord_kl verify --out results/` | `results/verification_results.csv` (249 rows) and `results/verification_log.txt` | 277 s in the latest run (270–473 s, depending on machine load) |
+| `python -m krecord_kl verify --out results/` | `results/verification_results.csv` (249 rows) and `results/verification_log.txt` | 260.5 s in the latest run, from `results/verification_log.txt` (258–473 s, depending on machine load) |
 | `python -m krecord_kl verify --quick --out results/quick` | the same at reduced sizes | about 5 minutes; quick mode reduces only the simulations and the dense grid, while the run time is dominated by the 30-digit integrations |
 | `python -m krecord_kl figures --out results/figures` | 5 PNG figures | 25–40 s |
 | `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README and the 12 documents in one file, with the 5 figures embedded and the links between documents working offline | about 10 s |
