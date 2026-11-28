@@ -103,7 +103,7 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 
 ## 5. Tests
 
-`pytest -q` runs the fast set (about 1 minute). `pytest -q -m slow` runs the slow set (7 tests, about 6 minutes). The test counts and the latest results are recorded in `docs/reviews.md`.
+`pytest -q` runs the fast set (277 tests, 107 s in the latest run). `pytest -q -m slow` runs the slow set (7 tests, 429 s). The test counts and the latest results are recorded in `docs/reviews.md`.
 
 | File | Tests |
 |---|---|

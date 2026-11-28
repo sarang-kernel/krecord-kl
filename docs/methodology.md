@@ -150,7 +150,7 @@ Every finding was resolved by acceptance, partial acceptance or a reasoned rebut
 - **Figures.** The five figures were checked for text overlaps and inspected visually. The layout was revised once.
 
 **Phase P5: tests and documentation.**
-- **Fast tests:** about 1 minute; slow tests: 7 in about 6 minutes. The counts are recorded in `docs/reviews.md`.
+- **Fast tests:** 277 in 107 s; slow tests: 7 in 429 s (latest run, after the round-2 panel-review fixes). The counts are recorded in `docs/reviews.md`.
 - **Slow tests:** the calibration grids, the definition simulation, the estimator coverage (2000 replications) and the full suite against the review table.
 - **Defects found by the tests and fixed:**
   - a NaN for orders (1, 100), from overflow in the large-order quadrature (D19);

@@ -253,6 +253,7 @@ The ids B′-… and C′-… are those of the panel review (`docs/reviews.md`).
   - worst residual |D(root) − h|/h = 7.5 × 10⁻¹⁵;
   - |D(59.5, 60, 10⁻³⁰⁰) − H_tot|/H_tot = 7.0 × 10⁻¹⁵ after D46 (the reviewer measured 2.2 × 10⁻¹¹ at commit a21f001, before D46).
 - **Test.** `test_invert_D_adjacent_and_nearby_orders_grid` covers orders 18–30 at s = 1.5 and 2.
+- **Consequence for flat D.** For adjacent orders from about 18, D equals H_tot to rounding for s up to about 2, so every s there is a root to double precision. Once D46 made D(0+) agree with H_tot, the inversion of such a value returns a point of this flat region rather than s = 0: for (18, 17) at s = 1 it returned 1.0128. The condition number is above 10⁶ and `recover_survival` warns. The fast-test run after the round-2 fixes caught this in `test_recover_survival_accepts_own_values_near_zero`, which had asserted s = 0. The test now asserts what A′-S1 asked for: no error, D(s) = h to 10⁻¹³ (or s = 0), and the warning.
 
 **D50. Where D̄ exceeds `LARGE_D` the past measure keeps its closed value (panel review round 2, A′-R2-N1).**
 - **Problem.** Where D̄ exceeds about 709 (m above about 700 n at small s), the centred form overflows: D_past returned inf and D_past_prime nan, for example for (1, 1000) at s = 10⁻³⁰⁰, where the true value is 992.09.

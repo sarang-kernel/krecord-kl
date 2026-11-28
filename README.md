@@ -55,8 +55,8 @@ python scripts/build_docs_html.py    # single-file HTML edition of the documenta
 
 ```text
 pip install -e .[plot,test]
-pytest -q            # fast tests (about 1 minute)
-pytest -q -m slow    # slow tests (about 6 minutes), including the full suite against the review table
+pytest -q            # fast tests (about 2 minutes)
+pytest -q -m slow    # slow tests (about 7 minutes), including the full suite against the review table
 ```
 
 The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only for figures.

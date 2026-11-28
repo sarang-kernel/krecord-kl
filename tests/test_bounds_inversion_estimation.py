@@ -139,14 +139,19 @@ def test_cli_domain_error_exit_status(capsys):
 @pytest.mark.parametrize("n,m,k,t", [(18, 17, 1, 1.0), (23, 22, 1, 1.5), (61, 60, 2, 0.5)])
 def test_recover_survival_accepts_own_values_near_zero(n, m, k, t):
     """A'-S1: for adjacent orders the library's own D(s) near s = 0 exceeded the double-precision
-    H_tot, and recover_survival raised ValueError. Now H_tot is exact and the tolerance is 1e-10;
-    the inversion returns s = 0 with a ConditioningWarning (kappa is infinite there)."""
+    H_tot, and recover_survival raised ValueError. Now H_tot is exact and the tolerance is 1e-10.
+    At these orders D is flat to rounding near s = 0 (it equals H_tot to about 1e-15 for s up to
+    about 2), so every s in that region is a root to double precision: the inversion returns s = 0
+    when h >= H_tot and otherwise a point of the flat region, always with a ConditioningWarning
+    (decision D49)."""
     from krecord_kl import residual_kl
 
     h = residual_kl(Exponential(1.0), n, m, k, t)
     with pytest.warns(ConditioningWarning):
         rec = recover_survival([h], n, m, k)
-    assert rec.s[0] == 0.0 and rec.sf[0] == 1.0 and math.isinf(rec.cond[0])
+    s = rec.s[0]
+    assert s == 0.0 or abs(float(dv.D(n, m, s)) - h) <= 1e-13 * h
+    assert rec.cond[0] > 1e6
 
 
 def test_invert_D_adjacent_and_nearby_orders_grid():

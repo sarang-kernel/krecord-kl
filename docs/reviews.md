@@ -211,4 +211,8 @@ As in round 1, the probing was sampled: an absence of findings in an area is not
 
 **Test runs.**
 - **At a21f001:** 239 tests collected (232 fast, 7 slow). B′ and C′ each ran the fast set: 232 passed. The maintainer's own run at a21f001 could not be run in the maintainer's environment without the user's approval.
-- **After the round-2 fixes:** 10 test functions were added for the round-2 findings, most of them parametrised. The maintainer's run of the fast and slow sets is recorded here once it has been run: *pending*.
+- **After the round-2 fixes** (maintainer, commit 5877202 plus the test change below): 10 test functions were added for the round-2 findings, most of them parametrised; 284 tests are collected (277 fast, 7 slow).
+  - The first fast run stopped at one failure. `test_recover_survival_accepts_own_values_near_zero[18-17-1-1.0]` asserted s = 0, but the inversion now returns a point of the region where D is flat to rounding (s = 1.0128 for a true s = 1; decision D49, "Consequence for flat D"). The test was restated to its purpose: no error, D(s) = h to 10⁻¹³, and the conditioning warning.
+  - Fast set: **277 passed** in 106.7 s. Slow set: **7 passed** in 428.6 s.
+  - Verification suite: 249 rows in 260.5 s; 0 mismatches against the review's 241-row table on the deterministic rows; `results/verification_results.csv` byte-identical to the file of a21f001.
+  - Examples run; the five figures regenerate byte-identically.
