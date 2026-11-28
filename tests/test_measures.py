@@ -135,3 +135,39 @@ def test_hazard_ratio_far_tail():
     for s in [1e6, 1e7, 1e8]:
         exact = s * s / (s * s + 2 * s + 2)        # h_3(s)/h_1(s), with h_1 = 1
         assert hazard_ratio(E, 3, 1, 1, s) == pytest.approx(exact, rel=1e-15)
+
+
+def test_call_forms_keyword_and_positional_backend():
+    """Panel round 2, B'-R2-S1: the README Quick start calls residual_kl by keyword; the mp wrapper
+    must keep the function's own signature for keyword and positional calls."""
+    P = Exponential(1.5)
+    ref = residual_kl(P, 3, 1, 2, 0.7)
+    assert residual_kl(P, n=3, m=1, k=2, t=0.7) == ref
+    assert residual_kl(P, 3, 1, 2, t=0.7) == ref
+    assert residual_kl(P, 3, 1, 2, 0.7, "float") == ref
+    assert float(residual_kl(P, 3, 1, 2, "0.7", "mp", 30)) == pytest.approx(ref, rel=1e-14)
+    assert float(past_kl(P, 3, 1, 2, "0.7", "mp")) == pytest.approx(past_kl(P, 3, 1, 2, 0.7), rel=1e-13)
+    assert float(k_vs_l_kl(P, 3, 2, 3, "0.5", "mp")) == pytest.approx(k_vs_l_kl(P, 3, 2, 3, 0.5), rel=1e-13)
+
+
+@pytest.mark.parametrize("fn", [residual_kl, past_kl, residual_kl_derivative, hazard_ratio,
+                                reverse_hazard_ratio])
+def test_all_t_scale_measures_by_keyword(fn):
+    """Panel round 2, A'-R2-B1 (same defect as B'-R2-S1): each of the six t-scale measures accepts
+    the README's keyword form, a mixed form and the positional mp backend."""
+    P = Exponential(1.5)
+    ref = fn(P, 3, 1, 2, 0.7)
+    assert fn(parent=P, n=3, m=1, k=2, t=0.7) == ref
+    assert fn(P, 3, 1, 2, t=0.7) == ref
+    assert fn(P, 3, 1, k=2, t=0.7, backend="float") == ref
+    assert float(fn(P, 3, 1, 2, "0.7", "mp", 30)) == pytest.approx(ref, rel=1e-12)
+    assert float(fn(P, 3, 1, 2, t="0.7", backend="mp")) == pytest.approx(ref, rel=1e-12)
+
+
+def test_k_vs_l_kl_by_keyword():
+    """A'-R2-B1 for the sixth measure, whose third and fourth arguments are k and l."""
+    P = Exponential(1.5)
+    ref = k_vs_l_kl(P, 3, 2, 5, 0.7)
+    assert k_vs_l_kl(P, n=3, k=2, l=5, t=0.7) == ref
+    assert k_vs_l_kl(P, 3, 2, l=5, t=0.7) == ref
+    assert float(k_vs_l_kl(P, 3, 2, 5, t="0.7", backend="mp")) == pytest.approx(ref, rel=1e-12)

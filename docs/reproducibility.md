@@ -11,6 +11,7 @@
 | mpmath | 1.3.0 |
 | matplotlib | 3.11.2 (figures only) |
 | markdown | 3.11.4 (HTML edition of the documentation only) |
+| pandas | 2.3.3 (`scripts/calibrate.py` and `scripts/dev_measurements.py` only) |
 | pytest | 9.2.0 |
 | krecord-kl | 1.0.0 |
 
@@ -22,6 +23,7 @@ The suite writes the versions it ran with into the first line of `results/verifi
 pip install -e .            # core: numpy, scipy, mpmath
 pip install -e .[plot,test] # adds matplotlib and pytest
 pip install -e .[docs]      # adds markdown, for scripts/build_docs_html.py
+pip install -e .[calibration]  # adds pandas, for scripts/calibrate.py and scripts/dev_measurements.py
 ```
 
 The package needs no network access at run time.
@@ -35,12 +37,12 @@ The package needs no network access at run time.
 | `python -m krecord_kl verify --quick --out results/quick` | the same at reduced sizes | about 5 minutes; quick mode reduces only the simulations and the dense grid, while the run time is dominated by the 30-digit integrations |
 | `python -m krecord_kl figures --out results/figures` | 5 PNG figures | 25–40 s |
 | `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README and the 12 documents in one file, with the 5 figures embedded and the links between documents working offline | about 10 s |
-| `python scripts/calibrate.py` | the six files in `results/calibration/` | about 1 minute (53 s in the recorded run) |
+| `python scripts/calibrate.py` | the six files in `results/calibration/` | about 40 s (33 s of computation in the latest run) |
 | `python scripts/dev_measurements.py` | `results/dev_measurements.csv`: 64 development measurements, each with the document that quotes it | about 15 s |
 | `pytest -q` | fast tests | about 1 minute |
 | `pytest -q -m slow` | 7 slow tests, including a full suite run against the review table | about 6 minutes |
 
-The calibration tables in `results/calibration/` are written by `scripts/calibrate.py` (panel review B′-F4, C′-F6; until then they had been written from an interactive session, and this paragraph wrongly attributed them to the calibration tests, which only assert maxima):
+The calibration tables in `results/calibration/` are written by `scripts/calibrate.py` (panel review B′-F4, C′-F6; until then they had been written by hand, without a kept script, and this paragraph wrongly attributed them to the calibration tests, which only assert maxima):
 - `calibration_grid.csv`: every point of the calibration grid;
 - `calibration_by_s.csv`: worst error per s and function;
 - `near_diagonal_and_large_orders.csv`: D and D′ for 16 near-diagonal and large-order pairs;

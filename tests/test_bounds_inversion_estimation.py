@@ -149,6 +149,44 @@ def test_recover_survival_accepts_own_values_near_zero(n, m, k, t):
     assert rec.s[0] == 0.0 and rec.sf[0] == 1.0 and math.isinf(rec.cond[0])
 
 
+def test_invert_D_adjacent_and_nearby_orders_grid():
+    """Panel round 2, A'-R2-S1: with H_tot exact and D(0+) rounded, D - h could change sign
+    between s = 0 and 1e-300, and brentq from 0 failed to converge (21 of 9570 grid points, orders
+    19-30 at s = 1.5 and 2).  Every (n, m) with 18 <= n, m <= 30 now inverts its own D values."""
+    for n in range(18, 31):
+        for m in range(18, 31):
+            if n == m:
+                continue
+            for s in (1.5, 2.0):
+                h = float(dv.D(n, m, s))
+                r = invert_D(n, m, h)
+                assert r == 0.0 or abs(float(dv.D(n, m, r)) - h) <= 1e-12 * h
+    assert invert_D(59.5, 60, float(dv.total_kl(59.5, 60)) * (1 - 1e-11)) > 0
+
+
+def _mp_log_ratio(n, m, s, lower):
+    import mpmath as mp
+
+    with mp.workdps(60):
+        s_, N, M = mp.mpf(s), mp.mpf(n), mp.mpf(m)       # n - m formed exactly
+        g = (lambda a: mp.gammainc(a, 0, s_)) if lower else (lambda a: mp.gammainc(a, s_))
+        return float((N - M) * mp.log(s_) + mp.log(g(M)) - mp.log(g(N)))
+
+
+@pytest.mark.parametrize("n,m,s", [(1000, 999, 999.0), (999, 1000, 999.0), (1000, 999, 1000.0),
+                                   (2000, 1999, 1000.0), (60, 59, 1e-300), (2, 2.0001, 0.5),
+                                   (342.3414, 342.3423, 620.0), (3000, 2999.5, 1e-20), (1000, 1, 500.0)])
+def test_log_hazard_ratios_without_cancellation(n, m, s):
+    """Panel round 2, A'-R2-N2: ln(h_n/h_m) and ln(rho_n/rho_m), the right sides of the corrected
+    bounds, cancelled in the bulk of large near-diagonal orders (1.9e-10 at (1000, 999, 999)) and,
+    for the reverse hazards, at small s (3.1e-10 at (60, 59, 1e-300))."""
+    from krecord_kl import special as sp
+
+    for lower, fn in [(False, sp.log_gamma_hazard_ratio), (True, sp.log_gamma_reverse_hazard_ratio)]:
+        ref = _mp_log_ratio(n, m, s, lower)
+        assert abs(fn(n, m, s) - ref) <= 2e-12 * abs(ref)
+
+
 def test_estimator_rejects_nan():
     """A'-N8: a NaN counted in N but never as x > t."""
     x = np.r_[np.random.default_rng(1).exponential(size=500), np.nan]

@@ -131,7 +131,7 @@ Three independent reviewers, A′, B′ and C′, each received the archive and 
 No blocker was found. All three re-derived the mathematics of `theory.md` and `corrections.md` (Propositions A, A′ and B, the derivative formula and its limits, Corollaries C and D, the corrected properties and bounds, the thresholds) and found it right; C′ recomputed every number of those two documents independently at 40–50 digits, and A′ checked the 93 figures with five or more decimals against `results/`.
 
 **What the members ran** (each declared its coverage):
-- **A′:** the mp backend against an independent series reference (176 points, 9.3 × 10⁻³²) and the integer recurrence; about 3600 float probes (seams, random orders 0.01–60, s down to 10⁻³⁰⁰, orders to 10⁴); the t-scale measures against integration in x; the inversion on 9570 points; the documentation against `results/`; selected tests against the earlier commits. Not run: the fast tests (its cell was blocked by the platform's safety check and not retried), the slow tests, the suite, the command line and the examples. Not read line by line: `verification.py`, `plotting.py`, the design documents outside the regime table.
+- **A′:** the mp backend against an independent series reference (176 points, 9.3 × 10⁻³²) and the integer recurrence; about 3600 float probes (seams, random orders 0.01–60, s down to 10⁻³⁰⁰, orders to 10⁴); the t-scale measures against integration in x; the inversion on 9570 points; the documentation against `results/`; selected tests against the earlier commits. Not run: the fast tests (they could not be run in the reviewer's environment, and the reviewer did not try another way), the slow tests, the suite, the command line and the examples. Not read line by line: `verification.py`, `plotting.py`, the design documents outside the regime table.
 - **B′:** the fast tests (155 passed, 57.9 s), the two examples, 976 float-against-mp probes, an independent centred-quadrature reference (45 digits, 5 points), the documentation against `results/`. Not run: the slow tests and the suite. Read in part: the design document, `cli.py`, `verification.py`.
 - **C′:** every module, test and document; about 1500 probes against the mp backend and against independent quadratures of the defining integrals; the examples, `kl` and `values` commands; the test collection (155 fast, 7 slow). Not run: the fast tests, the slow tests and the suite. Read in part: `verification.py` (diffed against the review script), `plotting.py`.
 
@@ -158,3 +158,57 @@ Their probing was sampled, not exhaustive: an absence of findings in an area is 
 | tests | B′-N6, A′-N9 | the finite-difference check of D̄′ at s = 60 was vacuous; the sampler test only inverted the sampler's own map | **Fixed**: D̄′(60) against mp; the sampler against the integrated record density |
 | orders as doubles | B′-N7, C′-F11 | orders, k, l and parameters are cast to double, so only t is exact in the mp backend; the README's 55-digit call printed 15 digits | **Documented** (D44); the README uses `mp.nstr` |
 | stale or unclear statements | B′-N2, B′-N3, B′-N4, B′-N5, A′-N6, A′-N7, C′-F8, C′-F12 | orders "up to 200"; C6 described as a float inversion; the panel round promised before it existed; the past measure's s range; the series bound 2.2 × 10⁻¹⁶ (3.7 × 10⁻¹⁶ measured); C2's 8.69 × 10⁻³¹ (2.2 × 10⁻³¹ in this run); "with a fresh context"; the letter C for two roles; "§5" and "four readings" for §6 and five; an unmarked historical figure; `cdf_inv`; the two D_kvl maxima not reconciled | **Fixed** in the documents named |
+
+## Panel review, round 2 (commit a21f001)
+
+The same three members received the archive, a git bundle and the diff 25516a5..a21f001 (the round-1 fixes), with the same rules as in round 1. Each was asked to mark every one of its round-1 findings resolved or open, with evidence, to probe the new code for regressions (in particular the new fallbacks, thresholds and regime switches), and to run the fast tests if it could. Each member continued from its own round-1 review and did not see the others' reports. Ids: A′ numbered its findings B2-B1 … B2-N5, cited here as A′-R2-B1 … A′-R2-N5; B′ and C′ numbered theirs R2-S1 …, cited as B′-R2-… and C′-R2-….
+
+| Member | Score | Verdict | Findings |
+|---|---|---|---|
+| A′ | 6/10 | changes requested | 1 blocker, 4 should, 5 nits |
+| B′ | 8/10 | changes requested ("with them, this approves") | 2 should, 2 nits |
+| C′ | 9/10 | changes requested | 2 should, 3 nits |
+
+**Round-1 findings.**
+- **B′:** all 11 resolved or documented.
+- **C′:** all 13 resolved.
+- **A′:** 10 of 13 resolved, plus two that were resolved with a residue.
+  - A′-S1 was only partly resolved; see A′-R2-S1 below.
+  - A′-N4 remains documented (D43).
+  - A′-N5 was resolved for the past measure and for k-versus-l orders ≥ 1, but regressed for orders below 1 (A′-R2-S2).
+  - A′-N2 was resolved beyond the bulk, with a residue inside it (A′-R2-N2).
+  - A′-S4 was resolved, but its fix caused A′-R2-B1.
+
+**What the members ran** (each declared its coverage):
+- **A′:** about 1700 D and D′ points, 740 past-measure points, 3000 k-versus-l points, the 9570-point inversion grid and 117 bound points, all against mp; the t-scale measures against integration in x; `scripts/calibrate.py --skip-timing` and `scripts/dev_measurements.py` into scratch folders. The calibration files were reproduced bit for bit; 61 of the 64 development rows agreed to 10⁻⁶, and the other three are timings. In-memory trials of its proposed fixes.
+  - **Not run:** the tests, which could not be run in its environment in round 1; it did not try another way. Also the suite, the examples, the figures and the HTML edition.
+  - **Not read in full:** the design-document diffs, `build_docs_html.py` and `plotting.py`.
+- **B′:** the fast tests at a21f001 (**232 passed, 7 deselected, 72.8 s**); the two examples and the `kl` command; about 1000 float-against-mp points on the changed regimes; mp guard digits; parent hazards at the support ends; the bounds to t = 10¹².
+  - **Not run:** the slow tests, the suite, the two scripts, the figures and the HTML edition.
+  - **Read only by grep:** api.md, reproducibility.md, verification.md, methodology.md and the design documents.
+- **C′:** the fast tests at a21f001 (**232 passed, 7 deselected, 38.4 s**; collection 239 = 232 fast + 7 slow). `scripts/calibrate.py --skip-timing` (34–41 s; the four files byte-identical) and `scripts/dev_measurements.py` (61 of 64 rows equal; the other three are timings). `scripts/build_docs_html.py` (13 documents, 110 internal links, 0 dead). The examples and the `kl` command. About 3500 probes against mp and against independent quadratures, including the round-1 code in a separate process for comparison.
+  - **Not run:** the slow tests, the suite and the figures.
+
+As in round 1, the probing was sampled: an absence of findings in an area is not evidence of correctness there.
+
+**Findings, merged by topic.**
+
+| Topic | Ids | Finding | Outcome |
+|---|---|---|---|
+| keyword calls of the t-scale measures | A′-R2-B1, B′-R2-S1 | the wrapper added for mp sequences (A′-S4) took t as the last positional argument, so keyword calls and a positional `backend` raised TypeError; the first line of the README quick start failed | **Fixed**: the wrapper binds the function's own signature. Tests `test_call_forms_keyword_and_positional_backend`, `test_all_t_scale_measures_by_keyword`, `test_k_vs_l_kl_by_keyword` |
+| k-versus-l, orders below 1 at small s | B′-R2-S2, A′-R2-S2 | the centred form's quadrature missed the scales between v ~ s and v ~ 1 for n < 1 (1.9 × 10⁻⁶ at n = 0.5, up to 0.3 at n = 0.05, s ≤ 10⁻¹⁰) | **Fixed** (D45): the z = ln v scale; now ≤ 4.2 × 10⁻¹³ for orders 0.05–0.9 at s from 10⁻³⁰⁰ to 10⁻⁹ (`extended_cases.csv`). Tests `test_D_kvl_fractional_orders_tiny_s`, `test_D_kvl_near_one` (now also at s = 10⁻¹⁰⁰, 10⁻¹², 10⁻¹⁰) |
+| small-s closed form of D | B′-R2-N1 | the fixed switch \|d\| < 0.25 left a closed-form cancellation of about 7 × 10⁵ at orders 55–60 (1.1 × 10⁻¹⁰) | **Fixed** (D46): switch by cancellation factor. Test `test_small_s_closed_form_cancellation_switch` |
+| derivative at the lower end of the support | B′-R2-N2, A′-R2-N3 | dH/dt and the record hazards at t = lower are products of right limits, nan where the product is 0 · ∞ | **Documented** (D47, api.md) |
+| inversion next to s = 0 | A′-R2-S1 | with H_tot exact and D(0+) rounded, brentq from 0 failed to converge at 21 of 9570 grid points | **Fixed** (D49): bracket from 10⁻³⁰⁰. Test `test_invert_D_adjacent_and_nearby_orders_grid` |
+| cost of the centred forms | A′-R2-S4, C′-R2-N3 | the documents said that only near-diagonal and large-order cases pay for them; adjacent integer orders pay too, and the k-versus-l measure used the quadrature at l/k = 1.2 | **Fixed**: the k-versus-l measure switches by cancellation factor (D48); the past measure's onsets and costs are documented (D34, numerics §1). A higher threshold for the past measure was measured and not adopted (D34). Test `test_D_kvl_moderate_ratio_stays_on_closed_form` |
+| past measure at extreme order ratios | A′-R2-N1 | the centred form overflowed where D̄ > 709 (inf and nan for (1, 1000) at s = 10⁻³⁰⁰) | **Fixed** (D50). Test `test_D_past_extreme_order_ratio_no_overflow` |
+| log hazard ratios of the bounds | A′-R2-N2 | ln(h_n/h_m) lost digits in the bulk of large near-diagonal orders (1.9 × 10⁻¹⁰ in the bound at (1000, 999, 999)) | **Fixed** (D51). Fixing it also showed the same loss in ln(ρ_n/ρ_m) at small s (3.1 × 10⁻¹⁰ at (60, 59, 10⁻³⁰⁰)) and beyond the bulk for very near-diagonal orders; both forms now ≤ 3.3 × 10⁻¹³. Test `test_log_hazard_ratios_without_cancellation` |
+| large orders paired with an order ≤ 1 at small s | C′-R2-N1 | the large-order quadrature missed the scales between v ~ s and v ~ 1 (D wrong by 0.30 at (0.05, 65, 10⁻¹²)); since D36, D′ inherited the error | **Fixed** (D52): geometric break points. Test `test_large_order_partner_of_small_order_tiny_s`; calibration group in `extended_cases.csv` (≤ 4.5 × 10⁻¹³) |
+| test counts | A′-R2-S3, C′-R2-N2 | the README count was stale, and no test result was recorded for a21f001 | **Fixed**: the README refers to this record; the counts are below |
+| scripts | A′-R2-N4, C′-R2-N4 | pandas was declared nowhere; the `calibrate.py` docstring said 10 minutes; the documents quoted 277 s for the suite while the committed log says 258.5 s | **Fixed**: the `calibration` extra and the environment table; the docstring; the suite's run time is quoted from its log |
+| design document | C′-R2-N5 | the regime table still described the pre-panel rules | **Fixed**: rows updated; `numerics.md` is named as the authoritative description |
+| wording | A′-R2-N5 | two phrases described the tooling rather than the work | **Fixed** |
+
+**Test runs.**
+- **At a21f001:** 239 tests collected (232 fast, 7 slow). B′ and C′ each ran the fast set: 232 passed. The maintainer's own run at a21f001 could not be run in the maintainer's environment without the user's approval.
+- **After the round-2 fixes:** 10 test functions were added for the round-2 findings, most of them parametrised. The maintainer's run of the fast and slow sets is recorded here once it has been run: *pending*.

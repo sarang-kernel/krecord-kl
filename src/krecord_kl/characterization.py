@@ -61,6 +61,14 @@ def invert_D(n, m, h, s_cap=1e12):
         raise ValueError(f"h = {h} exceeds the unconditional value H_tot = {tot}")
     if h >= tot:
         return 0.0
+    f = lambda s: float(dv.D(n, m, s)) - h
+    # H_tot (and D at s = 0) is exact while D at 0+ carries the rounding of its closed form, so
+    # D - h can change sign between s = 0 and the smallest positive s.  The bracket therefore
+    # starts at 1e-300: if D(1e-300) <= h the root lies below 1e-300 and 0 is returned
+    # (panel review A'-R2-S1; a bracket from 0 needed about 1040 bisections towards 0)
+    lo = 1e-300
+    if f(lo) <= 0:
+        return 0.0
     hi = max(abs(n - m) / math.sqrt(2.0 * h), 1.0)
     while float(dv.D(n, m, hi)) > h:
         if hi >= s_cap:
@@ -68,8 +76,8 @@ def invert_D(n, m, h, s_cap=1e12):
         # the cap is tested after D has been evaluated at the widened bracket (panel review
         # C'-F9): previously a root just below s_cap was refused when the next x4 step passed it
         hi = min(hi * 4.0, s_cap)
-    f = lambda s: float(dv.D(n, m, s)) - h
-    return brentq(f, 0.0, hi, xtol=1e-300, rtol=1e-15, maxiter=500)
+    # a root near lo can still take up to log2(hi/1e-300), about 1000, bisection steps
+    return brentq(f, lo, hi, xtol=1e-300, rtol=1e-15, maxiter=1100)
 
 
 def condition_number(n, m, k, s, h):

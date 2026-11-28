@@ -48,15 +48,26 @@ def _mp_sequence(t):
 
 def _map_mp_t(fn):
     """The mp backend works on one t at a time; a sequence of t is mapped and returned as a flat
-    list, as for the gamma-scale functions (panel review A'-S4)."""
+    list, as for the gamma-scale functions (panel review A'-S4).  The arguments are bound to the
+    function's own signature, so keyword and positional calls behave as without the wrapper
+    (panel review round 2, B'-R2-S1)."""
     import functools
+    import inspect
+
+    sig = inspect.signature(fn)
 
     @functools.wraps(fn)
-    def wrapper(parent, *args, backend="float", dps=30):
-        t = args[-1]
-        if backend == "mp" and _mp_sequence(t):
-            return [fn(parent, *args[:-1], x, backend=backend, dps=dps) for x in np.ravel(np.asarray(t, dtype=object))]
-        return fn(parent, *args, backend=backend, dps=dps)
+    def wrapper(*args, **kwargs):
+        ba = sig.bind(*args, **kwargs)
+        ba.apply_defaults()
+        t = ba.arguments["t"]
+        if ba.arguments["backend"] == "mp" and _mp_sequence(t):
+            out = []
+            for x in np.ravel(np.asarray(t, dtype=object)):
+                ba.arguments["t"] = x
+                out.append(fn(*ba.args, **ba.kwargs))
+            return out
+        return fn(*ba.args, **ba.kwargs)
 
     return wrapper
 
@@ -138,6 +149,6 @@ def _ratio(n, m, s, logg, n_gt_m_at_zero):
                 out[i] = 0.0 if n > m else (1.0 if n == m else math.inf)
         elif logg is None:                      # hazards: the stable log ratio (A'-N2)
             out[i] = math.exp(sp_.log_gamma_hazard_ratio(n, m, x))
-        else:
-            out[i] = math.exp((n - m) * math.log(x) + logg(m, x) - logg(n, x))
+        else:                                   # reverse hazards: the stable log ratio (A'-R2-N2)
+            out[i] = math.exp(sp_.log_gamma_reverse_hazard_ratio(n, m, x))
     return float(out[0]) if s.ndim == 0 else out.reshape(s.shape)

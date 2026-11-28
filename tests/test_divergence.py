@@ -335,8 +335,9 @@ def test_D_prime_mid_range_below_s_asym(n, m):
                                    (20, 1, 0.8)])
 def test_D_kvl_near_one(n, k, l):
     """C'-F13: the closed form of the k-versus-l measure cancels as eps/(l/k - 1)^2 (4.9e-5 for
-    (1.023, 0.929, 0.929011)); for |l/k - 1| < 0.25 the centred form is used."""
-    for s in [1e-8, 0.0326, 0.5, 1.44, 2.0, 30.0, 1e3, 1e8]:
+    (1.023, 0.929, 0.929011)); where it cancels by more than CANCEL_MAX the centred form is used
+    (D48).  The s values 1e-10, 1e-12 and 1e-100 cover the orders below 1 (A'-R2-S2)."""
+    for s in [1e-100, 1e-12, 1e-10, 1e-8, 0.0326, 0.5, 1.44, 2.0, 30.0, 1e3, 1e8]:
         ref = float(dv.D_kvl(n, k, l, s, backend="mp", dps=40))
         assert abs(dv.D_kvl(n, k, l, s) - ref) <= 1e-11 * abs(ref)
 
@@ -372,3 +373,54 @@ def test_mp_digits_very_near_diagonal():
     a = dv.D(2, 2 + 1e-12, 0.5, backend="mp", dps=30)
     b = dv.D(2, 2 + 1e-12, 0.5, backend="mp", dps=80)
     assert abs(a - b) < mp.mpf(10) ** -29 * abs(b)
+
+
+@pytest.mark.parametrize("n", [0.05, 0.1, 0.2, 0.5, 0.8])
+def test_D_kvl_fractional_orders_tiny_s(n):
+    """Panel round 2, B'-R2-S2: for n < 1 the centred k-versus-l quadrature missed the scales between
+    v ~ s and v ~ 1 (7.5e-2 at n = 0.1, s = 1e-12); it now integrates on z = ln v."""
+    for l in [1.01, 1.1, 0.8]:
+        for s in [1e-300, 1e-30, 1e-12, 1e-10]:
+            ref = float(dv.D_kvl(n, 1, l, s, backend="mp", dps=40))
+            assert abs(dv.D_kvl(n, 1, l, s) - ref) <= 1e-11 * abs(ref)
+
+
+@pytest.mark.parametrize("n,k,l", [(3, 5, 6), (3, 10, 11), (3, 5, 4), (20, 4, 5), (0.5, 5, 6)])
+def test_D_kvl_moderate_ratio_stays_on_closed_form(n, k, l, monkeypatch):
+    """Panel round 2, A'-R2-S4: for l/k = 1.2, 1.1, 0.8 and 1.25 the closed or scaled form cancels
+    by less than CANCEL_MAX and is accurate, so the 200-fold slower quadrature is not used."""
+    s_vals = [1e-6, 0.1, 1.0, 5.0, 100.0, 1e5]
+    refs = [float(dv.D_kvl(n, k, l, s, backend="mp", dps=30)) for s in s_vals]
+    monkeypatch.setattr(dv, "_kvl_centred", lambda *a: pytest.fail("centred form used"))
+    for s, ref in zip(s_vals, refs):
+        assert abs(dv.D_kvl(n, k, l, s) - ref) <= 1e-11 * abs(ref)
+
+
+@pytest.mark.parametrize("n,m,s", [(0.05, 65, 1e-12), (0.5, 100, 1e-12), (1.0, 100, 1e-8), (0.4193, 443.25, 4e-8),
+                                   (0.2, 100, 4e-8), (0.9, 300, 1e-8), (100, 0.5, 1e-12), (0.5, 61, 1e-300)])
+def test_large_order_partner_of_small_order_tiny_s(n, m, s):
+    """Panel round 2, C'-R2-N1: for a weight of order n <= 1 with a partner above 60, the large-order
+    quadrature missed the scales between v ~ s and v ~ 1 (D wrong by 0.30 at (0.05, 65, 1e-12)),
+    and D' inherited the error; geometric break points resolve them."""
+    for f in (dv.D, dv.D_prime):
+        ref = float(f(n, m, s, backend="mp", dps=30))
+        assert abs(float(f(n, m, s)) - ref) <= 1e-11 * abs(ref)
+
+
+@pytest.mark.parametrize("n,m,s", [(1, 1000, 1e-300), (2, 1500, 1e-150), (5, 4000, 1e-60),
+                                   (10, 7200, 1e-30), (50, 40000, 1e-8)])
+def test_D_past_extreme_order_ratio_no_overflow(n, m, s):
+    """Panel round 2, A'-R2-N1: where the past measure exceeds about 709 the centred form
+    overflowed (inf and nan); above LARGE_D the closed form is kept."""
+    for f in (dv.D_past, dv.D_past_prime):
+        ref = float(f(n, m, s, backend="mp", dps=30))
+        assert abs(f(n, m, s) - ref) <= 1e-12 * abs(ref)
+
+
+@pytest.mark.parametrize("n,m", [(59.5, 59.245), (60, 59.75), (58.3, 58.05), (55, 54.75), (50, 49.7)])
+def test_small_s_closed_form_cancellation_switch(n, m):
+    """Panel round 2, B'-R2-N1: just outside |d| = 0.25 at orders 55-60 the small-s closed form
+    cancelled by about 7e5 (1.1e-10); it now switches to the centred rule above CANCEL_MAX."""
+    for s in [1e-6, 0.5, 1.0]:
+        ref = float(dv.D(n, m, s, backend="mp", dps=30))
+        assert abs(float(dv.D(n, m, s)) - ref) <= 1e-12 * abs(ref)

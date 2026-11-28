@@ -70,7 +70,10 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 
 One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻³¹⁷ is subnormal, and the relative error of 2.7 × 10⁻⁷ is a consequence of subnormal arithmetic. The absolute error is 2 × 10⁻³²³, one subnormal unit (`results/dev_measurements.csv`).
 
-**Speed.** These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in [10⁻⁴, 10⁸] (`results/calibration/timing_float.csv` and `timing_mp.csv`). Timings vary with machine load; an earlier run under load gave 31–50 µs for D. They come from `scripts/calibrate.py`, run after the panel-review fixes (the change in D′ comes from the error-estimate choice of form, D36). The centred forms added for the past measure and the k-versus-l measure take about 7 ms and 4 ms per value (`results/dev_measurements.csv`); only near-diagonal and large-order cases use them.
+**Speed.** These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in [10⁻⁴, 10⁸] (`results/calibration/timing_float.csv` and `timing_mp.csv`). Timings vary with machine load; an earlier run under load gave 31–50 µs for D. They come from `scripts/calibrate.py`, run after the panel-review fixes (the change in D′ comes from the error-estimate choice of form, D36). The centred forms of the past measure and the k-versus-l measure take about 1–7 ms per value (`results/dev_measurements.csv`, single runs over 1000 values of s).
+- **Past measure.** The centred form is used near the diagonal, at large orders, and for adjacent integer orders: (n, n − 1) takes it from n = 3 at s = 10⁻⁶, n = 7 at s = 0.5, n = 10 at s = 5 and n = 14 at s = 50. Hence D̄(20, 19) costs 5.3 ms per value against 52 µs for D̄(3, 1).
+- **k-versus-l measure.** The centred form is used only where the closed form cancels by more than 10³ (D48). Hence (n, k, l) = (3, 5, 6) costs 21 µs and (3, 100, 101) 4.7 ms per value.
+- **Correction.** An earlier version of this paragraph said that only near-diagonal and large-order cases pay for these forms; that was wrong (panel review A′-R2-S4).
 
 | | per value |
 |---|---|
@@ -112,8 +115,8 @@ The regime is chosen per point:
 |---|---|---|
 | unconditional value | s = 0 | D = H_tot = ln Γ(m) − ln Γ(n) + d ψ(n), in double precision unless its terms cancel by more than a factor of 100 (near the diagonal or at large orders), then from the mp backend at 20 digits (D39) |
 | exact | s = ∞ | D = 0 |
-| closed form | 0 < s ≤ S_SMALL = 1, \|d\| ≥ 0.25, max(n, m) ≤ 60 | ln Γ(m, s) − ln Γ(n, s) + d E[ln U \| U > s] (below) |
-| near-diagonal | 0 < s ≤ 1, \|d\| < 0.25, max(n, m) ≤ 60 | centred Gauss–Legendre on X = ln U (below) |
+| closed form | 0 < s ≤ S_SMALL = 1, \|d\| ≥ 0.25, max(n, m) ≤ 60, cancellation factor ≤ `CANCEL_MAX` | ln Γ(m, s) − ln Γ(n, s) + d E[ln U \| U > s] (below) |
+| near-diagonal | 0 < s ≤ 1, max(n, m) ≤ 60, and \|d\| < 0.25 or a closed-form cancellation factor above `CANCEL_MAX` = 10³ (D46) | centred Gauss–Legendre on X = ln U (below) |
 | centred Gauss–Laguerre | 1 < s < s_asym(n, m), max(n, m) ≤ 60 | log1p(E_w[e^Y − 1 − Y]) with N = 80 nodes |
 | centred adaptive | 0 < s < s_asym(n, m), max(n, m) > 60 | same integrand, `scipy.integrate.quad`; closed form where D > 50 |
 | asymptotic | s ≥ s_asym(n, m) | Σ_{j=2}^{12} c_j s^{−j} |
@@ -201,7 +204,8 @@ with the expectations by the same adaptive quadrature. The e^Y − 1 − Y integ
 - **When.** For |d| < 0.25, and wherever the closed form's cancellation factor (|ln γ(m, s)| + |ln γ(n, s)| + |d μ|)/|D̄| exceeds `CANCEL_MAX` = 10³. The second condition catches large orders with |d| small relative to √n: (1000, 999) at s = 10⁻³⁰⁰ lost 8.2 × 10⁻⁵ in the closed form.
 - **Why.** The closed form cancels as ε|ln s|/d²: 6.3 × 10⁻⁵ for (3, 3.00001) at s = 2 and 2.4 × 10⁻⁶ for (2.0001, 2) at s = 10⁻⁴ (`results/dev_measurements.csv`).
 - **Accuracy.** On the grid, D̄ ≤ 1.2 × 10⁻¹³ (1.4 × 10⁻¹² before code review fix S3). Near the diagonal ≤ 4.2 × 10⁻¹⁴, and for large orders near the bulk ≤ 1.4 × 10⁻¹⁴ (`extended_cases.csv`).
-- **Cost.** About 7 ms per value, against microseconds for the closed form.
+- **Cost.** About 1–7 ms per value, against about 50 µs for the closed form (D34 lists which inputs take it).
+- **Extreme order ratios** (D50). Where D̄ exceeds `LARGE_D` = 50 the closed value is kept: the centred form overflows once D̄ exceeds about 709, for example for (1, 1000) at s = 10⁻³⁰⁰. At five such points the worst error is 1.6 × 10⁻¹³ (D̄) and 1.9 × 10⁻¹⁵ (D̄′).
 
 **D̄′.** The direct form ρ_m − ρ_n + dρ_n(ln s − E[ln U | U < s]) has cancelling O(1/s) terms at small s. For (20, 10) at s = 10⁻⁶ its error is 2.5 × 10⁻⁶ (`results/dev_measurements.csv`); with the first version of the conditional log-mean, before code review fix S3, it was 1.4 × 10⁻⁴. The float backend therefore uses, for s ≤ max(n, m, 1), the exact covariance form
 
@@ -224,8 +228,8 @@ With r = l/k:
 - **s ≤ max(1, n + 1) or rs ≤ max(1, n + 1):** the closed form ln Γ(n, rs) − ln Γ(n, s) − n ln r + (r − 1)(n + s h_n(s)).
 - **Otherwise:** the scaled form −ln r + (r − 1)n + ln[Z_n(rs)/Z_n(s)] − (r − 1) s (Z_n(s) − 1)/Z_n(s), with Z_n(x) − 1 = (n − 1)/x · Z_{n−1}(x) evaluated by the Legendre continued fraction. This avoids the cancellation in Z − 1, which design reviewer Z (F3) estimated at 2.6 × 10⁻⁸ at s = 10⁸ for the plain scaled form.
 - **Constant case:** for n = 1 the value r − 1 − ln r is returned, computed as e^y − 1 − y with y = log1p(r − 1) so that it does not cancel near r = 1.
-- **Near r = 1** (|r − 1| < 0.25; D38): both forms above cancel as ε/(r − 1)². Under the k-law U = kΛ(X) ~ Gamma(n, 1) given U > s, and the log density ratio is linear in U, so D_kvl = ln E[e^{c(U − E U)}] with c = 1 − r. It is evaluated as log1p(E[e^Y − 1 − Y] + E[Y]) − E[Y], Y = c(V − E V), by adaptive quadrature in V = U − s (`special.upper_v_quadrature`), in about 4 ms per value. The closed form had 1.6 × 10⁻⁵ at (n, k, l, s) = (1.023, 0.929, 0.929011, 1.44) and 8 × 10⁻² at l/k = 1 + 10⁻⁷ (`results/dev_measurements.csv`).
-- **Measured:** ≤ 2.5 × 10⁻¹³ on the grid, and ≤ 1.7 × 10⁻¹⁴ for l/k near 1 (`extended_cases.csv`). Before the centred form the grid maximum was 2.15 × 10⁻¹¹, at l/k = 1.01. Check C24 measures the k-versus-l measure on four (k, l) pairs (448 points; it omits l/k = 1.01), the calibration grid on five (560 points).
+- **Near r = 1** (D38, D48): both forms above cancel as ε/(r − 1)². Each is evaluated together with its cancellation factor Σ|terms|/|value|, and where that exceeds `CANCEL_MAX` = 10³ the centred form below is used. On 2464 points the closed or scaled form's error stayed below 49 × (factor) × ε; it is 2.5 × 10⁻¹² at worst where the factor is ≤ 10³ (`results/dev_measurements.csv`). Until D48 the switch was |r − 1| < 0.25, which sent accurate pairs such as l/k = 1.2 to the quadrature. Under the k-law U = kΛ(X) ~ Gamma(n, 1) given U > s, and the log density ratio is linear in U, so D_kvl = ln E[e^{c(U − E U)}] with c = 1 − r. It is evaluated as log1p(E[e^Y − 1 − Y] + E[Y]) − E[Y], Y = c(V − E V), by adaptive quadrature in V = U − s (`special.upper_v_quadrature`), in about 3–5 ms per value. For n < 1 and s < 1 the quadrature works on the scale z = ln V, where the integrand is smooth (D45; before, n = 0.1 at s = 10⁻¹² was wrong by 7.5 × 10⁻², as measured in the panel review). The closed form had 1.6 × 10⁻⁵ at (n, k, l, s) = (1.023, 0.929, 0.929011, 1.44) and 8 × 10⁻² at l/k = 1 + 10⁻⁷ (`results/dev_measurements.csv`).
+- **Measured:** ≤ 6.0 × 10⁻¹³ on the grid (2.5 × 10⁻¹³ under the switch rule of D38, which used the quadrature at more points); ≤ 2.9 × 10⁻¹⁴ for l/k near 1 and ≤ 4.2 × 10⁻¹³ for orders below 1 at s from 10⁻³⁰⁰ to 10⁻⁹ (`extended_cases.csv`). Before the centred form the grid maximum was 2.15 × 10⁻¹¹, at l/k = 1.01. Check C24 measures the k-versus-l measure on four (k, l) pairs (448 points; it omits l/k = 1.01), the calibration grid on five (560 points).
 
 ## 7. The mp backend
 
@@ -241,7 +245,9 @@ With r = l/k:
 - **Cumulative hazard and its inverse.** Λ(x) and Λ⁻¹(y) use `log1p` and `expm1`, for example −a log1p(−x/b) and −b expm1(−y/a) for the finite range.
 - **ln F from ln F̄.** ln F = log1p(−F̄) when F̄ < 1/2, and log(−expm1(ln F̄)) otherwise. The second form alone rounds ln F to 0 in the far right tail. That made the lower-record direct integrals NaN, which `tests/test_measures.py::test_lower_record_duality` caught.
 - **Parent draws.** Λ⁻¹(E) with E ~ Exp(1). Record draws are Λ⁻¹(G/k) with G ~ Gamma(n, 1). Lower records use (−ln F)⁻¹(G/k).
-- **Hazard and reverse hazard** (D40). Closed forms for the built-in families: rate and rate/expm1(rate·x) for the exponential; (c/scale)(x/scale)^{c−1} for the Weibull; a/(b − x) for the finite range; c x^{c−1}/(−b^c expm1(c ln(x/b))) and c/x for the power function. The reverse hazard of the first three is the hazard divided by expm1(Λ). Other parents use exp(ln f − ln F̄) and exp(ln f − ln F), and give nan where the parent's own ln F̄ has underflowed. The former pdf/sf became nan once F̄ underflowed (s/k above about 745), and was 0 at the lower end of the support, where the right limit is now returned.
+- **Hazard and reverse hazard** (D40). Closed forms for the built-in families: rate and rate/expm1(rate·x) for the exponential; (c/scale)(x/scale)^{c−1} for the Weibull; a/(b − x) for the finite range; c x^{c−1}/(−b^c expm1(c ln(x/b))) and c/x for the power function. The reverse hazard of the first three is the hazard divided by expm1(Λ). Other parents use exp(ln f − ln F̄) and exp(ln f − ln F), and give nan where the parent's own ln F̄ has underflowed. The former pdf/sf became nan once F̄ underflowed (s/k above about 745), and was 0 at the lower end of the support, where the right limit is now returned. At that end dH/dt and the record hazards are products of right limits; where the product is 0 · ∞ (for example Weibull with c < 1) they are nan (D47).
+
+- **Log hazard ratios of the gamma laws** (D51). ln(h_n/h_m) and ln(ρ_n/ρ_m), the right sides of the corrected bounds and the logarithms of the t-scale `hazard_ratio` and `reverse_hazard_ratio`, are formed as ln E[e^Y] by the centred quadrature where the plain or scaled form would cancel by more than 10³, and the reverse ratio by its series at s ≤ 1. The former forms lost up to 3.1 × 10⁻¹⁰ (at (60, 59, 10⁻³⁰⁰), reverse hazards); now the worst errors over 21 pairs are 3.3 × 10⁻¹³ and 4.9 × 10⁻¹⁴ (`results/dev_measurements.csv`).
 
 ## 9. How the accuracy is guarded
 
@@ -259,7 +265,10 @@ With r = l/k:
 | unconditional value near the diagonal and at large orders | `test_total_kl_near_diagonal_and_large_orders` |
 | past measure near the diagonal, and for large orders near the bulk | `test_past_near_diagonal`, `test_past_large_orders_near_bulk`, `test_past_very_large_orders` |
 | D′ in the bulk of large near-diagonal orders, and just below s_asym | `test_D_prime_bulk_large_near_diagonal`, `test_D_prime_bulk_very_large_orders`, `test_D_prime_mid_range_below_s_asym` |
-| k-versus-l measure near l/k = 1 | `test_D_kvl_near_one` |
+| k-versus-l measure near l/k = 1, orders below 1 at small s, and the closed-form path for moderate l/k | `test_D_kvl_near_one`, `test_D_kvl_fractional_orders_tiny_s`, `test_D_kvl_moderate_ratio_stays_on_closed_form` |
+| past measure at extreme order ratios (above `LARGE_D`) | `test_D_past_extreme_order_ratio_no_overflow` |
+| inversion for adjacent and nearby orders 18–30 | `tests/test_bounds_inversion_estimation.py::test_invert_D_adjacent_and_nearby_orders_grid` |
+| log hazard ratios of the bounds without cancellation | `test_log_hazard_ratios_without_cancellation` |
 | mp digits near the diagonal | `test_mp_precision_near_diagonal`, `test_mp_digits_very_near_diagonal` |
 | hazards in the far tail and at the lower end; bounds and hazard ratio at large s | `tests/test_parents_records.py::test_hazards_far_tail_and_lower_end`, `test_hazards_against_mp`; `test_bounds_far_tail`; `tests/test_measures.py::test_hazard_ratio_far_tail` |
 | every file in `results/calibration/` | regenerated by `scripts/calibrate.py` |

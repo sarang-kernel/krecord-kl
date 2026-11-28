@@ -226,8 +226,8 @@ def upper_v_quadrature(a: float, x: float):
     """Adaptive quadrature for U ~ Gamma(a, 1) conditioned on U > x, in v = U - x > 0.
 
     The weight of v is (1 + v/x)^(a-1) e^(-v), evaluated in log space relative to its value at
-    the mode v* = max(0, a - 1 - x); the range is split around the mode (width about sqrt(a))
-    and, for a < 1, at v = x and 10 x, where the factor (1 + v/x)^(a-1) turns.  Returns a
+    the mode v* = max(0, a - 1 - x); the range is split around the mode (width about sqrt(a)).
+    For a < 1 and x < 1 the integral is taken on the scale z = ln v (see below).  Returns a
     function E(g) giving E[g(v) | U > x], accurate to about 1e-13 relative."""
     from scipy import integrate
 
@@ -235,10 +235,13 @@ def upper_v_quadrature(a: float, x: float):
     lw0 = (a - 1.0) * math.log1p(vstar / x) - vstar
     sd = math.sqrt(max(a - 1.0, 1.0))
     b = vstar + 40.0 * sd + 40.0
-    cand = [max(vstar - sd, 0.0), vstar, vstar + sd]
-    if a < 1.0:
-        cand += [x, 10.0 * x]
-    pts = sorted({p for p in cand if 0.0 < p < b})
+    pts = sorted({p for p in (max(vstar - sd, 0.0), vstar, vstar + sd) if 0.0 < p < b})
+    # For a < 1 and small x the factor (1 + v/x)^(a-1) changes on every scale between v ~ x and
+    # v ~ 1, which break points on the v scale cannot resolve (wrong by 1.9e-6 for a = 0.5 at
+    # x = 1e-12; panel review round 2, B'-R2-S2).  On the scale z = ln v the integrand is smooth:
+    # about e^z below ln x, x^(1-a) e^(a z) between ln x and 0, and doubly exponentially small
+    # beyond, so the integral is taken over z with a break at ln x.
+    log_scale = a < 1.0 and x < 1.0
 
     def LW(v):
         return (a - 1.0) * math.log1p(v / x) - v - lw0
@@ -251,6 +254,12 @@ def upper_v_quadrature(a: float, x: float):
         # against the mp backend (results/calibration/extended_cases.csv), so the warning is noise
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", integrate.IntegrationWarning)
+            if log_scale:
+                lx = math.log(x)
+                g = lambda z: f(math.exp(z)) * math.exp(z)
+                zlo, zhi = lx - 60.0, math.log(b)
+                zpts = sorted({p for p in (lx - 5.0, lx, lx + 5.0, 0.0) if zlo < p < zhi})
+                return integrate.quad(g, zlo, zhi, points=zpts, epsabs=0, epsrel=1e-13, limit=500)[0]
             a1 = integrate.quad(f, 0.0, b, points=pts or None, epsabs=0, epsrel=1e-13, limit=500)[0]
             a2 = integrate.quad(f, b, np.inf, epsabs=0, epsrel=1e-13, limit=200)[0]
         return a1 + a2
@@ -316,8 +325,79 @@ def log_gamma_hazard_ratio(n: float, m: float, s: float) -> float:
     (n - m) ln s + ln Gamma(m, s) - ln Gamma(n, s) cancels to about (n - m)/s there, which made the
     corrected bounds fail from s of about 1e7 (panel review C'-F5, A'-N2)."""
     if s >= max(n, m) + 1.0:
-        return math.log1p(scaled_upper_gamma_minus_one(m, s)) - math.log1p(scaled_upper_gamma_minus_one(n, s))
-    return (n - m) * math.log(s) + log_upper_gamma(m, s) - log_upper_gamma(n, s)
+        t = (math.log1p(scaled_upper_gamma_minus_one(m, s)), -math.log1p(scaled_upper_gamma_minus_one(n, s)))
+    else:
+        t = ((n - m) * math.log(s), log_upper_gamma(m, s), -log_upper_gamma(n, s))
+    v = sum(t)
+    # Inside the bulk of large near-diagonal orders the three terms are of size n ln s and cancel
+    # (1.9e-10 for (1000, 999) at s = 999; panel review round 2, A'-R2-N2).  Where they cancel by
+    # more than _HR_CANCEL_MAX the ratio is taken as an expectation under U ~ Gamma(n, 1) given
+    # U > s, with V = U - s: Gamma(m, s)/Gamma(n, s) = E[U^(m-n)], so
+    #   ln(h_n/h_m) = ln E[e^Y],  Y = -d log1p(V/s),  d = n - m,
+    # in which the normaliser cancels and nothing large is subtracted (_centred_log_mean_exp).
+    # Beyond the bulk the scaled form above cancels in the same way for very near-diagonal orders
+    # (1.7e-10 for d = -8.7e-4 at order 342), and the same guard applies.
+    if not (sum(abs(x) for x in t) <= _HR_CANCEL_MAX * abs(v)):
+        d = n - m
+        return _centred_log_mean_exp(upper_v_quadrature(n, s), lambda w: -d * math.log1p(w / s))
+    return v
+
+
+def _centred_log_mean_exp(E, yfun):
+    """ln E[e^Y] for Y = yfun(v) under the quadrature E, as E[Y] + log1p(A + B) - B with
+    Y' = Y - E[Y], A = E[e^Y' - 1 - Y'] and B = E[Y'] (B cancels the quadrature's own centring
+    error; the construction of the centred past measure, D34).  Accurate both where the result
+    is near 0 and where it is large."""
+    EY = E(yfun)
+    yc = lambda w: yfun(w) - EY
+    A = E.phi2(yc)
+    B = E(yc)
+    return EY + (math.log1p(A + B) - B)
+
+
+#: cancellation factor above which log_gamma_hazard_ratio uses the quadrature (as CANCEL_MAX in
+#: divergence.py)
+_HR_CANCEL_MAX = 1e3
+
+
+def _log_reverse_hazard_ratio_series(n: float, m: float, s: float) -> float:
+    """ln(rho_n/rho_m) for 0 < s <= 1 from gamma(a, s) = (s^a/a) S_a(s) with
+    S_a(s) = sum_j (-s)^j/j! * a/(a + j):
+
+        ln(rho_n/rho_m) = ln(n/m) + log1p((S_m - S_n)/S_n),
+        S_m - S_n = (m - n) sum_{j>=1} (-s)^j/j! * j/((m + j)(n + j)),
+
+    so the difference of the two series is formed term by term.  For s <= 1 the terms fall
+    like 1/j! and both series are sums of decreasing alternating terms (no cancellation)."""
+    d, Sn, term = 0.0, 1.0, 1.0
+    for j in range(1, 200):
+        term *= -s / j
+        dd = term * j / ((m + j) * (n + j))
+        sn = term * n / (n + j)
+        d += dd
+        Sn += sn
+        if abs(dd) <= 1e-17 * abs(d) and abs(sn) <= 1e-17 * abs(Sn):
+            break
+    return math.log1p((n - m) / m) + math.log1p((m - n) * d / Sn)
+
+
+def log_gamma_reverse_hazard_ratio(n: float, m: float, s: float) -> float:
+    """ln(rho_n(s)/rho_m(s)) = (n - m) ln s + ln gamma(m, s) - ln gamma(n, s) for the Gamma(n, 1)
+    and Gamma(m, 1) reverse hazard rates at s > 0.
+
+    With v = ln(s/U) for U ~ Gamma(n, 1) given U < s, gamma(m, s)/gamma(n, s) = s^(-d) E[e^(d v)]
+    (the identity of the centred past measure, D34), so ln(rho_n/rho_m) = ln E[e^(d v)].
+    That form is used where the plain terms cancel by more than _HR_CANCEL_MAX (1.3e-10 for
+    (1000, 999) at s = 1000; panel review round 2, A'-R2-N2).  For s <= 1 the series below is used at every order: there the plain terms
+    are of size n |ln s| and cancel (3.1e-10 for (60, 59) at s = 1e-300)."""
+    if s <= 1.0:
+        return _log_reverse_hazard_ratio_series(n, m, s)
+    t = ((n - m) * math.log(s), log_lower_gamma(m, s), -log_lower_gamma(n, s))
+    v = t[0] + t[1] + t[2]
+    if not (sum(abs(x) for x in t) <= _HR_CANCEL_MAX * abs(v)):
+        d = n - m
+        return _centred_log_mean_exp(lower_v_quadrature(n, s), lambda w: d * w)
+    return v
 
 
 def lower_v_quadrature(a: float, x: float):

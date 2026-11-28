@@ -42,7 +42,7 @@ python scripts/build_docs_html.py    # single-file HTML edition of the documenta
 | Path | Contents |
 |---|---|
 | `src/krecord_kl/` | the library: gamma-scale core with double-precision and arbitrary-precision backends, parents, records, measures, corrected bounds, inversion, estimator, the paper's printed formulas, the verification suite, figures, command line |
-| `tests/` | 162 tests (155 fast, 7 slow) and the regression fixtures |
+| `tests/` | the fast and slow test sets and the regression fixtures; the test counts and the latest result are recorded in `docs/reviews.md` |
 | `docs/` | theory with proofs, corrections, numerics, verification, methodology, decisions, API, reproducibility; start at `docs/index.md` |
 | `results/` | the latest verification run, calibration tables, development measurements (`dev_measurements.csv`) and figures |
 | `scripts/review_verify_kl_krecords.py` | the review's original verification script, kept unchanged |
@@ -63,7 +63,7 @@ The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only 
 
 ## Accuracy
 
-The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 2.5 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸] (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders below about 0.01 are a documented limit. See `docs/numerics.md`. Mp results are mpf numbers; print them with `mp.nstr(value, digits)`, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.
+The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 6.0 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸] (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders up to 1 paired with orders above 60 at small s are also measured (≤ 4.5 × 10⁻¹³). Orders below about 0.01 are a documented limit. See `docs/numerics.md`. Mp results are mpf numbers; print them with `mp.nstr(value, digits)`, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.
 
 ## Licence
 

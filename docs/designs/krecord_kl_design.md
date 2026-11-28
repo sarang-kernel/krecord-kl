@@ -125,22 +125,21 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
    - **mp backend.**
      - J_n(s) = ∂Γ(a, s)/∂a and L_n(s) = ∂γ(a, s)/∂a are computed by `mpmath.diff`.
      - The working precision is raised internally by about 2 log₁₀ s + 10 digits, to absorb the cancellation at large s.
-   - **Float backend.** Regimes were fixed by measurement against the mp backend (`docs/numerics.md`). In the table, s_asym(n, m) is the point where the last two kept terms of the 12-term series fall below 10⁻¹⁵ of the leading term.
+   - **Float backend.** Regimes were fixed by measurement against the mp backend (`docs/numerics.md`). In the table, s_asym(n, m) is the point where the last two kept terms of the 12-term series fall below 10⁻¹⁵ of the leading term. The table records the regimes as revised after the reviews (decisions D34–D52); `docs/numerics.md` §3–6 is the authoritative description, and the error column comes from `results/calibration/`.
 
 | Function | Regime | Method | Measured worst rel. error |
 |---|---|---|---|
 | D | s = 0, s = ∞ | exact H_tot, limit 0 | exact |
-| D | 0 < s ≤ 1 | closed form; L_n by convergent series; near the diagonal (\|d\| < 0.25), centred Gauss–Legendre (N = 256) on X = ln U | 1.25 × 10⁻¹²; near-diagonal 4.7 × 10⁻¹⁵ |
-| D | 1 < s < s_asym | centred form log1p(E_w[e^Y − 1 − Y]), Gauss–Laguerre N = 80, e^Y − 1 − Y by Taylor series for \|Y\| < 0.1; adaptive quadrature if max(n, m) > 60 | 7 × 10⁻¹⁴ |
+| D | 0 < s ≤ 1 | closed form; L_n by convergent series; near the diagonal (\|d\| < 0.25) or where the closed form would cancel by more than `CANCEL_MAX` (D46), centred Gauss–Legendre (N = 256) on X = ln U | 1.25 × 10⁻¹²; near-diagonal 4.7 × 10⁻¹⁵ |
+| D | 1 < s < s_asym | centred form log1p(E_w[e^Y − 1 − Y]), Gauss–Laguerre N = 80, e^Y − 1 − Y by Taylor series for \|Y\| < 0.1; adaptive quadrature if max(n, m) > 60 (also at s ≤ 1, with geometric break points for orders ≤ 2, D52) | 7 × 10⁻¹⁴ |
 | D | s ≥ s_asym (102 to 444 on the calibration grid) | asymptotic series, coefficients exact per (n, m) | 3.7 × 10⁻¹⁶ |
-| D′ | s ≤ max(n, m) + 1, except near the diagonal | closed-form derivative h_n − h_m + d h_n(μ − ln s) | — |
-| D′ | elsewhere below s_asym | centred derivative h_n[D − (eˣ − 1 − x)], x = d μ′ − D | 1.2 × 10⁻¹¹ (all regimes) |
-| D′ | s ≥ s_asym | differentiated series | 4 × 10⁻¹⁶ |
-| D̄ | s > 0 | ln γ(m, s) − ln γ(n, s) + d E[ln U \| U < s], series / complement / scaled quadrature | 1.2 × 10⁻¹³ |
-| D̄′ | s ≤ max(n, m, 1) | covariance form −(E_m W − E_n W) − d E_n W (E_{n+1} ln W − E_n ln W) | 3.3 × 10⁻¹³ (both regimes) |
-| D̄′ | beyond | reverse-hazard form | — |
-| D_kvl | s ≤ max(1, n + 1) | closed form with log-gammas; centred form for \|l/k − 1\| < 0.25 (added after the panel review) | 2.5 × 10⁻¹³ (2.1 × 10⁻¹¹ near l/k = 1 before the centred form) |
-| D_kvl | beyond | scaled form, Z_n − 1 = (n − 1)/x · Z_{n−1} without cancellation | — |
+| D′ | below the series switch | the closed-form derivative h_n − h_m + d h_n(μ − ln s) or the centred derivative h_n[D − (eˣ − 1 − x)], x = d μ′ − D, chosen by the estimated rounding error (D36) | 1.2 × 10⁻¹¹ (all regimes) |
+| D′ | from about 0.5 s_asym (D37) | differentiated series | 4 × 10⁻¹⁶ |
+| D̄ | s > 0 | ln γ(m, s) − ln γ(n, s) + d E[ln U \| U < s], series / complement / scaled quadrature; centred form log1p(A + B) − B near the diagonal and where the closed form would cancel by more than `CANCEL_MAX`, except where D̄ > `LARGE_D` (D34, D50) | 1.2 × 10⁻¹³ |
+| D̄′ | s ≤ max(n, m, 1) | covariance form −(E_m W − E_n W) − d E_n W (E_{n+1} ln W − E_n ln W); centred covariance form where D̄ uses its centred form (D35) | 3.3 × 10⁻¹³ (both regimes) |
+| D̄′ | beyond | reverse-hazard form; centred reverse-hazard form where D̄ uses its centred form (D35) | — |
+| D_kvl | s ≤ max(1, n + 1) | closed form with log-gammas; centred form where it would cancel by more than `CANCEL_MAX` (D38, D48) | 6.0 × 10⁻¹³ (2.1 × 10⁻¹¹ near l/k = 1 before the centred form) |
+| D_kvl | beyond | scaled form, Z_n − 1 = (n − 1)/x · Z_{n−1} without cancellation; the same centred-form switch | — |
 
 3. **Parent protocol.** A parent supplies the following:
    - `log_sf`, `log_cdf`, `cumhaz` (= −ln F̄) and its inverse `cumhaz_inv`;
@@ -202,7 +201,7 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 | Ill-conditioned inversion near s = 0 when min(n, m) ≥ 2 | Relative condition number κ with a `ConditioningWarning` |
 | Estimator SE degenerate where D′ ≈ 0 | Exact interval through monotone D; warning on the auxiliary SE |
 | Subnormal results (e.g. D′ ≈ 10⁻³¹⁷ for (61, 60) at s = 10⁻⁴) lose relative precision | Documented; absolute error is below 10⁻³⁰⁰ |
-| Orders above 60 | Adaptive quadrature, including the conditional log-mean (code review S5); tested to n = 1000; slower |
+| Orders above 60 | Adaptive quadrature, including the conditional log-mean (code review S5); tested to n = 1000, and to 2000 in `results/calibration/extended_cases.csv`; slower |
 | Parents from scipy are only double precision | `backend="mp"` raises for them |
 
 ## Alternatives Considered

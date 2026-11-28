@@ -234,10 +234,10 @@ group,function,args,s,rel_error
 "past, large orders near the bulk",D_past,"(800, 1)",760.0,0.0
 "past, large orders near the bulk",D_past_prime,"(800, 1)",760.0,8.120052581267014e-13
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",1e-08,1.577632905374689e-16
-"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",0.0326,1.4329370042822292e-16
-"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",0.5,1.1582870787228011e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",0.0326,4.2988110128466876e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",0.5,2.3165741574456023e-16
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",1.44,4.093194183924589e-16
-"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",2.0,1.96996851010113e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",2.0,0.0
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",30.0,0.0
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",1000.0,4.737885947193327e-16
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",100000000.0,0.0
@@ -257,12 +257,12 @@ group,function,args,s,rel_error
 "k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",30.0,1.8411650136871855e-16
 "k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",1000.0,5.530968577512405e-16
 "k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",100000000.0,5.531222246996803e-16
-"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1e-08,4.2182244040025577e-16
-"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",0.0326,0.0
-"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",0.5,2.3342055738193356e-16
-"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1.44,0.0
-"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",2.0,0.0
-"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",30.0,2.878137453281022e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1e-08,2.1091122020012788e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",0.0326,1.6370773446587475e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",0.5,1.1671027869096678e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1.44,1.9617909020519032e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",2.0,1.8621950324949984e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",30.0,1.439068726640511e-16
 "k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1000.0,2.767465373752408e-16
 "k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",100000000.0,1.3818774953640426e-16
 "k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",1e-08,2.8253252961783275e-16
@@ -281,30 +281,174 @@ group,function,args,s,rel_error
 "k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",30.0,7.302680218879546e-16
 "k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",1000.0,0.0
 "k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",100000000.0,6.617885795034812e-16
-"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1e-08,0.0
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1e-08,2.1188744075325934e-16
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",0.0326,1.9245084679891365e-16
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",0.5,1.5556050683683524e-16
-"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1.44,1.3743094758695034e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1.44,4.1229284276085103e-16
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",2.0,0.0
-"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",30.0,0.0
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",30.0,2.183926138386724e-16
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1000.0,2.1211064622666724e-16
 "k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",100000000.0,2.1189939933170942e-16
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1e-08,2.1587022419267795e-15
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",0.0326,9.594232186341244e-16
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",0.5,1.798918534938983e-15
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1.44,2.398558046585313e-16
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",2.0,4.797116093172383e-16
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",30.0,1.1612877940549162e-16
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1000.0,7.191943709556667e-16
-"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",100000000.0,4.497294491290693e-16
-"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1e-08,0.0
-"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",0.0326,0.0
-"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",0.5,0.0
-"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1.44,1.6345961439907568e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1e-08,3.597837069877966e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",0.0326,3.597837069877966e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",0.5,3.597837069877966e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1.44,5.996395116463283e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",2.0,2.9981975582327395e-15
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",30.0,4.9935375144361395e-15
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1000.0,2.9199291460800065e-14
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",100000000.0,7.345581002441465e-15
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1e-08,1.5700237454244581e-16
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",0.0326,1.0990166235803017e-15
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",0.5,3.927923601800713e-15
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1.44,4.576869203174119e-15
 "k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",2.0,0.0
-"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",30.0,3.0812571095109195e-16
-"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1000.0,5.843392636080196e-16
-"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",100000000.0,3.9250590675275993e-16
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",30.0,1.2941279859945862e-14
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1000.0,2.1815332508032734e-14
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",100000000.0,7.0651063215496786e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-300,1.4990987791158184e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-100,1.4990987791158184e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-20,6.446124749847729e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-12,1.0493685751416128e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-10,8.994543797265937e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-09,7.345457791882612e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-300,7.367113319907476e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-100,5.457120977709242e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-20,0.0
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-12,2.728558946876065e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-10,2.72854506914749e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-09,0.0
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-300,1.8294204966565553e-13
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-100,8.8773901101447e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-20,2.3118185208633598e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-12,8.01272546180005e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-10,7.0840008720334244e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-09,1.0617671126697582e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-300,1.665665310128687e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-100,1.665665310128687e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-20,1.665665310128687e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-12,1.9987983721513447e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-10,4.164163274916823e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-09,9.993991853053258e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-300,2.0464203666409638e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-100,1.0232001966078187e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-20,7.694777661006404e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-12,1.2876482980133217e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-10,1.179687320546468e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-09,1.1156982282430547e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-300,4.1674946059419713e-13
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-100,6.802094581627224e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-20,7.612901170395849e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-12,1.4025328263928956e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-10,2.5970696050541848e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-09,5.6510858367543194e-15
+"past, extreme order ratios",D_past,"(1, 1000)",1e-300,1.145930112109539e-16
+"past, extreme order ratios",D_past_prime,"(1, 1000)",1e-300,0.0
+"past, extreme order ratios",D_past,"(2, 1500)",1e-150,2.3889582738551098e-14
+"past, extreme order ratios",D_past_prime,"(2, 1500)",1e-150,1.710999056576226e-16
+"past, extreme order ratios",D_past,"(5, 4000)",1e-60,8.580513513156569e-14
+"past, extreme order ratios",D_past_prime,"(5, 4000)",1e-60,3.847502750952149e-16
+"past, extreme order ratios",D_past,"(10, 7200)",1e-30,8.10657377130487e-14
+"past, extreme order ratios",D_past_prime,"(10, 7200)",1e-30,1.1975967375976645e-15
+"past, extreme order ratios",D_past,"(50, 40000)",1e-08,1.621401382606973e-13
+"past, extreme order ratios",D_past_prime,"(50, 40000)",1e-08,1.8527969554631755e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-300,8.540221928818201e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-300,3.653397558518922e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-20,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-20,4.01235051600406e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-12,2.4688103446277615e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-12,6.268593703665003e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-08,3.120487311103787e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-08,4.1176261076449613e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",4e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",4e-08,3.99337270425621e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-06,4.3625998834214157e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",0.01,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",0.01,1.3938236254575418e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-300,7.183274971097475e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-300,1.9710400427535233e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-20,3.4890192749344383e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-20,4.735980105284266e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-12,8.276510343276203e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-08,2.0531320222512844e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-08,8.067669513156786e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",4e-08,1.0268924937847865e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",4e-08,8.808137262029811e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-06,1.7469294894261168e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",0.01,1.1472571116613233e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",0.01,3.3825314811741195e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-300,3.9873008254567875e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-300,4.2593901292596586e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-20,2.7310279626416353e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-20,2.0206619163694504e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-12,1.0924111850639399e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-08,4.0965421274457286e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",4e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",4e-08,1.3964212079384789e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-06,1.3655186019250886e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",0.01,1.382098474554464e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",0.01,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-300,6.924218008511558e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-300,2.6102040081128228e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-20,2.048585267761329e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-20,3.9924217959944967e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-12,1.9120864535250736e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-08,6.836957161805784e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-08,8.03909798783451e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",4e-08,4.1054537411978385e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",4e-08,3.6883575021054315e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-06,8.246478948618548e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-06,1.016600261576924e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",0.01,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",0.01,1.6505765893290388e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-300,6.953602649592432e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-300,4.966764118846326e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-20,1.9470087418858807e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-20,7.346412774648502e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-12,1.1125764240286498e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-12,2.44145345173859e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-08,4.172162529811496e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",4e-08,5.562886161999967e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",4e-08,4.3616104443657196e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-06,2.7814709028173e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-06,2.500436770993476e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",0.01,1.4120897325275533e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",0.01,2.5917010218522607e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-300,4.465871818477122e-13
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-300,1.9163285425991893e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-20,1.6625196756865715e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-20,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-12,2.4364512765751578e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-12,8.25362210584473e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-08,4.729587218590822e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-08,8.059277518571986e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",4e-08,8.025975324269609e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",4e-08,1.128171557188674e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-06,3.0097681662357214e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-06,2.0127750099469714e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",0.01,3.0133596478673214e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",0.01,2.822504232677772e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-300,6.100602213420513e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-300,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-20,1.8050470968547582e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-20,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-12,1.0167670355700865e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-08,1.0853131278666153e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",4e-08,1.1424348714729834e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",4e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-06,3.1988176432102547e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",0.01,2.1706480684744146e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",0.01,0.0
 "D', bulk of large orders",D_prime,"(1000, 999)",900.0,1.4040065687721044e-15
 "D', bulk of large orders",D_prime,"(1000, 999)",990.0,2.1120866368140265e-15
 "D', bulk of large orders",D_prime,"(1000, 999)",1000.0,2.1118630171945245e-15

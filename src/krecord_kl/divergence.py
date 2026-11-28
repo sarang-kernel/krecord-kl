@@ -28,6 +28,7 @@ mpf values.
 from __future__ import annotations
 
 import math
+import warnings
 from functools import lru_cache
 
 import mpmath as mp
@@ -307,12 +308,26 @@ def _quad_moments(n, m, s):
     sd = math.sqrt(max(big - 1.0, 1.0))
     vtop = max(0.0, big - 1.0 - s)
     b = vtop + 40.0 * sd + 40.0
-    pts = sorted({p for p in (max(vstar - sd, 0.0), vstar, vstar + sd, max(vtop - sd, 0.0), vtop, vtop + sd)
-                  if 0.0 < p < b})
+    pts = {p for p in (max(vstar - sd, 0.0), vstar, vstar + sd, max(vtop - sd, 0.0), vtop, vtop + sd)
+           if 0.0 < p < b}
+    if s < 1.0 and n <= 2.0:
+        # For a weight of order n <= 1 (and near it) the weight and ln(1 + v/s) change on every
+        # scale between v ~ s and v ~ 1, which break points at the modes cannot resolve: D was
+        # wrong by 0.30 for (0.05, 65) at s = 1e-12 (panel review round 2, C'-R2-N1).  Geometric
+        # break points s, 10 s, ..., 1 (at most 60 intervals) resolve them.
+        k = min(int(math.ceil(-math.log10(s))), 60)
+        pts |= {float(p) for p in np.geomspace(s, 1.0, k + 1) if 0.0 < p < b}
+    pts = sorted(pts)
+    lim = 500 + 20 * len(pts)
 
     def q(f):
-        a1 = integrate.quad(f, 0.0, b, points=pts or None, epsabs=0, epsrel=1e-13, limit=500)[0]
-        a2 = integrate.quad(f, b, np.inf, epsabs=0, epsrel=1e-13, limit=200)[0]
+        # QUADPACK reports roundoff near the 1e-13 request also where the result is accurate (the
+        # group "D and D', order <= 1 with a partner above 60" of extended_cases.csv: <= 4.5e-13
+        # while warning); the calibration files, not the warning, are the check (D52)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", integrate.IntegrationWarning)
+            a1 = integrate.quad(f, 0.0, b, points=pts or None, epsabs=0, epsrel=1e-13, limit=lim)[0]
+            a2 = integrate.quad(f, b, np.inf, epsabs=0, epsrel=1e-13, limit=200)[0]
         return a1 + a2
 
     def lw(v):
@@ -371,6 +386,16 @@ def _D_small(n, m, s):
     d = n - m
     lnratio = sp_.log_upper_gamma(m, s) - sp_.log_upper_gamma(n, s)
     return lnratio + d * sp_.cond_log_mean_upper(n, s)
+
+
+def _D_small_closed(n, m, s):
+    """The small-s closed form and its cancellation factor (sum of the magnitudes of its terms
+    over the magnitude of the result)."""
+    t1, t2 = sp_.log_upper_gamma(m, s), sp_.log_upper_gamma(n, s)
+    t3 = (n - m) * sp_.cond_log_mean_upper(n, s)
+    v = t1 - t2 + t3
+    amp = (abs(t1) + abs(t2) + abs(t3)) / abs(v) if v != 0 else math.inf
+    return v, amp
 
 
 def _D_closed_from_mu(n, m, s, mu):
@@ -465,22 +490,35 @@ def _float_D_and_prime(n, m, s, want_prime):
             D_out[i] = Dv
             if want_prime:
                 P_out[i] = _prime_best(n, m, x, Dv, mu, lnZ)
-    elif near and idx.size:
-        Dv, mu = _centred_x_gl(n, m, flat[idx])
-        D_out[idx] = Dv
-        if want_prime:
-            xr = (n - m) * (mu - np.log(flat[idx])) - Dv
-            for j, i in enumerate(idx):
-                if abs(xr[j]) < 30.0:
-                    hn = math.exp(-sp_.log_scaled_upper_gamma(n, flat[i]))
-                    P_out[i] = hn * (Dv[j] - float(sp_.phi2(np.array([xr[j]]))[0]))
-                else:
-                    P_out[i] = _D_prime_small(n, m, flat[i])
     elif idx.size:
-        for i in idx:
-            D_out[i] = _D_small(n, m, flat[i])
+        # the closed form, unless it would cancel by more than CANCEL_MAX: then the centred
+        # Gauss-Legendre rule of the near-diagonal case (panel review round 2, B'-R2-N1: orders
+        # 55-60 just outside |d| = 0.25 reached 1.1e-10 in the closed form)
+        if near:
+            cidx = idx
+        else:
+            keep = []
+            for i in idx:
+                v, amp = _D_small_closed(n, m, flat[i])
+                if amp <= CANCEL_MAX:
+                    D_out[i] = v
+                    if want_prime:
+                        P_out[i] = _D_prime_small(n, m, flat[i])
+                else:
+                    keep.append(i)
+            cidx = np.array(keep, dtype=int)
+        if cidx.size:
+            Dv, mu = _centred_x_gl(n, m, flat[cidx])
+            D_out[cidx] = Dv
             if want_prime:
-                P_out[i] = _D_prime_small(n, m, flat[i])
+                xr = (n - m) * (mu - np.log(flat[cidx])) - Dv
+                for j, i in enumerate(cidx):
+                    if abs(xr[j]) < 30.0:
+                        hn = math.exp(-sp_.log_scaled_upper_gamma(n, flat[i]))
+                        P_out[i] = hn * (Dv[j] - float(sp_.phi2(np.array([xr[j]]))[0]))
+                    else:
+                        P_out[i] = _D_prime_small(n, m, flat[i])
+
     idx = np.flatnonzero(cen)
     if idx.size:
         if max(n, m) <= GL_MAX_ORDER:
@@ -748,6 +786,14 @@ def _past_needs_centred(n, m, amp):
     return abs(n - m) < NEAR_DIAGONAL or not (amp <= CANCEL_MAX)
 
 
+def _past_use_centred(n, m, v, amp):
+    """The switch of _past_needs_centred, except where the closed value exceeds LARGE_D: there
+    the closed form loses at most CANCEL_MAX-fold relative to terms of size above LARGE_D, and
+    the centred form overflows for extreme order ratios such as (1, 1000) at s = 1e-300
+    (panel review A'-R2-N1)."""
+    return _past_needs_centred(n, m, amp) and not (math.isfinite(v) and v > LARGE_D)
+
+
 def _past_limit_at_zero_float(n, m):
     """ln(n/m) + m/n - 1 = -log1p(-e) - e with e = (n - m)/n, by its series for small |e|."""
     e = (n - m) / n
@@ -784,7 +830,10 @@ def D_past(n, m, s, backend="float", dps=30):
             out[i] = total_kl(n, m)
         else:
             v, amp = _past_closed(n, m, x)
-            out[i] = _past_centred(n, m, x)[0] if _past_needs_centred(n, m, amp) else v
+            if _past_use_centred(n, m, v, amp):
+                c = _past_centred(n, m, x)[0]
+                v = c if math.isfinite(c) else v
+            out[i] = v
     return _scalar_or_array(s, out.reshape(np.shape(s)))
 
 
@@ -806,7 +855,7 @@ def D_past_prime(n, m, s, backend="float", dps=30):
             continue
         if x == 0:
             raise ValueError("D_past_prime needs s > 0")
-        if _past_needs_centred(n, m, _past_closed(n, m, x)[1]):
+        if _past_use_centred(n, m, *_past_closed(n, m, x)):
             if x <= max(n, m, 1.0):
                 out[i] = _past_prime_centred_cov(n, m, x)
             else:
@@ -835,7 +884,7 @@ def D_past_prime(n, m, s, backend="float", dps=30):
 
 
 def _kvl_centred(n, rm1, s):
-    """Centred form of the k-versus-l measure for l/k near 1 (panel review C'-F13).
+    """Centred form of the k-versus-l measure for l/k near 1 (panel reviews C'-F13, A'-R2-S4).
 
     Under the k-law, U = k Lambda(X) ~ Gamma(n, 1) given U > s, and the log density ratio is
     linear in U; with c = 1 - l/k, Gamma(n, l s/k) = (l/k)^n Gamma(n, s) E[e^(c U) | U > s], so
@@ -847,6 +896,27 @@ def _kvl_centred(n, rm1, s):
     A = E.phi2(lambda v: c * (v - Ev))
     B = E(lambda v: c * (v - Ev))
     return math.log1p(A + B) - B
+
+
+def _kvl_closed(n, r, x):
+    """Closed form (small s) or scaled form (large s) of the k-versus-l measure, with its
+    cancellation factor sum|terms|/|value|.  On 2464 points (orders 0.05 to 1000, 14 (k, l),
+    s from 1e-300 to 1e8) the error against mp stayed below 50 * amp * eps; the forms are kept
+    where amp <= CANCEL_MAX (docs/decisions.md, D48)."""
+    if x <= max(S_SMALL, n + 1.0) or r * x <= max(S_SMALL, n + 1.0):
+        hz = math.exp(-sp_.log_scaled_upper_gamma(n, x))
+        t = (sp_.log_upper_gamma(n, r * x), -sp_.log_upper_gamma(n, x), -n * math.log(r),
+             (r - 1.0) * (n + x * hz))
+        v = t[0] + t[1] + t[2] + t[3]
+    else:
+        # stable form: -ln r + (r-1) n + ln[Z(rs)/Z(s)] + (r-1) s (1/Z(s) - 1)
+        zm1_s = sp_.scaled_upper_gamma_minus_one(n, x)
+        zm1_rs = sp_.scaled_upper_gamma_minus_one(n, r * x)
+        t = (-math.log(r), (r - 1.0) * n, math.log1p(zm1_rs), -math.log1p(zm1_s),
+             -(r - 1.0) * x * zm1_s / (1.0 + zm1_s))
+        v = t[0] + t[1] + t[2] + t[3] + t[4]
+    amp = sum(abs(a) for a in t) / abs(v) if v != 0 else math.inf
+    return v, amp
 
 
 def D_kvl(n, k, l, s, backend="float", dps=30):
@@ -877,18 +947,16 @@ def D_kvl(n, k, l, s, backend="float", dps=30):
             out[i] = c_inf
         elif n == 1.0:
             out[i] = c_inf
-        elif abs(rm1) < NEAR_DIAGONAL:
-            out[i] = _kvl_centred(n, rm1, x)
-        elif x <= max(S_SMALL, n + 1.0) or r * x <= max(S_SMALL, n + 1.0):
-            hz = math.exp(-sp_.log_scaled_upper_gamma(n, x))
-            out[i] = (sp_.log_upper_gamma(n, r * x) - sp_.log_upper_gamma(n, x)
-                      - n * math.log(r) + (r - 1.0) * (n + x * hz))
         else:
-            # stable form: -ln r + (r-1) n + ln[Z(rs)/Z(s)] + (r-1) s (1/Z(s) - 1)
-            zm1_s = sp_.scaled_upper_gamma_minus_one(n, x)
-            zm1_rs = sp_.scaled_upper_gamma_minus_one(n, r * x)
-            out[i] = (-math.log(r) + (r - 1.0) * n + math.log1p(zm1_rs) - math.log1p(zm1_s)
-                      - (r - 1.0) * x * zm1_s / (1.0 + zm1_s))
+            # closed or scaled form unless it cancels by more than CANCEL_MAX, as for the past
+            # measure (panel review A'-R2-S4; the previous rule |l/k - 1| < NEAR_DIAGONAL sent
+            # pairs such as (5, 6) and (10, 11) to the quadrature although the closed form is
+            # accurate there)
+            v, amp = _kvl_closed(n, r, x)
+            if not (amp <= CANCEL_MAX):
+                c = _kvl_centred(n, rm1, x)
+                v = c if math.isfinite(c) else v
+            out[i] = v
     return _scalar_or_array(s, out.reshape(np.shape(s)))
 
 

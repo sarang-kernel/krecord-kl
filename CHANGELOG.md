@@ -33,3 +33,11 @@ First release.
   - mp guard digits near the diagonal; mp t-scale functions accept sequences and follow the support rule;
   - input checks (backend names, NaN samples), the inversion cap, the command-line exit status;
   - `scripts/calibrate.py` and `scripts/dev_measurements.py`, and `scripts/build_docs_html.py` for a single-file HTML edition of the documentation.
+- **Panel review, round 2** (`docs/reviews.md`, decisions D45–D51):
+  - the t-scale measures accept keyword arguments again (the mp sequence wrapper binds the function's own signature);
+  - the upper-tail quadrature works on z = ln v for orders below 1 at s < 1;
+  - the small-s closed form of D and the k-versus-l closed form switch to their centred forms by cancellation factor; moderate l/k such as 1.2 stay on the fast closed form;
+  - the past measure keeps its closed value above `LARGE_D` (no overflow at extreme order ratios);
+  - the inversion brackets from s = 10⁻³⁰⁰ (no convergence failure next to s = 0);
+  - the log hazard ratios of the bounds are formed without cancellation;
+  - `pandas` is listed as the `calibration` extra; the documented costs of the centred forms and the run times are corrected.

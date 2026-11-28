@@ -56,7 +56,9 @@ def _log_hazard_ratio(n, m, s):
 
 
 def _log_rhazard_ratio(n, m, s):
-    return (n - m) * math.log(s) + sp_.log_lower_gamma(m, s) - sp_.log_lower_gamma(n, s)
+    """ln(rho_n/rho_m); see special.log_gamma_reverse_hazard_ratio (stable in the bulk of large
+    orders)."""
+    return sp_.log_gamma_reverse_hazard_ratio(n, m, s)
 
 
 def residual_hazard_bound(parent, n, m, k, t):

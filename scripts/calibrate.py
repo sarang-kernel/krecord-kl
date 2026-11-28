@@ -21,7 +21,8 @@ timing_float.csv, timing_mp.csv
     Time per value of the double-precision D and D' (vectorised over 10^4 values of s, spaced
     logarithmically in [1e-4, 1e8]) and of the mp backend at 30 digits.
 
-The run takes about 10 minutes on one core, most of it in the mp references.
+The run takes about 40 seconds on one core (33 s of computation in the latest run), most of it
+in the mp references; --skip-timing omits the timing tables.
 """
 from __future__ import annotations
 
@@ -123,6 +124,24 @@ def extended_cases():
                       (3, 1000, 1001), (3, 10000, 10001), (0.5, 1, 1.001), (20, 1, 0.8), (5, 1, 1.2)]:
         for s in [1e-8, 0.0326, 0.5, 1.44, 2.0, 30.0, 1e3, 1e8]:
             add("k versus l, l/k near 1", "D_kvl", (n, k, l), s, dv.D_kvl(n, k, l, s, backend="mp", dps=40))
+    # panel review round 2: orders below 1 at small s (A'-R2-S2, B'-R2-S2) and the past measure at
+    # extreme order ratios, where it exceeds LARGE_D (A'-R2-N1)
+    for (n, k, l) in [(0.5, 5, 4), (0.5, 1, 1.01), (0.3, 10, 11), (0.9, 5, 4), (0.05, 1, 1.01), (0.05, 5, 4)]:
+        for s in [1e-300, 1e-100, 1e-20, 1e-12, 1e-10, 1e-9]:
+            add("k versus l, orders below 1 at small s", "D_kvl", (n, k, l), s,
+                dv.D_kvl(n, k, l, s, backend="mp", dps=40))
+    for (n, m, s) in [(1, 1000, 1e-300), (2, 1500, 1e-150), (5, 4000, 1e-60), (10, 7200, 1e-30),
+                      (50, 40000, 1e-8)]:
+        add("past, extreme order ratios", "D_past", (n, m), s, dv.D_past(n, m, s, backend="mp", dps=30))
+        add("past, extreme order ratios", "D_past_prime", (n, m), s,
+            dv.D_past_prime(n, m, s, backend="mp", dps=30))
+    # panel review round 2, C'-R2-N1: an order at most 1 with a partner above 60, at small s
+    for (n, m) in [(0.05, 65), (0.5, 100), (1.0, 100), (0.4193, 443.25), (0.9, 300), (100, 0.5), (1000, 1.0)]:
+        for s in [1e-300, 1e-20, 1e-12, 1e-8, 4e-8, 1e-6, 1e-2]:
+            add("D and D', order <= 1 with a partner above 60, small s", "D", (n, m), s,
+                dv.D(n, m, s, backend="mp", dps=30))
+            add("D and D', order <= 1 with a partner above 60, small s", "D_prime", (n, m), s,
+                dv.D_prime(n, m, s, backend="mp", dps=30))
     for (n, m, svals) in [(1000, 999, [900, 990, 1000, 1050]), (2000, 1999, [1800, 2000]), (500, 499, [450, 500]),
                           (240, 239, [230, 240]), (300, 299, [290, 300]), (100, 99.5, [95, 100]),
                           (60, 59.75, [57, 60]), (1000, 500, [700, 1000])]:

@@ -27,9 +27,9 @@ Everything listed here is importable from `krecord_kl`, unless a module is named
 |---|---|---|
 | `D(n, m, s, backend="float", dps=30)` | D_{n,m}(s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) left-truncated at s | s may be an array or `inf`; D(n, n, ·) = 0 |
 | `D_prime(n, m, s, backend="float", dps=30)` | dD/ds = h_n[D − (r − 1 − ln r)], r = h_m/h_n | at s = 0, returns the right limit: 0 if n, m > 1, −1 if m = 1 < n, −inf otherwise |
-| `D_past(n, m, s, backend="float", dps=30)` | D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s) | s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot; centred form near the diagonal (about 7 ms per value) |
+| `D_past(n, m, s, backend="float", dps=30)` | D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s) | s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot; centred form near the diagonal, at large orders and wherever the closed form would cancel by more than `CANCEL_MAX`, except where D̄ > `LARGE_D` (1–7 ms per value; D34, D50) |
 | `D_past_prime(n, m, s, backend="float", dps=30)` | dD̄/ds | s > 0 |
-| `D_kvl(n, k, l, s, backend="float", dps=30)` | k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) | s = −k ln F̄(t); centred form for \|l/k − 1\| < 0.25 (about 4 ms per value) |
+| `D_kvl(n, k, l, s, backend="float", dps=30)` | k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) | s = −k ln F̄(t); centred form only where the closed or scaled form would cancel by more than `CANCEL_MAX`, which happens near l/k = 1 (3–5 ms per value, against about 30 µs otherwise; D48) |
 | `total_kl(n, m, backend="float", dps=30)` | H_tot = ln Γ(m) − ln Γ(n) + d ψ(n) | free of k and the parent; the float backend takes the mp value where the terms cancel by more than 100 |
 | `past_kl_limit_at_zero(n, m, ...)` | ln(n/m) + m/n − 1 | |
 | `gamma_hazard(a, s, backend="float", dps=30)` | h_a(s) = 1/Z_a(s) | |
@@ -45,7 +45,7 @@ Module constants:
 - `ASYM_ORDER = 12`, `ASYM_TOL = 1e-15`.
 - `LARGE_D = 50.0`: for orders above `GL_MAX_ORDER`, where D exceeds this value the closed form built on the adaptive conditional log-mean replaces the centred form, which needs e^D and overflows beyond about 709 (code review S2 and S5).
 - `PRIME_SERIES_TOL = 1e-12`: D′ uses the differentiated asymptotic series from the point where its last kept terms fall below this fraction of the leading term (about 0.5 s_asym).
-- `CANCEL_MAX = 1e3`: the past measure uses its centred form where the closed form would cancel by more than this factor (and always for |n − m| < `NEAR_DIAGONAL`).
+- `CANCEL_MAX = 1e3`: the past measure uses its centred form where the closed form would cancel by more than this factor (and always for |n − m| < `NEAR_DIAGONAL`), except where the closed value exceeds `LARGE_D` (D50). The k-versus-l measure (D48) and the small-s closed form of D (D46) use the same factor.
 
 ## Special functions (`krecord_kl.special`)
 
@@ -56,7 +56,8 @@ These are scalar double-precision routines plus mpmath helpers.
 - `scaled_upper_gamma_minus_one(a, x)`: Z_a(x) − 1, without cancellation.
 - `cond_log_mean_upper(a, x)` = E[ln U | U > x] and `cond_log_mean_lower(a, x)` = E[ln U | U < x], for U ~ Gamma(a, 1). For x > 2, `cond_log_mean_upper` uses Gauss–Laguerre for a ≤ `GL_MAX_ORDER_SPECIAL` and adaptive quadrature above it.
 - `phi2(y)`: eʸ − 1 − y without cancellation (vectorised).
-- `log_gamma_hazard_ratio(n, m, s)`: ln(h_n(s)/h_m(s)), from the scaled functions beyond the bulk (used by the bounds and `hazard_ratio`).
+- `log_gamma_hazard_ratio(n, m, s)`: ln(h_n(s)/h_m(s)), from the scaled functions beyond the bulk, and as the centred ln E[e^Y] under the upper-tail quadrature where the plain or scaled form would cancel by more than 10³ (D51; used by the bounds and `hazard_ratio`).
+- `log_gamma_reverse_hazard_ratio(n, m, s)`: ln(ρ_n(s)/ρ_m(s)), by a series at s ≤ 1 and otherwise as for the hazards, with the lower-tail quadrature (D51; used by the past bound and `reverse_hazard_ratio`).
 - `lower_v_quadrature(a, x)` and `upper_v_quadrature(a, x)`: adaptive quadrature for U ~ Gamma(a, 1) given U < x (in v = ln(x/U)) or U > x (in v = U − x). Each returns a function `E(g)` giving E[g(v)], with `E.phi2(yfun, mult=None)` for E[mult(v)(e^Y − 1 − Y)] formed in log space and `E.lnZ` for the log normaliser.
 - `gauss_laguerre(N=80)`: Gauss–Laguerre nodes and log-weights (cached, read-only).
 - `gauss_legendre(N=256)`: Gauss–Legendre nodes and weights (cached, read-only).
@@ -81,7 +82,7 @@ Module constants:
 `PAPER_PARENTS` is the tuple of the review's five parents.
 
 **Common methods.** All vectorised over x.
-- `log_sf`, `log_cdf`, `sf`, `cdf`, `pdf`, `cumhaz` (Λ), `hazard`, `reverse_hazard`. The hazards are computed without forming F̄ or F (closed forms for the built-in families, exp(ln f − ln F̄) otherwise), so they stay finite where F̄ underflows; `hazard` at the lower end of the support is the right limit.
+- `log_sf`, `log_cdf`, `sf`, `cdf`, `pdf`, `cumhaz` (Λ), `hazard`, `reverse_hazard`. The hazards are computed without forming F̄ or F (closed forms for the built-in families, exp(ln f − ln F̄) otherwise), so they stay finite where F̄ underflows; `hazard` at the lower end of the support is the right limit (it may be ∞, for example Weibull with c < 1; `residual_kl_derivative` and `KRecord.hazard` are then nan at t = lower when the other factor is 0, D47). In general dH/dt at t = lower is returned only where the product of the two right limits is determinate; where it is 0 · ∞ the result is nan, and the derivative should be taken at a t slightly inside the support (panel review A′-R2-N3: for example Weibull(0.5) with (3, 2, 2), PowerFunction(0.5, 2) with (3, 2, 1), and Weibull(2) with (1, 3, 2)).
 - `cumhaz_inv(y)` (Λ⁻¹) and `neglogcdf_inv(y)` (the inverse of −ln F).
 - `support()`.
 - `rvs(size, rng=None)`: draws Λ⁻¹(E) with E ~ Exp(1).
@@ -132,7 +133,7 @@ Each function returns `Bound(statement, bound, value, holds, informative)`.
 
 ## Characterisation (`krecord_kl.characterization`)
 
-- `invert_D(n, m, h, s_cap=1e12)`: the s with D_{n,m}(s) = h, for 0 < h ≤ H_tot. h up to H_tot(1 + 10⁻¹⁰) is accepted, and h ≥ H_tot gives s = 0. `s_cap` bounds the widening of the bracket (the last bracket tried is `s_cap` itself); a root found below the seed is returned even above `s_cap`.
+- `invert_D(n, m, h, s_cap=1e12)`: the s with D_{n,m}(s) = h, for 0 < h ≤ H_tot. h up to H_tot(1 + 10⁻¹⁰) is accepted, and h ≥ H_tot gives s = 0. The bracket starts at s = 10⁻³⁰⁰; if D(10⁻³⁰⁰) ≤ h the root lies below it and 0 is returned (D49). `s_cap` bounds the widening of the bracket (the last bracket tried is `s_cap` itself); a root found below the seed is returned even above `s_cap`.
 - `recover_survival(h_values, n, m, k, cond_warn=1e6)`: returns `Recovery(sf, s, cond)`, with cond = κ = h/(k|D′(s)|).
 - `condition_number(n, m, k, s, h)`.
 - `ConditioningWarning`.
