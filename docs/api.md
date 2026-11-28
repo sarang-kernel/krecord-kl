@@ -149,7 +149,7 @@ Every function returns `Claim(statement, claimed, true, holds, note, extra)`.
 | `theorem_2_2_proof_checks(P, n, m, k, t)` | dict of Claims: first-derivative identity, (2.5) printed and with the bracket restored, f(t, y) printed and corrected |
 | `lemma_4_1(P, n, m, k, t)` | Lemma 4.1 |
 | `lemma_4_2(P, n, k, l, t)` | Lemma 4.2, (4.3) |
-| `eq_4_2(P, n, m, k, t, reading)`, `eq_4_4(...)`, `E_READINGS` | (4.2) and (4.4) under each reading of E(ln ν*) |
+| `eq_4_2(P, n, m, k, t, reading)`, `eq_4_4(...)`, `E_READINGS` | (4.2) and (4.4) under each reading of E(ln ν\*) |
 | `eq_4_5(a, b, n, k, l, t)` | (4.5) |
 | `eq_4_6(P, n, m, k, t)` | (4.6) |
 | `eq_5_3_rhs(P, n, m, k, t)` | right side of (5.3) |

@@ -10,6 +10,7 @@
 | scipy | 1.17.1 |
 | mpmath | 1.3.0 |
 | matplotlib | 3.11.2 (figures only) |
+| markdown | 3.11.4 (HTML edition of the documentation only) |
 | pytest | 9.2.0 |
 | krecord-kl | 1.0.0 |
 
@@ -20,6 +21,7 @@ The suite writes the versions it ran with into the first line of `results/verifi
 ```text
 pip install -e .            # core: numpy, scipy, mpmath
 pip install -e .[plot,test] # adds matplotlib and pytest
+pip install -e .[docs]      # adds markdown, for scripts/build_docs_html.py
 ```
 
 The package needs no network access at run time.
@@ -31,7 +33,8 @@ The package needs no network access at run time.
 | `python -m krecord_kl values` | the Appendix A table, recomputed at 30 digits | a few seconds |
 | `python -m krecord_kl verify --out results/` | `results/verification_results.csv` (249 rows) and `results/verification_log.txt` | 270 s |
 | `python -m krecord_kl verify --quick --out results/quick` | the same at reduced sizes | about 5 minutes; quick mode reduces only the simulations and the dense grid, while the run time is dominated by the 30-digit integrations |
-| `python -m krecord_kl figures --out results/figures` | 5 PNG figures | about 25 s |
+| `python -m krecord_kl figures --out results/figures` | 5 PNG figures | 25–40 s |
+| `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README and the 12 documents in one file, with the 5 figures embedded and the links between documents working offline | about 10 s |
 | `pytest -q` | 155 fast tests | about 45 s |
 | `pytest -q -m slow` | 7 slow tests, including a full suite run against the review table | about 6 minutes |
 

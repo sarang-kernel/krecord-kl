@@ -33,6 +33,7 @@ python -m krecord_kl kl --parent exp:1.5 --n 3 --m 1 --k 2 --t 0.7
 python -m krecord_kl values            # Appendix A of the referee report, recomputed
 python -m krecord_kl verify --out results/
 python -m krecord_kl figures --out results/figures
+python scripts/build_docs_html.py    # single-file HTML edition of the documentation (needs markdown)
 ```
 
 ## What is in the repository
@@ -44,6 +45,7 @@ python -m krecord_kl figures --out results/figures
 | `docs/` | theory with proofs, corrections, numerics, verification, methodology, decisions, API, reproducibility; start at `docs/index.md` |
 | `results/` | the latest verification run, calibration tables and figures |
 | `scripts/review_verify_kl_krecords.py` | the review's original verification script, kept unchanged |
+| `scripts/build_docs_html.py` | builds `docs_html/krecord-kl-documentation.html`, a single-file edition of the README and every document, with the figures embedded |
 | `reference/` | the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) |
 | `examples/` | `quickstart.py`, `reproduce_paper.py`, `estimation_demo.py` |
 

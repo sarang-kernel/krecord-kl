@@ -71,6 +71,8 @@ One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻�
 - Even with Γ and J_n exact to double precision, the relative error is of order ε s² ln s/|d|, with ε = 2.2 × 10⁻¹⁶.
 - Measured with the exact scaled recurrence (check C24, (n, m) = (3, 1)): 1.5 × 10⁻¹² at s = 100, 8.4 × 10⁻¹⁰ at 10³, 2.0 × 10⁻⁷ at 10⁴ and 1.7 × 10⁻³ at 10⁶. Figure `fig_numerics.png` shows this growth against the library.
 
+![Relative error of D in double precision: the library against the plain closed form, for (3, 1) and (2, 5).](../results/figures/fig_numerics.png)
+
 **2. Underflow.** Γ(a, s) ~ s^{a−1}e^{−s} underflows beyond s ≈ 745 in double precision.
 
 **3. Quadrature of J_n.**

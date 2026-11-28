@@ -84,6 +84,9 @@ The paper's Lemma 4.1 (line 316) is this formula with Γ(m) F̄_{m,k}(t) written
 - If k is unknown, H determines only F̄(t)^k.
 - Figure `fig_collapse.png` shows H(t) for five parents. Against t the curves differ; against s they lie on the single curve D_{3,1}.
 
+
+![H(t) for five parents with (n, m, k) = (3, 1, 2): against t the curves differ; against s = −k ln F̄(t) they lie on D_3,1(s).](../results/figures/fig_collapse.png)
+
 **(b) Unconditional divergence.** At s = 0 the truncation is void, and
 
 H_tot = D_{n,m}(0) = ln Γ(m) − ln Γ(n) + (n − m) ψ(n),
@@ -218,6 +221,9 @@ Check C23 gives D′(10⁻⁶) = −9.9999113 × 10⁻⁷ for (3, 2), −1.0 for
 - The library computes c₀, …, c₁₂ exactly for each (n, m) by this power-series arithmetic at 60 digits (`divergence.asymptotic_coeffs`). Example: (n, m) = (2, 1) gives 1/2, −4/3, 13/4, −46/5, ….
 - The series is used only beyond the point where its last two kept terms fall below 10⁻¹⁵ of the leading term (`asymptotic_threshold`).
 - **Checks:** C6 and C19; `tests/test_divergence.py::test_asymptotic_coefficients_exact` and `test_asymptotic_series_against_mp`.
+- Figure `fig_D_curves.png` shows D_{n,m}(s) for five pairs, from H_tot at s = 0 to the d²/(2s²) law at large s.
+
+![D_n,m(s) for (2, 1), (3, 1), (5, 2), (1, 3) and (2, 5).](../results/figures/fig_D_curves.png)
 
 ---
 
@@ -286,6 +292,8 @@ with r_{n,k}/r_{m,k} = s^{n−m} γ(m, s)/γ(n, s). The paper omits n > m and im
 - For n > m it is the only informative upper bound, since Bound 1 is then vacuous.
 - Figure `fig_bounds.png` shows both cases. **Code:** `residual_derivative_bound`.
 
+![The residual measure H(t) with its corrected bounds for n < m and for n > m (exponential(1.5) parent, k = 2).](../results/figures/fig_bounds.png)
+
 **Bound 3 is false and should be replaced by the exact value.**
 - The paper claims H_tot ≤ ln(f_{n,k}(t)/f_{m,k}(t)) if f is increasing, with the reverse if f is decreasing.
 - But H_tot is a constant (§2(b)), while ln(f_{n,k}/f_{m,k}) = ln Γ(m) − ln Γ(n) + (n − m) ln s takes every real value as t varies.
@@ -325,9 +333,9 @@ The corrected property therefore says that **D_{n,n₃}(s) is non-decreasing in 
 
 ## 8. Remark 4.1, (4.2), Example 4.1, (4.4) and Example 4.2
 
-The paper writes "ν* ~ Γ(n; −k ln F̄(t))" (line 348), which does not define a distribution. Each of (4.2) and (4.4) holds under one reading of E(ln ν*), but no single reading makes both hold:
-- (4.2) holds when E(ln ν*) is the partial expectation J_n(s)/Γ(n);
-- (4.4) holds only when E(ln ν*) is the unnormalised J_n(s).
+The paper writes "ν\* ~ Γ(n; −k ln F̄(t))" (line 348), which does not define a distribution. Each of (4.2) and (4.4) holds under one reading of E(ln ν\*), but no single reading makes both hold:
+- (4.2) holds when E(ln ν\*) is the partial expectation J_n(s)/Γ(n);
+- (4.4) holds only when E(ln ν\*) is the unnormalised J_n(s).
 
 The table in `docs/corrections.md` §5 gives the values under four readings (C3). The correct statement, in all three places, is
 
@@ -358,6 +366,8 @@ By Proposition A, every example of the paper is D_{n,m} evaluated at the s(t) of
 - The second display holds exactly when s ≥ e^{ψ(n)}, that is, for t ≥ √(1 − exp(−e^{ψ(n)}/k)). For n = 2 and k = 1 it fails for t < 0.88467002 (C14).
 
 **Code.** `paper.example_5_1`, `paper.example_5_2` and `paper.example_thresholds`. Figure `fig_example_5_1.png` shows Example 5.1.
+
+![Example 5.1: the printed bounds against the true values.](../results/figures/fig_example_5_1.png)
 
 ---
 

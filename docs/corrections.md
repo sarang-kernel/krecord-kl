@@ -55,7 +55,7 @@ The LaTeX labels do not match the printed numbers. This repository uses the prin
 | Property 2, (3.1) | correct; one line of the proof is wrong | C7 | `residual_kl` |
 | Property 3 | **false** with reverse hazard rates; true with hazard rates | C8, C18, C21 | `paper.property3_claim` |
 | Lemma 4.1 | correct | C2 | `paper.lemma_4_1`, `D` |
-| Remark 4.1, (4.2) | holds only under one reading of E(ln ν*) | C3 | `paper.eq_4_2` |
+| Remark 4.1, (4.2) | holds only under one reading of E(ln ν\*) | C3 | `paper.eq_4_2` |
 | Lemma 4.2, (4.3) | correct (argument of F̄_{n+1,k} missing) | C4, C17 | `paper.lemma_4_2`, `D_kvl` |
 | Example 4.1, (4.4) | **inconsistent with (4.2)** | C3 | `paper.eq_4_4` |
 | Example 4.1, (4.5) | correct | C4 | `paper.eq_4_5` |
@@ -234,9 +234,9 @@ states that $D_{n,n_3}(s)$ is non-decreasing in $n\ge n_3$.
 - "Let … are" should be "Let … be".
 - The displayed equation has no label.
 
-**Remark 4.1, (4.2), and Example 4.1, (4.4).** These cannot both hold with one definition of E(ln ν*), and "ν* ~ Γ(n; −k ln F̄(t))" (line 348) does not define a distribution. The test case is a finite-range parent with a = 2 and b = 3, n = 3, m = 1, k = 2 and t = 0.7, where the true H is 0.4442937083 (C3):
+**Remark 4.1, (4.2), and Example 4.1, (4.4).** These cannot both hold with one definition of E(ln ν\*), and "ν\* ~ Γ(n; −k ln F̄(t))" (line 348) does not define a distribution. The test case is a finite-range parent with a = 2 and b = 3, n = 3, m = 1, k = 2 and t = 0.7, where the true H is 0.4442937083 (C3):
 
-| Reading of E(ln ν*) | (4.2) gives | (4.4) gives |
+| Reading of E(ln ν\*) | (4.2) gives | (4.4) gives |
 |---|---|---|
 | (1/Γ(n)) J_n(s), a partial expectation | 0.4442937083 (correct) | −0.6074618044 (a negative KL) |
 | E[ln V \| V > s], V ~ Gamma(n, 1) | 0.657961438 | −0.5006279396 |

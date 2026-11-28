@@ -16,7 +16,7 @@ The `status` column reports what a check found about **the paper's statement**. 
 | `FAIL` | the paper's statement is refuted; for a false claim this is the expected outcome |
 | `info` | a value is recorded; the paper makes no claim for these inputs (e.g. Bound 1 for n < m, or a density shape that is neither increasing nor decreasing) |
 | `decreasing` / `NOT monotone` | the monotonicity found for D on the grid (C6) |
-| `(4.2) OK` / `(4.4) OK` / `neither` | which of (4.2) and (4.4) reproduces H under one reading of E(ln ν*) (C3) |
+| `(4.2) OK` / `(4.4) OK` / `neither` | which of (4.2) and (4.4) reproduces H under one reading of E(ln ν\*) (C3) |
 
 **Expected FAIL rows.** There are 33: C5 has 6, C9 6, C10 6, C12 8, C14 4 and C21 3. `tests/test_regression_and_suite.py::test_expected_fail_rows_enumerated` reads them from the fixture, so they are never retyped.
 
@@ -78,7 +78,7 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 |---|---|---|---|---|---|
 | C1 | (1.4), (1.5), k-record definition | 7 | OK 7 | Records simulated from their definition: a heap of the k largest (upper) or smallest (lower) values. k·Y for upper records (Exp(1) parent) and −k ln F(Y) for lower records (Uniform(0, 1) parent) are compared with Gamma(n) by KS tests. (n, k) = (1, 2), (3, 2), (4, 3); 2 × 10⁴ replicates; then 10⁵ replicates (seed 20261127); then (3, 2) with 10⁶ replicates (seed 777). | all p > 0.01; the 10⁶ run gives mean 2.99986, variance 2.9991, p = 0.982 |
 | C2 | Lemma 4.1; Proposition A | 42 | OK 42 | H by integration in x, against Lemma 4.1 and against D_{n,m}(s(t)) by quadrature on the u-scale. 5 parents, (n, m, k) ∈ {(3, 1, 2), (2, 5, 1), (4, 2, 3)}, t ∈ {0.2, 0.7, 1.4} within the support. | maximum difference 2.2 × 10⁻³¹ (review run: 8.7 × 10⁻³¹) |
-| C3 | Remark 4.1 (4.2), Example 4.1 (4.4) | 4 | (4.2) OK 1, neither 3 | (4.2) and (4.4) evaluated under four readings of E(ln ν*); finite-range(2, 3), n = 3, m = 1, k = 2, t = 0.7. | only the partial expectation satisfies (4.2); (4.4) needs the unnormalised J_n; no reading satisfies both |
+| C3 | Remark 4.1 (4.2), Example 4.1 (4.4) | 4 | (4.2) OK 1, neither 3 | (4.2) and (4.4) evaluated under four readings of E(ln ν\*); finite-range(2, 3), n = 3, m = 1, k = 2, t = 0.7. | only the partial expectation satisfies (4.2); (4.4) needs the unnormalised J_n; no reading satisfies both |
 | C4 | Lemma 4.2, (4.3), (4.5) | 30 | OK 29, info 1 | k versus l by integration in x against (4.3); 5 parents, (n, k, l) ∈ {(2, 1, 3), (3, 4, 2)}; (4.5) for finite-range(2, 3) with (3, 2, 5) at t = 0.9; the t = 0 limit. | all agree to 10⁻¹⁵; the limit is n[ln(k/l) + l/k − 1] |
 | C5 | proof of Theorem 2.2 | 13 | OK 6, FAIL 6, info 1 | At t ∈ {0.2, 0.7, 1.4} for weibull(2), n = 3, m = 1, k = 2: the H′ identity against a numerical derivative; the printed c(t) against λ_n/λ_m; (2.5) with the bracket restored against H″; the printed f(t, y) against λ′_m. One info row shows that c(t) depends on F. | H′ identity OK; restored (2.5) OK; printed c FAIL (ratio 0.5); printed f FAIL (4.048357061, 10.34155612, 87.92670488 against 4.0) |
 | C6 | Proposition B, Corollary C (not in the paper) | 10 | decreasing 9, OK 1 | D on 16 points for 8 pairs; the dense grid of 30 pairs × 200 points on [10⁻⁴, 10⁴], with the derivative condition D < r − 1 − ln r; the limits; F̄ recovered from H by inversion. | strictly decreasing; no violations; s²D(100) = 0.48698278 for (2, 1); inversion error 3.0 × 10⁻³¹ |
@@ -91,7 +91,7 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 | C13 | Lemma 4.2 with n = 1 | 3 | OK 3 | k = 2, l = 5, t ∈ {0.1, 0.5, 0.9}, three parents. | constant 0.583709268126 |
 | C14 | Examples 5.1 and 5.2 (second displays) | 4 | FAIL 4 | The exact failure thresholds for n = 2, m = 1, k = 1, and the first display of Example 5.1 at two t. | 5.1 fails for t > 1.5262051; 5.2 fails for t < 0.88467002 |
 | C15 | past measure, closed form (not in the paper) | 12 | OK 12 | D̄ against integration in x; 3 parents, 2 (n, m, k), 2 t. | agree to 12 digits |
-| C16 | Bound 3 threshold | 3 | OK 3 | Bound 3 at 0.99 s* and 1.01 s*, with s* = e^{ψ(n)}; n ∈ {2, 3, 5}. | fails just below s* and holds just above |
+| C16 | Bound 3 threshold | 3 | OK 3 | Bound 3 at 0.99 s\* and 1.01 s\*, with s\* = e^{ψ(n)}; n ∈ {2, 3, 5}. | fails just below s\* and holds just above |
 | C17 | Lemma 4.2 on the gamma scale | 1 | OK 1 | 24 cases, 4 parents. | maximum difference 7.89 × 10⁻³¹ |
 | C18 | reverse hazards of k-records | 4 | OK 4 | r_{1,k} < r_{2,k} < r_{3,k}, weibull(2), k = 2, four t. | increasing in n (the premise of the Property 3 counterexample) |
 | C19 | integer recurrence; two-term expansion | 12 | OK 12 | The exact scaled recurrence against the mp D at s ∈ {0.5, 100, 10⁴}; error of the two-term expansion. | agree to better than 10⁻²⁰ |
