@@ -15,7 +15,7 @@ This document describes how each function of the gamma-scale core is evaluated, 
 | D′ | 672 | 1.20 × 10⁻¹¹ | 2.4 × 10⁻¹⁶ | (n, m, s) = (0.5, 1, 100) |
 | D̄ (past) | 630 | 1.2 × 10⁻¹³ | 3.0 × 10⁻¹⁶ | (n, m, s) = (2, 3, 2.1) |
 | D̄′ | 462 | 3.3 × 10⁻¹³ | 1.7 × 10⁻¹⁵ | (n, m, s) = (5, 3, 5) |
-| D_kvl (k versus l) | 560 | 2.5 × 10⁻¹³ | 2.6 × 10⁻¹⁶ | (n, k, l) = (0.5, 1, 2), s = 1 |
+| D_kvl (k versus l) | 560 | 6.0 × 10⁻¹³ | 2.6 × 10⁻¹⁶ | (n, k, l) = (2, 1, 1.01), s = 10⁻⁶ |
 | h_a (gamma hazard) | 112 | 2.6 × 10⁻¹⁴ | 1.4 × 10⁻¹⁶ | a = 0.5, s = 1 |
 | ρ_a (gamma reverse hazard) | 77 | 3.7 × 10⁻¹⁴ | 4.1 × 10⁻¹⁶ | a = 10, s = 500 |
 
@@ -23,22 +23,22 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 
 | s | D | D′ | D̄ | D̄′ | D_kvl |
 |---|---|---|---|---|---|
-| 10⁻⁶ | 8.4e-16 | 6.1e-15 | 3.3e-14 | 3.9e-15 | 2.4e-15 |
-| 10⁻³ | 1.5e-15 | 1.0e-14 | 4.0e-14 | 6.3e-15 | 2.0e-15 |
-| 0.1 | 4.9e-15 | 2.7e-15 | 1.2e-14 | 1.5e-14 | 2.5e-15 |
+| 10⁻⁶ | 8.4e-16 | 6.1e-15 | 3.3e-14 | 3.9e-15 | 6.0e-13 |
+| 10⁻³ | 1.5e-15 | 1.0e-14 | 4.0e-14 | 6.3e-15 | 5.6e-13 |
+| 0.1 | 4.9e-15 | 2.7e-15 | 1.2e-14 | 1.5e-14 | 5.0e-13 |
 | 0.5 | 2.4e-13 | 2.2e-13 | 4.6e-15 | 9.7e-15 | 4.5e-14 |
 | 1 | 1.3e-12 | 1.6e-12 | 2.8e-15 | 3.7e-14 | 2.5e-13 |
 | 1.9 | 7.4e-14 | 8.4e-13 | 8.4e-15 | 4.4e-14 | 1.6e-13 |
 | 2.1 | 6.8e-14 | 8.7e-13 | 1.2e-13 | 3.1e-13 | 2.0e-13 |
 | 5 | 3.6e-14 | 1.2e-12 | 7.2e-14 | 3.3e-13 | 3.2e-15 |
 | 20 | 1.5e-14 | 2.9e-12 | 1.7e-14 | 2.0e-13 | 9.7e-15 |
-| 100 | 1.6e-15 | 1.2e-11 | 8.4e-16 | 1.2e-14 | 1.1e-14 |
+| 100 | 1.6e-15 | 1.2e-11 | 8.4e-16 | 1.2e-14 | 4.4e-14 |
 | 500 | 2.1e-16 | 2.1e-16 | 8.4e-16 | 3.7e-14 | 2.3e-14 |
-| 2000 | 2.1e-16 | 2.1e-16 | 8.4e-16 | — | 9.1e-15 |
-| 10⁴ | 2.6e-16 | 4.0e-16 | 8.4e-16 | — | 7.8e-15 |
-| 10⁵ | 3.7e-16 | 4.2e-16 | 8.4e-16 | — | 1.5e-14 |
-| 10⁶ | 2.3e-16 | 3.9e-16 | 8.4e-16 | — | 1.2e-14 |
-| 10⁸ | 2.2e-16 | 1.8e-16 | — | — | 1.3e-14 |
+| 2000 | 2.1e-16 | 2.1e-16 | 8.4e-16 | — | 1.4e-14 |
+| 10⁴ | 2.6e-16 | 4.0e-16 | 8.4e-16 | — | 1.5e-14 |
+| 10⁵ | 3.7e-16 | 4.2e-16 | 8.4e-16 | — | 1.9e-14 |
+| 10⁶ | 2.3e-16 | 3.9e-16 | 8.4e-16 | — | 3.1e-14 |
+| 10⁸ | 2.2e-16 | 1.8e-16 | — | — | 1.5e-14 |
 
 **Near-diagonal pairs and large orders.** These are tested at s ∈ {10⁻⁴, 0.5, 1.01, 1.2, 1.5, 5, 30, 100, 10³, 10⁵, 10⁸}; the data are in `results/calibration/near_diagonal_and_large_orders.csv`. The maxima of D for the near-diagonal pairs occur at s = 1.01, just above the small-s regime (and for the large orders at s = 10⁻⁴); the maxima of D′ occur at s = 100, and for the large orders at s = 10³, where the centred derivative is used. (80, 79) had 7.2 × 10⁻¹² at s = 0.5 before code review round 1 (N1); large orders now use the adaptive form at s ≤ 1. Large orders up to 1000, including (300, 1), (500, 2) and (1000, 1), are covered by the tests (`test_large_orders`, `test_large_order_closed_form_fallback`) and by the code review probe recorded in §3.5.
 
@@ -49,7 +49,7 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 | (100, 1), (1, 100), (1, 200), (0.5, 200), (150, 200), (200, 150) | ≤ 1.7 × 10⁻¹⁴ | ≤ 1.6 × 10⁻¹² |
 | (80, 79), (150, 149.7) | ≤ 1.1 × 10⁻¹⁴ | ≤ 3.6 × 10⁻¹³ |
 
-**Regimes added after the panel review.** `results/calibration/extended_cases.csv` (402 points, 30–40-digit references) covers the cases the reviews found outside the grid. The table gives the worst relative error per group.
+**Regimes added after the panel review.** `results/calibration/extended_cases.csv` (546 points, 30–40-digit references) covers the cases the reviews found outside the grid. The table gives the worst relative error per group.
 
 | Group | Function | Worst relative error |
 |---|---|---|
@@ -57,9 +57,14 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 | | D̄′ | 2.4 × 10⁻¹³ |
 | past measure for large orders near the bulk, orders 200–1000 | D̄ | 1.4 × 10⁻¹⁴ |
 | | D̄′ | 1.5 × 10⁻¹² |
-| k-versus-l measure with l/k near 1, down to l/k = 1 + 10⁻⁷ | D_kvl | 1.7 × 10⁻¹⁴ |
+| past measure at extreme order ratios, from (1, 1000) at s = 10⁻³⁰⁰ to (50, 40000) at s = 10⁻⁸ (D50) | D̄ | 1.6 × 10⁻¹³ |
+| | D̄′ | 1.9 × 10⁻¹⁵ |
+| k-versus-l measure with l/k near 1, down to l/k = 1 + 10⁻⁷ | D_kvl | 2.9 × 10⁻¹⁴ |
+| k-versus-l measure for orders 0.05–0.9 at s from 10⁻³⁰⁰ to 10⁻⁹ (D45) | D_kvl | 4.2 × 10⁻¹³ |
 | D′ in the bulk of large near-diagonal orders, up to (2000, 1999) | D′ | 6.6 × 10⁻¹⁴ |
 | D′ just below s_asym, orders up to 60, s from 0.3 to 0.999 s_asym | D′ | 7.6 × 10⁻¹¹ |
+| orders 0.05–1 paired with orders 65–1000 (both orderings), s from 10⁻³⁰⁰ to 10⁻² (D52) | D | 4.5 × 10⁻¹³ |
+| | D′ | 3.7 × 10⁻¹⁴ |
 | unconditional value near the diagonal, up to (1000, 1000.01) | H_tot, D(n, m, 0) | 0 (to the printed digits) |
 
 **Known accuracy limit: orders far below the calibrated range** (panel review C′-F13, A′-N4; decision D43). For orders below about 0.01 the closed form at s ≤ 1 cancels as about 1/n and misses the target. Measured (`results/dev_measurements.csv`): D and D′ have 7.5 × 10⁻¹¹ and 9.7 × 10⁻¹¹ at (n, m, s) = (0.01, 1, 0.5), 9.0 × 10⁻¹⁰ and 6.4 × 10⁻¹⁰ at (0.000303, 0.641538, 0.005823), and 3.7 × 10⁻⁹ and 5.4 × 10⁻⁹ at (0.001762, 1.55577, 0.698019). At (0.05, 1, 0.5) they are 2.7 × 10⁻¹² and 3.4 × 10⁻¹², and at (0.1, 1, 0.5) 4.8 × 10⁻¹³ and 5.9 × 10⁻¹³. Record orders are integers, so the paper's cases are unaffected.
@@ -77,12 +82,12 @@ One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻�
 
 | | per value |
 |---|---|
-| float D, pairs (3, 1), (2, 5), (10, 3) | 21–26 µs |
-| float D, near-diagonal (2, 2.01) | 41 µs |
-| float D′, pairs (3, 1), (2, 5), (10, 3) | 44–50 µs |
-| float D′, near-diagonal (2, 2.01) | 127 µs |
-| mp D at 30 digits, (3, 1) | 1.5–33 ms (slowest near s = 100) |
-| mp D′ at 30 digits, (3, 1) | 2.8–67 ms |
+| float D, pairs (3, 1), (2, 5), (10, 3) | 12–16 µs |
+| float D, near-diagonal (2, 2.01) | 30 µs |
+| float D′, pairs (3, 1), (2, 5), (10, 3) | 28–33 µs |
+| float D′, near-diagonal (2, 2.01) | 57 µs |
+| mp D at 30 digits, (3, 1) | 0.9–15 ms (slowest near s = 100) |
+| mp D′ at 30 digits, (3, 1) | 1.7–35 ms |
 
 ## 2. Why straightforward code fails
 
