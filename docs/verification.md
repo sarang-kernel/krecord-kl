@@ -4,7 +4,7 @@
 - `python -m krecord_kl verify --out results/` runs checks C1–C24. It writes `results/verification_results.csv`, with one row per comparison, and `results/verification_log.txt`, with a narrative log and the package versions.
 - `--quick` reduces the simulation sizes and the dense grid.
 
-**Latest full run.** 249 rows in 363 s on this host, single process. The deterministic rows agree with the review's table to the printed digits (§4).
+**Latest full run.** 249 rows in 270 s on this host, single process (an earlier run under machine load took 363 s). The deterministic rows agree with the review's table to the printed digits (§4).
 
 ## 1. Status vocabulary
 
@@ -99,11 +99,11 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 | C21 | Property 3 as printed | 3 | FAIL 3 | (n₁, n₂, n₃) = (3, 2, 1), s ∈ {0.2, 1, 5}. | D_{3,1} > D_{2,1}, e.g. 0.4676399774 against 0.1050265006 at s = 1 |
 | C22 | limits of the past measure | 2 | OK 2 | D̄ at s = 10⁻⁸ and s = 80, for (3, 1) and (2, 5). | ln(n/m) + m/n − 1 and H_tot |
 | C23 | D′ near 0 | 12 | OK 12 | D′ = λ_n[D − (r − 1 − ln r)] at s ∈ {10⁻⁶, 0.1, 1}, for four pairs. | negative; D′(10⁻⁶) = −9.9999113 × 10⁻⁷ for (3, 2) |
-| C24 | double-precision backend (new) | 8 | OK 4, info 4 | The float D, D′, D̄ and D_kvl against mp on the calibration grid (orders {0.5, …, 20}; s from 10⁻⁶ to 10⁸); the plain closed form at s ∈ {10², 10³, 10⁴, 10⁶}. | 1.25 × 10⁻¹², 1.20 × 10⁻¹¹, 1.41 × 10⁻¹², 2.53 × 10⁻¹³; closed form 1.5 × 10⁻¹², 8.4 × 10⁻¹⁰, 2.0 × 10⁻⁷, 1.7 × 10⁻³ |
+| C24 | double-precision backend (new) | 8 | OK 4, info 4 | The float D, D′, D̄ and D_kvl against mp on the calibration grid (orders {0.5, …, 20}; s from 10⁻⁶ to 10⁸); the plain closed form at s ∈ {10², 10³, 10⁴, 10⁶}. | 1.25 × 10⁻¹², 1.20 × 10⁻¹¹, 1.24 × 10⁻¹³, 2.53 × 10⁻¹³; closed form 1.5 × 10⁻¹², 8.4 × 10⁻¹⁰, 2.0 × 10⁻⁷, 1.7 × 10⁻³ |
 
 ## 5. Tests
 
-`pytest -q` runs the fast set (131 tests, about 40 s). `pytest -q -m slow` runs the slow set (7 tests, about 8 minutes). In the latest run all 138 passed.
+`pytest -q` runs the fast set (155 tests, about 45 s). `pytest -q -m slow` runs the slow set (7 tests, about 6 minutes). In the latest run all 162 passed.
 
 | File | Tests |
 |---|---|

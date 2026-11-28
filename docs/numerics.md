@@ -11,23 +11,23 @@ This document describes how each function of the gamma-scale core is evaluated, 
 | Function | Points | Max relative error | Median | Worst at |
 |---|---|---|---|---|
 | D | 672 | 1.25 × 10⁻¹² | 2.0 × 10⁻¹⁶ | (n, m, s) = (1, 0.5, 1) |
-| D′ | 672 | 1.20 × 10⁻¹¹ | 2.2 × 10⁻¹⁶ | (0.5, 1, 100) |
-| D̄ (past) | 630 | 1.41 × 10⁻¹² | 4.1 × 10⁻¹⁶ | (20, 10, 0.1) |
-| D̄′ | 462 | 3.3 × 10⁻¹³ | 1.7 × 10⁻¹⁵ | |
-| D_kvl (k versus l) | 560 | 2.15 × 10⁻¹¹ | 4.6 × 10⁻¹⁶ | (n, l/k) = (0.5, 1.01), s = 1 |
-| h_a (gamma hazard) | 112 | 2.6 × 10⁻¹⁴ | 1.4 × 10⁻¹⁶ | |
-| ρ_a (gamma reverse hazard) | 77 | 3.7 × 10⁻¹⁴ | 4.1 × 10⁻¹⁶ | |
+| D′ | 672 | 1.20 × 10⁻¹¹ | 2.2 × 10⁻¹⁶ | (n, m, s) = (0.5, 1, 100) |
+| D̄ (past) | 630 | 1.2 × 10⁻¹³ | 3.1 × 10⁻¹⁶ | (n, m, s) = (2, 3, 2.1) |
+| D̄′ | 462 | 3.3 × 10⁻¹³ | 1.7 × 10⁻¹⁵ | (n, m, s) = (5, 3, 5) |
+| D_kvl (k versus l) | 560 | 2.15 × 10⁻¹¹ | 4.6 × 10⁻¹⁶ | (n, k, l) = (0.5, 1, 1.01), s = 1 |
+| h_a (gamma hazard) | 112 | 2.6 × 10⁻¹⁴ | 1.4 × 10⁻¹⁶ | a = 0.5, s = 1 |
+| ρ_a (gamma reverse hazard) | 77 | 3.7 × 10⁻¹⁴ | 4.1 × 10⁻¹⁶ | a = 10, s = 500 |
 
 D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is below 10⁻²⁹⁰ (exponentially small D̄′) are excluded, because their relative error is not meaningful. The worst error by s is in `results/calibration/calibration_by_s.csv`:
 
 | s | D | D′ | D̄ | D̄′ | D_kvl |
 |---|---|---|---|---|---|
-| 10⁻⁶ | 8.4e-16 | 6.1e-15 | 8.8e-13 | 5.5e-15 | 5.2e-12 |
-| 10⁻³ | 1.5e-15 | 1.0e-14 | 1.3e-12 | 7.9e-15 | 2.6e-12 |
-| 0.1 | 4.9e-15 | 2.7e-15 | 1.4e-12 | 1.5e-14 | 1.7e-11 |
-| 0.5 | 2.4e-13 | 2.2e-13 | 4.8e-14 | 9.7e-15 | 2.0e-12 |
-| 1 | 1.3e-12 | 1.6e-12 | 4.0e-15 | 3.7e-14 | 2.1e-11 |
-| 1.9 | 7.4e-14 | 5.3e-13 | 2.3e-14 | 4.4e-14 | 9.5e-12 |
+| 10⁻⁶ | 8.4e-16 | 6.1e-15 | 6.0e-14 | 5.5e-15 | 5.2e-12 |
+| 10⁻³ | 1.5e-15 | 1.0e-14 | 8.0e-14 | 7.9e-15 | 2.6e-12 |
+| 0.1 | 4.9e-15 | 2.7e-15 | 1.2e-14 | 1.5e-14 | 1.7e-11 |
+| 0.5 | 2.4e-13 | 2.2e-13 | 4.6e-15 | 9.7e-15 | 2.0e-12 |
+| 1 | 1.3e-12 | 1.6e-12 | 2.8e-15 | 3.7e-14 | 2.1e-11 |
+| 1.9 | 7.4e-14 | 5.3e-13 | 8.4e-15 | 4.4e-14 | 9.5e-12 |
 | 2.1 | 6.8e-14 | 1.6e-12 | 1.2e-13 | 3.1e-13 | 7.5e-12 |
 | 5 | 3.6e-14 | 1.2e-12 | 7.2e-14 | 3.3e-13 | 2.6e-12 |
 | 20 | 1.5e-14 | 2.9e-12 | 1.7e-14 | 2.0e-13 | 2.1e-12 |
@@ -39,14 +39,14 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 | 10⁶ | 2.3e-16 | 3.9e-16 | 8.4e-16 | — | 2.2e-13 |
 | 10⁸ | 2.2e-16 | 1.8e-16 | — | — | 1.1e-12 |
 
-**Near-diagonal pairs and large orders.** These are tested at s ∈ {10⁻⁴, 0.5, 1.5, 5, 30, 100, 10³, 10⁵, 10⁸}; the data are in `results/calibration/near_diagonal_and_large_orders.csv`.
+**Near-diagonal pairs and large orders.** These are tested at s ∈ {10⁻⁴, 0.5, 1.01, 1.2, 1.5, 5, 30, 100, 10³, 10⁵, 10⁸}; the data are in `results/calibration/near_diagonal_and_large_orders.csv`. The near-diagonal maxima occur at s = 1.01, just above the small-s regime. (80, 79) had 7.2 × 10⁻¹² at s = 0.5 before code review round 1 (N1); large orders now use the adaptive form at s ≤ 1. Large orders up to 1000, including (300, 1), (500, 2) and (1000, 1), are covered by the tests (`test_large_orders`, `test_large_order_closed_form_fallback`) and by the code review probe recorded in §3.5.
 
 | (n, m) | D | D′ |
 |---|---|---|
-| (2, 2.01), (2.0001, 2), (1, 1.001), (2, 1.8), (3, 2.9), (0.5, 0.6) | ≤ 8.6 × 10⁻¹⁴ | ≤ 1.2 × 10⁻¹¹ |
+| (2, 2.01), (2.0001, 2), (1, 1.001), (2, 1.8), (3, 2.9), (0.5, 0.6) | ≤ 1.9 × 10⁻¹³ | ≤ 1.2 × 10⁻¹¹ |
 | (5, 4.999), (10, 10.2) | ≤ 3.4 × 10⁻¹⁴ | ≤ 9.1 × 10⁻¹² |
-| (100, 1), (1, 100), (1, 200), (150, 200), (200, 150) | ≤ 1.1 × 10⁻¹⁴ | ≤ 1.8 × 10⁻¹² |
-| (80, 79) | 7.2 × 10⁻¹² (at s = 0.5) | 4.5 × 10⁻¹³ |
+| (100, 1), (1, 100), (1, 200), (0.5, 200), (150, 200), (200, 150) | ≤ 1.7 × 10⁻¹⁴ | ≤ 1.8 × 10⁻¹² |
+| (80, 79), (150, 149.7) | ≤ 1.1 × 10⁻¹⁴ | ≤ 6.3 × 10⁻¹² |
 
 **Known accuracy limits outside the calibration grid** (found in code review, and kept as documented limits):
 - **D′ for orders 45–60, just below s_asym.** The centred derivative reaches 1.1–1.7 × 10⁻¹⁰, slightly above the target, for example (59.5, 60) at s = 0.999 s_asym. D itself is ≤ 3 × 10⁻¹⁴ there.
@@ -54,7 +54,7 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 
 One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻³¹⁷ is subnormal, and the relative error of 2.7 × 10⁻⁷ is a consequence of subnormal arithmetic. The absolute error is below 10⁻³²⁰.
 
-**Speed.** These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in [10⁻⁴, 10⁸] (`results/calibration/timing_float.csv` and `timing_mp.csv`). Timings vary with machine load; an earlier run under load gave 31–50 µs for D.
+**Speed.** These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in [10⁻⁴, 10⁸] (`results/calibration/timing_float.csv` and `timing_mp.csv`). Timings vary with machine load; an earlier run under load gave 31–50 µs for D. They were measured on the code before the review fixes; the timed paths (orders ≤ 60) are unchanged by them.
 
 | | per value |
 |---|---|
@@ -137,7 +137,7 @@ The regime is chosen per point:
 
   converges exponentially.
 - **Centring.** D is formed as log1p(E[e^Y − 1 − Y] + E[Y]) − E[Y], with Y = −d(X − μ). The rule's own centring error then cancels. This uses ln E e^{−d(X−μ)} = D − d(EX − μ).
-- **Measured:** ≤ 8.6 × 10⁻¹⁴ on the near-diagonal pairs. Code: `divergence._centred_x_gl`.
+- **Measured:** ≤ 4.7 × 10⁻¹⁵ on the near-diagonal pairs at s ≤ 1, where this rule applies (≤ 1.9 × 10⁻¹³ over all tested s). Code: `divergence._centred_x_gl`.
 
 ### 3.5 Large orders
 
@@ -169,7 +169,7 @@ h_a = exp(−ln Z_a(s)) is computed through the log-scaled function, because Z_a
   - s ≤ 2: by the series for L_n.
   - Q(n, s) < 1/2: by the complement (ψ(n) − Q E[ln U | U > s])/(1 − Q).
   - otherwise: by quadrature on (0, 1) with algebraic and log weights, which handles the w^{n−1} endpoint exactly.
-- **Accuracy.** The result can cancel as ε/d² near the diagonal. On the grid it is ≤ 1.4 × 10⁻¹².
+- **Accuracy.** The result can cancel as ε/d² near the diagonal. On the grid it is ≤ 1.2 × 10⁻¹³ (1.4 × 10⁻¹² before the code review fix S3).
 
 **D̄′.** The direct form ρ_m − ρ_n + dρ_n(ln s − E[ln U | U < s]) has cancelling O(1/s) terms at small s. For (20, 10) at s = 10⁻⁶ its error was 1.4 × 10⁻⁴. The float backend therefore uses, for s ≤ max(n, m, 1), the exact covariance form
 

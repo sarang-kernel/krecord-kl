@@ -42,6 +42,7 @@ Module constants:
 - `GL_MAX_ORDER = 60`: the largest order handled by Gauss–Laguerre; larger orders use adaptive quadrature.
 - `NEAR_DIAGONAL = 0.25`: below this |n − m|, the small-s regime uses the centred Gauss–Legendre rule.
 - `ASYM_ORDER = 12`, `ASYM_TOL = 1e-15`.
+- `LARGE_D = 50.0`: for orders above `GL_MAX_ORDER`, where D exceeds this value the closed form built on the adaptive conditional log-mean replaces the centred form, which needs e^D and overflows beyond about 709 (code review S2 and S5).
 
 ## Special functions (`krecord_kl.special`)
 
@@ -50,11 +51,15 @@ These are scalar double-precision routines plus mpmath helpers.
 - `log_upper_gamma(a, x)`, `log_lower_gamma(a, x)`: ln Γ(a, x) and ln γ(a, x), without underflow.
 - `log_scaled_upper_gamma(a, x)`, `scaled_upper_gamma(a, x)`: ln Z_a(x) and Z_a(x), with Z_a(x) = eˣ x^{1−a} Γ(a, x).
 - `scaled_upper_gamma_minus_one(a, x)`: Z_a(x) − 1, without cancellation.
-- `cond_log_mean_upper(a, x)` = E[ln U | U > x] and `cond_log_mean_lower(a, x)` = E[ln U | U < x], for U ~ Gamma(a, 1).
+- `cond_log_mean_upper(a, x)` = E[ln U | U > x] and `cond_log_mean_lower(a, x)` = E[ln U | U < x], for U ~ Gamma(a, 1). For x > 2, `cond_log_mean_upper` uses Gauss–Laguerre for a ≤ `GL_MAX_ORDER_SPECIAL` and adaptive quadrature above it.
 - `phi2(y)`: eʸ − 1 − y without cancellation (vectorised).
 - `gauss_laguerre(N=80)`: Gauss–Laguerre nodes and log-weights (cached, read-only).
 - `gauss_legendre(N=256)`: Gauss–Legendre nodes and weights (cached, read-only).
 - `mp_upper_gamma`, `mp_lower_gamma`, `mp_upper_log_moment` (J_a), `mp_lower_log_moment` (L_a).
+
+Module constants:
+- `GL_NODES = 80`: the default number of Gauss–Laguerre nodes.
+- `GL_MAX_ORDER_SPECIAL = 60.0`: the largest order for which `cond_log_mean_upper` uses the fixed Gauss–Laguerre rule. Above it the weight's mass can lie beyond the largest node, 296.97 (code review S5).
 
 ## Parents (`krecord_kl.parents`)
 
@@ -172,4 +177,4 @@ python -m krecord_kl figures [--out DIR]
 python -m krecord_kl kl --parent SPEC --n N --m M [--k K] --t T [--mp DPS]
 ```
 
-SPEC is one of `exp:RATE`, `weibull:C[,SCALE]`, `finite:A,B`, `uniform:B` or `power:C[,B]`. The same commands are installed as the `krecord-kl` console script.
+SPEC is one of `exp:RATE`, `weibull:C[,SCALE]`, `finite:A,B`, `uniform:B` or `power:C[,B]`. The same commands are installed as the `krecord-kl` console script. In Python, `krecord_kl.cli.main(argv=None)` runs the same commands (it returns the exit status), and `krecord_kl.cli.parse_parent(spec)` turns a SPEC string into a parent object.

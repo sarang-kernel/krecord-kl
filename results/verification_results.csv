@@ -242,7 +242,7 @@ C23,D'(s),"n=1,m=3,s=0.1",,-3.03381,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when 
 C23,D'(s),"n=1,m=3,s=1.0",,-0.39269472,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
 C24,double-precision backend (not in paper),"D; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 1.25e-12 over 672 points,OK,"worst at (1, 0.5, 1)"
 C24,double-precision backend (not in paper),"D_prime; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 1.20e-11 over 672 points,OK,"worst at (0.5, 1, 100)"
-C24,double-precision backend (not in paper),"D_past; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 1.41e-12 over 630 points,OK,"worst at (20, 10, 0.1)"
+C24,double-precision backend (not in paper),"D_past; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 1.24e-13 over 630 points,OK,"worst at (2, 3, 2.1)"
 C24,double-precision backend (not in paper),"D_kvl; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 2.53e-13 over 448 points,OK,"worst at (0.5, (1, 2), 1)"
 C24,closed form in double precision (design Alternative C),"n=3,m=1,s=100",1.9731503900289e-04,0.00019731503900259,info,closed-form rel. error 1.5e-12; library float backend 2.7e-16
 C24,closed form in double precision (design Alternative C),"n=3,m=1,s=1000",1.9973313492017e-06,1.9973313508775e-6,info,closed-form rel. error 8.4e-10; library float backend 2.1e-16

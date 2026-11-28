@@ -40,7 +40,7 @@ python -m krecord_kl figures --out results/figures
 | Path | Contents |
 |---|---|
 | `src/krecord_kl/` | the library: gamma-scale core with double-precision and arbitrary-precision backends, parents, records, measures, corrected bounds, inversion, estimator, the paper's printed formulas, the verification suite, figures, command line |
-| `tests/` | 138 tests (131 fast, 7 slow) and the regression fixtures |
+| `tests/` | 162 tests (155 fast, 7 slow) and the regression fixtures |
 | `docs/` | theory with proofs, corrections, numerics, verification, methodology, decisions, API, reproducibility; start at `docs/index.md` |
 | `results/` | the latest verification run, calibration tables and figures |
 | `scripts/review_verify_kl_krecords.py` | the review's original verification script, kept unchanged |
@@ -51,15 +51,15 @@ python -m krecord_kl figures --out results/figures
 
 ```text
 pip install -e .[plot,test]
-pytest -q            # fast tests (about 40 s)
-pytest -q -m slow    # slow tests (about 8 minutes), including the full suite against the review table
+pytest -q            # fast tests (about 45 s)
+pytest -q -m slow    # slow tests (about 6 minutes), including the full suite against the review table
 ```
 
 The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only for figures.
 
 ## Accuracy
 
-The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.4 × 10⁻¹² for the past measure and 2.2 × 10⁻¹¹ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸]. See `docs/numerics.md`.
+The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 2.2 × 10⁻¹¹ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸]. See `docs/numerics.md`.
 
 ## Licence
 

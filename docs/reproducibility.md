@@ -29,11 +29,11 @@ The package needs no network access at run time.
 | Command | Output | Run time on the host above |
 |---|---|---|
 | `python -m krecord_kl values` | the Appendix A table, recomputed at 30 digits | a few seconds |
-| `python -m krecord_kl verify --out results/` | `results/verification_results.csv` (249 rows) and `results/verification_log.txt` | 363 s |
+| `python -m krecord_kl verify --out results/` | `results/verification_results.csv` (249 rows) and `results/verification_log.txt` | 270 s |
 | `python -m krecord_kl verify --quick --out results/quick` | the same at reduced sizes | about 5 minutes; quick mode reduces only the simulations and the dense grid, while the run time is dominated by the 30-digit integrations |
 | `python -m krecord_kl figures --out results/figures` | 5 PNG figures | about 25 s |
-| `pytest -q` | 131 fast tests | about 40 s |
-| `pytest -q -m slow` | 7 slow tests, including a full suite run against the review table | about 8 minutes |
+| `pytest -q` | 155 fast tests | about 45 s |
+| `pytest -q -m slow` | 7 slow tests, including a full suite run against the review table | about 6 minutes |
 
 The calibration tables in `results/calibration/` were produced by the code in the calibration tests, run at full grid size:
 - `calibration_grid.csv`: every point;

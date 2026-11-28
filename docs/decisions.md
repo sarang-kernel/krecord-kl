@@ -49,7 +49,7 @@ The user delegated every decision of this task to the implementer: "you are free
 
 **D12. Two backends behind one signature.**
 - **Reason:** the mp backend is the reference, and it reproduces the review's 30-digit values. The float backend is needed for grids, inversion and simulation.
-- **Evidence (measured):** mp takes 2–37 ms per value at 30 digits; float takes 31–50 µs per value for D, vectorised over 10⁴ values (`docs/reproducibility.md`).
+- **Evidence (measured):** mp takes 3–32 ms per value at 30 digits; float takes 21–24 µs per value for D (46 µs near the diagonal), vectorised over 10⁴ values (`docs/numerics.md` §1). An earlier run under machine load gave 31–50 µs and 2–37 ms.
 
 **D13. Float regimes for D.**
 - **Regimes:** closed form for s ≤ 1; centred Gauss–Laguerre with N = 80 for 1 < s < s_asym(n, m); the asymptotic series beyond.
@@ -80,15 +80,15 @@ The user delegated every decision of this task to the implementer: "you are free
 **D17. Near-diagonal pairs (|n − m| < 0.25) at small s use a centred Gauss–Legendre rule (N = 256) on X = ln U.**
 - **Alternative:** adaptive quadrature of the centred form. It was accurate but far too slow. A timing run of 10⁴ values, about 3300 of them in this regime, did not finish within 600 s and was stopped. The Gauss–Legendre rule measured about 140 µs per value.
 - **Reason:** the closed form loses accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴. The density of X is entire and decays doubly exponentially, so Gauss–Legendre converges exponentially.
-- **Evidence (measured):** ≤ 7 × 10⁻¹⁵ on six near-diagonal pairs.
+- **Evidence (measured):** ≤ 4.7 × 10⁻¹⁵ on six near-diagonal pairs at s ≤ 1 (`results/calibration/near_diagonal_and_large_orders.csv`).
 
 **D18. D̄′: an exact covariance form for s ≤ max(n, m, 1), and the reverse-hazard form beyond.**
 - **Reason:** the reverse-hazard form has cancelling O(1/s) terms at small s; its error was 1.4 × 10⁻⁴ at s = 10⁻⁶ for (20, 10). The covariance form has cancelling O(1/s) terms at large s, where the true value is exponentially small.
-- **Evidence (measured):** 4.0 × 10⁻¹³.
+- **Evidence (measured):** 3.3 × 10⁻¹³ on the calibration grid (4.0 × 10⁻¹³ in the first measurement).
 
 **D19. Orders above 60: adaptive quadrature of the centred form.**
 - **Implementation:** the integrand is evaluated in log space, and the range is split around the modes of both weights.
-- **Evidence:** the first version returned NaN for (1, 100), because (1 + v/s)^{99} overflowed and the m-weighted mass lay beyond the split point. After the fix: D ≤ 7.2 × 10⁻¹² and D′ ≤ 1.8 × 10⁻¹² for orders up to 200.
+- **Evidence:** the first version returned NaN for (1, 100), because (1 + v/s)^{99} overflowed and the m-weighted mass lay beyond the split point. After the fix: D ≤ 7.2 × 10⁻¹² and D′ ≤ 1.8 × 10⁻¹² for orders up to 200. After the code review fixes (N1, S2, S5): D ≤ 1.7 × 10⁻¹⁴ on the large-order calibration pairs and ≤ 6.4 × 10⁻¹⁴ for orders up to 1000.
 
 **D20. The mp functions never work below the caller's precision.**
 - **Reason:** with a fixed working precision, `mpmath.diff` rounded its perturbed s back, and the numerical derivatives in `paper.theorem_2_2_proof_checks` came out as 0 or about 10⁴². With `max(dps, mp.dps) + extra` they reproduce the review's values (4.048357061, 10.34155612, 87.92670488).

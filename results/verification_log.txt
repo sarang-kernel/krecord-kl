@@ -51,11 +51,11 @@ C23 derivative D'(s) = lambda_n(s)[D(s) - (r - 1 - ln r)] near s = 0 (conditioni
 C24 double-precision backend against the mp backend (calibration grid)
     D: max relative error 1.25e-12 over 672 points (at (1, 0.5, 1))
     D_prime: max relative error 1.20e-11 over 672 points (at (0.5, 1, 100))
-    D_past: max relative error 1.41e-12 over 630 points (at (20, 10, 0.1))
+    D_past: max relative error 1.24e-13 over 630 points (at (2, 3, 2.1))
     D_kvl: max relative error 2.53e-13 over 448 points (at (0.5, (1, 2), 1))
 C24b closed form with the exact scaled recurrence in double precision, (n, m) = (3, 1)
     s=100: closed form rel. error 1.5e-12; library 2.7e-16
     s=1000: closed form rel. error 8.4e-10; library 2.1e-16
     s=10000: closed form rel. error 2.0e-07; library 0.0e+00
     s=1e+06: closed form rel. error 1.7e-03; library 0.0e+00
-rows: 249; wall time 363.2 s
+rows: 249; wall time 269.6 s

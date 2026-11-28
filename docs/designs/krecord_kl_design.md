@@ -2,7 +2,7 @@
 
 - **Author:** project maintainer. The architecture was decided by the implementer under the user's delegation of 27 Nov 2026.
 - **Status:** Approved after design review. Version 2 incorporates the review of version 1; see `design_review_resolution.md`.
-- **Date:** 2026-11-27
+- **Date:** 2026-11-27. Measured figures refreshed on 2026-11-28 to the final run after the code reviews (`docs/reviews.md`); `docs/numerics.md` is the authoritative record.
 
 ---
 
@@ -130,21 +130,21 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 | Function | Regime | Method | Measured worst rel. error |
 |---|---|---|---|
 | D | s = 0, s = ∞ | exact H_tot, limit 0 | exact |
-| D | 0 < s ≤ 1 | closed form; L_n by convergent series; near the diagonal (\|d\| < 0.25), centred Gauss–Legendre (N = 256) on X = ln U | 1.3 × 10⁻¹²; near-diagonal 7 × 10⁻¹⁵ |
+| D | 0 < s ≤ 1 | closed form; L_n by convergent series; near the diagonal (\|d\| < 0.25), centred Gauss–Legendre (N = 256) on X = ln U | 1.25 × 10⁻¹²; near-diagonal 4.7 × 10⁻¹⁵ |
 | D | 1 < s < s_asym | centred form log1p(E_w[e^Y − 1 − Y]), Gauss–Laguerre N = 80, e^Y − 1 − Y by Taylor series for \|Y\| < 0.1; adaptive quadrature if max(n, m) > 60 | 7 × 10⁻¹⁴ |
-| D | s ≥ s_asym (102 to 444 on the calibration grid) | asymptotic series, coefficients exact per (n, m) | 2.2 × 10⁻¹⁶ |
+| D | s ≥ s_asym (102 to 444 on the calibration grid) | asymptotic series, coefficients exact per (n, m) | 3.7 × 10⁻¹⁶ |
 | D′ | s ≤ max(n, m) + 1, except near the diagonal | closed-form derivative h_n − h_m + d h_n(μ − ln s) | — |
 | D′ | elsewhere below s_asym | centred derivative h_n[D − (eˣ − 1 − x)], x = d μ′ − D | 1.2 × 10⁻¹¹ (all regimes) |
 | D′ | s ≥ s_asym | differentiated series | 4 × 10⁻¹⁶ |
-| D̄ | s > 0 | ln γ(m, s) − ln γ(n, s) + d E[ln U \| U < s], series / complement / scaled quadrature | 1.4 × 10⁻¹² |
-| D̄′ | s ≤ max(n, m, 1) | covariance form −(E_m W − E_n W) − d E_n W (E_{n+1} ln W − E_n ln W) | 4.0 × 10⁻¹³ (both regimes) |
+| D̄ | s > 0 | ln γ(m, s) − ln γ(n, s) + d E[ln U \| U < s], series / complement / scaled quadrature | 1.2 × 10⁻¹³ |
+| D̄′ | s ≤ max(n, m, 1) | covariance form −(E_m W − E_n W) − d E_n W (E_{n+1} ln W − E_n ln W) | 3.3 × 10⁻¹³ (both regimes) |
 | D̄′ | beyond | reverse-hazard form | — |
 | D_kvl | s ≤ max(1, n + 1) | closed form with log-gammas | 2.1 × 10⁻¹¹ (near l/k = 1) |
 | D_kvl | beyond | scaled form, Z_n − 1 = (n − 1)/x · Z_{n−1} without cancellation | — |
 
 3. **Parent protocol.** A parent supplies the following:
    - `log_sf`, `log_cdf`, `cumhaz` (= −ln F̄) and its inverse `cumhaz_inv`;
-   - `cdf_inv_log`, the inverse of −ln F, for lower records;
+   - `neglogcdf_inv`, the inverse of −ln F, for lower records;
    - `pdf`, `support` and `density_shape`;
    - `mp_log_sf`, `mp_log_cdf` and `mp_pdf` for the mp backend.
 
@@ -183,8 +183,9 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 
 ### Measured performance (this host, single process)
 
-- Float D: 31–50 µs per value. Float D′: 58–142 µs per value. Both are vectorised over 10⁴ values of s.
-- mp D at dps = 30: 2–37 ms per value.
+- Float D: 21–24 µs per value (46 µs near the diagonal). Float D′: 51–133 µs per value. Both are vectorised over 10⁴ values of s.
+- mp D at dps = 30: 3–32 ms per value.
+- An earlier run under machine load gave 31–50 µs, 58–142 µs and 2–37 ms.
 - The run time of the verification suite is recorded in `docs/reproducibility.md`.
 
 ## Risks and Mitigations
@@ -201,7 +202,7 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 | Ill-conditioned inversion near s = 0 when min(n, m) ≥ 2 | Relative condition number κ with a `ConditioningWarning` |
 | Estimator SE degenerate where D′ ≈ 0 | Exact interval through monotone D; warning on the auxiliary SE |
 | Subnormal results (e.g. D′ ≈ 10⁻³¹⁷ for (61, 60) at s = 10⁻⁴) lose relative precision | Documented; absolute error is below 10⁻³⁰⁰ |
-| Orders above 60 | Adaptive quadrature fallback, tested to n = 200; slower |
+| Orders above 60 | Adaptive quadrature, including the conditional log-mean (code review S5); tested to n = 1000; slower |
 | Parents from scipy are only double precision | `backend="mp"` raises for them |
 
 ## Alternatives Considered
@@ -213,7 +214,7 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 
 **B. A single mpmath backend.**
 - Pros: one code path.
-- Cons: 2–37 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
+- Cons: 3–32 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
 - Outcome: kept as the reference backend.
 
 **C. A double-precision closed form only.**
