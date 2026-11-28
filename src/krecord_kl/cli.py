@@ -106,11 +106,17 @@ def main(argv=None):
         for p in write_all(a.out):
             print(p)
     elif a.cmd == "kl":
-        P = parse_parent(a.parent)
-        if a.mp:
-            print(mp.nstr(me.residual_kl(P, a.n, a.m, a.k, a.t, backend="mp", dps=a.mp), a.mp))
-        else:
-            print(repr(me.residual_kl(P, a.n, a.m, a.k, float(a.t))))
+        # a domain error (t outside the support, a bad parent specification, ...) is reported
+        # as a message with exit status 2, not as a traceback (panel review C'-F12)
+        try:
+            P = parse_parent(a.parent)
+            if a.mp:
+                print(mp.nstr(me.residual_kl(P, a.n, a.m, a.k, a.t, backend="mp", dps=a.mp), a.mp))
+            else:
+                print(repr(me.residual_kl(P, a.n, a.m, a.k, float(a.t))))
+        except ValueError as exc:
+            print(f"krecord-kl kl: error: {exc}", file=sys.stderr)
+            return 2
     return 0
 
 

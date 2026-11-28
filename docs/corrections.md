@@ -125,7 +125,7 @@ past-lifetime measure of \cite{DiCrescenzoLongobardi2004}, and corrected bounds.
 
 **(2.5) (lines 214–220) has a missing bracket.**
 - The factor multiplying λ′_{m,k} must be [c − 1 − c ln c + cH]. As printed, only c(−ln c + H) multiplies λ′_{m,k}.
-- With the bracket restored and the correct c, (2.5) matches the numerical second derivative (C5). At t = 0.7, both sides equal 1.815336706, while the printed form gives 4.229774557 (`paper.theorem_2_2_proof_checks`).
+- With the bracket restored and the correct c, (2.5) matches the numerical second derivative (C5). At t = 0.7 (Weibull(2) parent, (n, m, k) = (3, 1, 2), as in C5), both sides equal 1.815336706, while the printed form gives 4.229774557 (`paper.theorem_2_2_proof_checks`; both values in `results/dev_measurements.csv`).
 
 **The printed f(t, y) (line 231) is wrong.**
 - The numerator must be κ″ − y(−c′ ln c + c′κ + cκ′); the printed form has c′ in place of cκ′.
@@ -230,7 +230,7 @@ states that $D_{n,n_3}(s)$ is non-decreasing in $n\ge n_3$.
 ## 6. Section 4: Lemma 4.1, Remark 4.1, Lemma 4.2, Examples 4.1 and 4.2, Remark 4.2
 
 **Lemma 4.1 (lines 313–317).**
-- Correct (C2: 42 cases, maximum difference 8.69 × 10⁻³¹).
+- Correct (C2: 42 cases, maximum difference 2.2 × 10⁻³¹ in this repository's run, `results/verification_log.txt`; 8.7 × 10⁻³¹ in the review's run).
 - "Let … are" should be "Let … be".
 - The displayed equation has no label.
 

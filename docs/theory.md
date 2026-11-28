@@ -245,13 +245,13 @@ This needs no smoothness of F beyond continuity, and no Lipschitz condition.
 
    **κ = |d ln F̄ / d ln h| = h / (k |D′(s)|).**
 
-3. Near s = 0 with min(n, m) ≥ 2, D′(0+) = 0 and κ is unbounded. For (3, 2), κ = 2.3 × 10⁶ at s = 10⁻⁷.
+3. Near s = 0 with min(n, m) ≥ 2, D′(0+) = 0 and κ is unbounded. For (n, m, k) = (3, 2, 1), κ = 2.3 × 10⁶ at s = 10⁻⁷ (`results/dev_measurements.csv`).
 4. In the far tail, κ ≈ s/(2k) grows only linearly.
 
 **Code.** `invert_D` and `recover_survival`.
-- The bracket is seeded with s₀ = |d|/√(2h), from the leading asymptotic term.
+- The bracket is seeded with s₀ = |d|/√(2h), from the leading asymptotic term, and widened geometrically; `s_cap` bounds the widening only.
 - A `ConditioningWarning` is issued when κ > 10⁶.
-- Check C6 recovers F̄ for a Weibull parent with error below 10⁻³⁰.
+- Check C6 inverts D for a Weibull parent with a 30-digit root find on the mp backend (`mpmath.findroot`) and recovers F̄ with error below 10⁻³⁰. The double-precision `invert_D` is tested separately, by `tests/test_bounds_inversion_estimation.py::test_inversion_round_trip` (tolerance 10⁻¹³ max(κ, 1)) and `test_invert_D_near_cap`.
 
 **Why the paper's proof fails** (details in `docs/corrections.md` §2):
 - It treats c(t) = λ_{n,k}/λ_{m,k} as known and common to the two candidate distributions. In fact c(t) is a function of the unknown F through s(t). Showing that c is common requires that H determine s, which is the injectivity of D, the statement to be proved.
@@ -337,7 +337,7 @@ The paper writes "ν\* ~ Γ(n; −k ln F̄(t))" (line 348), which does not defin
 - (4.2) holds when E(ln ν\*) is the partial expectation J_n(s)/Γ(n);
 - (4.4) holds only when E(ln ν\*) is the unnormalised J_n(s).
 
-The table in `docs/corrections.md` §5 gives the values under four readings (C3). The correct statement, in all three places, is
+The table in `docs/corrections.md` §6 gives the values under five readings; check C3 records four of them (the review script's four), and `tests/test_paper.py` asserts the fifth. The correct statement, in all three places, is
 
 H(t) = ln[Γ(m, s)/Γ(n, s)] + (n − m) E[ln V | V > s], V ~ Gamma(n, 1).
 

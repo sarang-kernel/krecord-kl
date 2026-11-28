@@ -699,7 +699,8 @@ def _check_C24(quick=False):
                 upd("D_kvl", abs(a - ra) / abs(ra), (n, (k, l), s))
     for name, (rel, where) in worst.items():
         log(f"    {name}: max relative error {rel:.2e} over {npts[name]} points (at {where})")
-        row("C24", "double-precision backend (not in paper)", f"{name}; orders {orders}; s in [1e-6, 1e8]",
+        srange = "s in [1e-6, 1e6]" if name == "D_past" else "s in [1e-6, 1e8]"   # panel review B'-N5
+        row("C24", "double-precision backend (not in paper)", f"{name}; orders {orders}; {srange}",
             "target 1e-10", f"max rel. error {rel:.2e} over {npts[name]} points", "OK" if rel <= 1e-10 else "FAIL",
             f"worst at {where}")
     log("C24b closed form with the exact scaled recurrence in double precision, (n, m) = (3, 1)")

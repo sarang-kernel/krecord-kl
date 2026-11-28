@@ -1,6 +1,6 @@
 # Decision log
 
-The user delegated every decision of this task to the implementer: "you are free to decide how and what to use". Each entry records the decision, the alternatives, the reason and the evidence. "Measured" means that the number was produced by code in this repository; the file that holds it is named. Entries D1–D9 concern the referee review, and D10 onwards concern the codebase.
+The user delegated every decision of this task to the implementer: "you are free to decide how and what to use". Each entry records the decision, the alternatives, the reason and the evidence. "Measured" means that the number was produced by code in this repository; the file that holds it is named (for development figures, `results/dev_measurements.csv`, written by `scripts/dev_measurements.py`). A figure marked "development observation, not rerun" comes from a run whose code was not kept. Entries D1–D9 concern the referee review, and D10 onwards concern the codebase.
 
 ## Review
 
@@ -49,7 +49,7 @@ The user delegated every decision of this task to the implementer: "you are free
 
 **D12. Two backends behind one signature.**
 - **Reason:** the mp backend is the reference, and it reproduces the review's 30-digit values. The float backend is needed for grids, inversion and simulation.
-- **Evidence (measured):** mp takes 3–32 ms per value at 30 digits; float takes 21–24 µs per value for D (46 µs near the diagonal), vectorised over 10⁴ values (`docs/numerics.md` §1). An earlier run under machine load gave 31–50 µs and 2–37 ms.
+- **Evidence (measured):** mp takes 1.5–33 ms per value at 30 digits; float takes 21–26 µs per value for D (41 µs near the diagonal), vectorised over 10⁴ values (`results/calibration/timing_*.csv`, `docs/numerics.md` §1). Earlier runs gave 21–24 µs and 3–32 ms, and under machine load 31–50 µs and 2–37 ms.
 
 **D13. Float regimes for D.**
 - **Regimes:** closed form for s ≤ 1; centred Gauss–Laguerre with N = 80 for 1 < s < s_asym(n, m); the asymptotic series beyond.
@@ -78,7 +78,7 @@ The user delegated every decision of this task to the implementer: "you are free
 - **Evidence (measured):** worst error 1.2 × 10⁻¹¹ (C24).
 
 **D17. Near-diagonal pairs (|n − m| < 0.25) at small s use a centred Gauss–Legendre rule (N = 256) on X = ln U.**
-- **Alternative:** adaptive quadrature of the centred form. It was accurate but far too slow. A timing run of 10⁴ values, about 3300 of them in this regime, did not finish within 600 s and was stopped. The Gauss–Legendre rule measured about 140 µs per value.
+- **Alternative:** adaptive quadrature of the centred form. It was accurate but far too slow. A timing run of 10⁴ values, about 3300 of them in this regime, did not finish within 600 s and was stopped; the Gauss–Legendre rule measured about 140 µs per value in that run (development observations, not rerun; the current near-diagonal timing is 41 µs for D, `results/calibration/timing_float.csv`).
 - **Reason:** the closed form loses accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴. The density of X is entire and decays doubly exponentially, so Gauss–Legendre converges exponentially.
 - **Evidence (measured):** ≤ 4.7 × 10⁻¹⁵ on six near-diagonal pairs at s ≤ 1 (`results/calibration/near_diagonal_and_large_orders.csv`).
 
@@ -120,7 +120,7 @@ The user delegated every decision of this task to the implementer: "you are free
 **D26. Estimator interval: Clopper–Pearson mapped through the monotone D.**
 - **Alternatives:** the delta method; the bootstrap (design version 1).
 - **Reason:** reviewer Z (F2) noted that Ĥ is a monotone function of a binomial proportion, so an exact interval needs no derivative. The delta method degenerates where D′ ≈ 0, so it is reported only as an auxiliary value, with a warning.
-- **Evidence (measured):** coverage 0.9575 in a 400-replicate pilot. The test uses 2000 replicates.
+- **Evidence:** coverage 0.9575 in a 400-replicate pilot (development observation, not rerun). The kept test, `test_estimator_coverage`, uses 2000 replicates (seed 20261127).
 
 **D27. Inversion conditioning by κ = h/(k|D′(s)|), with threshold 10⁶.**
 - **Alternative:** an absolute threshold on |D′|, which fires deep in the tail for no reason (reviewers Z, F16, and R, F13).
@@ -150,3 +150,53 @@ The user delegated every decision of this task to the implementer: "you are free
 
 **D33. The large-order fallback (D > 50) builds the closed form on the adaptive μ that `_quad_moments` returns.**
 - **Reason:** the value is identical to a second call of `cond_log_mean_upper` and saves two quadratures. If μ is non-finite, the plain closed form is used.
+
+## Panel review fixes
+
+The ids B′-… and C′-… are those of the panel review (`docs/reviews.md`). The measured figures come from `results/calibration/extended_cases.csv` (written by `scripts/calibrate.py`) and from `results/dev_measurements.csv` (written by `scripts/dev_measurements.py`).
+
+**D34. The past measure has a centred form, used wherever the closed form would cancel (B′-F3, C′-F2).**
+- **Form.** With v = ln(s/U) for U ~ Gamma(n, 1) given U < s, γ(m, s)/γ(n, s) = s^{−d} E[e^{dv}], so D̄ = ln E[e^{dv}] − d E[v] = log1p(A + B) − B. Here Y = d(v − E v), A = E[e^Y − 1 − Y] and B = E[Y]; B cancels the quadrature's own centring error. The expectations are adaptive quadratures in v (`special.lower_v_quadrature`), with the weight exp(−n v − s e^{−v}) in log space and the range split around its mode.
+- **When.** For |d| < 0.25, and wherever the closed form's cancellation factor (|ln γ(m, s)| + |ln γ(n, s)| + |d μ|)/|D̄| exceeds `CANCEL_MAX` = 10³, about three digits. A fixed threshold on |d| is not enough: at order 1000, d = 1 is effectively near the diagonal (the closed form lost 8.2 × 10⁻⁵ for (1000, 999) at s = 10⁻³⁰⁰).
+- **Alternatives considered.** Documenting the limit only (B′'s smallest fix): rejected, because the loss reached 6.3 × 10⁻⁵ at order 3. A centred Gauss–Legendre rule on X = ln U, mirroring the residual measure: rejected, because the weight's left tail decays only like e^{−n v} and a fixed window must be tuned per order.
+- **Cost.** About 3 to 7 ms per value, against microseconds for the closed form; only the near-diagonal and large-order cases pay it.
+
+**D35. D̄′ near the diagonal uses a centred covariance form inside the bulk and the centred reverse-hazard form beyond it (C′-F2).**
+- **Forms.** Inside the bulk (s ≤ max(n, m, 1)): D̄′ = −[E((W − E W)(e^Y − 1 − Y)) + d Cov(W, ln W) E(e^Y − 1 − Y)]/E[e^Y], with W = U/s = e^{−v}. Every term is O(d²) by itself. Beyond the bulk: D̄′ = ρ_n(e^x − 1 − x − D̄) with x = ln(ρ_m/ρ_n) = −ln E[e^{dv}].
+- **Reason.** The reverse-hazard form is a difference of two O(1) quantities times ρ_n ≈ n/s at small s. It was wrong by up to 10²⁸⁵ (relative) at s = 10⁻³⁰⁰ in the first attempt. The old covariance form cancels as ε/d².
+
+**D36. D′ chooses between its two forms by their estimated rounding error (C′-F3).**
+- **Forms.** h_n[D − (eˣ − 1 − x)] and h_n − h_m + d h_n μ, with x = d μ − D, are the same quantity. Their rounding errors are about ε h_n [D + φ₂(x) + |eˣ − 1|(|d μ| + D)] and ε(h_n + h_m + |d h_n μ|). The smaller one is used at each point.
+- **Reason.** The former rule (closed form inside the bulk unless |d| < 0.25) lost about four digits for large near-diagonal orders: 1.1 × 10⁻⁸ for (1000, 999) at s = 990. The rule from first principles replaces two hand-set thresholds.
+- **Also.** The closed form now uses the quadrature's μ = E[ln(U/s)] directly, instead of E[ln U] − ln s.
+
+**D37. D′ uses the differentiated asymptotic series from about 0.5 s_asym (C′-F3; resolves code review N2).**
+- **Rule.** From the point where the series' last kept terms fall below 10⁻¹² of the leading term (`PRIME_SERIES_TOL`). D keeps the stricter 10⁻¹⁵ threshold.
+- **Reason.** Just below s_asym both forms of D′ cancel by a factor of about s: 1.7 × 10⁻¹⁰ for orders 45–60, above the 10⁻¹⁰ target. The series is accurate to about 10⁻¹² there. With tolerance 10⁻¹³ (switch at about 0.63 s_asym) the centred form was still 9 × 10⁻¹¹ just below the switch; 10⁻¹² balances the two errors.
+
+**D38. The k-versus-l measure has a centred form for |l/k − 1| < 0.25 (C′-F13).**
+- **Form.** Under the k-law U = kΛ(X) ~ Gamma(n, 1) given U > s, and the log density ratio is linear in U. Hence D_kvl = ln E[e^{c(U − E U)}] with c = 1 − l/k, evaluated as log1p(A + B) − B by adaptive quadrature in V = U − s (`special.upper_v_quadrature`). The limit r − 1 − ln r is computed as e^y − 1 − y with y = log1p(r − 1).
+- **Reason.** The closed form cancels as ε/(r − 1)²: 4.9 × 10⁻⁵ for (n, k, l) = (1.023, 0.929, 0.929011).
+
+**D39. Near the diagonal or at large orders, H_tot is taken from the mp backend (B′-F1).**
+- **Rule.** If the double-precision terms ln Γ(m), ln Γ(n) and d ψ(n) cancel by more than a factor of 100, the value is computed at 20 digits by the mp backend, in about 1 ms.
+- **Reason.** H_tot is D at s = 0, D̄ at ∞ and the upper end of the inversion. It lost 1.55 × 10⁻⁵ for (1000, 1000.01) and 4.9 × 10⁻¹⁰ for (5, 4.999).
+- **Alternative.** The series Σ_{j≥2} (−d)^j ψ^{(j−1)}(n)/j!: rejected, because it converges only for |d| < n.
+
+**D40. Parent hazards are computed without forming F̄ or F (B′-F2, C′-F4, C′-F10).**
+- **Rule.** Closed forms for the built-in families; exp(ln f − ln F̄) for others (with `FromScipy` supplying scipy's `logpdf`); nan where the parent's own ln F̄ has underflowed.
+- **Reason.** pdf/sf became nan once F̄ underflowed (s/k > 745), although D′(s) is accurate there. The closed forms also give the right limit at the lower end of the support, where pdf/sf returned 0.
+
+**D41. The hazard ratio in the bounds is formed from the scaled functions beyond the bulk (C′-F5).**
+- **Rule.** ln(h_n/h_m) = log1p(Z_m − 1) − log1p(Z_n − 1) for s ≥ max(n, m) + 1.
+- **Reason.** The plain form cancels to about d/s and reported Corollary D and Bound 1 as violated from s ≈ 10⁷.
+
+**D42. Calibration and development figures have generating code (B′-F4, C′-F6).**
+- **Rule.** `scripts/calibrate.py` writes every file in `results/calibration/`; `scripts/dev_measurements.py` writes `results/dev_measurements.csv`, one row per development figure with the document that quotes it. Figures that describe development history and were not rerun are labelled as such.
+- **Reason.** The user asked for the code used and how each result was computed. Before this, the calibration files had been written from an interactive session, and `docs/reproducibility.md` wrongly attributed them to the tests.
+
+**D43. Orders far below the calibrated range are documented as a limit, not fixed (C′-F13).**
+- **Reason.** For n ≲ 0.01 at s ≤ 1 the closed form cancels as about 1/n (figures in `docs/numerics.md` §1). Record orders are integers, the paper's measures need n ≥ 1, and the calibrated range starts at 0.5. An expansion in n would be new code for a case outside the intent.
+
+**D44. Orders, k, l and parent parameters are taken as binary doubles in both backends (B′-N7, C′-F11).**
+- **Reason.** Record orders and k are integers and therefore exact. t is the only input that is commonly a decimal fraction, and it is accepted as a decimal string by the mp backend. Accepting strings for every parameter would widen the API for no use in the paper. The documents now say so.

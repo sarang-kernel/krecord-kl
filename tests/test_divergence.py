@@ -167,8 +167,14 @@ def test_derivative_against_finite_difference():
             h = 1e-5 * s
             fd = (dv.D(n, m, s + h) - dv.D(n, m, s - h)) / (2 * h)
             assert dv.D_prime(n, m, s) == pytest.approx(fd, rel=1e-6)
-            fdp = (dv.D_past(n, m, s + h) - dv.D_past(n, m, s - h)) / (2 * h)
-            assert dv.D_past_prime(n, m, s) == pytest.approx(fdp, rel=1e-5, abs=1e-12)
+            if s < 10:
+                # at s = 60, Dbar' is about 1e-22, far below the rounding noise of the
+                # difference quotient (panel review B'-N6); it is checked against mp instead
+                fdp = (dv.D_past(n, m, s + h) - dv.D_past(n, m, s - h)) / (2 * h)
+                assert dv.D_past_prime(n, m, s) == pytest.approx(fdp, rel=1e-5)
+            else:
+                ref = float(dv.D_past_prime(n, m, s, backend="mp", dps=30))
+                assert dv.D_past_prime(n, m, s) == pytest.approx(ref, rel=1e-10)
 
 
 def test_monotone_decreasing_dense_grid():
@@ -255,8 +261,114 @@ def test_large_order_closed_form_fallback(n, m, s):
 
 
 @pytest.mark.parametrize("n,m,s", [(300, 299, 20.0), (250, 249, 10.0), (300, 299, 50.0), (300, 1, 10.0)])
-def test_large_order_D_prime_bulk(n, m, s):
-    """Code review round 2, S5: the D' bulk path uses cond_log_mean_upper, which needs the
-    adaptive branch for orders above GL_MAX_ORDER_SPECIAL."""
+def test_large_order_D_prime_below_bulk(n, m, s):
+    """Code review round 2, S5: D' left of the bulk of large orders (D' about 1e-126 to 1e-245)
+    uses the adaptive conditional log-mean above GL_MAX_ORDER_SPECIAL."""
     ra = float(dv.D_prime(n, m, s, backend="mp", dps=30))
     assert abs(dv.D_prime(n, m, s) - ra) <= 1e-10 * abs(ra)
+
+
+# ---------------------------------------------------------------- panel review, round 1
+NEAR_PAIRS = [(5, 4.999), (20, 19.99), (1, 1.001), (150, 149.7), (100, 99.9), (1000, 999), (1000, 1000.01)]
+
+
+@pytest.mark.parametrize("n,m", NEAR_PAIRS)
+def test_total_kl_near_diagonal_and_large_orders(n, m):
+    """B'-F1: H_tot = ln Gamma(m) - ln Gamma(n) + d psi(n) cancels near the diagonal and at large
+    orders (1.6e-5 for (1000, 1000.01) before the fix); it is used at s = 0 and for Dbar at inf."""
+    ref = float(dv.total_kl(n, m, backend="mp", dps=40))
+    for v in (dv.total_kl(n, m), dv.D(n, m, 0.0), dv.D_past(n, m, math.inf)):
+        assert abs(v - ref) <= 1e-13 * abs(ref)
+
+
+PAST_NEAR = [(2.0001, 2), (5, 4.999), (0.5, 0.5001), (3, 3.00001), (5, 5.0001), (1, 1.001), (0.25, 0.05),
+             (60, 59), (80, 79), (1000, 999)]
+
+
+@pytest.mark.parametrize("n,m", PAST_NEAR)
+def test_past_near_diagonal(n, m):
+    """B'-F3, C'-F2: the past measure near the diagonal, at any order (up to 6e-5 before the
+    centred form; (60, 59) and (1000, 999) through the cancellation-factor test)."""
+    for s in [1e-300, 1e-8, 1e-4, 0.5, 1.0, 2.0, 5.0, 20.0, 100.0, 1e4]:
+        ref = float(dv.D_past(n, m, s, backend="mp", dps=40))
+        assert abs(dv.D_past(n, m, s) - ref) <= 1e-12 * abs(ref)
+        refp = float(dv.D_past_prime(n, m, s, backend="mp", dps=40))
+        if abs(refp) > 1e-290:
+            assert abs(dv.D_past_prime(n, m, s) - refp) <= 1e-11 * abs(refp)
+
+
+@pytest.mark.parametrize("n,m,s", [(1000, 1, 900), (500, 400, 450), (200, 150, 180), (300, 1, 250),
+                                   (500, 1, 400), (1000, 999, 950), (800, 1, 760)])
+def test_past_large_orders_near_bulk(n, m, s):
+    """C'-F1: just below the bulk of a large order the algebraic-weight quadrature failed
+    (6.7e-7 for (500, 400, 450); ZeroDivisionError for (1000, 1, 900))."""
+    ref = float(dv.D_past(n, m, s, backend="mp", dps=30))
+    assert abs(dv.D_past(n, m, s) - ref) <= 1e-12 * abs(ref)
+    refp = float(dv.D_past_prime(n, m, s, backend="mp", dps=30))
+    assert abs(dv.D_past_prime(n, m, s) - refp) <= 1e-11 * abs(refp)
+
+
+@pytest.mark.parametrize("n,m,svals", [(1000, 999, [900, 990, 1000, 1050]), (2000, 1999, [1800, 2000]),
+                                       (500, 499, [450, 500]), (240, 239, [230, 240]), (300, 299, [290, 300]),
+                                       (100, 99.5, [95, 100]), (60, 59.75, [57, 60]), (1000, 500, [700, 1000])])
+def test_D_prime_bulk_large_near_diagonal(n, m, svals):
+    """C'-F3: in the bulk of large near-diagonal orders the closed-form derivative lost about four
+    digits (1.1e-8 for (1000, 999) at s = 990); the form is now chosen by its error estimate."""
+    for s in svals:
+        ref = float(dv.D_prime(n, m, s, backend="mp", dps=30))
+        assert abs(float(dv.D_prime(n, m, s)) - ref) <= 1e-11 * abs(ref)
+
+
+@pytest.mark.parametrize("n,m", [(59.5, 60), (60, 59.75), (45, 46), (50, 49), (30, 29.9), (3, 1), (0.5, 1)])
+def test_D_prime_mid_range_below_s_asym(n, m):
+    """C'-F3 and code review N2: just below s_asym both forms of D' cancel by a factor of about s
+    (1.7e-10 for orders 45-60); from about 0.5 s_asym the differentiated series is used."""
+    sa = dv.asymptotic_threshold(n, m)
+    for f in [0.3, 0.45, 0.5, 0.55, 0.7, 0.9, 0.999]:
+        s = f * sa
+        ref = float(dv.D_prime(n, m, s, backend="mp", dps=30))
+        assert abs(float(dv.D_prime(n, m, s)) - ref) <= TARGET * abs(ref)
+
+
+@pytest.mark.parametrize("n,k,l", [(0.5, 1, 1 + 1e-7), (150, 1, 1 + 1e-7), (1.023, 0.929, 0.929011),
+                                   (0.327, 8.546, 8.544130), (3, 1000, 1001), (3, 10000, 10001), (0.5, 1, 1.001),
+                                   (20, 1, 0.8)])
+def test_D_kvl_near_one(n, k, l):
+    """C'-F13: the closed form of the k-versus-l measure cancels as eps/(l/k - 1)^2 (4.9e-5 for
+    (1.023, 0.929, 0.929011)); for |l/k - 1| < 0.25 the centred form is used."""
+    for s in [1e-8, 0.0326, 0.5, 1.44, 2.0, 30.0, 1e3, 1e8]:
+        ref = float(dv.D_kvl(n, k, l, s, backend="mp", dps=40))
+        assert abs(dv.D_kvl(n, k, l, s) - ref) <= 1e-11 * abs(ref)
+
+
+def test_mp_precision_near_diagonal():
+    """B'-N1: guard digits for the eps/d^2 cancellation of the mp closed forms."""
+    for f in (dv.D, dv.D_past):
+        for s in ["0.5", "1e-4"]:
+            a = f(2, 2 + 1e-8, s, backend="mp", dps=30)
+            b = f(2, 2 + 1e-8, s, backend="mp", dps=90)
+            assert abs(a - b) < mp.mpf(10) ** -29 * abs(b)
+
+
+@pytest.mark.parametrize("n,m,s", [(1000, 999, 999.0), (1000, 999.75, 1000.0), (3000, 2999, 3000.0),
+                                   (3000, 2999.75, 3000.0), (10000, 9999.7, 10000.0)])
+def test_D_prime_bulk_very_large_orders(n, m, s):
+    """A'-N1: the closed-form derivative in the bulk of very large orders (1.4e-5 at (10000, 9999.7))."""
+    ref = float(dv.D_prime(n, m, s, backend="mp", dps=30))
+    assert abs(float(dv.D_prime(n, m, s)) - ref) <= 1e-12 * abs(ref)
+
+
+@pytest.mark.parametrize("a,s", [(1000, 900.0), (1200, 700.0), (2000, 1200.0), (5000, 3000.0)])
+def test_past_very_large_orders(a, s):
+    """A'-S2: ZeroDivisionError from order 750 and nan from order 1024 in the lower log-mean."""
+    ref = float(dv.D_past(a, 1, s, backend="mp", dps=30))
+    assert abs(dv.D_past(a, 1, s) - ref) <= 1e-13 * abs(ref)
+    refp = float(dv.D_past_prime(a, 1, s, backend="mp", dps=30))
+    assert abs(dv.D_past_prime(a, 1, s) - refp) <= 1e-11 * abs(refp)
+
+
+def test_mp_digits_very_near_diagonal():
+    """A'-N3: with |n - m| = 1e-12 the mp D had 17 correct digits at dps = 30."""
+    a = dv.D(2, 2 + 1e-12, 0.5, backend="mp", dps=30)
+    b = dv.D(2, 2 + 1e-12, 0.5, backend="mp", dps=80)
+    assert abs(a - b) < mp.mpf(10) ** -29 * abs(b)

@@ -58,4 +58,4 @@ C24b closed form with the exact scaled recurrence in double precision, (n, m) = 
     s=1000: closed form rel. error 8.4e-10; library 2.1e-16
     s=10000: closed form rel. error 2.0e-07; library 0.0e+00
     s=1e+06: closed form rel. error 1.7e-03; library 0.0e+00
-rows: 249; wall time 269.6 s
+rows: 249; wall time 258.5 s

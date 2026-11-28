@@ -105,3 +105,59 @@ def test_estimator_coverage():
         cover += e.ci_low <= H <= e.ci_high
     se = math.sqrt(0.95 * 0.05 / R)
     assert cover / R >= 0.95 - 3 * se
+
+
+# ---------------------------------------------------------------- panel review, round 1
+def test_bounds_far_tail():
+    """C'-F5: ln(lambda_n/lambda_m) cancelled to about d/s and the proved inequalities were reported
+    as violated from s of about 1e7."""
+    E = Exponential(1.0)
+    for t in [1e6, 1e7, 1e8, 1e9]:
+        for (n, m) in [(3, 1), (1, 3)]:
+            b = residual_derivative_bound(E, n, m, 1, t)
+            assert b.holds and b.bound > 0
+            assert b.bound == pytest.approx(b.value, rel=10.0 / t)
+            assert residual_hazard_bound(E, n, m, 1, t).holds
+
+
+def test_invert_D_near_cap():
+    """C'-F9: a root just below s_cap was refused when the x4 widening passed the cap."""
+    s = invert_D(10, 10.3, 4.5e-25)
+    assert float(dv.D(10, 10.3, s)) == pytest.approx(4.5e-25, rel=1e-12)
+    with pytest.raises(ValueError, match="above s_cap"):
+        invert_D(10, 10.3, 4.5e-25, s_cap=1e6)
+
+
+def test_cli_domain_error_exit_status(capsys):
+    """C'-F12: a domain error is reported as a message with exit status 2."""
+    from krecord_kl.cli import main
+
+    assert main(["kl", "--parent", "finite:2,3", "--n", "3", "--m", "1", "--t", "3"]) == 2
+    assert "error" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("n,m,k,t", [(18, 17, 1, 1.0), (23, 22, 1, 1.5), (61, 60, 2, 0.5)])
+def test_recover_survival_accepts_own_values_near_zero(n, m, k, t):
+    """A'-S1: for adjacent orders the library's own D(s) near s = 0 exceeded the double-precision
+    H_tot, and recover_survival raised ValueError. Now H_tot is exact and the tolerance is 1e-10;
+    the inversion returns s = 0 with a ConditioningWarning (kappa is infinite there)."""
+    from krecord_kl import residual_kl
+
+    h = residual_kl(Exponential(1.0), n, m, k, t)
+    with pytest.warns(ConditioningWarning):
+        rec = recover_survival([h], n, m, k)
+    assert rec.s[0] == 0.0 and rec.sf[0] == 1.0 and math.isinf(rec.cond[0])
+
+
+def test_estimator_rejects_nan():
+    """A'-N8: a NaN counted in N but never as x > t."""
+    x = np.r_[np.random.default_rng(1).exponential(size=500), np.nan]
+    with pytest.raises(ValueError, match="NaN"):
+        estimate_residual_kl(x, 3, 1, 2, 0.7)
+
+
+def test_unknown_backend_and_mp_infinity():
+    """A'-N8: an unknown backend name raises; the mp D' at s = inf is 0, as in the float backend."""
+    with pytest.raises(ValueError, match="backend"):
+        dv.D(3, 1, 1.0, backend="quad")
+    assert dv.D_prime(3, 1, math.inf, backend="mp") == 0

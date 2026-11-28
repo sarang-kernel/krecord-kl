@@ -122,12 +122,45 @@ class Parent:
         return out if out.ndim else float(out)
 
     def hazard(self, x):
-        """Parent hazard rate f/Fbar."""
-        return self.pdf(x) / self.sf(x)
+        """Parent hazard rate f/Fbar.
+
+        Computed without forming Fbar, so that it stays finite where Fbar underflows (panel
+        review B'-F2, C'-F4): in closed form for the built-in families, as exp(ln f - ln Fbar)
+        otherwise.  At x = lower it is the right limit; below the support it is 0 and at or
+        above the upper end nan."""
+        x = self._clip(x)
+        out = np.zeros_like(x)
+        inside = (x >= self.lower) & (x < self.upper)
+        out[x >= self.upper] = np.nan
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            out[inside] = self._hazard(x[inside])
+        return out if out.ndim else float(out)
 
     def reverse_hazard(self, x):
-        """Parent reverse hazard rate f/F."""
-        return self.pdf(x) / self.cdf(x)
+        """Parent reverse hazard rate f/F, without forming F (closed forms for the built-in
+        families, exp(ln f - ln F) otherwise).  nan at or below the lower end, 0 at or above
+        the upper end."""
+        x = self._clip(x)
+        out = np.zeros_like(x)
+        inside = (x > self.lower) & (x < self.upper)
+        out[x <= self.lower] = np.nan
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            out[inside] = self._reverse_hazard(x[inside])
+        return out if out.ndim else float(out)
+
+    # generic forms; the built-in families override them with closed forms
+    def _logpdf(self, x):
+        with np.errstate(divide="ignore"):
+            return np.log(self._pdf(x))
+
+    def _hazard(self, x):
+        # where the parent's own ln Fbar has underflowed to -inf the ratio is unknown: nan
+        ls = np.asarray(self._log_sf(x), dtype=float)
+        return np.where(np.isfinite(ls), np.exp(self._logpdf(x) - ls), np.nan)
+
+    def _reverse_hazard(self, x):
+        lc = np.asarray(self._log_cdf(x), dtype=float)
+        return np.where(np.isfinite(lc), np.exp(self._logpdf(x) - lc), np.nan)
 
     def cumhaz_inv(self, y):
         """Inverse of Lambda: the x with -ln Fbar(x) = y (y >= 0)."""
@@ -149,19 +182,36 @@ class Parent:
 
     # ---------------------------------------------------------------- gamma scale
     def s_of_t(self, t, k, backend="float", dps=30):
-        """s = -k ln Fbar(t), the gamma-scale point of Proposition A."""
+        """s = -k ln Fbar(t), the gamma-scale point of Proposition A.  As in the float backend,
+        s = 0 for t at or below the lower end of the support and s = inf at or above its upper
+        end (panel review A'-S4)."""
         if backend == "mp":
             self._need_mp()
             with mp.workdps(max(dps, mp.mp.dps) + 10):
-                return +(-mp.mpf(k) * self.mp_log_sf(mp.mpf(t)))
+                tm = mp.mpf(t)
+                if tm <= self.lower:
+                    return mp.mpf(0)
+                if tm >= self.upper:
+                    return mp.inf
+                return +(-mp.mpf(k) * self.mp_log_sf(tm))
+        if backend != "float":
+            raise ValueError(f"backend must be 'float' or 'mp', got {backend!r}")
         return float(k) * self.cumhaz(t)
 
     def u_of_t(self, t, k, backend="float", dps=30):
-        """u = -k ln F(t), the gamma-scale point for lower records."""
+        """u = -k ln F(t), the gamma-scale point for lower records (inf at or below the lower end
+        of the support, 0 at or above its upper end)."""
         if backend == "mp":
             self._need_mp()
             with mp.workdps(max(dps, mp.mp.dps) + 10):
-                return +(-mp.mpf(k) * self.mp_log_cdf(mp.mpf(t)))
+                tm = mp.mpf(t)
+                if tm <= self.lower:
+                    return mp.inf
+                if tm >= self.upper:
+                    return mp.mpf(0)
+                return +(-mp.mpf(k) * self.mp_log_cdf(tm))
+        if backend != "float":
+            raise ValueError(f"backend must be 'float' or 'mp', got {backend!r}")
         return -float(k) * self.log_cdf(t)
 
     # ---------------------------------------------------------------- mp
@@ -212,6 +262,12 @@ class Exponential(Parent):
     def _neglogcdf_inv(self, y):
         return -np.log1p(-np.exp(-y)) / self.rate
 
+    def _hazard(self, x):
+        return np.full_like(np.asarray(x, dtype=float), self.rate)
+
+    def _reverse_hazard(self, x):
+        return self.rate / np.expm1(self.rate * x)
+
     def mp_log_sf(self, x):
         return -self.rate * mp.mpf(x)
 
@@ -250,6 +306,13 @@ class Weibull(Parent):
     def _neglogcdf_inv(self, y):
         return self.scale * (-np.log1p(-np.exp(-y))) ** (1.0 / self.c)
 
+    def _hazard(self, x):
+        return self.c / self.scale * (x / self.scale) ** (self.c - 1)
+
+    def _reverse_hazard(self, x):
+        # f/F = (f/Fbar) Fbar/F = hazard / (e^Lambda - 1)
+        return self._hazard(x) / np.expm1(self._lam(x))
+
     def mp_log_sf(self, x):
         return -(mp.mpf(x) / self.scale) ** self.c
 
@@ -286,6 +349,12 @@ class FiniteRange(Parent):
     def _neglogcdf_inv(self, y):
         # F(x) = e^{-y}  <=>  (1 - x/b)^a = 1 - e^{-y}
         return -self.b * np.expm1(np.log1p(-np.exp(-y)) / self.a)
+
+    def _hazard(self, x):
+        return self.a / (self.b - x)
+
+    def _reverse_hazard(self, x):
+        return self._hazard(x) / np.expm1(-self.a * np.log1p(-x / self.b))
 
     def mp_log_sf(self, x):
         return self.a * mp.log1p(-mp.mpf(x) / self.b)
@@ -330,6 +399,13 @@ class PowerFunction(Parent):
     def _neglogcdf_inv(self, y):
         return self.b * np.exp(-y / self.c)
 
+    def _hazard(self, x):
+        # c x^(c-1) / (b^c - x^c), with b^c - x^c = -b^c expm1(c ln(x/b)) (no cancellation near b)
+        return self.c * x ** (self.c - 1.0) / (-(self.b ** self.c) * np.expm1(self.c * np.log(x / self.b)))
+
+    def _reverse_hazard(self, x):
+        return self.c / x
+
     def mp_log_sf(self, x):
         return mp.log1p(-(mp.mpf(x) / self.b) ** self.c)
 
@@ -366,6 +442,9 @@ class FromScipy(Parent):
 
     def _pdf(self, x):
         return self.frozen.pdf(x)
+
+    def _logpdf(self, x):
+        return self.frozen.logpdf(x)
 
     def _cumhaz_inv(self, y):
         return self.frozen.isf(np.exp(-y))

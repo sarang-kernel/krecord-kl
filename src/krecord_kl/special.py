@@ -15,6 +15,7 @@ working precision.
 from __future__ import annotations
 
 import math
+import warnings
 from functools import lru_cache
 
 import mpmath as mp
@@ -33,6 +34,9 @@ __all__ = [
     "log_upper_gamma",
     "log_lower_gamma",
     "cond_log_mean_upper",
+    "log_gamma_hazard_ratio",
+    "lower_v_quadrature",
+    "upper_v_quadrature",
     "cond_log_mean_lower",
     "phi2",
     "mp_upper_gamma",
@@ -76,6 +80,15 @@ def gauss_legendre(N: int = 256):
 
 
 # ------------------------------------------------------------------ helpers
+def _phi2_scalar(y: float) -> float:
+    """Scalar e^y - 1 - y for |y| < 0.1 by its Taylor series (terms to y^13)."""
+    acc, term = 0.0, y * y / 2.0
+    for j in range(3, 14):
+        acc += term
+        term *= y / j
+    return acc
+
+
 def phi2(y):
     """y^2 phi(y) with phi(y) = (e^y - 1 - y)/y^2, i.e. e^y - 1 - y, computed without
     cancellation for small |y| (Taylor series for |y| < 0.1)."""
@@ -209,27 +222,72 @@ def _series_L_over_gamma(a: float, x: float) -> float:
 GL_MAX_ORDER_SPECIAL = 60.0
 
 
-def _cond_log_mean_upper_quad(a: float, x: float) -> float:
-    """E[ln(U/x) | U > x] for U ~ Gamma(a, 1) by adaptive quadrature in v = U - x, with the
-    range split around the mode of the weight (1 + v/x)^(a-1) e^(-v), evaluated in log space."""
+def upper_v_quadrature(a: float, x: float):
+    """Adaptive quadrature for U ~ Gamma(a, 1) conditioned on U > x, in v = U - x > 0.
+
+    The weight of v is (1 + v/x)^(a-1) e^(-v), evaluated in log space relative to its value at
+    the mode v* = max(0, a - 1 - x); the range is split around the mode (width about sqrt(a))
+    and, for a < 1, at v = x and 10 x, where the factor (1 + v/x)^(a-1) turns.  Returns a
+    function E(g) giving E[g(v) | U > x], accurate to about 1e-13 relative."""
     from scipy import integrate
 
     vstar = max(0.0, a - 1.0 - x)
     lw0 = (a - 1.0) * math.log1p(vstar / x) - vstar
     sd = math.sqrt(max(a - 1.0, 1.0))
     b = vstar + 40.0 * sd + 40.0
-    pts = sorted({p for p in (max(vstar - sd, 0.0), vstar, vstar + sd) if 0.0 < p < b})
+    cand = [max(vstar - sd, 0.0), vstar, vstar + sd]
+    if a < 1.0:
+        cand += [x, 10.0 * x]
+    pts = sorted({p for p in cand if 0.0 < p < b})
+
+    def LW(v):
+        return (a - 1.0) * math.log1p(v / x) - v - lw0
 
     def w(v):
-        return math.exp((a - 1.0) * math.log1p(v / x) - v - lw0)
+        return math.exp(LW(v))
 
     def q(f):
-        a1 = integrate.quad(f, 0.0, b, points=pts or None, epsabs=0, epsrel=1e-13, limit=500)[0]
-        a2 = integrate.quad(f, b, np.inf, epsabs=0, epsrel=1e-13, limit=200)[0]
+        # QUADPACK reports roundoff when it reaches the 1e-13 request; the results are checked
+        # against the mp backend (results/calibration/extended_cases.csv), so the warning is noise
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", integrate.IntegrationWarning)
+            a1 = integrate.quad(f, 0.0, b, points=pts or None, epsabs=0, epsrel=1e-13, limit=500)[0]
+            a2 = integrate.quad(f, b, np.inf, epsabs=0, epsrel=1e-13, limit=200)[0]
         return a1 + a2
 
     Z = q(w)
-    return q(lambda v: math.log1p(v / x) * w(v)) / Z
+
+    def E(g):
+        def f(v):
+            wv = w(v)
+            return 0.0 if wv == 0.0 else g(v) * wv
+        return q(f) / Z
+
+    def phi2(yfun, mult=None):
+        """E[mult(v) (e^Y - 1 - Y)] with Y = yfun(v) (mult = 1 by default), the product with the
+        weight formed in log space so that e^Y cannot overflow where the weight is negligible."""
+
+        def f(v):
+            y = yfun(v)
+            lv = LW(v)
+            if abs(y) < 0.1:
+                val = _phi2_scalar(y) * math.exp(lv)
+            elif y + lv > 700.0:
+                return math.inf
+            else:
+                val = math.exp(y + lv) - (1.0 + y) * math.exp(lv)
+            return val if mult is None else mult(v) * val
+
+        return q(f) / Z
+
+    E.phi2 = phi2
+    E.lnZ = math.log(Z) + lw0
+    return E
+
+
+def _cond_log_mean_upper_quad(a: float, x: float) -> float:
+    """E[ln(U/x) | U > x] for U ~ Gamma(a, 1) by adaptive quadrature in v = U - x."""
+    return upper_v_quadrature(a, x)(lambda v: math.log1p(v / x))
 
 
 def cond_log_mean_upper(a: float, x: float) -> float:
@@ -248,6 +306,81 @@ def cond_log_mean_upper(a: float, x: float) -> float:
     lwt = lwt - lwt.max()
     W = np.exp(lwt)
     return math.log(x) + float((W * L).sum() / W.sum())
+
+
+def log_gamma_hazard_ratio(n: float, m: float, s: float) -> float:
+    """ln(h_n(s)/h_m(s)) for the Gamma(n, 1) and Gamma(m, 1) hazard rates at s > 0.
+
+    h_a = 1/Z_a(s) with Z_a(s) = e^s s^(1-a) Gamma(a, s), so ln(h_n/h_m) = ln Z_m - ln Z_n.  Beyond
+    the bulk both logarithms are formed as log1p(Z_a - 1); the plain form
+    (n - m) ln s + ln Gamma(m, s) - ln Gamma(n, s) cancels to about (n - m)/s there, which made the
+    corrected bounds fail from s of about 1e7 (panel review C'-F5, A'-N2)."""
+    if s >= max(n, m) + 1.0:
+        return math.log1p(scaled_upper_gamma_minus_one(m, s)) - math.log1p(scaled_upper_gamma_minus_one(n, s))
+    return (n - m) * math.log(s) + log_upper_gamma(m, s) - log_upper_gamma(n, s)
+
+
+def lower_v_quadrature(a: float, x: float):
+    """Adaptive quadrature for U ~ Gamma(a, 1) conditioned on U < x, in v = ln(x/U) > 0.
+
+    The weight of v is exp(-a v - x e^(-v)), evaluated in log space relative to its value at
+    the mode v* = max(0, ln(x/a)); its width there is about 1/sqrt(a).  Returns a function
+    E(g) giving E[g(v) | U < x] for a scalar function g, accurate to about 1e-13 relative.
+    Used for large orders (panel review C'-F1) and for the centred form of the past
+    measure near the diagonal (panel review C'-F2)."""
+    from scipy import integrate
+
+    vstar = math.log(x / a) if x > a else 0.0
+    lw0 = -a * vstar - x * math.exp(-vstar)
+    sd = 1.0 / math.sqrt(a)
+    # beyond the mode the weight falls at least like e^(-a v); past b it is below e^(-60)
+    b = vstar + 12.0 * sd + 60.0 / a + 1.0
+    pts = sorted({p for p in (max(vstar - 3 * sd, 0.0), max(vstar - sd, 0.0), vstar, vstar + sd,
+                              vstar + 3 * sd) if 0.0 < p < b})
+
+    def LW(v):
+        return -a * v - x * math.exp(-v) - lw0
+
+    def w(v):
+        return math.exp(LW(v))
+
+    def q(f):
+        # QUADPACK reports roundoff when it reaches the 1e-13 request; the results are checked
+        # against the mp backend (results/calibration/extended_cases.csv), so the warning is noise
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", integrate.IntegrationWarning)
+            a1 = integrate.quad(f, 0.0, b, points=pts or None, epsabs=0, epsrel=1e-13, limit=500)[0]
+            a2 = integrate.quad(f, b, np.inf, epsabs=0, epsrel=1e-13, limit=200)[0]
+        return a1 + a2
+
+    Z = q(w)
+
+    def E(g):
+        def f(v):
+            wv = w(v)
+            return 0.0 if wv == 0.0 else g(v) * wv
+        return q(f) / Z
+
+    def phi2(yfun, mult=None):
+        """E[mult(v) (e^Y - 1 - Y)] with Y = yfun(v) (mult = 1 by default), the product with the
+        weight formed in log space so that e^Y cannot overflow where the weight is negligible."""
+
+        def f(v):
+            y = yfun(v)
+            lv = LW(v)
+            if abs(y) < 0.1:
+                val = _phi2_scalar(y) * math.exp(lv)
+            elif y + lv > 700.0:
+                return math.inf
+            else:
+                val = math.exp(y + lv) - (1.0 + y) * math.exp(lv)
+            return val if mult is None else mult(v) * val
+
+        return q(f) / Z
+
+    E.phi2 = phi2
+    E.lnZ = math.log(Z) + lw0
+    return E
 
 
 def cond_log_mean_lower(a: float, x: float) -> float:
@@ -274,6 +407,10 @@ def cond_log_mean_lower(a: float, x: float) -> float:
     if q < 0.5:
         # complement: psi(a) = P E[ln U | U < x] + Q E[ln U | U > x]
         return (float(sc.digamma(a)) - q * cond_log_mean_upper(a, x)) / (1.0 - q)
+    if a > GL_MAX_ORDER_SPECIAL:
+        # the algebraic-weight rule below cannot resolve w^(a-1) for a of a few hundred
+        # (wrong digits from a = 200, ZeroDivisionError from a = 800; panel review C'-F1)
+        return math.log(x) - lower_v_quadrature(a, x)(lambda v: v)
     # x moderate but below the bulk of Gamma(a): scaled quadrature on (0, 1)
     from scipy import integrate
 

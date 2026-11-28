@@ -18,10 +18,11 @@ the KL divergence between Gamma(n, 1) and Gamma(m, 1), both truncated below at s
 ## Quick start
 
 ```python
+import mpmath as mp
 from krecord_kl import Exponential, power2x, residual_kl, total_kl, paper
 
 residual_kl(Exponential(1.5), n=3, m=1, k=2, t=0.7)                  # 0.21463040543632...
-residual_kl(Exponential(1.5), 3, 1, 2, "0.7", backend="mp", dps=55)  # 55 digits; t as a string is exact
+mp.nstr(residual_kl(Exponential(1.5), 3, 1, 2, "0.7", backend="mp", dps=55), 55)  # 55 digits; t as a string is exact
 total_kl(3, 1)                                                        # 1.15242148963699...
 paper.bound3_claim(power2x(), 3, 1, 2, "0.3").holds                   # False: Bound 3 is refuted
 ```
@@ -43,8 +44,9 @@ python scripts/build_docs_html.py    # single-file HTML edition of the documenta
 | `src/krecord_kl/` | the library: gamma-scale core with double-precision and arbitrary-precision backends, parents, records, measures, corrected bounds, inversion, estimator, the paper's printed formulas, the verification suite, figures, command line |
 | `tests/` | 162 tests (155 fast, 7 slow) and the regression fixtures |
 | `docs/` | theory with proofs, corrections, numerics, verification, methodology, decisions, API, reproducibility; start at `docs/index.md` |
-| `results/` | the latest verification run, calibration tables and figures |
+| `results/` | the latest verification run, calibration tables, development measurements (`dev_measurements.csv`) and figures |
 | `scripts/review_verify_kl_krecords.py` | the review's original verification script, kept unchanged |
+| `scripts/calibrate.py`, `scripts/dev_measurements.py` | regenerate every file in `results/calibration/` and `results/dev_measurements.csv` |
 | `scripts/build_docs_html.py` | builds `docs_html/krecord-kl-documentation.html`, a single-file edition of the README and every document, with the figures embedded |
 | `reference/` | the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) |
 | `examples/` | `quickstart.py`, `reproduce_paper.py`, `estimation_demo.py` |
@@ -53,7 +55,7 @@ python scripts/build_docs_html.py    # single-file HTML edition of the documenta
 
 ```text
 pip install -e .[plot,test]
-pytest -q            # fast tests (about 45 s)
+pytest -q            # fast tests (about 1 minute)
 pytest -q -m slow    # slow tests (about 6 minutes), including the full suite against the review table
 ```
 
@@ -61,7 +63,7 @@ The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only 
 
 ## Accuracy
 
-The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 2.2 × 10⁻¹¹ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸]. See `docs/numerics.md`.
+The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 2.5 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸] (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders below about 0.01 are a documented limit. See `docs/numerics.md`. Mp results are mpf numbers; print them with `mp.nstr(value, digits)`, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.
 
 ## Licence
 

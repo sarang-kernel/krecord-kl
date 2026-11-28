@@ -45,7 +45,9 @@ def invert_D(n, m, h, s_cap=1e12):
     """The s >= 0 with D_{n,m}(s) = h, for 0 < h <= H_tot.
 
     The bracket is seeded with s0 = |n - m| / sqrt(2 h), from the leading term of the large-s
-    expansion D ~ (n - m)^2 / (2 s^2), and widened geometrically up to ``s_cap``."""
+    expansion D ~ (n - m)^2 / (2 s^2), and widened geometrically.  ``s_cap`` bounds the
+    widening only: the last bracket tried is s_cap itself, and a root found below the seed is
+    returned even if it exceeds s_cap (D is accurate at any s, by the asymptotic series)."""
     n, m = float(n), float(m)
     if n == m:
         raise ValueError("D_{n,n} = 0 is not invertible; n must differ from m")
@@ -53,15 +55,19 @@ def invert_D(n, m, h, s_cap=1e12):
     tot = dv.total_kl(n, m)
     if not (h > 0):
         raise ValueError("h must be positive (h -> 0 corresponds to s -> inf)")
-    if h > tot * (1 + 1e-14):
+    # D near s = 0 and H_tot are two evaluations of the same value; a relative tolerance of
+    # 1e-10 (the accuracy target) accepts D's own values there (panel review A'-S1)
+    if h > tot * (1 + 1e-10):
         raise ValueError(f"h = {h} exceeds the unconditional value H_tot = {tot}")
     if h >= tot:
         return 0.0
     hi = max(abs(n - m) / math.sqrt(2.0 * h), 1.0)
     while float(dv.D(n, m, hi)) > h:
-        hi *= 4.0
-        if hi > s_cap:
-            raise ValueError("no root below s_cap; h is too small for double precision")
+        if hi >= s_cap:
+            raise ValueError(f"the root lies above s_cap = {s_cap:g}; pass a larger s_cap")
+        # the cap is tested after D has been evaluated at the widened bracket (panel review
+        # C'-F9): previously a root just below s_cap was refused when the next x4 step passed it
+        hi = min(hi * 4.0, s_cap)
     f = lambda s: float(dv.D(n, m, s)) - h
     return brentq(f, 0.0, hi, xtol=1e-300, rtol=1e-15, maxiter=500)
 

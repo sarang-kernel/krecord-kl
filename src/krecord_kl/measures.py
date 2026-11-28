@@ -42,8 +42,29 @@ __all__ = [
 total_kl = dv.total_kl
 
 
+def _mp_sequence(t):
+    return isinstance(t, (list, tuple, np.ndarray))
+
+
+def _map_mp_t(fn):
+    """The mp backend works on one t at a time; a sequence of t is mapped and returned as a flat
+    list, as for the gamma-scale functions (panel review A'-S4)."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(parent, *args, backend="float", dps=30):
+        t = args[-1]
+        if backend == "mp" and _mp_sequence(t):
+            return [fn(parent, *args[:-1], x, backend=backend, dps=dps) for x in np.ravel(np.asarray(t, dtype=object))]
+        return fn(parent, *args, backend=backend, dps=dps)
+
+    return wrapper
+
+
 def gamma_scale_point(parent, k, t, backend="float", dps=30):
     """s = -k ln Fbar(t); raises ValueError if Fbar(t) = 0."""
+    if backend not in ("float", "mp"):
+        raise ValueError(f"backend must be 'float' or 'mp', got {backend!r}")
     s = parent.s_of_t(t, k, backend=backend, dps=dps)
     bad = (not mp.isfinite(s)) if backend == "mp" else (not np.all(np.isfinite(s)))
     if bad:
@@ -51,11 +72,13 @@ def gamma_scale_point(parent, k, t, backend="float", dps=30):
     return s
 
 
+@_map_mp_t
 def residual_kl(parent, n, m, k, t, backend="float", dps=30):
     """Residual measure H(f_{n,k}/f_{m,k}; t) = D_{n,m}(-k ln Fbar(t)) (Proposition A)."""
     return dv.D(n, m, gamma_scale_point(parent, k, t, backend, dps), backend=backend, dps=dps)
 
 
+@_map_mp_t
 def past_kl(parent, n, m, k, t, backend="float", dps=30):
     """Past-lifetime measure Hbar(f_{n,k}/f_{m,k}; t) = Dbar_{n,m}(-k ln Fbar(t))."""
     s = gamma_scale_point(parent, k, t, backend, dps)
@@ -64,11 +87,13 @@ def past_kl(parent, n, m, k, t, backend="float", dps=30):
     return dv.D_past(n, m, s, backend=backend, dps=dps)
 
 
+@_map_mp_t
 def k_vs_l_kl(parent, n, k, l, t, backend="float", dps=30):
     """k-versus-l measure H(f_{n,k}/f_{n,l}; t) (Lemma 4.2) on the gamma scale."""
     return dv.D_kvl(n, k, l, gamma_scale_point(parent, k, t, backend, dps), backend=backend, dps=dps)
 
 
+@_map_mp_t
 def residual_kl_derivative(parent, n, m, k, t, backend="float", dps=30):
     """dH/dt = D'_{n,m}(s) * ds/dt with ds/dt = k f(t)/Fbar(t)."""
     s = gamma_scale_point(parent, k, t, backend, dps)
@@ -79,6 +104,7 @@ def residual_kl_derivative(parent, n, m, k, t, backend="float", dps=30):
     return dv.D_prime(n, m, s) * k * parent.hazard(t)
 
 
+@_map_mp_t
 def hazard_ratio(parent, n, m, k, t, backend="float", dps=30):
     """lambda_{n,k}(t)/lambda_{m,k}(t) = s^(n-m) Gamma(m, s)/Gamma(n, s) (the correct c(t))."""
     s = gamma_scale_point(parent, k, t, backend, dps)
@@ -86,9 +112,10 @@ def hazard_ratio(parent, n, m, k, t, backend="float", dps=30):
         with mp.workdps(max(dps, mp.mp.dps) + 10):
             s = mp.mpf(s)
             return +(s ** (n - m) * mp.gammainc(m, s) / mp.gammainc(n, s))
-    return _ratio(n, m, s, sp_.log_upper_gamma, n_gt_m_at_zero=0.0)
+    return _ratio(n, m, s, None, n_gt_m_at_zero=0.0)
 
 
+@_map_mp_t
 def reverse_hazard_ratio(parent, n, m, k, t, backend="float", dps=30):
     """r_{n,k}(t)/r_{m,k}(t) = s^(n-m) gamma(m, s)/gamma(n, s)."""
     s = gamma_scale_point(parent, k, t, backend, dps)
@@ -109,6 +136,8 @@ def _ratio(n, m, s, logg, n_gt_m_at_zero):
                 out[i] = n / m
             else:                               # hazards: s^(n-m) Gamma(m)/Gamma(n)
                 out[i] = 0.0 if n > m else (1.0 if n == m else math.inf)
+        elif logg is None:                      # hazards: the stable log ratio (A'-N2)
+            out[i] = math.exp(sp_.log_gamma_hazard_ratio(n, m, x))
         else:
             out[i] = math.exp((n - m) * math.log(x) + logg(m, x) - logg(n, x))
     return float(out[0]) if s.ndim == 0 else out.reshape(s.shape)

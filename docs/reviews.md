@@ -1,10 +1,10 @@
 # Reviews of the codebase
 
-This document records the iterative code review, the final panel round on code and documentation, and the drift check of the documentation against the code. Reviewers carry neutral labels. Finding ids are those the reviewers assigned.
+This document records the iterative code review, the drift check of the documentation against the code, and the panel review of code and documentation. Reviewers carry neutral labels. Finding ids are those the reviewers assigned.
 
 ## Code review
 
-One code reviewer, with a fresh context, received the repository as an archive and reviewed it in up to three rounds.
+One code reviewer, independent of the development, received the repository as an archive and reviewed it in rounds (up to three were planned; two were run).
 - **Round 1:** full review.
 - **Later rounds:** the open findings and the changed code only.
 
@@ -117,3 +117,44 @@ Only divergences are listed. Every item was fixed in the same commit.
 
 ### docs/index.md, docs/theory.md, docs/corrections.md, CHANGELOG.md
 - No drift detected. The figures that `theory.md` and `corrections.md` quote are asserted by tests (`tests/data/appendix_a_values.csv`, `test_paper.py`, `test_bounds_inversion_estimation.py`), and the full suite reproduces them.
+
+## Panel review, round 1 (commit 25516a5)
+
+Three independent reviewers, A′, B′ and C′, each received the archive and a git bundle of commit 25516a5, the referee report and the same brief: review the code and the documentation together, hold every figure to its source, and check that the documentation meets the user's request (the corrected parts, how each decision was made, what was done, the code used, how each result was computed). They worked in parallel and did not see each other's reports. Reviewer A′ numbered its findings B-S1 … B-N9; they are cited here as A′-S1 … A′-N9.
+
+| Member | Score | Verdict | Findings |
+|---|---|---|---|
+| A′ | 8/10 | changes requested | 4 should, 9 nits |
+| B′ | 7/10 | changes requested | 4 should, 7 nits |
+| C′ | 8/10 | changes requested | 7 should, 6 nits |
+
+No blocker was found. All three re-derived the mathematics of `theory.md` and `corrections.md` (Propositions A, A′ and B, the derivative formula and its limits, Corollaries C and D, the corrected properties and bounds, the thresholds) and found it right; C′ recomputed every number of those two documents independently at 40–50 digits, and A′ checked the 93 figures with five or more decimals against `results/`.
+
+**What the members ran** (each declared its coverage):
+- **A′:** the mp backend against an independent series reference (176 points, 9.3 × 10⁻³²) and the integer recurrence; about 3600 float probes (seams, random orders 0.01–60, s down to 10⁻³⁰⁰, orders to 10⁴); the t-scale measures against integration in x; the inversion on 9570 points; the documentation against `results/`; selected tests against the earlier commits. Not run: the fast tests (its cell was blocked by the platform's safety check and not retried), the slow tests, the suite, the command line and the examples. Not read line by line: `verification.py`, `plotting.py`, the design documents outside the regime table.
+- **B′:** the fast tests (155 passed, 57.9 s), the two examples, 976 float-against-mp probes, an independent centred-quadrature reference (45 digits, 5 points), the documentation against `results/`. Not run: the slow tests and the suite. Read in part: the design document, `cli.py`, `verification.py`.
+- **C′:** every module, test and document; about 1500 probes against the mp backend and against independent quadratures of the defining integrals; the examples, `kl` and `values` commands; the test collection (155 fast, 7 slow). Not run: the fast tests, the slow tests and the suite. Read in part: `verification.py` (diffed against the review script), `plotting.py`.
+
+Their probing was sampled, not exhaustive: an absence of findings in an area is not evidence of correctness there.
+
+**Findings, merged by topic.**
+
+| Topic | Ids | Finding | Outcome |
+|---|---|---|---|
+| unconditional value | B′-F1, A′-S1 | H_tot in double precision cancels near the diagonal and at large orders (1.55 × 10⁻⁵ for (1000, 1000.01)); `invert_D` then rejected the library's own D near s = 0 for adjacent orders from about 18 | **Fixed** (D39): mp value where the terms cancel by more than 100; `invert_D` tolerance 10⁻¹⁰. Tests `test_total_kl_near_diagonal_and_large_orders`, `test_recover_survival_accepts_own_values_near_zero` |
+| past measure, large orders | C′-F1, A′-S2 | the algebraic-weight quadrature of E[ln U \| U < s] fails for large orders near the bulk: 6.7 × 10⁻⁷ for (500, 400, 450), ZeroDivisionError from order 750, nan from 1024 | **Fixed**: adaptive quadrature in v = ln(s/U) for orders above 60 (`special.lower_v_quadrature`). Now ≤ 1.4 × 10⁻¹⁴ for D̄ and 1.5 × 10⁻¹² for D̄′ (`extended_cases.csv`). Tests `test_past_large_orders_near_bulk`, `test_past_very_large_orders` |
+| past measure near the diagonal | B′-F3, C′-F2, A′-N5 | the closed and covariance forms cancel as ε/d² at any order (up to 6.3 × 10⁻⁵ at order 3; 0.80 for (2, 2.000001) at s = 10⁻³⁰⁰) | **Fixed** (D34, D35): centred forms of D̄ and D̄′, also used wherever the closed form's cancellation factor exceeds 10³. Now ≤ 4.2 × 10⁻¹⁴ and 2.4 × 10⁻¹³. Test `test_past_near_diagonal` |
+| D′ in the bulk | C′-F3, A′-N1 | the closed-form derivative lost about four digits in the bulk of large near-diagonal orders (1.1 × 10⁻⁸ for (1000, 999) at s = 990; 1.4 × 10⁻⁵ for (10000, 9999.7)) | **Fixed** (D36): the form with the smaller estimated rounding error. Now ≤ 6.6 × 10⁻¹⁴. Tests `test_D_prime_bulk_large_near_diagonal`, `test_D_prime_bulk_very_large_orders` |
+| D′ just below s_asym | C′-F3 | the documented limit (1.7 × 10⁻¹⁰ for orders 45–60) peaks at s ≈ order as well; the test named "bulk" sampled far left of the bulk | **Fixed** (D37): the series from about 0.5 s_asym; now ≤ 7.6 × 10⁻¹¹. The test was renamed `test_large_order_D_prime_below_bulk` and a bulk test added. Test `test_D_prime_mid_range_below_s_asym` |
+| k-versus-l near l/k = 1 | C′-F13, A′-N5, B′-N2 | the closed form cancels as ε/(l/k − 1)² (4.9 × 10⁻⁵ for (1.023, 0.929, 0.929011)) | **Fixed** (D38): centred form; now ≤ 1.7 × 10⁻¹⁴, and the grid maximum fell from 2.15 × 10⁻¹¹ to 2.5 × 10⁻¹³. Test `test_D_kvl_near_one` |
+| very small orders | C′-F13, A′-N4, B′-N2 | below the calibrated range the closed form at s ≤ 1 cancels as about 1/n | **Documented** (D43): limit "orders below about 0.01", with measured values in `numerics.md` §1 |
+| parent hazards | B′-F2, C′-F4, C′-F10 | pdf/sf is nan once F̄ underflows (s/k > 745), so dH/dt and the record hazards were nan; at the lower end of the support pdf/sf returned 0 instead of the right limit | **Fixed** (D40): closed-form and log-space hazards. Tests `test_hazards_against_mp`, `test_hazards_far_tail_and_lower_end` |
+| bounds at large s | C′-F5, A′-N2 | ln(λ_n/λ_m) cancels to about d/s; proved inequalities were reported as violated from s ≈ 10⁷; `hazard_ratio` likewise | **Fixed** (D41): scaled form, shared by the bounds and `hazard_ratio`. Tests `test_bounds_far_tail`, `test_hazard_ratio_far_tail` |
+| provenance of figures | B′-F4, C′-F6, A′-S3 | no code wrote `results/calibration/`; `reproducibility.md` attributed the tables to the tests; several development figures had no code | **Fixed** (D42): `scripts/calibrate.py`, `scripts/dev_measurements.py` (64 rows, each with the document that quotes it); the remaining development observations are labelled "not rerun"; the provenance rule is restated in `methodology.md` and `decisions.md` |
+| estimator wording | C′-F7 | the design document said that the lower end of the interval for F̄ maps to the upper end for H; the map p ↦ D(−k ln p) is increasing | **Fixed** in the design document and the resolution record (the code was right) |
+| mp precision near the diagonal | B′-N1, A′-N3 | the mp closed forms lose digits as ε/d² (17 correct digits at dps = 30 for \|n − m\| = 10⁻¹²) | **Fixed**: 2⌈−log₁₀\|d\|⌉ guard digits. Tests `test_mp_precision_near_diagonal`, `test_mp_digits_very_near_diagonal` |
+| mp t-scale functions | A′-S4 | a sequence of t raised TypeError; t outside the support raised TypeError or a different error than the float backend | **Fixed**: sequences are mapped; the float backend's support rule. Test `test_mp_t_scale_sequences_and_support` |
+| edge cases | A′-N8, C′-F9, C′-F12 | an unknown backend name fell back to float; mp D′(∞) raised; NaN samples counted in N; `s_cap` refused roots just below it; the CLI printed a traceback for a domain error | **Fixed**. Tests `test_unknown_backend_and_mp_infinity`, `test_estimator_rejects_nan`, `test_invert_D_near_cap`, `test_cli_domain_error_exit_status` |
+| tests | B′-N6, A′-N9 | the finite-difference check of D̄′ at s = 60 was vacuous; the sampler test only inverted the sampler's own map | **Fixed**: D̄′(60) against mp; the sampler against the integrated record density |
+| orders as doubles | B′-N7, C′-F11 | orders, k, l and parameters are cast to double, so only t is exact in the mp backend; the README's 55-digit call printed 15 digits | **Documented** (D44); the README uses `mp.nstr` |
+| stale or unclear statements | B′-N2, B′-N3, B′-N4, B′-N5, A′-N6, A′-N7, C′-F8, C′-F12 | orders "up to 200"; C6 described as a float inversion; the panel round promised before it existed; the past measure's s range; the series bound 2.2 × 10⁻¹⁶ (3.7 × 10⁻¹⁶ measured); C2's 8.69 × 10⁻³¹ (2.2 × 10⁻³¹ in this run); "with a fresh context"; the letter C for two roles; "§5" and "four readings" for §6 and five; an unmarked historical figure; `cdf_inv`; the two D_kvl maxima not reconciled | **Fixed** in the documents named |

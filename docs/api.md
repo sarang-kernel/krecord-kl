@@ -5,14 +5,15 @@ Everything listed here is importable from `krecord_kl`, unless a module is named
 ## Conventions
 
 **Backends.**
-- Functions with a `backend` argument accept `"float"` (the default: vectorised double precision) or `"mp"` (mpmath, at `dps` significant digits).
-- The mp backend returns `mpmath.mpf` values. For array input it returns a flat Python list of them, in C order; the shape of a multi-dimensional input is not kept.
+- Functions with a `backend` argument accept `"float"` (the default: vectorised double precision) or `"mp"` (mpmath, at `dps` significant digits). Any other name raises `ValueError`.
+- The mp backend returns `mpmath.mpf` values. For array input it returns a flat Python list of them, in C order; the shape of a multi-dimensional input is not kept. This holds for the gamma-scale functions and for the t-scale measures (a sequence of t).
+- Print mp results with `mp.nstr(value, digits)`: the repr of an mpf follows the context precision, not `dps`.
 - The mp functions never work below the caller's current precision, so they can be differentiated with `mpmath.diff`.
 
-**Exact decimal inputs.** A Python float such as `0.7` is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example `t="0.7"`.
+**Exact decimal inputs.** A Python float such as `0.7` is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example `t="0.7"`. Orders n, m, k, l and parent parameters are taken as binary doubles in both backends (record orders and k are integers, hence exact); a decimal order such as 0.2 is the double nearest 0.2.
 
 **Errors and warnings.**
-- Domain errors raise `ValueError`. Examples: non-positive orders, negative s, F̄(t) = 0 on the t-scale, and F(t) = 0 for the past measure.
+- Domain errors raise `ValueError`. Examples: non-positive orders, negative s, F̄(t) = 0 on the t-scale (t at or beyond the upper end of the support, in both backends), F(t) = 0 for the past measure, a NaN in an estimator sample, an unknown backend name. A time below the support gives s = 0 in both backends.
 - `ConditioningWarning` (a `UserWarning`) flags a poorly conditioned inversion or standard error.
 
 **Symbols.**
@@ -26,10 +27,10 @@ Everything listed here is importable from `krecord_kl`, unless a module is named
 |---|---|---|
 | `D(n, m, s, backend="float", dps=30)` | D_{n,m}(s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) left-truncated at s | s may be an array or `inf`; D(n, n, ·) = 0 |
 | `D_prime(n, m, s, backend="float", dps=30)` | dD/ds = h_n[D − (r − 1 − ln r)], r = h_m/h_n | at s = 0, returns the right limit: 0 if n, m > 1, −1 if m = 1 < n, −inf otherwise |
-| `D_past(n, m, s, backend="float", dps=30)` | D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s) | s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot |
+| `D_past(n, m, s, backend="float", dps=30)` | D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s) | s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot; centred form near the diagonal (about 7 ms per value) |
 | `D_past_prime(n, m, s, backend="float", dps=30)` | dD̄/ds | s > 0 |
-| `D_kvl(n, k, l, s, backend="float", dps=30)` | k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) | s = −k ln F̄(t) |
-| `total_kl(n, m, backend="float", dps=30)` | H_tot = ln Γ(m) − ln Γ(n) + d ψ(n) | free of k and the parent |
+| `D_kvl(n, k, l, s, backend="float", dps=30)` | k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) | s = −k ln F̄(t); centred form for \|l/k − 1\| < 0.25 (about 4 ms per value) |
+| `total_kl(n, m, backend="float", dps=30)` | H_tot = ln Γ(m) − ln Γ(n) + d ψ(n) | free of k and the parent; the float backend takes the mp value where the terms cancel by more than 100 |
 | `past_kl_limit_at_zero(n, m, ...)` | ln(n/m) + m/n − 1 | |
 | `gamma_hazard(a, s, backend="float", dps=30)` | h_a(s) = 1/Z_a(s) | |
 | `gamma_reverse_hazard(a, s, backend="float", dps=30)` | ρ_a(s) | |
@@ -43,6 +44,8 @@ Module constants:
 - `NEAR_DIAGONAL = 0.25`: below this |n − m|, the small-s regime uses the centred Gauss–Legendre rule.
 - `ASYM_ORDER = 12`, `ASYM_TOL = 1e-15`.
 - `LARGE_D = 50.0`: for orders above `GL_MAX_ORDER`, where D exceeds this value the closed form built on the adaptive conditional log-mean replaces the centred form, which needs e^D and overflows beyond about 709 (code review S2 and S5).
+- `PRIME_SERIES_TOL = 1e-12`: D′ uses the differentiated asymptotic series from the point where its last kept terms fall below this fraction of the leading term (about 0.5 s_asym).
+- `CANCEL_MAX = 1e3`: the past measure uses its centred form where the closed form would cancel by more than this factor (and always for |n − m| < `NEAR_DIAGONAL`).
 
 ## Special functions (`krecord_kl.special`)
 
@@ -53,6 +56,8 @@ These are scalar double-precision routines plus mpmath helpers.
 - `scaled_upper_gamma_minus_one(a, x)`: Z_a(x) − 1, without cancellation.
 - `cond_log_mean_upper(a, x)` = E[ln U | U > x] and `cond_log_mean_lower(a, x)` = E[ln U | U < x], for U ~ Gamma(a, 1). For x > 2, `cond_log_mean_upper` uses Gauss–Laguerre for a ≤ `GL_MAX_ORDER_SPECIAL` and adaptive quadrature above it.
 - `phi2(y)`: eʸ − 1 − y without cancellation (vectorised).
+- `log_gamma_hazard_ratio(n, m, s)`: ln(h_n(s)/h_m(s)), from the scaled functions beyond the bulk (used by the bounds and `hazard_ratio`).
+- `lower_v_quadrature(a, x)` and `upper_v_quadrature(a, x)`: adaptive quadrature for U ~ Gamma(a, 1) given U < x (in v = ln(x/U)) or U > x (in v = U − x). Each returns a function `E(g)` giving E[g(v)], with `E.phi2(yfun, mult=None)` for E[mult(v)(e^Y − 1 − Y)] formed in log space and `E.lnZ` for the log normaliser.
 - `gauss_laguerre(N=80)`: Gauss–Laguerre nodes and log-weights (cached, read-only).
 - `gauss_legendre(N=256)`: Gauss–Legendre nodes and weights (cached, read-only).
 - `mp_upper_gamma`, `mp_lower_gamma`, `mp_upper_log_moment` (J_a), `mp_lower_log_moment` (L_a).
@@ -76,15 +81,16 @@ Module constants:
 `PAPER_PARENTS` is the tuple of the review's five parents.
 
 **Common methods.** All vectorised over x.
-- `log_sf`, `log_cdf`, `sf`, `cdf`, `pdf`, `cumhaz` (Λ), `hazard`, `reverse_hazard`.
+- `log_sf`, `log_cdf`, `sf`, `cdf`, `pdf`, `cumhaz` (Λ), `hazard`, `reverse_hazard`. The hazards are computed without forming F̄ or F (closed forms for the built-in families, exp(ln f − ln F̄) otherwise), so they stay finite where F̄ underflows; `hazard` at the lower end of the support is the right limit.
 - `cumhaz_inv(y)` (Λ⁻¹) and `neglogcdf_inv(y)` (the inverse of −ln F).
 - `support()`.
 - `rvs(size, rng=None)`: draws Λ⁻¹(E) with E ~ Exp(1).
-- `s_of_t(t, k, backend="float", dps=30)` = −k ln F̄(t), and `u_of_t(t, k, ...)` = −k ln F(t).
+- `s_of_t(t, k, backend="float", dps=30)` = −k ln F̄(t), and `u_of_t(t, k, ...)` = −k ln F(t). Both backends give s = 0 below the support and s = inf at or above its upper end.
 - mp versions: `mp_log_sf`, `mp_log_cdf`, `mp_pdf`, `mp_sf` and `mp_cdf`.
 
 **Adding a parent.** Subclass `Parent` and implement:
 - `_log_sf`, `_log_cdf`, `_pdf`, `_cumhaz_inv` and `_neglogcdf_inv`, each on the interior of the support (numpy arrays);
+- optionally `_logpdf`, `_hazard` and `_reverse_hazard` (closed forms that avoid underflow);
 - optionally `mp_log_sf`, `mp_log_cdf` and `mp_pdf`;
 - the attributes `name`, `lower`, `upper` and `density_shape`.
 
@@ -126,14 +132,14 @@ Each function returns `Bound(statement, bound, value, holds, informative)`.
 
 ## Characterisation (`krecord_kl.characterization`)
 
-- `invert_D(n, m, h, s_cap=1e12)`: the s with D_{n,m}(s) = h, for 0 < h ≤ H_tot.
+- `invert_D(n, m, h, s_cap=1e12)`: the s with D_{n,m}(s) = h, for 0 < h ≤ H_tot. h up to H_tot(1 + 10⁻¹⁰) is accepted, and h ≥ H_tot gives s = 0. `s_cap` bounds the widening of the bracket (the last bracket tried is `s_cap` itself); a root found below the seed is returned even above `s_cap`.
 - `recover_survival(h_values, n, m, k, cond_warn=1e6)`: returns `Recovery(sf, s, cond)`, with cond = κ = h/(k|D′(s)|).
 - `condition_number(n, m, k, s, h)`.
 - `ConditioningWarning`.
 
 ## Estimation (`krecord_kl.estimation`)
 
-`estimate_residual_kl(sample, n, m, k, t, level=0.95)` returns `Estimate(value, ci_low, ci_high, level, se_delta, s_hat, sf_hat, n_exceed, n_sample)`.
+`estimate_residual_kl(sample, n, m, k, t, level=0.95)` returns `Estimate(value, ci_low, ci_high, level, se_delta, s_hat, sf_hat, n_exceed, n_sample)`. A sample containing NaN raises `ValueError`.
 - The interval is the exact Clopper–Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
 
 ## Printed formulas (`krecord_kl.paper`)
@@ -177,4 +183,11 @@ python -m krecord_kl figures [--out DIR]
 python -m krecord_kl kl --parent SPEC --n N --m M [--k K] --t T [--mp DPS]
 ```
 
-SPEC is one of `exp:RATE`, `weibull:C[,SCALE]`, `finite:A,B`, `uniform:B` or `power:C[,B]`. The same commands are installed as the `krecord-kl` console script. In Python, `krecord_kl.cli.main(argv=None)` runs the same commands (it returns the exit status), and `krecord_kl.cli.parse_parent(spec)` turns a SPEC string into a parent object.
+SPEC is one of `exp:RATE`, `weibull:C[,SCALE]`, `finite:A,B`, `uniform:B` or `power:C[,B]`. The same commands are installed as the `krecord-kl` console script. In Python, `krecord_kl.cli.main(argv=None)` runs the same commands (it returns the exit status), and `krecord_kl.cli.parse_parent(spec)` turns a SPEC string into a parent object. A domain error in `kl` (for example t outside the support) is printed as one line on stderr, with exit status 2.
+
+## Scripts (`scripts/`)
+
+- `calibrate.py [--out DIR] [--skip-timing]`: writes every file in `results/calibration/`.
+- `dev_measurements.py [--out FILE]`: writes `results/dev_measurements.csv`, the development measurements quoted in the documents.
+- `build_docs_html.py [--out FILE] [--commit ID]`: the single-file HTML edition of the documentation.
+- `review_verify_kl_krecords.py`: the review's verification script, unchanged.

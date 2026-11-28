@@ -84,9 +84,20 @@ def test_record_hazard_matches_direct():
 
 @pytest.mark.parametrize("kind", ["upper", "lower"])
 def test_sampler_gamma_representation(kind):
+    """Draws against the record law (1.4)/(1.5) computed independently of the sampler.
+
+    Mapping the draws back to the gamma scale would only invert the sampler's own map
+    (panel review A'-N9). Instead the empirical distribution of the draws is compared with
+    the CDF obtained by integrating the record density (1.4)/(1.5) in x, which shares no code
+    with the gamma representation."""
     R = KRecord(Weibull(2), 3, 2, kind=kind)
-    g = R.to_gamma_scale(R.sample(50000, rng=20261127))
-    assert stats.kstest(g, stats.gamma(3).cdf).pvalue > 0.01
+    x = R.sample(50000, rng=20261127)
+    qs = np.quantile(x, [0.1, 0.3, 0.5, 0.7, 0.9])
+    for q in qs:
+        F = integrate.quad(lambda u: float(R.pdf(u)), 0.0, float(q), epsabs=1e-13, epsrel=1e-12, limit=200)[0]
+        emp = float(np.mean(x <= q))
+        se = math.sqrt(F * (1 - F) / x.size)
+        assert abs(emp - F) < 5 * se + 1e-12
 
 
 @pytest.mark.slow
@@ -105,3 +116,34 @@ def test_invalid_records():
         KRecord(Exponential(1), 0, 1)
     with pytest.raises(ValueError):
         KRecord(Exponential(1), 1, 1, kind="middle")
+
+
+# ---------------------------------------------------------------- panel review, round 1
+@pytest.mark.parametrize("P", PARENTS, ids=lambda p: p.name)
+def test_hazards_against_mp(P):
+    """The closed-form and log-space hazards agree with f/Fbar and f/F evaluated in mp."""
+    for x in _interior(P):
+        xm = mp.mpf(float(x))
+        with mp.workdps(40):
+            h = P.mp_pdf(xm) / P.mp_sf(xm)
+            r = P.mp_pdf(xm) / P.mp_cdf(xm)
+        assert P.hazard(x) == pytest.approx(float(h), rel=1e-13)
+        assert P.reverse_hazard(x) == pytest.approx(float(r), rel=1e-13)
+
+
+def test_hazards_far_tail_and_lower_end():
+    """B'-F2, C'-F4: the hazards stayed pdf/sf and became nan once Fbar underflowed (s/k > 745);
+    C'-F10: at the lower end of the support the right limit is returned."""
+    from krecord_kl import residual_kl_derivative
+
+    E = Exponential(1.5)
+    assert E.hazard(600.0) == 1.5
+    assert Weibull(2).hazard(28.0) == pytest.approx(56.0, rel=1e-15)
+    for t in [400.0, 500.0, 600.0]:
+        a = residual_kl_derivative(E, 3, 1, 2, t)
+        b = float(residual_kl_derivative(E, 3, 1, 2, t, backend="mp", dps=30))
+        assert a == pytest.approx(b, rel=1e-12)
+    rec = KRecord(E, 3, 2)
+    assert math.isfinite(rec.hazard(600.0)) and rec.hazard(600.0) == pytest.approx(3.0, rel=1e-2)
+    assert residual_kl_derivative(E, 3, 1, 2, 0.0) == pytest.approx(-3.0, rel=1e-15)
+    assert E.hazard(0.0) == 1.5 and FiniteRange(2, 3).hazard(0.0) == pytest.approx(2 / 3)

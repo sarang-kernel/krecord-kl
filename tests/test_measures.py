@@ -111,3 +111,27 @@ def test_mp_results_carry_requested_precision():
             assert abs(e - f) < mp.mpf(10) ** -50 * abs(f)
     finally:
         mp.mp.dps = old
+
+
+def test_mp_t_scale_sequences_and_support():
+    """A'-S4: the mp t-scale functions map a sequence of t to a flat list, and apply the support
+    rule of the float backend (s = 0 below the support; ValueError at or beyond its upper end)."""
+    from krecord_kl import Uniform
+
+    E = Exponential(1.5)
+    out = residual_kl(E, 3, 1, 2, ["0.2", "0.7"], backend="mp", dps=30)
+    assert isinstance(out, list) and len(out) == 2
+    assert float(out[1]) == pytest.approx(0.214630405436338, rel=1e-14)
+    with pytest.raises(ValueError):
+        residual_kl(Uniform(2), 3, 1, 2, "2.5", backend="mp")
+    with pytest.raises(ValueError):
+        residual_kl(power2x(), 3, 1, 2, "1.5", backend="mp")
+    assert float(residual_kl(E, 3, 1, 2, -1, backend="mp")) == pytest.approx(residual_kl(E, 3, 1, 2, -1.0), rel=1e-14)
+
+
+def test_hazard_ratio_far_tail():
+    """A'-N2: the hazard ratio used the cancelling log form (5.1e-9 at s = 1e8)."""
+    E = Exponential(1.0)
+    for s in [1e6, 1e7, 1e8]:
+        exact = s * s / (s * s + 2 * s + 2)        # h_3(s)/h_1(s), with h_1 = 1
+        assert hazard_ratio(E, 3, 1, 1, s) == pytest.approx(exact, rel=1e-15)

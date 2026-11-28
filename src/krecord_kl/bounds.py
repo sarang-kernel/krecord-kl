@@ -51,7 +51,8 @@ class Bound:
 
 
 def _log_hazard_ratio(n, m, s):
-    return (n - m) * math.log(s) + sp_.log_upper_gamma(m, s) - sp_.log_upper_gamma(n, s)
+    """ln(h_n/h_m); see special.log_gamma_hazard_ratio (stable beyond the bulk)."""
+    return sp_.log_gamma_hazard_ratio(n, m, s)
 
 
 def _log_rhazard_ratio(n, m, s):

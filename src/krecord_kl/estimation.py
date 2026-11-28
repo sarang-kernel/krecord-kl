@@ -48,6 +48,9 @@ def estimate_residual_kl(sample, n, m, k, t, level=0.95):
     N = x.size
     if N == 0:
         raise ValueError("empty sample")
+    if np.isnan(x).any():
+        # a NaN would count in N but never as x > t, biasing p_hat downwards (A'-N8)
+        raise ValueError("the sample contains NaN")
     if not (0 < level < 1):
         raise ValueError("level must be in (0, 1)")
     c = int(np.sum(x > t))

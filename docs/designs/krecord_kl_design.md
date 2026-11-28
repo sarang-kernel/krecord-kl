@@ -92,7 +92,7 @@ The user will be questioned on the paper. They need a reference implementation t
 
 **CUJ 5: estimate the measure from data.**
 - Call: `estimate_residual_kl(sample, n, m, k, t)`.
-- Result: Ĥ(t), the exact Clopper–Pearson interval for F̄(t) mapped through the decreasing function D, and an auxiliary delta-method SE.
+- Result: Ĥ(t), the exact Clopper–Pearson interval for F̄(t) mapped through p ↦ D(−k ln p), which is increasing in p, and an auxiliary delta-method SE.
 
 ## Technical Plan (Architecture)
 
@@ -139,7 +139,7 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 | D̄ | s > 0 | ln γ(m, s) − ln γ(n, s) + d E[ln U \| U < s], series / complement / scaled quadrature | 1.2 × 10⁻¹³ |
 | D̄′ | s ≤ max(n, m, 1) | covariance form −(E_m W − E_n W) − d E_n W (E_{n+1} ln W − E_n ln W) | 3.3 × 10⁻¹³ (both regimes) |
 | D̄′ | beyond | reverse-hazard form | — |
-| D_kvl | s ≤ max(1, n + 1) | closed form with log-gammas | 2.1 × 10⁻¹¹ (near l/k = 1) |
+| D_kvl | s ≤ max(1, n + 1) | closed form with log-gammas; centred form for \|l/k − 1\| < 0.25 (added after the panel review) | 2.5 × 10⁻¹³ (2.1 × 10⁻¹¹ near l/k = 1 before the centred form) |
 | D_kvl | beyond | scaled form, Z_n − 1 = (n − 1)/x · Z_{n−1} without cancellation | — |
 
 3. **Parent protocol.** A parent supplies the following:
@@ -178,13 +178,13 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 
 8. **Estimation (extension).**
    - Point estimate: Ĥ = D(−k ln F̂̄(t)), with F̂̄ = #{x_i > t}/N.
-   - Interval: the Clopper–Pearson interval for F̄(t) mapped through D. D is decreasing, so the lower end of the interval for F̄ maps to the upper end for H.
+   - Interval: the Clopper–Pearson interval [p_lo, p_hi] for F̄(t) mapped through p ↦ D(−k ln p). D is decreasing in s and s = −k ln p is decreasing in p, so the map is increasing: [p_lo, p_hi] maps to [Ĥ_lo, Ĥ_hi]. (Version 2 of this document stated the reverse; corrected after the panel review, C′-F7. The code was always right.)
    - An auxiliary delta-method SE is also reported.
 
 ### Measured performance (this host, single process)
 
-- Float D: 21–24 µs per value (46 µs near the diagonal). Float D′: 51–133 µs per value. Both are vectorised over 10⁴ values of s.
-- mp D at dps = 30: 3–32 ms per value.
+- Float D: 21–26 µs per value (41 µs near the diagonal). Float D′: 44–50 µs per value (127 µs near the diagonal). Both are vectorised over 10⁴ values of s (`results/calibration/timing_float.csv`).
+- mp D at dps = 30: 1.5–33 ms per value.
 - An earlier run under machine load gave 31–50 µs, 58–142 µs and 2–37 ms.
 - The run time of the verification suite is recorded in `docs/reproducibility.md`.
 
@@ -214,7 +214,7 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
 
 **B. A single mpmath backend.**
 - Pros: one code path.
-- Cons: 3–32 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
+- Cons: 1.5–33 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
 - Outcome: kept as the reference backend.
 
 **C. A double-precision closed form only.**
