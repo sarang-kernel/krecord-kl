@@ -1,0 +1,22 @@
+⚠ [18250/18264] Replayed KRecordKL.Phi
+warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18264] Ran KRecordKL.Phi:irArts
+warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [18252/18264] Building KRecordKL.ChainRule (3.2s)
+warning: KRecordKL/ChainRule.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/ChainRule.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/ChainRule.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/ChainRule.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/ChainRule.c --setup $RUN/lean/.lake/build/ir/KRecordKL/ChainRule.setup.json --json
+error: KRecordKL/ChainRule.lean:41:90: unexpected token 'omit'; expected 'lemma'
+✔ [18254/18264] Built KRecordKL.CorollaryD (3.7s)
+✔ [18256/18264] Built KRecordKL.Bounds (4.1s)
+⚠ [18258/18264] Built KRecordKL.LargeS (4.3s)
+warning: KRecordKL/LargeS.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18264] Ran KRecordKL.LargeS:irArts
+warning: KRecordKL/LargeS.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18264] Built KRecordKL.PropB (4.4s)
+warning: KRecordKL/PropB.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18264] Ran KRecordKL.PropB:irArts
+warning: KRecordKL/PropB.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Some required targets logged failures:
+- KRecordKL.ChainRule
+error: build failed
+BUILD_EXIT 1

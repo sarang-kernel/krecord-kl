@@ -262,6 +262,14 @@ def _direction(shape, increasing, decreasing):
     return {"increasing": increasing, "decreasing": decreasing}.get(shape)
 
 
+def _r(x, dps):
+    """Round x to dps significant digits.  The claim functions compute with guard digits inside
+    mp.workdps; a bare unary plus after that block would round to the caller's context instead
+    (about 15 digits at the default; found by the R/MPFR cross-check, crosscheck/r)."""
+    with mp.workdps(dps):
+        return +x
+
+
 def bound1_claim(P, n, m, k, t, dps=30):
     """Bound 1, (5.1) (lines 437-444): for n > m, H >= ln(lambda_{n,k}/lambda_{m,k}) if f is
     increasing, and the reverse if f is decreasing."""
@@ -270,13 +278,13 @@ def bound1_claim(P, n, m, k, t, dps=30):
         b = mp.log(_lam(n, s) / _lam(m, s))
         h = _H(n, m, s, dps)
     if n <= m:
-        return Claim("Bound 1 (5.1): stated for n > m only", +b, h, None,
+        return Claim("Bound 1 (5.1): stated for n > m only", _r(b, dps), h, None,
                      f"actual: H {'<=' if h <= b else '>='} bound")
     rel = _direction(P.density_shape, ">=", "<=")
     if rel is None:
-        return Claim(f"Bound 1 (5.1): no claim for density shape '{P.density_shape}'", +b, h, None)
+        return Claim(f"Bound 1 (5.1): no claim for density shape '{P.density_shape}'", _r(b, dps), h, None)
     holds = bool(h >= b) if rel == ">=" else bool(h <= b)
-    return Claim(f"Bound 1 (5.1): H {rel} ln(lambda_n/lambda_m) [f {P.density_shape}]", +b, h, holds,
+    return Claim(f"Bound 1 (5.1): H {rel} ln(lambda_n/lambda_m) [f {P.density_shape}]", _r(b, dps), h, holds,
                  f"bound {'<= 0 (vacuous)' if b <= 0 else '> 0'}")
 
 
@@ -289,9 +297,9 @@ def bound2_claim(P, n, m, k, t, dps=30):
         hp = dv.D_past(n, m, s, backend="mp", dps=dps)
     rel = _direction(P.density_shape, "<=", ">=")
     if rel is None:
-        return Claim(f"Bound 2 (5.4): no claim for density shape '{P.density_shape}'", +b, hp, None)
+        return Claim(f"Bound 2 (5.4): no claim for density shape '{P.density_shape}'", _r(b, dps), hp, None)
     holds = bool(hp <= b) if rel == "<=" else bool(hp >= b)
-    return Claim(f"Bound 2 (5.4): Hbar {rel} ln(r_n/r_m) [f {P.density_shape}]", +b, hp, holds)
+    return Claim(f"Bound 2 (5.4): Hbar {rel} ln(r_n/r_m) [f {P.density_shape}]", _r(b, dps), hp, holds)
 
 
 def bound3_threshold(n):
@@ -308,11 +316,11 @@ def bound3_claim(P, n, m, k, t, dps=30):
         tot = _Htot(n, m)
     rel = _direction(P.density_shape, "<=", ">=")
     if rel is None:
-        return Claim(f"Bound 3 (5.5): no claim for density shape '{P.density_shape}'", +b, +tot, None)
+        return Claim(f"Bound 3 (5.5): no claim for density shape '{P.density_shape}'", _r(b, dps), _r(tot, dps), None)
     holds = bool(tot <= b) if rel == "<=" else bool(tot >= b)
-    return Claim(f"Bound 3 (5.5): H_tot {rel} ln(f_n(t)/f_m(t)) [f {P.density_shape}]", +b, +tot, holds,
+    return Claim(f"Bound 3 (5.5): H_tot {rel} ln(f_n(t)/f_m(t)) [f {P.density_shape}]", _r(b, dps), _r(tot, dps), holds,
                  f"for n > m the '<=' form holds iff s >= e^psi(n) = {mp.nstr(bound3_threshold(n), 8)}; s = {mp.nstr(s, 8)}",
-                 {"s": +s, "threshold": bound3_threshold(n)})
+                 {"s": _r(s, dps), "threshold": bound3_threshold(n)})
 
 
 # ------------------------------------------------------------------ examples
@@ -327,8 +335,8 @@ def example_5_1(n, m, k, a, t, dps=30):
         h = _H(n, m, s, dps)
         rhs2 = mp.log(s ** (n - m) * mp.gamma(m) / mp.gamma(n))
         tot = _Htot(n, m)
-    return (Claim("Example 5.1, first display: H <= ln((kat)^(n-m) Gamma(m;s)/Gamma(n;s))", +rhs1, h, bool(h <= rhs1)),
-            Claim("Example 5.1, second display: H_tot >= ln((kat)^(n-m) Gamma(m)/Gamma(n))", +rhs2, +tot, bool(tot >= rhs2)))
+    return (Claim("Example 5.1, first display: H <= ln((kat)^(n-m) Gamma(m;s)/Gamma(n;s))", _r(rhs1, dps), h, bool(h <= rhs1)),
+            Claim("Example 5.1, second display: H_tot >= ln((kat)^(n-m) Gamma(m)/Gamma(n))", _r(rhs2, dps), _r(tot, dps), bool(tot >= rhs2)))
 
 
 def example_5_2(n, m, k, t, dps=30):
@@ -343,9 +351,9 @@ def example_5_2(n, m, k, t, dps=30):
         h = _H(n, m, s, dps)
         rhs2 = mp.log(s ** (n - m) * mp.gamma(m) / mp.gamma(n))
         tot = _Htot(n, m)
-    return (Claim("Example 5.2, first display: H >= ln(s^(n-m) Gamma(m;s)/Gamma(n;s))", +rhs1, h, bool(h >= rhs1),
+    return (Claim("Example 5.2, first display: H >= ln(s^(n-m) Gamma(m;s)/Gamma(n;s))", _r(rhs1, dps), h, bool(h >= rhs1),
                   "true but vacuous when the right side is negative"),
-            Claim("Example 5.2, second display: H_tot <= ln(s^(n-m) Gamma(m)/Gamma(n))", +rhs2, +tot, bool(tot <= rhs2)))
+            Claim("Example 5.2, second display: H_tot <= ln(s^(n-m) Gamma(m)/Gamma(n))", _r(rhs2, dps), _r(tot, dps), bool(tot <= rhs2)))
 
 
 def example_thresholds(n=2, k=1, a=1):

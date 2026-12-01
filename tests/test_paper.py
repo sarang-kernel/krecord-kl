@@ -123,3 +123,21 @@ def test_uniform_example_4_2_has_the_same_defect():
     P = Uniform(3)
     assert paper.eq_4_4(P, 3, 1, 2, "0.7", "partial").holds is False
     assert paper.eq_4_4(P, 3, 1, 2, "0.7", "unnormalised").holds is True
+
+
+def test_claim_functions_keep_requested_digits():
+    """The claim functions rounded their mp results to the caller's context (about 15 digits)
+    after leaving their guard-digit block; found by the R/MPFR cross-check (crosscheck/r)."""
+    import mpmath as mp
+    from krecord_kl import Exponential, paper, power2x
+
+    P, Q = Exponential(1.5), power2x()
+    calls = [lambda d: paper.bound1_claim(P, 3, 1, 2, "0.7", dps=d),
+             lambda d: paper.bound2_claim(Q, 3, 1, 2, "0.5", dps=d),
+             lambda d: paper.bound3_claim(Q, 3, 1, 2, "0.3", dps=d),
+             lambda d: paper.example_5_1(3, 1, 2, mp.mpf("1.5"), "1.0", dps=d)[0],
+             lambda d: paper.example_5_2(3, 1, 2, "0.5", dps=d)[1]]
+    for f in calls:
+        a, b = f(40), f(80)
+        for x, y in [(a.claimed, b.claimed), (a.true, b.true)]:
+            assert abs(x - y) <= mp.mpf(10) ** -38 * abs(y)

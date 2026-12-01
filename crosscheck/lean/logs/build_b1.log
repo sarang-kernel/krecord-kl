@@ -1,0 +1,154 @@
+⚠ [18250/18264] Built KRecordKL.Phi (3.2s)
+warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18264] Ran KRecordKL.Phi:irArts
+warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18264] Built KRecordKL.ChainRule (3.3s)
+warning: KRecordKL/ChainRule.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KRecordKL/ChainRule.lean:42:0: automatically included section variable(s) unused in theorem `KRecordKL.block_identity`:
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18253/18264] Ran KRecordKL.ChainRule:irArts
+warning: KRecordKL/ChainRule.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [18254/18264] Building KRecordKL.LargeS (4.1s)
+warning: KRecordKL/LargeS.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/LargeS.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/LargeS.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/LargeS.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/LargeS.c --setup $RUN/lean/.lake/build/ir/KRecordKL/LargeS.setup.json --json
+info: KRecordKL/LargeS.lean:54:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: KRecordKL/LargeS.lean:52:68: unsolved goals
+n : ℝ
+⊢ True ∨ -1 + n = 0
+error: KRecordKL/LargeS.lean:64:2: No goals to be solved
+error: KRecordKL/LargeS.lean:70:2: No goals to be solved
+✖ [18256/18264] Building KRecordKL.PropB (4.2s)
+warning: KRecordKL/PropB.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/PropB.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/PropB.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/PropB.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/PropB.c --setup $RUN/lean/.lake/build/ir/KRecordKL/PropB.setup.json --json
+error: KRecordKL/PropB.lean:73:15: Unknown identifier `lt_or_le`
+error: KRecordKL/PropB.lean:73:34: Tactic `rcases` failed: `x✝ : ?m.138` is not an inductive datatype
+warning: KRecordKL/PropB.lean:116:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: KRecordKL/PropB.lean:269:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: KRecordKL/PropB.lean:270:13: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a < log (∫ (y : ℝ), rexp (-d * (I.φ y - ∫ (z : ℝ), I.φ z ∂I.ν)) ∂I.ν)
+Error: Application type mismatch: The argument
+  I
+has type
+  PropBInput d (D s) (D s')
+but is expected to have type
+  PropBInput d (D s) _a
+in the application
+  I.ν
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+D : ℝ → ℝ
+d : ℝ
+hd : d ≠ 0
+hin : ∀ (s s' : ℝ), 0 ≤ s → s < s' → Nonempty (PropBInput d (D s) (D s'))
+s : ℝ
+hs : s ∈ Ici 0
+s' : ℝ
+x✝ : s' ∈ Ici 0
+hss' : s < s'
+I : PropBInput d (D s) (D s')
+this : IsProbabilityMeasure I.ν
+⊢ D s' < log (∫ (y : ℝ), rexp (-d * (I.φ y - ∫ (z : ℝ), I.φ z ∂I.ν)) ∂I.ν)
+error: KRecordKL/PropB.lean:282:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (φ - fun x => x) x
+in the target expression
+  0 < deriv (φ - id) x
+
+φ : ℝ → ℝ
+K : Set ℝ
+hK : Convex ℝ K
+hc : ContinuousOn φ K
+hdiff : DifferentiableOn ℝ φ (interior K)
+hd : ∀ x ∈ interior K, 1 < deriv φ x
+x : ℝ
+hx : x ∈ interior K
+hφd : DifferentiableAt ℝ φ x
+h : deriv (φ - fun x => x) x = deriv φ x - 1
+⊢ 0 < deriv (φ - id) x
+✖ [18258/18264] Building KRecordKL.Bounds (3.4s)
+trace: .> LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/Bounds.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/Bounds.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/Bounds.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/Bounds.c --setup $RUN/lean/.lake/build/ir/KRecordKL/Bounds.setup.json --json
+error: KRecordKL/Bounds.lean:262:13: Unknown identifier `le_or_lt`
+error: KRecordKL/Bounds.lean:262:53: Tactic `rcases` failed: `x✝ : ?m.279` is not an inductive datatype
+✖ [18260/18264] Building KRecordKL.CorollaryD (3.6s)
+trace: .> LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/CorollaryD.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/CorollaryD.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/CorollaryD.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/CorollaryD.c --setup $RUN/lean/.lake/build/ir/KRecordKL/CorollaryD.setup.json --json
+info: KRecordKL/CorollaryD.lean:109:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: KRecordKL/CorollaryD.lean:94:82: unsolved goals
+case e'_9
+n m s : ℝ
+Gn Gm J : ℝ → ℝ
+hs : 0 < s
+hGn : HasDerivAt Gn (-(s ^ (n - 1) * rexp (-s))) s
+hGm : HasDerivAt Gm (-(s ^ (m - 1) * rexp (-s))) s
+hJ : HasDerivAt J (-(s ^ (n - 1) * rexp (-s) * log s)) s
+hGnpos : 0 < Gn s
+hGmpos : 0 < Gm s
+hq : HasDerivAt (Gm / Gn) ((-(s ^ (m - 1) * rexp (-s)) * Gn s - Gm s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2) s
+hlog :
+  HasDerivAt (fun y => log ((Gm / Gn) y))
+    ((-(s ^ (m - 1) * rexp (-s)) * Gn s - Gm s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2 / (Gm / Gn) s) s
+hJq :
+  HasDerivAt (fun y => (n - m) * (J / Gn) y)
+    ((n - m) * ((-(s ^ (n - 1) * rexp (-s) * log s) * Gn s - J s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2)) s
+hD :
+  HasDerivAt ((fun y => log ((Gm / Gn) y)) + fun y => (n - m) * (J / Gn) y)
+    ((-(s ^ (m - 1) * rexp (-s)) * Gn s - Gm s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2 / (Gm / Gn) s +
+      (n - m) * ((-(s ^ (n - 1) * rexp (-s) * log s) * Gn s - J s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2))
+    s
+h1 : s ^ (n - 1) ≠ 0
+h2 : s ^ (m - 1) ≠ 0
+he : rexp (-s) ≠ 0
+hGn' : Gn s ≠ 0
+hGm' : Gm s ≠ 0
+⊢ -(Gn s * n * s ^ (-1 + n) * Gm s * log s) + Gn s * s ^ (-1 + n) * Gm s + Gn s * s ^ (-1 + n) * Gm s * m * log s -
+          Gn s ^ 2 * s ^ (-1 + m) +
+        n * s ^ (-1 + n) * Gm s * J s -
+      s ^ (-1 + n) * Gm s * m * J s =
+    -(Gn s * n * s ^ (-1 + n) * Gm s * log s) + Gn s * s ^ (-1 + n) * Gm s * m * log s -
+            Gn s * Gm s * s ^ (-1 + m) * ((Gm / Gn) s)⁻¹ +
+          n * s ^ (-1 + n) * Gm s * J s -
+        s ^ (-1 + n) * Gm s * m * J s +
+      s ^ (-1 + n) * Gm s ^ 2 * ((Gm / Gn) s)⁻¹
+warning: KRecordKL/CorollaryD.lean:143:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Some required targets logged failures:
+- KRecordKL.LargeS
+- KRecordKL.PropB
+- KRecordKL.Bounds
+- KRecordKL.CorollaryD
+error: build failed
+BUILD_EXIT 1

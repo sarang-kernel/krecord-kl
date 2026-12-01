@@ -113,7 +113,7 @@ H̄(t) = D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + (n − m) L_n(s)/γ(n, s).
 
 **(e) Property 2 of the paper follows at once.** Let Y = φ(X) with φ strictly increasing. Then Ḡ(y) = F̄(φ⁻¹(y)), so the s of Y at t equals the s of X at φ⁻¹(t). Differentiability of φ is not needed. **Check:** C7, using X ~ Exp(1) and Y = X², which is Weibull(1/2).
 
-**(f) Decomposition (4.6).** It is the chain rule for KL divergence applied to the partition {X ≤ t}, {X > t}:
+**(f) Decomposition (4.6).** It is the chain rule for KL divergence applied to the partition {X ≤ t}, {X > t}, for t with 0 < F_{n,k}(t), F_{m,k}(t) < 1 (so that the past and residual laws exist):
 
 H_tot = F_{n,k} H̄ + F_{n,k} ln(F_{n,k}/F_{m,k}) + F̄_{n,k} H + F̄_{n,k} ln(F̄_{n,k}/F̄_{m,k}).
 
@@ -149,13 +149,15 @@ These expectations are finite:
 - for s > 0, because e^{−dX} = U^{−d} with U > s > 0, and U has all moments;
 - for s = 0, because E U^{−d} = Γ(m)/Γ(n) < ∞ when m > 0.
 
+Step 4 below also uses E|g′(A) B| < ∞ and E|φ(Y)| < ∞ for g(x) = e^{−dx}; these hold for the same reason, since every moment of U and of U^{−d} is finite under the truncated gamma laws (the Lean formalisation in `crosscheck/lean/` states them as hypotheses).
+
 **Step 2: log-concavity.** ln U has density proportional to exp(n x − eˣ). Its log has second derivative −eˣ < 0, so it is strictly log-concave. A strictly log-concave density has a strictly increasing hazard rate, h(x) = f(x)/(1 − F(x)).
 
 **Step 3: dispersive order.** Truncation at a = ln s does not change the hazard rate on (a, ∞). Let Q_s be the quantile function of X_s, and let p ∈ (0, 1). Differentiating 1 − F_s(Q_s(p)) = 1 − p gives
 
 dQ_s/dp = 1 / [(1 − p) h(Q_s(p))].
 
-For s < s′, the law X_{s′} is X truncated at a larger point, so Q_{s′}(p) > Q_s(p) for every p. Since h is strictly increasing, dQ_{s′}/dp < dQ_s/dp. This means X_{s′} precedes X_s in the dispersive order. Equivalently, X_s has the law of φ(X_{s′}), where φ = Q_s ∘ Q_{s′}⁻¹ has φ′ > 1, so φ(x) − x is strictly increasing.
+For s < s′, the law X_{s′} is X truncated at a larger point, so Q_{s′}(p) > Q_s(p) for every p. Since h is strictly increasing, dQ_{s′}/dp < dQ_s/dp. This means X_{s′} precedes X_s in the dispersive order. Equivalently, X_s has the law of φ(X_{s′}), where φ = Q_s ∘ Q_{s′}⁻¹ has φ′ > 1, so φ(x) − x is strictly increasing on the support (ln s′, ∞) of X_{s′}, where φ is defined.
 
 **Step 4: Chebyshev's covariance inequality.**
 - Let Y ~ X_{s′}, and put A = Y − E Y and B = φ(Y) − Y − E[φ(Y) − Y].
@@ -286,7 +288,7 @@ with r_{n,k}/r_{m,k} = s^{n−m} γ(m, s)/γ(n, s). The paper omits n > m and im
 **Corollary D (new).**
 - By Proposition B, D′ ≤ 0. The derivative formula then gives D(s) ≤ r − 1 − ln r. On the t-scale,
 
-  **H(t) ≤ ρ − 1 − ln ρ, with ρ = λ_{m,k}(t)/λ_{n,k}(t), for every n ≠ m.**
+  **H(t) ≤ ρ − 1 − ln ρ, with ρ = λ_{m,k}(t)/λ_{n,k}(t), for every n ≠ m and every t with 0 < F̄(t) < 1 and f(t) > 0** (so that s > 0 and λ_F(t) > 0; at s = 0 the ratio of the gamma hazards is 0/0, 0 or ∞).
 
 - For n < m we have ρ < 1, and ρ − 1 − ln ρ < −ln ρ, so Corollary D is sharper than Bound 1.
 - For n > m it is the only informative upper bound, since Bound 1 is then vacuous.

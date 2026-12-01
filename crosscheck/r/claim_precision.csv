@@ -1,0 +1,8 @@
+function,claimed_digits_at_default_context,true_digits_at_default_context
+bound1_claim,all,50.71
+bound2_claim,all,51.11
+bound3_claim,all,all
+example_5_1 (first display),all,50.9
+example_5_2 (first display),all,52.15
+eq_4_6,51.13,50.8
+c_printed,51.39,
