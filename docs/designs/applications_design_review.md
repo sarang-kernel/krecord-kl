@@ -20,12 +20,13 @@
 | 9 | 1.1 | Reviewer H | implementation readiness | Technical Plan to end; library source files; `docs/api.md` |
 | 9 | 1.1 | Reviewer I | codebase details | the same |
 | 9 | 1.1 | Reviewer J | style | Technical Plan to end |
+| re-audit | 2 | Reviewer K | independent re-audit: resolutions, proofs of R5 and R6, API, acceptance and costs | version 2, this record, the reviewers' reports (first 40 lines), library source and `docs/api.md` |
 ## Deviations from the review process
 
 1. **No approval gates.** The section-approval gates and the brainstorm's clarifying questions were skipped. The user asked for decisions to be batched at the start of the task, and the run was uninterrupted. Every choice with more than one defensible answer is recorded in §"Fixed Choices" or §"Alternatives Considered" of the design.
 2. **Stages 5–7 in parallel.** They ran in parallel on version 1, and no reviewer read another's report.
 3. **Retries.** A first attempt that came back truncated was run once more with the same input and a larger output allowance. This happened for four brainstorm lenses, for Reviewers A, C, D and F, and for Reviewer I. Each finding recorded here comes from a complete second report.
-4. **No re-audit of version 2.** A bounded re-audit (one fresh reviewer checking the Blocker and Major resolutions of round 2) was prepared but could not run, because the review budget of this design session was exhausted. In its place, a mechanical check confirmed that version 2 contains the text required by each of the 28 Blocker and Major resolutions of round 2 that change the text. The other two Major items, CJ-5 and CJ-32, are contests. The re-audit is carried forward as open item 1.
+4. **Re-audit of version 2 deferred, then run.** The design session ran out of review budget before it could run the bounded re-audit. In its place, a mechanical check confirmed that version 2 contains the text required by each of the 28 Blocker and Major resolutions of round 2 that change the text; the other two Major items, CJ-5 and CJ-32, are contests. The re-audit was then run as round 3, before any code was written (§"Round 3").
 5. **No downloads.** The sandboxed scientific kernels could not be started in this session, so no data set was downloaded. Every number in the design comes from the standard-library check script, a repository file, or provider documentation (design header).
 
 ## Comprehension paraphrase (Reviewer C, on version 1)
@@ -147,6 +148,48 @@ Reviewer G checked the round-1 resolutions. By its account, Z1–Z4, Z6–Z8, Z1
 
 **Mechanical check of version 2.** For each Blocker and Major item of round 2, version 2 was searched for the text its resolution requires (for example `s_two_sided` and 3.743 for CJ-1, the `sample`/`refit` contract table for CJ-17, `add_unredirected_header` for CJ-28). Round 2 has 30 Blocker and Major items. Two are contests (CJ-5, CJ-32), and the text required by the other 28 was found in every case; for CJ-2 it is found in its final wording, `Report.table(..., template=...)`. All § references resolve to headings, and no removed API name remains. This check shows that each change is present. It does not show that each change is right, which is the purpose of open item 1.
 
+## Round 3: re-audit of version 2
+
+Reviewer K, independent of the author and of Reviewers A–J, checked four things against version 2: every Blocker and Major resolution of rounds 1 and 2 (52 items), the proofs of Propositions B′ (R5) and E (R6) step by step, the core API against the library source and `docs/api.md`, and the acceptance points and every cost-table row and sum.
+
+**Verdict:** changes requested, score 7.5 of 10, no Blockers. The reviewer found 7 should-fix findings and 12 nits.
+
+- **Resolutions.** All 52 resolutions are present. Six are partial: CJ-25 (RA-1), CI-6 and CJ-19 (RA-4), CJ-52 (RA-2, RA-3), CJ-18 (RA-6), CJ-54 (RA-10) and CJ-23 (RA-12).
+- **Proofs.** Both proofs are correct. B′ needed four small repairs (RA-15) and E two sentences (RA-16).
+- **API.** No name clashes. Every library name the design calls exists with the signature used.
+- **Points and costs.** The points add up (90 + 10, M5 shares 30), and every cost row and sum was arithmetically correct. The gaps were uncosted work (RA-4).
+
+**Limits of the re-audit.**
+
+- The reviewer ran no code; about 20 numerical checks and the cost arithmetic were done by hand.
+- It read the library from the delivered folder copy, not the archive. Afterwards, the author confirmed by SHA-256 that every file the reviewer cited (`parents.py`, `characterization.py`, `__init__.py`, `cli.py`, `_direct.py`, `docs/api.md`, `tests/data/appendix_a_values.csv`) is identical to the repository.
+- Of the reviewers' reports file, only the first 40 lines were read; the findings were taken from this record.
+- `pyproject.toml` and `tests/conftest.py` were not accessible to it.
+
+Every finding is applied in version 3:
+
+| ID | Severity | Location (version 2) | Finding | Disposition |
+|---|---|---|---|---|
+| RA-1 | should | §Report layer, on-disk contract and lint checks, lines 1584 and 1591; Reporting rule Template D, lines 180-183; Table 2.5, line 1753 (resolution of CJ-25 partial) | tables/index.csv cannot describe a table that is not a measure table, and lint as specified rejects outputs that the design itself requires, so M6 cannot pass. | Applied. `tables/index.csv` gains a measure column and the template value "none"; conditioning probabilities are required only for measure tables under template F or data-free; Template D is stated to carry none; `test_report.py` tests both cases. |
+| RA-2 | should | §Area 2 Decision supported, line 572; §Fixed Choices CS2 matched parents, line 735; Figure 2.5, line 1760; lint matched-panel check, line 1590; M5 Fort Collins share, line 1903 (CJ-52 partial) | If the Fort Collins gate rejects, which is a legitimate outcome, the specified Fort Collins outputs cannot be produced. Lint and the M5 share then fail on a scientific result, not on a defect. | Applied. CS2 matched parents are anchored at the fixed level 3.0 in (2.0 in if no annual maximum exceeds it) with the empirical F̄; M5 states that "gate rejected" rows and panels satisfy a share; Tables 2.4, 2.5 and Figure 2.3 say what a rejected series gets. |
+| RA-3 | should | Table 2.7 records_only_fit, line 1755; Area 2 Decision supported, line 572; M5 Venice share, line 1903 | Table 2.7 reports stationary Gumbel fits and t_100 for every series, Venice included, and the Venice share requires those rows. This contradicts the rule that a series whose gate rejects gets no stationary return levels. Venice is expected to reject (Q2.4). | Applied, second option. Table 2.7 prints t_100 only for series whose gate is not rejected; a rejected series gets the parameters only, labelled. The Venice share keeps Table 2.7. |
+| RA-4 | should | §Cost Table, lines 1813-1854, against lines 1741, 1033, 1248-1249, 1474-1476, 615 and 680 (CI-6 and CJ-19 partial) | Several computations that the design specifies are not in the cost table. One of them exceeds the 1800 s budget unless a cache rule that the design does not state is used. | Applied. Eight rows added (T3 product limit, Wald intervals, cached nulls and reruns for jittering, four separate `record_count_test` calls, Secura G1, dispersion tests, threshold-sensitivity and matched-tails premiums, the Q4.5 simulation, whose cells are now fixed). `tie_sensitivity` shares a `NullCache`. The second GEV start runs only after a failed fit. New sums: 209/22, 555/55, 76/9 and 854/90 s, all within budget. |
+| RA-5 | should | Area 1 Computation, lines 466-468; Table 1.3, line 1729; Figure 1.2, line 1732 | The design comparison needs, for every design T1-T5, analytic rows and the coverage and width of the design's interval. No analytic variance is given for T1 or T3, and no interval method is given for T1 or for the parametric T3 fit. | Applied. Wald intervals from `FittedModel.cov` (delta method, logit scale) for T1 and parametric T3; the T1 analytic row from the Weibull Fisher information, with coefficients computed and checked by a 4000-replicate simulation (ratios 0.989 and 1.005); T3 "simulation only". |
+| RA-6 | should | insurance.ecomor_premium behaviour, line 1414; Matched tails, line 626; Table 3.5, line 1779; Premium.xi, line 1388 (CJ-18 partial) | The heavy-tail rules read ξ from SplicedGPD.xi. The matched-tails premiums of Table 3.5 and Figure 3.4 are computed for FromScipy parents (a GPD and a lognormal) built by matched_parents, which have no xi, so the rules have no ξ there. | Applied. `ecomor_premium` takes `xi`, defaulting to the parent's attribute; CS3 passes ξ̂ for the matched GPD and 0 for the lognormal; tested. |
+| RA-7 | should | transforms.MeasureEstimate.kappa, line 1178; inversion_condition, lines 1187 and 1201-1204; support-end rules, lines 1132 and 1151-1154; tests, lines 1210 and 1873 | kappa is a required float computed at the point value. The coordinate can be 0 or ∞ (p̂ = 1 or 0, and the support-end rules), where the derivative that kappa uses is undefined or not documented. | Applied. κ is NaN at a coordinate of 0 or ∞, without derivative calls; tested per kind at both ends. |
+| RA-8 | nit | §Fixed Choices, Root seeds, line 743; Rule 6, line 887; CaseContext.rng, lines 1611-1612 (CJ-42) | Fixed Choices says that children come 'by numpy.random.SeedSequence.spawn', which depends on the order of sections. This contradicts the CJ-42 resolution. | Applied. |
+| RA-9 | nit | §Definitions and Notation, Parent interface, line 58 | u_of_t is described as returning ∞ at or beyond the upper end of the support. It returns 0 there, and ∞ at or below the lower end. | Applied. |
+| RA-10 | nit | Alternative D, line 1994 (CJ-54 partial) | One use of 'exact' for the times likelihood remains after CJ-54 replaced it with 'the correct likelihood'. | Applied. |
+| RA-11 | nit | §Non-Functional Requirements, Rollout and rollback, lines 1933-1936; Target file 11, lines 2177-2178 (CJ-60 partial) | The rollback list leaves out the created files under docs/designs/. | Applied. The design record is listed and kept on rollback. |
+| RA-12 | nit | §Fixed Choices, CS2 matched parents, line 735; matched_parents table, lines 1283-1293 (CJ-23) | For the GEV, the per-family table requires the settings {xi, sigma}, but the CS2 fixed choice names only σ̂. | Applied. The matched GEV uses ξ̂ and σ̂. |
+| RA-13 | nit | fitting.fit_from_records, Optimisation, line 1068 | Starting values are given through the exponential closed form, which exists only for upper records. T4 needs a values-only Weibull fit to lower records. | Applied. Lower-record Weibull start: shape 1, rate by `brentq` on the exponential score. |
+| RA-14 | nit | coords.coord_from_stopping_counts, lines 1113 and 1140-1142; studies.simulate_destructive_designs T5, line 1474 | The T5 estimator takes RecordSequence objects with times, but the design simulation draws T5 as raw geometric counts. No public function takes the counts. | Applied. `coord_from_counts` added; `coord_from_stopping_counts` wraps it; the T5 simulation uses it. |
+| RA-15 | nit | R5 Proposition B' proof, steps 1-5, lines 329-342 | The proof is correct. It is complete after four small repairs. | Applied. All four repairs written into R5: strictness of q from (ln f)′ decreasing and f(−∞) = 0; boundedness of B and integrability of g′(A)B; the factor 1/Γ(n); a direct limit at u → 0 by dominated convergence (and at u → ∞). |
+| RA-16 | nit | R6 Proposition E proof, steps 1-4, lines 348-354 | The proof is correct. Two short sentences are missing. | Applied. The statement requires F̄(t) > 0; step 3 states injectivity on a set of full measure, as in Lemma 2.1. |
+| RA-17 | nit | Area 3 Caveats, Secura, line 659; M5 Secura share, line 1903 | If the fetched Secura object has no year column, the guard limits Secura to marginal fits. The share's Tables 3.2-3.4 then cannot be produced, and M5 does not say how that share scores. | Applied, second option. The Secura share scores 0, with the reason recorded, if no year column is present; the marginal fits are still reported. |
+| RA-18 | nit | M2 check command, line 1900; test_cases_quick.py, line 1883 | pytest -q -m slow tests/apps also selects the real-cache variant of test_cases_quick.py, which is marked both slow and data. Offline, that variant fails unless it skips. | Applied, both options. M2 uses `-m "slow and not data"`; the data variant skips when the cache is absent. |
+| RA-19 | nit | Data Sources, CRAN rule, line 778; read_rda_object, line 1542 | The design says 'nothing is extracted to disk', but read_rda_object writes the member to a temporary file. | Applied. The temporary `.rda` file is stated, with its deletion. |
+
 ## Traceability matrix
 
 Every finding of every report maps to a consolidated item.
@@ -176,8 +219,8 @@ Version 2 keeps all four. The round-2 changes refine the brief and do not contra
 
 ## Open items
 
-1. **Re-audit of version 2.** A reviewer independent of the author checks the round-2 resolutions, at the start of P1 and before any code is written against the Technical Plan.
-2. **Proof review.** Propositions B′ (R5) and E (R6) need an independent check of the proofs written into `docs/theory.md` §11. This is the precondition of M2.
+1. **Re-audit of version 2.** Done (round 3); every finding is applied in version 3.
+2. **Proof review.** Reviewer K checked the proofs of Propositions B′ (R5) and E (R6) and found them correct after small repairs, which version 3 applies (RA-15, RA-16). M2 still requires the repaired proofs, once written into `docs/theory.md` §11, to be confirmed by a reviewer independent of their author, and the review to be recorded.
 3. **Obtainability (P0).** Every data set must be downloaded and its manifest row recorded, including CRAN versions, `License` fields, member formats, the Secura columns and the largest Secura claim.
 4. **Citations to check in P0.**
    - Whether McNeil (1997) used the threshold of 10 million DKK. Its bibliographic details were confirmed by web search on 2026-12-01.
@@ -185,4 +228,4 @@ Version 2 keeps all four. The round-2 changes refine the brief and do not contra
    - The references that the design's §"Additional Resources" marks as not retrieved in this session.
 5. **USGS access.** Whether an API key is needed.
 
-**Status: resolved.** Every finding of both rounds has a disposition, and the design is at version 2. The open items above are tasks for the implementation phase, not unresolved review findings.
+**Status: resolved.** Every finding of the three rounds has a disposition, and the design is at version 3. The open items above are tasks for the implementation phase, not unresolved review findings.
