@@ -16,14 +16,20 @@ plot = ["matplotlib>=3.6"]
 test = ["pytest>=7"]
 docs = ["markdown>=3.4"]
 calibration = ["pandas>=1.5"]
+apps = ["scipy>=1.11", "pandas>=1.5", "matplotlib>=3.6", "rdata>=1.0"]
 
 [project.scripts]
 krecord-kl = "krecord_kl.cli:main"
+krecord-kl-apps = "krecord_kl.apps.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["slow: long-running test (full grids, simulations, full suite)"]
-addopts = "-m 'not slow'"
+markers = [
+    "slow: long-running test (full grids, simulations, full suite)",
+    "network: needs network access to the data hosts",
+    "data: needs the data cache filled by `data fetch`",
+]
+addopts = "-m 'not slow and not network and not data'"

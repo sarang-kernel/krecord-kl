@@ -1,0 +1,35 @@
+import math
+
+import numpy as np
+import pytest
+
+from krecord_kl import Exponential, Weibull, FromScipy
+from krecord_kl.apps.studies import ROUTES, coverage_study, simulate_destructive_designs
+
+
+def test_design_loaded_and_destroyed_means():
+    P = Weibull(5.0)
+    t = 0.7
+    F = float(P.cdf(t))
+    u = -math.log(F)
+    rng = np.random.default_rng(1)
+    runs = {r.design: r for r in simulate_destructive_designs(P, t, ["T2", "T4", "T5"], {"T2": [200], "T4": [20],
+                                                                                          "T5": [20]}, 200, rng=rng)}
+    assert abs(runs["T2"].destroyed_mean - 200 * F) < 4 * math.sqrt(200 * F * (1 - F) / 200)
+    assert abs(runs["T5"].loaded_mean - 20 / F) < 0.1 * 20 / F
+    assert abs(runs["T4"].destroyed_mean - 20 * (1 + u)) < 0.1 * 20 * (1 + u)     # R1: records per sequence 1 + u
+    assert runs["T5"].destroyed_mean == 20
+
+
+CELLS = {"cp-upper": {"parent": Exponential(1), "p": 0.3, "N": 30}, "cp-lower": {"parent": Exponential(1), "p": 0.3, "N": 30},
+         "garwood-pass": {"parent": Exponential(1), "p": 0.3, "R": 5}, "garwood-fixed": {"parent": Exponential(1), "p": 0.3, "R": 5, "length": 4},
+         "negbin-stopping": {"parent": Exponential(1), "p": 0.3, "R": 5}, "product-limit": {"parent": Weibull(2), "p": 0.3, "R": 10},
+         "garwood-mu": {"parent": Exponential(1), "nu": 3, "p": 0.3, "Y": 11}, "np-bootstrap": {"parent": Exponential(1), "p": 0.3, "N": 30},
+         "weibull-param-bootstrap": {"parent": Weibull(2), "p": 0.3, "N": 30},
+         "gev-return-level": {"parent": FromScipy(__import__("scipy").stats.genextreme(-0.1, loc=10, scale=2)), "N": 60, "T": 100}}
+
+
+@pytest.mark.parametrize("route", ROUTES)
+def test_each_route_runs_on_one_small_cell(route):
+    r = coverage_study(route, [CELLS[route]], 3, rng=np.random.default_rng(2), B=19)[0]
+    assert 0 <= r.coverage <= 1 and r.reps == 3 and np.isfinite(r.mean_width)

@@ -14,6 +14,8 @@ DATA = os.path.join(HERE, "data")
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "slow: long-running test (full grids, simulations, full suite)")
+    config.addinivalue_line("markers", "network: needs network access to the data hosts")
+    config.addinivalue_line("markers", "data: needs the data cache filled by `data fetch`")
 
 
 @pytest.fixture(autouse=True)

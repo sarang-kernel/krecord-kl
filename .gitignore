@@ -6,3 +6,4 @@ dist/
 *.egg-info/
 results/quick/
 docs_html/
+data/cache/
