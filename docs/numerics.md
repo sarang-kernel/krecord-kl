@@ -75,6 +75,8 @@ D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is b
 
 One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻³¹⁷ is subnormal, and the relative error of 2.7 × 10⁻⁷ is a consequence of subnormal arithmetic. The absolute error is 2 × 10⁻³²³, one subnormal unit (`results/dev_measurements.csv`).
 
+The Arb cross-check (`crosscheck/julia/REPORT.md`) found a second point of the same kind: D′ at (240, 239), s = 1, is −5.05 × 10⁻⁴⁶⁵, below the smallest subnormal double. The float backend returns −0.0, the correctly rounded double with the correct sign. The relative criterion cannot be met there, and the report lists the point as a failure with this explanation.
+
 **Speed.** These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in [10⁻⁴, 10⁸] (`results/calibration/timing_float.csv` and `timing_mp.csv`). Timings vary with machine load; an earlier run under load gave 31–50 µs for D. They come from `scripts/calibrate.py`, run after the panel-review fixes (the change in D′ comes from the error-estimate choice of form, D36). The centred forms of the past measure and the k-versus-l measure take about 1–8 ms per value (`results/dev_measurements.csv`, single runs over 1000 values of s).
 - **Past measure.** The centred form is used near the diagonal, at large orders, and for adjacent integer orders: (n, n − 1) takes it from n = 3 at s = 10⁻⁶, n = 7 at s = 0.5, n = 10 at s = 5 and n = 14 at s = 50. Hence D̄(20, 19) costs 6.1 ms per value against 43 µs for D̄(3, 1).
 - **k-versus-l measure.** The centred form is used only where the closed form cancels by more than 10³ (D48). Hence (n, k, l) = (3, 5, 6) costs 36 µs and (3, 100, 101) 5.8 ms per value.

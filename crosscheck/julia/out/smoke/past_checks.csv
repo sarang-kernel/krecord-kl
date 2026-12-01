@@ -1,0 +1,2 @@
+n,m,s,prec_bits,Dpast_positive,bound2_statement,bound2_rhs_sign_ok,bound2_holds,lower_gamma_quadrature_overlaps_arb,lrhr_minus_Dpast,seconds
+3.0,1.0,2.1,256,true,"Dpast <= ln(rho_n/rho_m) (n > m)",true,true,true,[0.99341789922910996009760799964965419244975696749090842549144894890042568068 +/- 5.03e-75],0.08

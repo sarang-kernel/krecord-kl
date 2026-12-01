@@ -114,3 +114,26 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 | `test_paper.py` | c(t) ratio Γ(n)/(Γ(m)k^{n−m}) for three (n, m, k); the Theorem 2.2 proof ingredients at three t; (4.2) and (4.4) under every reading; the correct statements (Lemmas 4.1 and 4.2, (4.5), (4.6), (5.3) equal to the right side of (5.1)); Bounds 1–3 with the review values; Examples 5.1 and 5.2, and that the thresholds are exact; Property 3 (the counterexample and the corrected version); Example 4.2 |
 | `test_bounds_inversion_estimation.py` | the corrected bounds hold for four parents and five t; Corollary D sharper than Bound 1 for n < m; review values; inversion round trip within κ·ε; inversion domain and warning; inversion near s_cap and of the library's own values near s = 0; the bounds at s up to 10⁹; estimator boundaries, warning and NaN input; backend names; the CLI exit status; exact-interval coverage, 2000 replicates (slow) |
 | `test_regression_and_suite.py` | the 28 Appendix A and Section 5 values from `tests/data/appendix_a_values.csv`; the full suite against the 241-row table under the rules of §2 (slow); the 33 expected FAIL rows |
+
+## 6. Independent cross-checks
+
+Three implementations outside Python check the library. None of them calls its algorithms; each computes from the definitions in `docs/theory.md`. Each folder holds its scripts, pinned environment, raw outputs and a generated `REPORT.md`.
+
+| Check | Folder | Method | What it compares | Result |
+|---|---|---|---|---|
+| R with MPFR | `crosscheck/r/` | Rmpfr at 256 bits with error control | 926 points: 7 reference values, 563 numeric fields of 235 of the 249 suite rows, 356 points sampled from `results/calibration/` | mp backend: smallest agreement 33.4 digits, median 41.5, none beyond 1e-36. Float backend: largest relative error 7.6e-11 over 841 values, one point excluded (reference below 1e-290). 570 of 570 printed numbers agree. R self-tests 98 of 98. |
+| Lean 4 with Mathlib | `crosscheck/lean/` | machine-checked proofs | the elementary algebra and inequalities behind the corrections; analytic facts about the incomplete gamma functions enter as explicit hypotheses | 66 theorems in 7 modules, no `sorry`, axioms only `propext`, `Classical.choice`, `Quot.sound` (Lean 4.36.0, Mathlib v4.36.0) |
+| Julia with Arb | `crosscheck/julia/` | ball arithmetic (Arblib.jl 1.8.1, FLINT 3.6.0) at 256–2048 bits | 301 library values: D and D′ at 62 points, the past measure at 12, the k-versus-l measure at 10, H_tot, D at s = 0, the residual example, Bound 3 thresholds | mp backend 163 of 163 within 1e-35 relative (at least 40.98 certified digits). Float backend 298 of 299 within 1e-10; the failure is the underflow case of `docs/numerics.md` §1. Certified at all 62 points: D > 0, D′ < 0, Corollary D, corrected Bound 1. Certified at all 12 past points: corrected Bound 2. |
+
+**What the cross-checks changed.**
+
+- **R.** The R comparison found that `paper.bound1_claim`, `bound2_claim`, `example_5_1` and `example_5_2` returned values good to about 16 digits when called from mpmath's default context, because the result was rounded after leaving the `workdps` block. They now round inside the block (`paper._r`). `tests/test_paper.py::test_claim_functions_keep_requested_digits` checks at least 41 digits at dps = 40. No claim decision depended on the defect, since every decision is made at 12 digits or fewer.
+- **Lean.** The Lean proofs needed four hypotheses that `docs/theory.md` used without stating them. They are now stated: 0 < F_{n,k}, F_{m,k} < 1 for (4.6); the integrability conditions in Step 4 of Proposition B; that φ(x) − x is increasing on the support (ln s′, ∞) in Step 3; and 0 < F̄(t) < 1 with f(t) > 0 in Corollary D.
+- **Julia.** The Arb check found no disagreement with the mp backend, and the one float result outside 1e-10 is an underflow.
+
+**Limits.**
+
+- The R check samples the calibration grid: 356 of its points, not all of them.
+- The Lean proofs formalise the chain rule for finite types only. The large-s coefficients are checked as polynomial identities, not as asymptotic statements.
+- The Arb check does not certify D̄′ or the derivative of the k-versus-l measure, and it uses no orders below 0.01.
+- The Lean build and the Julia run were made on a remote Linux host, because neither toolchain could install packages inside the local sandbox. `crosscheck/julia/run_remote.sh` and §2 of `crosscheck/lean/REPORT.md` record how they were run.

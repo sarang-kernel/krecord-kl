@@ -1,0 +1,11 @@
+date_utc: 2026-12-01T18:18:20
+julia_version: 1.13.4
+arblib_version: 1.8.1
+flint_library_version: 3.6.0
+machine: x86_64-linux-gnu, sapphirerapids, threads 1
+input: smoke_values.csv (14 rows)
+precisions_tried_bits: 256 512 1024 2048
+relative_radius_target: 1.0e-50
+float_tolerance_relative: 1e-10
+mp_tolerance_relative: 10^(5 - dps)
+wall_seconds: 0.7
