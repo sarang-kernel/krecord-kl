@@ -225,7 +225,7 @@ def run(ctx):
                                 "cond_prob_n": me.cond_prob_n, "cond_prob_m": me.cond_prob_m, "note": ""})
                 rows.append(row)
     ret_rows = rows
-    write_table(rows, T / "retention.csv", guard=guard, exempt=("t",))
+    write_table(rows, T / "retention.csv", guard=guard, exempt=("t", "r", "r_prime", "claims_above"))
     rep.table(T / "retention.csv", "At each retention level t (fixed in advance): claims above t, the expected number "
               "of claims above t per year mu with its Garwood interval (Poisson model) and year-block interval "
               "(approximate), F-bar(t) among the claims with its Clopper-Pearson interval, the model mu, and the "
@@ -256,7 +256,7 @@ def run(ctx):
                                 "frac_yearblock_xi_ge_0_5": float(np.mean(r["yb_xi"] >= 0.5)) if r["yb_xi"].size else math.nan})
                 rows.append(row)
     prem_sec = sens_sec if rejected else "Domain results"
-    write_table(rows, T / "premiums.csv", guard=guard, exempt=("threshold",))
+    write_table(rows, T / "premiums.csv", guard=guard, exempt=("threshold", "r"))
     rep.table(T / "premiums.csv", "Expected annual payout (or 'infinite' where xi >= 1), standard deviation (none where "
               "xi >= 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap "
               "intervals of the median, P(N < r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR "
@@ -282,7 +282,7 @@ def run(ctx):
                 row["cond_prob_n"] = float(special.gammainc(2, mu20))
                 row["cond_prob_m"] = float(special.gammainc(3, mu20))
                 mt_rows.append(row)
-        write_table(mt_rows, T / "matched_tails.csv", guard=guard)
+        write_table(mt_rows, T / "matched_tails.csv", guard=guard, exempt=("r",))
         rep.table(T / "matched_tails.csv", f"A GPD tail (xi = {r['xi']:.3g}) and a lognormal tail (sigma = 1) matched "
                   f"to the Danish mu(20) = {mu20:.4g} claims per year: identical retention measures (Proposition E), "
                   "different ECOMOR premiums. The conditioning probabilities are those of the pair (1, 2).",
