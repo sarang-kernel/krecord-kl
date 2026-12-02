@@ -2,14 +2,14 @@
 
 
 # timings (s)
-radius: 0.42
+radius: 0.53
 replicates: 0.02
-readback: 0.05
-coverage, exact routes: 163.01
-coverage, product limit and nonparametric bootstrap: 165.17
-coverage, Weibull parametric bootstrap: 492.30
-coverage, GEV 100-year level: 197.71
-reference tables: 0.06
-figures: 1.51
-efficiency simulation: 9.24
-figures 4.4-4.6: 0.72
+readback: 0.08
+coverage, exact routes: 204.93
+coverage, product limit and nonparametric bootstrap: 149.59
+coverage, Weibull parametric bootstrap: 523.49
+coverage, GEV 100-year level: 214.18
+reference tables: 0.15
+figures: 1.63
+efficiency simulation: 9.95
+figures 4.4-4.6: 0.93

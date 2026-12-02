@@ -2,9 +2,9 @@
 
 
 # timings (s)
-danish_fire: gate: 4.75
-danish_fire: GPD fits: 0.21
-danish_fire: premiums and bootstraps: 80.33
-secura: gate: 22.40
-secura: GPD fits: 0.25
-secura: premiums and bootstraps: 81.97
+danish_fire: gate: 5.78
+danish_fire: GPD fits: 0.29
+danish_fire: premiums and bootstraps: 106.30
+secura: gate: 27.06
+secura: GPD fits: 0.26
+secura: premiums and bootstraps: 91.95

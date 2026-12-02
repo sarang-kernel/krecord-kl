@@ -1,6 +1,6 @@
 key,value
 krecord_kl,1.0.0
-git_commit,07c6ed2fd7a977e4b46e5f1cf5e98d74da4e9945
+git_commit,7ab5e5e674729a28282b5ac563416edc56ac6450
 git_code_state,clean
 platform,Windows-10-10.0.26200-SP0
 python,3.11.16
@@ -24,5 +24,5 @@ fixed:grid k,1 2
 fixed:parents,"Exponential(1) Weibull(2) lognormal(0,1)"
 fixed:efficiency cells,"p in {0.05, 0.2} x N in {400, 2000}"
 fixed:level,0.95
-start_utc,2026-12-02T10:57:05Z
-end_utc,2026-12-02T11:14:16Z
+start_utc,2026-12-02T14:33:09Z
+end_utc,2026-12-02T14:51:38Z
