@@ -31,8 +31,8 @@ from krecord_kl import divergence as dv  # noqa: E402
 from krecord_kl.apps._io import write_rows  # noqa: E402
 from krecord_kl.apps.report.style import PALETTE, SERIES, apply_style, panel_letter  # noqa: E402
 
-REGIMES = ["closed form", "centred Gauss-Legendre (cancellation or near diagonal)",
-           "adaptive quadrature (order above 60)", "Gauss-Legendre moments", "asymptotic series"]
+REGIMES = ["closed form", "centred Gauss-Legendre in ln U (cancellation or near diagonal)",
+           "adaptive quadrature (order above 60)", "centred Gauss-Laguerre", "asymptotic series"]
 REG_COL = [SERIES[0], SERIES[1], PALETTE["grey"], SERIES[2], SERIES[3]]
 
 

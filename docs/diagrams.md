@@ -6,7 +6,7 @@
 
 ![Evaluation regimes of D](../results/diagrams/regime_map.png)
 
-The branch of `krecord_kl.divergence` that evaluates D_{n,m}(s) in double precision, at 90 × 90 points of (n, s) for m = 1 (a) and for adjacent orders m = n + 1 (b). The classifier `regime_of` in the script repeats the tests of `_float_D_and_prime`: s ≤ 1 uses the closed form unless it would cancel by more than 10³ (`CANCEL_MAX`), the orders are within 0.25 of each other (`NEAR_DIAGONAL`) or an order exceeds 60 (`GL_MAX_ORDER`, dotted); above s_asym (black line, `asymptotic_threshold`) the asymptotic series is used. `docs/numerics.md` describes each branch.
+The branch of `krecord_kl.divergence` that evaluates D_{n,m}(s) in double precision, at 90 × 90 points of (n, s) for m = 1 (a) and for adjacent orders m = n + 1 (b). The classifier `regime_of` in the script repeats the tests of `_float_D_and_prime`. For s ≤ 1 the closed form is used, unless it would cancel by more than 10³ (`CANCEL_MAX`) or the orders are within 0.25 of each other (`NEAR_DIAGONAL`); then a centred Gauss–Legendre rule in ln U is used. For 1 < s < s_asym a centred Gauss–Laguerre rule is used, or adaptive quadrature when an order exceeds 60 (`GL_MAX_ORDER`, dotted). Above s_asym (black line, `asymptotic_threshold`) the asymptotic series is used. `docs/numerics.md` describes each branch.
 
 ## 2. Accuracy of the double-precision backend
 
