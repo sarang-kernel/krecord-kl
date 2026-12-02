@@ -1,6 +1,6 @@
 key,value
 krecord_kl,1.0.0
-git_commit,f7667e92afc3afc03bd5dee5c4d2e520b7101b04
+git_commit,336e0527eb4288e201c730074ae95ed2d15e94b3
 git_code_state,clean
 platform,Windows-10-10.0.26200-SP0
 python,3.11.16
@@ -25,5 +25,5 @@ fixed:power study,"N = 100, slopes 0 to 0.02 SD per year in 6 steps, Gumbel nois
 fixed:matched parents,"GEV (fitted xi, sigma), Gumbel (fitted sigma), lognormal sigma = 0.5 at Fort Collins 3.0 in"
 fixed:gate,"G1 and G2, Holm at 0.05"
 fixed:level,0.95
-start_utc,2026-12-02T05:17:44Z
-end_utc,2026-12-02T05:31:22Z
+start_utc,2026-12-02T08:46:18Z
+end_utc,2026-12-02T09:03:35Z

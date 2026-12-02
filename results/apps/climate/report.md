@@ -84,10 +84,10 @@ For each series, whether a stationary analysis can be reported. Fort Collins pre
 | Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 2 | 3 | 1 | 9.21 | 0.02008 | 0.005263 | 0.0001 | 0.01 | 0.003891 | 0.01071 | 0.0262 | approximate (parametric percentile bootstrap) |
 | Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 3 | 2 | 1 | 13.82 | 0.002189 | 1.482e-05 | 1e-06 | 0.01 | 0.003891 | 0.01071 | 0.0262 | approximate (parametric percentile bootstrap) |
 | Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 3 | 3 | 1 | 13.82 | 0.009441 | 0.0001102 | 1e-06 | 0.01 | 0.003891 | 0.01071 | 0.0262 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.746e+05 | 2.396e+05 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.06475 | 0.1036 | 0.1489 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.746e+05 | 2.396e+05 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.06475 | 0.1036 | 0.1489 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.746e+05 | 2.396e+05 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.06475 | 0.1036 | 0.1489 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.746e+05 | 2.396e+05 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.06475 | 0.1036 | 0.1489 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.06482 | 0.1034 | 0.148 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.06482 | 0.1034 | 0.148 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.06482 | 0.1034 | 0.148 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.06482 | 0.1034 | 0.148 | approximate (parametric percentile bootstrap) |
 
 *14 further rows in the CSV.*
 
@@ -96,10 +96,10 @@ For each series, whether a stationary analysis can be reported. Fort Collins pre
 | J | trend | mu0 | mu0_se | mu1_per_year | mu1_se | sigma | sigma_se | xi | xi_se | loglik | converged | t100_2011 | t100_low | t100_high | t100_width | bootstrap_failed | residual_gate | residual_G1_p_adj | residual_G2_p_adj |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | none | 105.3 | 1.878 | 0 |  | 19.36 | 1.278 | -0.1464 | 0.04177 | -555.6 | true | 170.1 | 155.9 | 182.1 | 26.27 | 2 |  |  |  |
-| 2 | none | 110.5 | 1.459 | 0 |  | 17.64 | 0.7862 | -0.1535 | 0.02853 | -962.5 | true | 168.6 | 156.9 | 179.5 | 22.65 | 3 |  |  |  |
-| 3 | none | 113.7 | 1.288 | 0 |  | 16.45 | 0.5961 | -0.1577 | 0.02152 | -1296 | true | 167.5 | 155.6 | 178.6 | 22.96 | 3 |  |  |  |
+| 2 | none | 110.5 | 1.459 | 0 |  | 17.64 | 0.7862 | -0.1535 | 0.02853 | -962.5 | true | 168.6 | 156.9 | 179.5 | 22.59 | 4 |  |  |  |
+| 3 | none | 113.7 | 1.288 | 0 |  | 16.45 | 0.5961 | -0.1577 | 0.02152 | -1296 | true | 167.5 | 155.6 | 178.3 | 22.63 | 4 |  |  |  |
 | 1 | linear in location | 106.9 | 1.456 | 0.3415 | 0.03821 | 15.04 | 0.9841 | -0.1092 | 0.03888 | -526 | true | 182.4 | 170.1 | 197.1 | 26.95 | 12 | not rejected | 0.9096 | 0.0856 |
-| 2 | linear in location | 109.1 | 1.143 | 0.3095 | 0.02568 | 13.89 | 0.6559 | -0.1036 | 0.03058 | -909.8 | true | 179.2 | 167.6 | 190.6 | 22.96 | 7 | not rejected | 0.4322 | 0.07 |
+| 2 | linear in location | 109.1 | 1.143 | 0.3095 | 0.02568 | 13.89 | 0.6559 | -0.1036 | 0.03058 | -909.8 | true | 179.2 | 167.6 | 190.3 | 22.73 | 8 | not rejected | 0.4322 | 0.07 |
 | 3 | linear in location | 111 | 1.022 | 0.3068 | 0.02089 | 13.14 | 0.5192 | -0.1083 | 0.02374 | -1218 | true | 177.6 | 167.2 | 188.6 | 21.38 | 7 | not rejected | 0.4008 | 0.0692 |
 
 **Table `tables/records_only_fit.csv`.** Gumbel fitted from the k = 1 records with their times (the survivor-count likelihood, correct for a fixed-length series) against the Gumbel fit to the full series: parameters with observed-information standard errors and the 100-year level; what records alone lose.
@@ -358,7 +358,7 @@ At the T-year level the measure is data-free: D_{3,1}(ln 100) = 0.06742 and, for
 
 *Figure `figures/matched_parents.png`.* A GEV (fitted xi and sigma), a Gumbel (fitted sigma) and a lognormal (sigma = 0.5) parent matched to the Fort Collins F-bar(3 in) = 0.09: the measure agrees at 3 in (b), while the 1000-year levels differ (a).
 
-Parents that agree at one level have the same measure there and different extreme quantiles (Figure 2.5); a single series gives about ln N + 0.58 records, so record statistics have low power (Figure 2.2) and records-only fits are imprecise (Table 2.7).
+Parents that agree at one level have the same measure there and different extreme quantiles (Figure 2.5); a single series gives about ln N + 0.58 records, so record-count tests have little power and record trend tests are less powerful than a rank test (Figure 2.2) and records-only fits are imprecise (Table 2.7).
 
 
 ## Provenance

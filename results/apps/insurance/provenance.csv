@@ -1,6 +1,6 @@
 key,value
 krecord_kl,1.0.0
-git_commit,f7667e92afc3afc03bd5dee5c4d2e520b7101b04
+git_commit,336e0527eb4288e201c730074ae95ed2d15e94b3
 git_code_state,clean
 platform,Windows-10-10.0.26200-SP0
 python,3.11.16
@@ -21,5 +21,5 @@ fixed:treaties,"r = 1..10; pairs (1,2) (2,3) (5,6)"
 fixed:matched tails,"GPD with the fitted xi against lognormal sigma = 1 at mu(20), Danish"
 fixed:gate,"G1, G2 (Danish), dispersion at each level; Holm at 0.05"
 fixed:level,0.95
-start_utc,2026-12-02T05:17:43Z
-end_utc,2026-12-02T05:20:34Z
+start_utc,2026-12-02T08:46:18Z
+end_utc,2026-12-02T08:50:53Z

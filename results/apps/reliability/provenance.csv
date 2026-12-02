@@ -1,6 +1,6 @@
 key,value
 krecord_kl,1.0.0
-git_commit,f7667e92afc3afc03bd5dee5c4d2e520b7101b04
+git_commit,336e0527eb4288e201c730074ae95ed2d15e94b3
 git_code_state,clean
 platform,Windows-10-10.0.26200-SP0
 python,3.11.16
@@ -21,5 +21,5 @@ fixed:analytic sizes,"T1,T2 N in 20 50 100 200 500; T3-T5 R in 2 5 10 20 50"
 fixed:simulation sizes,N in 50 500; R in 5 50
 fixed:matched families,"weibull c=2, lognormal sigma=1, gamma a=2"
 fixed:level,0.95
-start_utc,2026-12-02T05:17:43Z
-end_utc,2026-12-02T05:27:21Z
+start_utc,2026-12-02T08:46:18Z
+end_utc,2026-12-02T09:02:53Z

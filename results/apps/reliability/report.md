@@ -8,7 +8,7 @@ synthetic: false
 
 ## Decision
 
-At a single proof load, use the inverse-sampling proof test T5 (or the binomial proof test T2): per fibre destroyed they estimate F(t) with the smallest error, and T5 destroys one fibre per sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = 2.35 at t = 1.0) and are worth it only when F is wanted at several loads. The simulated rows of Table 1.3 confirm the analytic rows; T4 (records only) is less precise than T5, as R9 predicts.
+At a single proof load, use the inverse-sampling proof test T5 (or the binomial proof test T2): per fibre destroyed they estimate F(t) with the smallest error, and T5 destroys one fibre per sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = 2.35 at t = 1.0 from the sample, 2.85 under the fitted Weibull used in the simulated rows); they may pay off when F is wanted at several loads, which this study does not assess. At the larger simulated sizes the simulated relative RMSEs agree with the analytic large-sample values to within 6 %; at the smallest sizes they differ by up to +65 %, so the analytic rows are optimistic for small designs. With the fitted Weibull as truth, the interval of the record likelihood with survivor counts (T3/ML) covers 0.938 to 0.948; with the lognormal as truth the Weibull likelihood is misspecified, and its coverage falls to 0.53 at t = 1 with 50 sequences. T4 (records only) is less precise than T5, as R9 predicts.
 
 
 ## Domain results
@@ -68,10 +68,10 @@ At a single proof load, use the inverse-sampling proof test T5 (or the binomial 
 | T4 | Weibull fit | 1 | 50 | simulated | 859.3 | 192.6 | 0.2489 | 0.941 | 0.007451 | 0.05669 | 1000 simulated experiments |
 | T5 | Weibull fit | 1 | 5 | simulated | 85.16 | 5 | 0.7183 | 0.945 | 0.007209 | 0.118 | 1000 simulated experiments |
 | T5 | Weibull fit | 1 | 50 | simulated | 860.7 | 50 | 0.1397 | 0.96 | 0.006197 | 0.03176 | 1000 simulated experiments |
-| T3/ML | Weibull fit | 1 | 5 | simulated | 88.38 | 19.41 | 0.6873 | 0.778 | 0.01859 | 0.1035 | 500 simulated experiments |
-| T3/ML | Weibull fit | 1 | 50 | simulated | 862.4 | 191.7 | 0.5165 | 0.74 | 0.01962 | 0.02856 | 500 simulated experiments |
-| T4/ML | Weibull fit | 1 | 5 | simulated | 85.81 | 19.3 | 0.8567 |  |  |  | 500 simulated experiments |
-| T4/ML | Weibull fit | 1 | 50 | simulated | 851.9 | 191.2 | 0.218 |  |  |  | 500 simulated experiments |
+| T3/ML | Weibull fit | 1 | 5 | simulated | 88.38 | 19.41 | 0.5244 | 0.938 | 0.01078 | 0.09694 | 500 simulated experiments |
+| T3/ML | Weibull fit | 1 | 50 | simulated | 862.4 | 191.7 | 0.1166 | 0.948 | 0.009929 | 0.0259 | 500 simulated experiments |
+| T4/ML | Weibull fit | 1 | 5 | simulated | 85.81 | 19.3 | 0.8603 |  |  |  | 500 simulated experiments |
+| T4/ML | Weibull fit | 1 | 50 | simulated | 851.9 | 191.2 | 0.2308 |  |  |  | 500 simulated experiments |
 | T1 | Weibull fit | 1.3 | 20 | analytic | 20 | 20 | 0.3259 |  |  |  | Weibull Fisher information |
 | T2 | Weibull fit | 1.3 | 20 | analytic | 20 | 4.767 | 0.3997 |  |  |  | binomial (R9) |
 | T1 | Weibull fit | 1.3 | 50 | analytic | 50 | 50 | 0.2061 |  |  |  | Weibull Fisher information |
@@ -96,9 +96,9 @@ At a single proof load, use the inverse-sampling proof test T5 (or the binomial 
 
 *96 further rows in the CSV.*
 
-![Empirical distribution of the 63 breaking strengths (observations drawn in the image only; source: Smith and Naylor 1987 via R package ismev, GPL >= 2) with its pointwise Clopper-Pearson band and the fitted Weibull, lognormal and gamma distribution functions; dotted lines mark the proof loads.](figures/ecdf_fits.png)
+![Empirical distribution of the 63 breaking strengths (observations drawn in the image only; the CSV gives the empirical distribution, its band and the fitted curves on a grid of step 0.1, coarser than the 0.01 resolution of the data; source: Smith and Naylor 1987 via R package ismev, GPL >= 2) with its pointwise Clopper-Pearson band and the fitted Weibull, lognormal and gamma distribution functions; dotted lines mark the proof loads.](figures/ecdf_fits.png)
 
-*Figure `figures/ecdf_fits.png`.* Empirical distribution of the 63 breaking strengths (observations drawn in the image only; source: Smith and Naylor 1987 via R package ismev, GPL >= 2) with its pointwise Clopper-Pearson band and the fitted Weibull, lognormal and gamma distribution functions; dotted lines mark the proof loads.
+*Figure `figures/ecdf_fits.png`.* Empirical distribution of the 63 breaking strengths (observations drawn in the image only; the CSV gives the empirical distribution, its band and the fitted curves on a grid of step 0.1, coarser than the 0.01 resolution of the data; source: Smith and Naylor 1987 via R package ismev, GPL >= 2) with its pointwise Clopper-Pearson band and the fitted Weibull, lognormal and gamma distribution functions; dotted lines mark the proof loads.
 
 ![Relative RMSE of the estimated breaking fraction F(t) against the mean number of fibres destroyed (a, c) and loaded (b, d), at t = 1.0 (a, b) and t = 1.3 (c, d): analytic curves (lines; T3 has none) and simulated check points, with the fitted Weibull (solid, circles) and lognormal (dashed, squares) as truth. T1 fits a Weibull; under the lognormal truth it is misspecified, and its error is then dominated by bias and does not fall with N.](figures/design_efficiency.png)
 

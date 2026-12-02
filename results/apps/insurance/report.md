@@ -8,7 +8,7 @@ synthetic: false
 
 ## Decision
 
-The treaty order r through its expected annual cost and spread, and ECOMOR against LCR (Table 3.4). Danish fire: xi-hat = 0.497 (95 % Wald interval 0.23 to 0.764) above 10 million DKK; gate rejected. Secura Re: xi-hat = 0.221 (95 % Wald interval -0.0342 to 0.477) above 2.5 million EUR; gate rejected. Because the gate rejects for Danish fire and Secura Re, the premiums are reported only as a sensitivity analysis.
+The treaty order r through its expected annual cost and spread, and ECOMOR against LCR (Table 3.4). Danish fire: xi-hat = 0.497 (95 % Wald interval 0.23 to 0.764) above 10 million DKK; gate rejected. Secura Re: xi-hat = 0.221 (95 % Wald interval -0.0343 to 0.477) above 2.5 million EUR; gate rejected. Because the gate rejects for Danish fire and Secura Re, the premiums are reported only as a sensitivity analysis.
 
 
 ## Domain results
@@ -122,30 +122,30 @@ Two tails with the same mu(20) have identical retention measures but different E
 
 ## sensitivity: stationarity or Poisson counts rejected
 
-**Table `tables/premiums.csv`.** Expected annual payout (or 'infinite' where xi >= 1), standard deviation (none where xi >= 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap intervals of the median, P(N < r + 1), and the mean of the empirical yearly payouts, for ECOMOR and LCR treaties of order r = 1-10; then the threshold-sensitivity runs.
+**Table `tables/premiums.csv`.** Expected annual payout (or 'infinite' where xi >= 1), standard deviation (none where xi >= 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap intervals of the median, P(N < r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR treaties of order r = 1-10; then the threshold-sensitivity runs.
 
 | portfolio | threshold | run | r | treaty | mean | sd | median | q90 | mc_se_mean | mc_se_median | p_fewer | xi | note | median_param_low | median_param_high | median_yearblock_low | median_yearblock_high | empirical_mean_payout | xi_low | xi_high | frac_param_xi_ge_0_5 | frac_param_xi_ge_1 | frac_yearblock_xi_ge_0_5 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Danish fire | 10 | main | 1 | ecomor | 38.2 | 113.9 | 14.53 | 82.95 | 0.2546 | 0.05606 | 5.504e-84 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 8.431 | 23.44 | 8.597 | 21.01 | 49.36 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 1 | lcr | 73.01 | 119 | 48.61 | 130.5 | 0.266 | 0.08219 | 5.504e-84 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 35.85 | 68.01 | 37.74 | 61.84 | 80.06 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 1 | ecomor | 38.2 | 113.9 | 14.53 | 82.95 | 0.2546 | 0.05605 | 5.504e-84 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 8.431 | 23.44 | 8.597 | 21.01 | 49.36 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 1 | lcr | 73.02 | 119 | 48.61 | 130.5 | 0.2661 | 0.08219 | 5.504e-84 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 35.85 | 68.01 | 37.74 | 61.84 | 80.06 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
 | Danish fire | 10 | main | 2 | ecomor | 57.48 | 121.9 | 30.84 | 119.8 | 0.2725 | 0.08563 | 5.449e-82 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 19.14 | 48.08 | 19.78 | 43.66 | 62.93 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
 | Danish fire | 10 | main | 2 | lcr | 107.8 | 127.1 | 80.88 | 183.3 | 0.2843 | 0.1263 | 5.449e-82 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 61.7 | 110 | 64.43 | 100.1 | 110.8 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 3 | ecomor | 72.03 | 125.7 | 44.42 | 143.9 | 0.2811 | 0.111 | 3.596e-80 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 28.96 | 67.26 | 30.3 | 61.2 | 74.54 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 3 | ecomor | 72.04 | 125.7 | 44.42 | 143.9 | 0.2811 | 0.1109 | 3.596e-80 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 28.96 | 67.26 | 30.3 | 61.2 | 74.54 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
 | Danish fire | 10 | main | 3 | lcr | 133 | 131 | 105.4 | 218 | 0.2929 | 0.1408 | 3.596e-80 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 82.51 | 140.2 | 85.24 | 128 | 134.7 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
 | Danish fire | 10 | main | 4 | ecomor | 84.15 | 128.2 | 56.2 | 162.3 | 0.2867 | 0.1208 | 1.78e-78 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 38 | 83.24 | 39.8 | 75.36 | 84.19 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 4 | lcr | 153.3 | 133.5 | 125.7 | 244.7 | 0.2984 | 0.1502 | 1.78e-78 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 99.75 | 164.5 | 102.6 | 151 | 154.7 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 5 | ecomor | 94.86 | 129.9 | 66.78 | 177.6 | 0.2905 | 0.127 | 7.051e-77 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 46.6 | 96.65 | 49.33 | 87.66 | 93.76 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 5 | lcr | 170.6 | 135.3 | 143 | 266.6 | 0.3025 | 0.159 | 7.051e-77 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 114.4 | 184.9 | 117.9 | 170.4 | 172.4 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 6 | ecomor | 104.7 | 131.4 | 76.57 | 191.2 | 0.2937 | 0.1402 | 2.327e-75 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 55.09 | 109.7 | 58.1 | 98.74 | 106.2 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 6 | lcr | 185.8 | 136.8 | 158.4 | 285 | 0.3058 | 0.1763 | 2.327e-75 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 127.4 | 202.6 | 131.2 | 186.9 | 188.1 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 7 | ecomor | 113.8 | 132.5 | 85.6 | 203.5 | 0.2963 | 0.1497 | 6.583e-74 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 63.22 | 121.3 | 66.64 | 108.8 | 116.7 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 7 | lcr | 199.3 | 138 | 172.1 | 301.4 | 0.3085 | 0.1788 | 6.583e-74 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 139.5 | 218.1 | 143.5 | 202.4 | 201.8 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 8 | ecomor | 122.6 | 133.5 | 94.43 | 214.4 | 0.2985 | 0.1531 | 1.63e-72 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 70.55 | 132.7 | 75.03 | 118.6 | 124.5 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 8 | lcr | 211.5 | 139.1 | 184.4 | 316.1 | 0.3109 | 0.1871 | 1.63e-72 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 149.9 | 231.8 | 154.8 | 216.5 | 213.9 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 9 | ecomor | 130.9 | 134.4 | 102.9 | 224.8 | 0.3005 | 0.1598 | 3.586e-71 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 77.4 | 142.3 | 83 | 127.2 | 133.3 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 9 | lcr | 222.6 | 140 | 195.7 | 329.4 | 0.3131 | 0.2068 | 3.586e-71 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 159.2 | 244.5 | 164.9 | 229.3 | 225.1 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 10 | ecomor | 139 | 135.2 | 111.1 | 235 | 0.3024 | 0.173 | 7.102e-70 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 84.13 | 151.5 | 90.69 | 136 | 140.7 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
-| Danish fire | 10 | main | 10 | lcr | 232.8 | 140.9 | 206.1 | 341.5 | 0.315 | 0.2001 | 7.102e-70 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 168.7 | 255.9 | 174.3 | 241.2 | 235.3 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 4 | lcr | 153.3 | 133.5 | 125.7 | 244.7 | 0.2984 | 0.1502 | 1.78e-78 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 99.76 | 164.5 | 102.6 | 151 | 154.7 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 5 | ecomor | 94.86 | 129.9 | 66.78 | 177.6 | 0.2905 | 0.127 | 7.051e-77 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 46.6 | 96.66 | 49.33 | 87.66 | 93.76 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 5 | lcr | 170.6 | 135.3 | 143 | 266.6 | 0.3025 | 0.1591 | 7.051e-77 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 114.4 | 184.9 | 117.9 | 170.4 | 172.4 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 6 | ecomor | 104.7 | 131.4 | 76.58 | 191.2 | 0.2938 | 0.1402 | 2.327e-75 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 55.09 | 109.7 | 58.1 | 98.74 | 106.2 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 6 | lcr | 185.8 | 136.8 | 158.4 | 285.1 | 0.3058 | 0.1764 | 2.327e-75 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 127.4 | 202.6 | 131.2 | 186.9 | 188.1 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 7 | ecomor | 113.8 | 132.5 | 85.6 | 203.5 | 0.2964 | 0.1496 | 6.583e-74 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 63.22 | 121.3 | 66.64 | 108.8 | 116.7 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 7 | lcr | 199.3 | 138 | 172.1 | 301.4 | 0.3086 | 0.179 | 6.583e-74 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 139.5 | 218.1 | 143.5 | 202.4 | 201.8 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 8 | ecomor | 122.6 | 133.5 | 94.43 | 214.4 | 0.2986 | 0.1531 | 1.63e-72 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 70.55 | 132.7 | 75.03 | 118.6 | 124.5 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 8 | lcr | 211.5 | 139.1 | 184.4 | 316.1 | 0.311 | 0.1871 | 1.63e-72 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 149.9 | 231.8 | 154.8 | 216.5 | 213.9 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 9 | ecomor | 130.9 | 134.4 | 102.9 | 224.8 | 0.3005 | 0.1599 | 3.586e-71 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 77.4 | 142.3 | 83 | 127.2 | 133.3 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 9 | lcr | 222.6 | 140 | 195.7 | 329.4 | 0.3131 | 0.2067 | 3.586e-71 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 159.2 | 244.5 | 164.9 | 229.4 | 225.1 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 10 | ecomor | 139 | 135.2 | 111.1 | 235.1 | 0.3024 | 0.1732 | 7.102e-70 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 84.13 | 151.5 | 90.69 | 136 | 140.7 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
+| Danish fire | 10 | main | 10 | lcr | 232.8 | 140.9 | 206.1 | 341.5 | 0.3151 | 0.2 | 7.102e-70 | 0.497 | Monte Carlo error unstable (infinite fourth moment) | 168.7 | 255.9 | 174.3 | 241.2 | 235.3 | 0.2299 | 0.7641 | 0.4372 | 0 | 0.5126 |
 | Danish fire | 5 | threshold sensitivity | 1 | ecomor | 66.4 |  | 18.01 | 123.8 |  | 0.0706 | 5.504e-84 | 0.6315 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 5 | threshold sensitivity | 1 | lcr | 104.5 |  | 54.3 | 179.8 |  | 0.1188 | 5.504e-84 | 0.6315 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 5 | threshold sensitivity | 2 | ecomor | 91.25 |  | 37.65 | 174.7 |  | 0.1251 | 5.449e-82 | 0.6315 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
@@ -166,11 +166,11 @@ Two tails with the same mu(20) have identical retention measures but different E
 | Danish fire | 5 | threshold sensitivity | 9 | lcr | 254.4 |  | 199.6 | 388 |  | 0.2166 | 3.586e-71 | 0.6315 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 5 | threshold sensitivity | 10 | ecomor | 173.3 |  | 117.6 | 297.2 |  | 0.2123 | 7.102e-70 | 0.6315 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 5 | threshold sensitivity | 10 | lcr | 264.2 |  | 209.5 | 399.4 |  | 0.2252 | 7.102e-70 | 0.6315 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
-| Danish fire | 20 | threshold sensitivity | 1 | ecomor | 61.21 |  | 14.25 | 105.2 |  | 0.06015 | 5.504e-84 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
+| Danish fire | 20 | threshold sensitivity | 1 | ecomor | 61.2 |  | 14.25 | 105.2 |  | 0.06014 | 5.504e-84 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 1 | lcr | 95.53 |  | 46.77 | 154.5 |  | 0.08929 | 5.504e-84 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
-| Danish fire | 20 | threshold sensitivity | 2 | ecomor | 80.84 |  | 29.32 | 145.3 |  | 0.09199 | 5.449e-82 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
+| Danish fire | 20 | threshold sensitivity | 2 | ecomor | 80.84 |  | 29.32 | 145.3 |  | 0.092 | 5.449e-82 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 2 | lcr | 129.9 |  | 77.67 | 208.2 |  | 0.1297 | 5.449e-82 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
-| Danish fire | 20 | threshold sensitivity | 3 | ecomor | 94.23 |  | 41.41 | 168.7 |  | 0.1098 | 3.596e-80 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
+| Danish fire | 20 | threshold sensitivity | 3 | ecomor | 94.23 |  | 41.41 | 168.7 |  | 0.1099 | 3.596e-80 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 3 | lcr | 154.4 |  | 101.5 | 241.8 |  | 0.1424 | 3.596e-80 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 4 | ecomor | 105.3 |  | 52.14 | 186 |  | 0.1271 | 1.78e-78 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 4 | lcr | 174.4 |  | 121.6 | 267 |  | 0.1591 | 1.78e-78 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
@@ -178,7 +178,7 @@ Two tails with the same mu(20) have identical retention measures but different E
 | Danish fire | 20 | threshold sensitivity | 5 | lcr | 191.7 |  | 139.1 | 288.1 |  | 0.1687 | 7.051e-77 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 6 | ecomor | 125 |  | 71.84 | 212.3 |  | 0.1481 | 2.327e-75 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 6 | lcr | 206.9 |  | 154.7 | 306.3 |  | 0.1661 | 2.327e-75 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
-| Danish fire | 20 | threshold sensitivity | 7 | ecomor | 134.3 |  | 81.3 | 223.9 |  | 0.1512 | 6.583e-74 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
+| Danish fire | 20 | threshold sensitivity | 7 | ecomor | 134.3 |  | 81.3 | 223.9 |  | 0.1513 | 6.583e-74 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 7 | lcr | 220.6 |  | 168.8 | 322.7 |  | 0.1679 | 6.583e-74 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 8 | ecomor | 143.3 |  | 90.51 | 235.1 |  | 0.1595 | 1.63e-72 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
 | Danish fire | 20 | threshold sensitivity | 8 | lcr | 232.9 |  | 181.5 | 337.1 |  | 0.1888 | 1.63e-72 | 0.6842 | infinite variance (xi >= 0.5) |  |  |  |  |  |  |  |  |  |  |
@@ -196,11 +196,11 @@ Two tails with the same mu(20) have identical retention measures but different E
 | genpareto | 0.497 | 3.273 | 1 | 13.67 | 36.39 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
 | genpareto | 0.497 | 3.273 | 2 | 29.23 | 54.72 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
 | genpareto | 0.497 | 3.273 | 3 | 42.06 | 68.45 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
-| genpareto | 0.497 | 3.273 | 4 | 53.11 | 79.89 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
-| genpareto | 0.497 | 3.273 | 5 | 63 | 89.92 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
+| genpareto | 0.497 | 3.273 | 4 | 53.11 | 79.9 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
+| genpareto | 0.497 | 3.273 | 5 | 63 | 89.93 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
 | genpareto | 0.497 | 3.273 | 6 | 72.09 | 98.97 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
 | genpareto | 0.497 | 3.273 | 7 | 80.37 | 107.2 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
-| genpareto | 0.497 | 3.273 | 8 | 88.06 | 114.9 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
+| genpareto | 0.497 | 3.273 | 8 | 88.07 | 114.9 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
 | genpareto | 0.497 | 3.273 | 9 | 95.32 | 122.1 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
 | genpareto | 0.497 | 3.273 | 10 | 102.2 | 129 | Monte Carlo error unstable (infinite fourth moment) | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |
 | lognormal | 0 | 3.273 | 1 | 7.25 | 12.68 |  | 0.1967 | 0.09986 | 0.02465 | 0.8381 | 0.6351 |

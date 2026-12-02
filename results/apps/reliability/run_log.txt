@@ -3,7 +3,7 @@
 Weibull bootstrap: 999 of 999 refits converged
 
 # timings (s)
-fits: 1.75
-coordinates: 0.24
-designs: 569.11
-figures: 4.74
+fits: 5.46
+coordinates: 0.28
+designs: 979.23
+figures: 6.59

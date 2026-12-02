@@ -2,29 +2,29 @@
 
 
 # timings (s)
-fort_prcp: gate: 3.00
-fort_prcp: record statistics: 3.42
-fort_prcp: GEV fit and bootstrap: 12.12
-venice: gate: 5.11
-venice: record statistics: 4.20
-venice: GEV fit and bootstrap: 13.95
-fc_tmax: gate: 5.96
-fc_tmax: record statistics: 4.99
-fc_tmax: GEV fit and bootstrap: 12.82
-nyc_tmax: gate: 8.79
-nyc_tmax: record statistics: 5.72
-nyc_tmax: GEV fit and bootstrap: 12.80
-nyc_prcp: gate: 4.41
-nyc_prcp: record statistics: 6.35
-nyc_prcp: GEV fit and bootstrap: 14.72
-potomac: gate: 3.68
-potomac: record statistics: 3.34
-potomac: GEV fit and bootstrap: 14.58
-venice: r-largest J=1 trend=False: 59.06
-venice: r-largest J=2 trend=False: 70.21
-venice: r-largest J=3 trend=False: 74.02
-venice: r-largest J=1 trend=True: 191.20
-venice: r-largest J=2 trend=True: 122.86
-venice: r-largest J=3 trend=True: 70.12
-power study: 60.99
-figures: 7.60
+fort_prcp: gate: 4.25
+fort_prcp: record statistics: 4.75
+fort_prcp: GEV fit and bootstrap: 23.90
+venice: gate: 7.55
+venice: record statistics: 7.14
+venice: GEV fit and bootstrap: 35.26
+fc_tmax: gate: 14.18
+fc_tmax: record statistics: 8.44
+fc_tmax: GEV fit and bootstrap: 33.18
+nyc_tmax: gate: 15.67
+nyc_tmax: record statistics: 10.61
+nyc_tmax: GEV fit and bootstrap: 24.03
+nyc_prcp: gate: 6.01
+nyc_prcp: record statistics: 8.91
+nyc_prcp: GEV fit and bootstrap: 27.58
+potomac: gate: 4.99
+potomac: record statistics: 5.77
+potomac: GEV fit and bootstrap: 28.51
+venice: r-largest J=1 trend=False: 78.53
+venice: r-largest J=2 trend=False: 71.17
+venice: r-largest J=3 trend=False: 66.59
+venice: r-largest J=1 trend=True: 169.93
+venice: r-largest J=2 trend=True: 118.02
+venice: r-largest J=3 trend=True: 108.68
+power study: 99.92
+figures: 7.58
