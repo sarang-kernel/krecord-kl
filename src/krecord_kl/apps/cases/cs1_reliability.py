@@ -66,6 +66,40 @@ def _analytic(parent, pname, t, weib):
             for d, n, lo, de, rr, b in rows]
 
 
+
+def _check_text(design_rows):
+    """How the simulated rows of the designs table compare with the analytic (large-sample) rows, and the
+    coverage of the record likelihood with survivor counts (T3/ML) under each truth; computed, not fixed prose."""
+    an = {(r["design"], r["parent"], r["t"], r["size"]): r for r in design_rows if r["kind"] == "analytic"}
+    sims = [r for r in design_rows if r["kind"] == "simulated"]
+    dev = {}
+    for r in sims:
+        a = an.get((r["design"], r["parent"], r["t"], r["size"]))
+        if a is None or not (np.isfinite(a["rel_rmse"]) and np.isfinite(r["rel_rmse"])):
+            continue
+        sizes = sorted({q["size"] for q in sims if q["design"] == r["design"]})
+        dev.setdefault("small" if r["size"] == sizes[0] else "large", []).append(r["rel_rmse"] / a["rel_rmse"] - 1.0)
+    out = []
+    if dev.get("large"):
+        out.append(f"At the larger simulated sizes the simulated relative RMSEs agree with the analytic large-sample "
+                   f"values to within {100 * max(abs(v) for v in dev['large']):.0f} %")
+    if dev.get("small"):
+        out.append(f"at the smallest sizes they differ by up to {100 * max(dev['small'], key=abs):+.0f} %, so the "
+                   f"analytic rows are optimistic for small designs")
+    text = ("; ".join(out) + ".") if out else ""
+    ml = [r for r in sims if r["design"] == "T3/ML" and np.isfinite(r["coverage"])]
+    wb = [r["coverage"] for r in ml if r["parent"] == "Weibull fit"]
+    ln = [r for r in ml if r["parent"] != "Weibull fit"]
+    if wb:
+        text += (f" With the fitted Weibull as truth, the interval of the record likelihood with survivor counts "
+                 f"(T3/ML) covers {min(wb):.3g} to {max(wb):.3g}")
+        if ln:
+            w = min(ln, key=lambda r: r["coverage"])
+            text += (f"; with the lognormal as truth the Weibull likelihood is misspecified, and its coverage falls to "
+                     f"{w['coverage']:.3g} at t = {w['t']:g} with {w['size']} sequences")
+        text += "."
+    return text.strip()
+
 def run(ctx):
     t_start = time.perf_counter()
     start = now_utc()
@@ -304,9 +338,8 @@ def run(ctx):
                   f"sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = "
                   f"{cp10['u']:.3g} at t = 1.0 from the sample, {-math.log(float(fits['weibull'].parent.cdf(1.0))):.3g} "
                   f"under the fitted Weibull used in the simulated rows); they may pay off when F is wanted at several "
-                  f"loads, which this study does not assess. The "
-                  f"simulated rows of Table 1.3 confirm the analytic rows; T4 (records only) is less precise than T5, "
-                  f"as R9 predicts."),
+                  f"loads, which this study does not assess. {_check_text(design_rows)} T4 (records only) is less "
+                  f"precise than T5, as R9 predicts."),
         adds=("At a fixed load, the measure D-bar_{n,m}(u) is a function of F(t) alone and adds no statistical "
               "information. The coordinate u = -ln F(t) has a reading of its own: it is the expected number of lower "
               "records at or above t in one sequence, that is, the extra fibres a record-breaking sequence destroys "

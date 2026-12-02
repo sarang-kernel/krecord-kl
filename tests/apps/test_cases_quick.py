@@ -124,3 +124,19 @@ def test_case_quick_real_data(tmp_path, case):
     res = run_case(case, out=tmp_path, cache=DEFAULT_CACHE, quick=True)
     assert res.missing_required == []
     _check(tmp_path / case, case)
+
+
+def _row(design, parent, t, size, kind, rmse, cov=float("nan")):
+    return {"design": design, "parent": parent, "t": t, "size": size, "kind": kind, "rel_rmse": rmse, "coverage": cov}
+
+
+def test_reliability_decision_text_is_computed_from_the_designs_table():
+    from krecord_kl.apps.cases.cs1_reliability import _check_text
+    rows = [_row("T5", "Weibull fit", 1.0, 5, "analytic", 0.40), _row("T5", "Weibull fit", 1.0, 5, "simulated", 0.60),
+            _row("T5", "Weibull fit", 1.0, 50, "analytic", 0.10), _row("T5", "Weibull fit", 1.0, 50, "simulated", 0.103),
+            _row("T3/ML", "Weibull fit", 1.0, 50, "simulated", 0.1, 0.95),
+            _row("T3/ML", "lognormal fit", 1.0, 50, "simulated", 0.2, 0.52)]
+    text = _check_text(rows)
+    assert "within 3 %" in text and "+50 %" in text
+    assert "covers 0.95 to 0.95" in text and "falls to 0.52 at t = 1 with 50 sequences" in text
+
