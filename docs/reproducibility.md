@@ -95,6 +95,31 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 
 **Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs).
 
+## Repository history
+
+On 2 December 2026 the commits from f7667e9 onward were rebuilt to remove a local file-system path that an earlier version of `scripts/gen_api_apps.py` had written into `docs/api_apps.md` (the default data cache; the generator now writes `DEFAULT_CACHE`). Nothing else changed: the source, tests, scripts and data of every commit, its message, its author and its dates are as before, except that the commit identifiers cited in the documents, the generated number files, the provenance files and the commit messages were mapped to the new identifiers. The manuscripts compiled before that date (`revised.pdf` in the older commits) and the review records outside this repository cite the old identifiers:
+
+| Old identifier | New identifier |
+|---|---|
+| 7607188 | f7667e9 |
+| 8476993 | 03c45ae |
+| 29e5810 | f9d5a13 |
+| 69c60c6 | b12201f |
+| c8296dd | 8a8e351 |
+| 527326a | 7739261 |
+| 408c87e | 0dd0df0 |
+| c3f0cc4 | 336e052 |
+| 099d3fb | 2830100 |
+| 57f29d3 | 6be8d47 |
+| 539dc43 | 9d6f006 |
+| 97617c9 | c857e52 |
+| 0c84436 | 30cb12f |
+| 2f4b525 | 07c6ed2 |
+| ba1fc67 | 5bb801f |
+| f0f4256 | 5e0bb6e |
+
+The case studies were rerun from the rebuilt history afterwards, so the committed results and the paper cite a commit of this repository.
+
 ## Known limits
 
 - The float backend is calibrated for orders in [0.5, 20] on the full grid. It is also measured (`results/calibration/near_diagonal_and_large_orders.csv`, `extended_cases.csv`, `results/dev_measurements.csv`) and tested for:
