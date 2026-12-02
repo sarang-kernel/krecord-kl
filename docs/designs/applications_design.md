@@ -2204,7 +2204,7 @@ The work is split into phases with pass gates. No file outside the list below ch
 - **Build:** `pip install -e .[apps,plot,test]`; `python -m krecord_kl.apps --help`; `python -m krecord_kl.apps case list`.
 - **Unit tests:**
   - `pytest -q tests/apps`;
-  - `pytest -q -m slow tests/apps`;
+  - `pytest -q -m "slow and not data" tests/apps` (the slow tests that need no cache);
   - `pytest -q -m network tests/apps` (with network grants);
   - `pytest -q -m data tests/apps` (with a filled cache);
   - the existing suites `pytest -q` and `pytest -q -m slow`.

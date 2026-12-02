@@ -50,6 +50,11 @@ python scripts/build_docs_html.py    # single-file HTML edition of the documenta
 | `scripts/build_docs_html.py` | builds `docs_html/krecord-kl-documentation.html`, a single-file edition of the README and every document, with the figures embedded |
 | `reference/` | the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) |
 | `examples/` | `quickstart.py`, `reproduce_paper.py`, `estimation_demo.py` |
+| `src/krecord_kl/apps/` | the applications toolkit: record sequences, coordinates and measures, the primary gate and record statistics, fits, extremes, insurance treaties, design calculations, the data layer, the report layer, four case studies and the command line `krecord-kl-apps` (`docs/apps.md`) |
+| `data/` | `manifest.csv` (SHA-256 of every downloaded and processed file), one card per data set in `cards/`, and the local cache `data/cache/` (not committed; `python -m krecord_kl.apps data fetch --all` fills it) |
+| `results/apps/` | the four case studies on the real data: reports, tables, figures with their data, provenance and run logs |
+| `manuscript/corrected/` | the corrected manuscript (`corrected.tex`, `corrected.pdf`), the change list, the difference document and the numbers it quotes |
+| `crosscheck/` | independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, and Julia with Arb ball arithmetic (`docs/verification.md` §6) |
 
 ## Installation and tests
 
@@ -60,6 +65,18 @@ pytest -q -m slow    # slow tests (about 7 minutes), including the full suite ag
 ```
 
 The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only for figures.
+
+## Applications
+
+`pip install -e ".[apps]"` adds the applications toolkit. It fetches seven public data sets (glass-fibre strengths, Venice sea levels, Fort Collins precipitation, Danish fire losses, Secura Re claims, and optionally GHCN-Daily and USGS discharge series), and runs four case studies in reliability, climate and hydrology, reinsurance, and data-free design:
+
+```text
+python -m krecord_kl.apps data fetch --all
+python -m krecord_kl.apps case run all          # reports in results/apps/<case>/report.md
+python -m krecord_kl.apps report lint
+```
+
+Each case study reports the domain quantity first (a breaking fraction, a return level, a premium, a design size), gates every stationary analysis on a trend and dependence test, and shows what the measure adds and what it cannot do. The guide is `docs/apps.md`.
 
 ## Accuracy
 

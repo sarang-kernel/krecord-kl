@@ -9,23 +9,19 @@ from pathlib import Path
 
 
 def fmt(v):
-    """Fixed formatting: floats as repr (17 significant digits), NaN and None empty."""
+    """Fixed formatting: floats as repr (17 significant digits), NaN and None empty, booleans as
+    true/false; numpy scalars are converted first (numpy 2 scalars repr as np.float64(...))."""
+    import numpy as np
     if v is None:
         return ""
-    if isinstance(v, bool):
-        return "true" if v else "false"
-    if isinstance(v, float):
-        return "" if math.isnan(v) else repr(v)
-    try:
-        import numpy as np
-        if isinstance(v, np.floating):
-            return fmt(float(v))
-        if isinstance(v, np.integer):
-            return str(int(v))
-    except ImportError:  # pragma: no cover
-        pass
+    if isinstance(v, (bool, np.bool_)):
+        return "true" if bool(v) else "false"
+    if isinstance(v, (float, np.floating)):
+        f = float(v)
+        return "" if math.isnan(f) else repr(f)
+    if isinstance(v, np.integer):
+        return str(int(v))
     return str(v)
-
 
 def write_rows(path, columns, rows):
     """CSV with a fixed column order and LF line endings; returns the bytes written."""

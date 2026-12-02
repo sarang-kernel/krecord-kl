@@ -74,10 +74,27 @@ def _git_commit():
         return "unknown"
 
 
+def _git_code_state():
+    """'clean' when src/ and pyproject.toml match the commit, else the number of modified files."""
+    try:
+        here = Path(__file__).resolve().parent
+        top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, timeout=10,
+                             cwd=here).stdout.strip()
+        if not top:
+            return "unknown"
+        r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "src", "pyproject.toml"],
+                           capture_output=True, text=True, timeout=10, cwd=top)
+        n = len([ln for ln in r.stdout.splitlines() if ln.strip()])
+        return "clean" if n == 0 else f"modified ({n} files of src/ or pyproject.toml differ from the commit)"
+    except Exception:
+        return "unknown"
+
+
 def environment_rows():
     """Versions and platform for provenance.csv."""
     from ... import __version__
-    rows = [("krecord_kl", __version__), ("git_commit", _git_commit()), ("platform", platform.platform()),
+    rows = [("krecord_kl", __version__), ("git_commit", _git_commit()), ("git_code_state", _git_code_state()),
+            ("platform", platform.platform()),
             ("python", sys.version.split()[0])]
     for mod in ("numpy", "scipy", "mpmath", "pandas", "matplotlib", "rdata"):
         try:

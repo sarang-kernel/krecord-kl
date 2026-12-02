@@ -382,3 +382,145 @@ By Proposition A, H(t) depends on the data only through p = F̄(t).
 - The delta-method standard error |D′(ŝ)| k √((1 − p̂)/(N p̂)) is reported as auxiliary. It understates the uncertainty where D′ ≈ 0.
 
 `tests/test_bounds_inversion_estimation.py::test_estimator_coverage` checks the coverage with 2000 seeded replications. **Code:** `estimate_residual_kl`.
+
+
+---
+
+## 11. The applications toolkit: mathematical basis (R1–R10)
+
+The subpackage `krecord_kl.apps` (`docs/apps.md`) rests on the statements below. Each carries a status:
+- *repository*: proved in §§2–10 and checked in `docs/verification.md`;
+- *classical*: a standard result, with a reference;
+- *derived here*: proved in this section. No literature search beyond the cited sources was made, so the label does not claim novelty.
+
+Propositions B′ (R5) and E (R6) were checked by a reviewer independent of the author before the case studies were scored on them. The verdict was "accept with minor revisions": no step was wrong, two steps of Proposition E had gaps, and references and definitions were missing; all ten findings were applied (`docs/reviews.md`, "Proof review of theory.md §11").
+
+"Checks: group …" refers to the independent values in `docs/designs/applications_design_checks.csv`, computed by `docs/designs/applications_design_checks.py` without the library.
+
+### 11.1 R1: k-record values form a Poisson process on the coordinate scale (classical)
+
+k-record values were defined, and their marginal laws derived, by Dziubdziela and Kopociński (1976, *Applicationes Mathematicae* 15, 187–190). For continuous F, the upper k-record values have the joint law of the ordinary upper records of the law with survival function F̄^k (Arnold, Balakrishnan and Nagaraja, *Records*, Wiley 1998, chapter on k-records). Hence kΛ(X_{1,k}) < kΛ(X_{2,k}) < … are the points of a unit-rate Poisson process on (0, ∞). Consequences:
+- the spacings, measured from 0, are i.i.d. Exp(1);
+- under a pass-t stopping rule, the number of k-record values at or below t is Poisson with mean s(t);
+- given the current k-record value x, the next one exceeds t > x with probability (F̄(t)/F̄(x))^k.
+
+For lower records, −k ln F replaces kΛ. Record *times* are not those of the F̄^k process (R2).
+
+**Code and tests.** `apps.sequences.simulate_sequences`, `apps.sequences.coordinate_spacings`, `apps.checks.spacing_test`; `tests/apps/test_sequences.py::test_simulated_spacings_and_counts`, `tests/apps/test_checks.py::test_spacing_test_size`.
+
+### 11.2 R2: record times (classical)
+
+Under i.i.d. continuous sampling, observation i > k sets a new upper k-record value with probability k/i, independently over i (its relative rank among the first i observations is uniform and independent of the earlier ranks; Rényi 1962, *Annales scientifiques de l'Université de Clermont* 8, 7–13, for k = 1, and Arnold, Balakrishnan and Nagaraja 1998 for k-records); the first k-record value is set at observation k. The number of k-record values among N observations is therefore Poisson-binomial, with mean 1 + Σ_{i=k+1}^{N} k/i and variance Σ_{i=k+1}^{N} (k/i)(1 − k/i). The same holds for lower records and for the reversed series. The law is distribution-free; ties invalidate it, and the toolkit then uses permutation nulls with an explicit tie rule.
+
+| N | k = 1 | k = 2 | k = 3 | k = 5 |
+|---|---|---|---|---|
+| 51 | 4.519 | 7.038 | 9.056 | 12.18 |
+| 63 | 4.728 | 7.457 | 9.685 | 13.22 |
+| 100 | 5.187 | 8.375 | 11.06 | 15.52 |
+| 125 | 5.410 | 8.819 | 11.73 | 16.63 |
+| 2167 | 8.259 | 14.52 | 20.28 | 30.88 |
+
+A series of 100 annual maxima has about five ordinary records, so tests built on the records of one series have little power (case study 2, Figure 2.2).
+
+**Code and tests.** `apps.sequences.expected_record_count`, `record_count_variance`, `record_count_pmf`; `apps.checks.record_count_test`, `record_count_orders`; `tests/apps/test_sequences.py::test_record_count_pmf_moments`, `::test_record_counts_against_design_checks`, `tests/apps/test_checks.py::test_record_count_exact_null_by_enumeration`.
+
+### 11.3 R3: records-only exact (conservative) interval (derived here, from R1)
+
+Let R independent sequences from the same F each run under a *declared* pass-t stopping rule. By R1 the total count N_t of k-record values at or below t is Poisson(R·s(t)). The Garwood interval [L, U] for R·s (Garwood 1936, *Biometrika* 28, 437–442) gives [L/R, U/R] for s with coverage at least nominal (it is conservative because the count is discrete), and the interval for the measure maps the end points.
+
+The hypothesis is a property of the experiment, not of the data. A sequence observed for a fixed length that happened to pass t does not satisfy it: with k = 1, F̄(t) = 1/2 and length 2, the mean count among sequences that passed is exactly 1/3, against s = ln 2. The code therefore accepts only sequences whose stopping rule was declared, and refuses censored ones.
+
+**Code and tests.** `apps.coords.coord_from_sequences`; `tests/apps/test_coords.py::test_pass_t_garwood_coverage`, `tests/apps/test_sequences.py::test_guard_counterexample_of_R3`, `::test_count_before_passing_refuses_censored_sequences`.
+
+### 11.4 R4: orientation (repository, with R5 and R6)
+
+| Data | Coordinate | Measure | Source |
+|---|---|---|---|
+| upper k-records, threshold t | s = −k ln F̄(t) | D_{n,m}(s), decreasing in s | Proposition A |
+| lower k-records, threshold t | u = −k ln F(t) | D̄_{n,m}(u), increasing in u | Proposition A′, R5 |
+| largest claims of a Poisson(ν) period, retention t | μ = νF̄(t) | D̄_{r+1,r′+1}(μ) | R6 |
+
+Every map is monotone, so intervals are mapped through their end points.
+
+**Tests.** `tests/apps/test_transforms.py::test_upper_orientation_against_direct_integration`, `::test_lower_orientation_against_direct_integration`, `::test_poisson_orientation_against_direct_integration`, `::test_endpoint_maps_contain_grid_extremes`.
+
+### 11.5 R5, Proposition B′ (derived here): D̄ is increasing
+
+For n, m > 0 with n ≠ m, D̄_{n,m}(u) is strictly increasing on (0, ∞), from ln(n/m) + m/n − 1 at 0+ to H_tot as u → ∞.
+
+*Proof.* Let X = ln U with U ~ Gamma(n, 1); X is the log of the index-n variable.
+1. **Reversed hazard.** X has density f(x) = exp(nx − eˣ)/Γ(n). Let F_X be its distribution function and q = f/F_X its reversed hazard. (ln f)′(x) = n − eˣ is strictly decreasing, and f(y) → 0 as y → −∞. Hence f(x) = ∫_{−∞}^x (ln f)′(y) f(y) dy > (ln f)′(x) F_X(x), that is, f(x)² > f′(x) F_X(x). So q′ = (f′F_X − f²)/F_X² < 0, and q is strictly decreasing. (Log-concavity alone gives only a non-increasing q; Bagnoli and Bergstrom 2005, *Economic Theory* 26, 445–469.)
+2. **Centred form.** For b = ln u, let X_b be X conditioned on X ≤ b. The density ratio of Gamma(m, 1) to Gamma(n, 1), both truncated to (0, u), is proportional to e^{−dX} with d = n − m. Hence D̄(u) = d E[X_b] + ln E[e^{−dX_b}] = ln E exp(−d(X_b − E X_b)). The expectations are finite: X_b ≤ b, and the density of X is O(e^{nx}) as x → −∞, so E|X_b| < ∞; and E[U^{−d}; U < u] = (1/Γ(n)) ∫₀^u v^{m−1}e^{−v} dv = γ(m, u)/Γ(n) < ∞ for m > 0.
+3. **Dispersive order.** The quantile function of X_b is Q_b(p) = F_X⁻¹(p F_X(b)). Differentiating F_X(Q_b(p)) = p F_X(b) gives dQ_b/dp = 1/(p·q(Q_b(p))).
+   - For b < b′ we have Q_b(p) < Q_{b′}(p) for every p in (0, 1).
+   - Since q is strictly decreasing, dQ_b/dp < dQ_{b′}/dp.
+   - So X_{b′} has the law of φ(X_b), with φ = Q_{b′} ∘ Q_b⁻¹ and φ′ > 1. In particular φ(x) − x is strictly increasing.
+4. **Chebyshev step.** This repeats `docs/theory.md` §4, step 4, with the roles of the two truncation points exchanged.
+   - Let Y ~ X_b, A = Y − E Y and B = φ(Y) − Y − E[φ(Y) − Y]. Then A + B has the law of X_{b′} − E X_{b′}.
+   - For g(x) = e^{−dx}, which is strictly convex since d ≠ 0, the tangent inequality g(A + B) ≥ g(A) + g′(A)B holds, with equality only where B = 0.
+   - B is bounded. By step 3, φ(x) − x is monotone on (−∞, b), with finite limits: (1/n) ln(F_X(b′)/F_X(b)) as x → −∞, because F_X(x) ~ e^{nx}/(nΓ(n)) there, and b′ − b as x → b. Since |g′| = |d| g, E|g′(A)B| ≤ |d| sup|B| E g(A), and E g(A) = e^{d E X_b} E[e^{−dX_b}] is finite by step 2. So every expectation below exists; in particular E|φ(Y)| = E|X_{b′}| < ∞ by the remark in step 2, so B can be centred.
+   - Taking expectations, with E B = 0, gives E g(A + B) ≥ E g(A) + Cov(g′(A), B).
+   - g′ is increasing (g″ = d²e^{−dx} > 0) and A is increasing in Y, so g′(A) is non-decreasing in Y. B is strictly increasing in Y. Chebyshev's covariance inequality therefore gives Cov(g′(A), B) ≥ 0.
+   - B is non-degenerate, so the tangent inequality is strict with positive probability, and E g(A + B) > E g(A).
+   - That is, D̄(u′) > D̄(u) for u′ > u, for either sign of d.
+5. **Limits.** D̄(u) = ln[γ(m, u)/γ(n, u)] + d E[ln U | U < u].
+   - As u → ∞, γ(a, u) → Γ(a) and, by dominated convergence, E[ln U | U < u] → ψ(n). So D̄ → ln Γ(m) − ln Γ(n) + dψ(n) = H_tot.
+   - As u → 0, γ(a, u) = (u^a/a)(1 + O(u)), so ln[γ(m, u)/γ(n, u)] = −d ln u + ln(n/m) + O(u). Write E[ln U | U < u] = ln u + E[ln W], with W = U/u given U < u. W has density proportional to w^{n−1}e^{−uw} on (0, 1); for u ≤ 1 it is bounded by n e w^{n−1}, so by dominated convergence E[ln W] → ∫₀¹ n w^{n−1} ln w dw = −1/n.
+   - Hence D̄(u) → ln(n/m) − d/n = ln(n/m) + m/n − 1, which is KL(Beta(n, 1) ‖ Beta(m, 1)) (`docs/theory.md` §2(d)). ∎
+
+Check: on a 60-point grid of u in [10⁻⁴, 10³] for eight pairs, no decrease larger than 10⁻¹² occurred. The largest downward step, 1.377 × 10⁻¹⁴ (pair (2, 6)), is quadrature rounding where D̄ has reached H_tot. The end values match the limits. For (n, m) = (3, 1): D̄(10⁻⁴) = 0.431958 against the limit 0.431946, and D̄(10³) = 1.152421490 against H_tot = 1.152421490 (checks: group `dbar_monotone`).
+
+With R5, every map in the orientation table is monotone, so intervals are mapped through their end points. A regression test compares the end-point images with a 65-point grid (`tests/apps/test_transforms.py::test_endpoint_maps_contain_grid_extremes`).
+
+**Code and tests.** `D_past`; `tests/apps/test_transforms.py::test_R5_monotonicity_grid`.
+
+### 11.6 R6, Proposition E: order statistics of a Poisson number of claims (derived here; classical representation)
+
+Let a period have N ~ Poisson(ν) claims, with i.i.d. continuous sizes X₁, X₂, … from F, independent of N. Let X₍ⱼ₎ be the jth largest claim; it is undefined when N < j, which happens with probability P(Poisson(ν) < j). Let T(x) = νF̄(x), which is non-increasing and continuous, and let G₁ < G₂ < … be the cumulative sums of i.i.d. Exp(1) variables. The statements are for t with F̄(t) > 0, so that μ(t) = T(t) > 0.
+
+1. **Poisson-process representation.** Since F is continuous, F̄(X_i) is uniform on (0, 1). The points T(X_i), i ≤ N, are therefore N i.i.d. uniform points on (0, ν) with N ~ Poisson(ν): a unit-rate Poisson process on (0, ν) (mapping and marking theorems), whose points in increasing order are G₁ < G₂ < … while G_j < ν. Because T is non-increasing, the jth largest claim is mapped to the jth smallest point, up to the null event of ties: V_j := T(X₍ⱼ₎) = G_j on {N ≥ j} = {G_j < ν}.
+2. **The conditioning event.** If X₍ⱼ₎ ≤ t then V_j ≥ μ(t), and if X₍ⱼ₎ > t then V_j ≤ μ(t), because T is non-increasing. Hence {V_j < μ(t)} ⊆ {X₍ⱼ₎ > t} ⊆ {V_j ≤ μ(t)}, and P(V_j = μ(t)) = 0 since G_j is continuous. So, up to a null event, {X₍ⱼ₎ > t} = {G_j < μ(t)}, with P(X₍ⱼ₎ > t) = P(G_j < μ(t)) = P(Poisson(μ(t)) ≥ j) > 0, and on this event V_j has the law of G_j given G_j < μ(t), that is Gamma(j, 1) truncated to (0, μ(t)).
+3. **Invariance of the divergence.** By the change of variable v = νF̄(x) in the Gamma(j, 1) density, the law of X₍ⱼ₎ on {N ≥ j} has density ν^j F̄(x)^{j−1} e^{−νF̄(x)}/(j − 1)! with respect to dF, so it and its conditional law given X₍ⱼ₎ > t are absolutely continuous with respect to F. The maximal intervals on which F̄ is constant are countable and F-null; off their union T is injective, and that union is null under both conditional laws. KL divergence is invariant under a common map that is injective and bimeasurable on a set of full measure under both laws. Hence the KL divergence between the laws of X₍ᵢ₎ and X₍ⱼ₎, each given that it exceeds t, equals that between Gamma(i, 1) and Gamma(j, 1) truncated to (0, μ(t)), which is D̄_{i,j}(μ(t)).
+4. **Simulation.** By step 1, X₍ⱼ₎ = F̄⁻¹(G_j/ν) while G_j < ν, with F̄⁻¹ the generalised inverse, so the top r + 1 claims of a period are simulated in O(r) operations.
+
+The ECOMOR retention of a treaty of order r is X₍ᵣ₊₁₎ (the treaty pays the excess of the r largest claims over the (r + 1)th; Thépaut 1950, *Bulletin Trimestriel de l'Institut des Actuaires Français* 49, 273–343). The KL divergence between the residual laws of the retentions of treaties r and r′ above t is therefore D̄_{r+1,r′+1}(μ(t)).
+
+Status: step 1 is the classical Poisson-process representation of the largest claims (Poisson–gamma duality and the mapping theorem); steps 2 and 3, as a statement about treaty retentions, are derived here.
+
+Checks (checks: group `simulation`):
+- **Without truncation** (ν = 30, Exp(1) claims, 20 000 periods): νF̄(X₍₂₎) had mean 2.008 (z = 0.81) and variance 1.978 (z = −0.69), against 2. νF̄(X₍₃₎) had mean 3.003 (z = 0.24) and variance 2.971 (z = −0.69), against 3.
+- **On the conditioning event**, which case study 3 uses (ν = 3, t = ln 3, so μ = 1; 20 000 periods with X₍₂₎ > t):
+  - νF̄(X₍₂₎) had mean 0.6046, against 0.6078 for Gamma(2, 1) truncated to (0, 1) (z = −1.82);
+  - the Kolmogorov–Smirnov distance to that law was 0.008445, below the 5 % critical value 0.009603.
+
+Values of D̄_{r+1,r′+1}(μ) (checks: group `retention_kl`):
+
+| Treaties (r, r′) | μ = 0.5 | μ = 1 | μ = 2 | μ = 5 | μ = 10 | μ = 50 |
+|---|---|---|---|---|---|---|
+| (1, 2) | 0.1090 | 0.1245 | 0.1571 | 0.2367 | 0.2691 | 0.2704 |
+| (2, 3) | 0.05227 | 0.05960 | 0.07623 | 0.1309 | 0.1723 | 0.1758 |
+| (5, 6) | 0.01387 | 0.01538 | 0.01894 | 0.03462 | 0.06890 | 0.08564 |
+
+Row (r, r′) tends to H_tot(r + 1, r′ + 1) as μ grows; at μ = 50 the three rows agree with H_tot(2, 3) = 0.2704, H_tot(3, 4) = 0.1758 and H_tot(6, 7) = 0.08564 to the digits shown (checks: group `dbar_monotone`).
+
+**Code and tests.** `apps.insurance.ecomor_premium` (simulation by step 4), `apps.transforms.retention_kl`, `retention_from_coord`; `tests/apps/test_insurance.py::test_proposition_E_by_simulation`, `::test_proposition_E_by_direct_integration`, `tests/apps/test_transforms.py::test_retention_from_coord_uses_ranks_r_plus_one`, `::test_retention_and_return_period_against_design_checks`.
+
+### 11.7 R7: ECOMOR oracle (classical; proof given)
+
+For Exp(a) claim sizes, given N ≥ r + 1 and the (r + 1)th largest claim x, the r larger claims are i.i.d. from F truncated to (x, ∞), that is x + Exp(a) by memorylessness. Their excesses over x are therefore r i.i.d. Exp(a) variables, and the ECOMOR payout, the sum of those excesses (the treaty of Thépaut 1950), is Gamma(r) with rate a. **Test.** `tests/apps/test_insurance.py::test_ecomor_oracle_R7`.
+
+### 11.8 R8: necessary number of replicates (classical inequality, applied here)
+
+For a test on a number R of i.i.d. units fixed in advance, with laws P_n (index n) and P_m (index m), type I error α and type II error β with α + β < 1, the data-processing inequality gives
+
+  R ≥ max{ b(α‖1 − β)/K(P_n‖P_m), b(β‖1 − α)/K(P_m‖P_n) }
+
+(Cover and Thomas, *Elements of Information Theory*, 2nd edition, 2006), with b the binary KL divergence. The unit depends on what is observed: (a) one residual value above t, K = D_{n,m}(s); (b) one sequence with the exceedance indicator and, if it exceeded, the value, K = b(p_n‖p_m) + p_n D_{n,m}(s) by the chain rule (§2(f)); (c) one sequence with its record value in full, K = H_tot. Here p_a = Γ(a, s)/Γ(a) is the probability that the record of index a exceeds t. K in (a) and (b) is evaluated at the true s; (c) does not depend on s or F; the bounds hold for any test whose error rates hold at that F. **Code and test.** `apps.design.replicates_lower_bound`; `tests/apps/test_design.py::test_replicate_bounds_against_design_checks`.
+
+### 11.9 R9: efficiency of records-only and stopping-count designs (derived here, asymptotic)
+
+With p the probability that defines the coordinate, a full sample of N observations gives Var(ŝ) ≈ k²(1 − p)/(Np). R sequences under the pass-t rule cost on average Rk/p observations and give Var(ŝ) = s/R. At equal expected numbers of observations the variance ratio of records-only to full sample is ln(1/p)/(1 − p): 1.386 at p = 0.5, 2.558 at 0.1, 4.652 at 0.01 and 6.915 at 0.001. The numbers of observations each sequence needed, which a records-only analysis discards, restore full efficiency: for k = 1 the count is geometric with mean 1/p, and p̂ = R/ΣL_j has Var(ln p̂) ≈ (1 − p)/R. For general k the count is negative binomial with mean k/p, and p̂ = Rk/ΣL_j gives Var(ŝ) ≈ k(1 − p)/R, again equal to the full-sample variance at N = Rk/p. Valid for Np and R·s large; case study 4 checks it by simulation. **Code and test.** `apps.design.efficiency_table`; `tests/apps/test_design.py::test_index_offset_and_efficiency_against_design_checks`.
+
+### 11.10 R10: indistinguishability radius (repository: Proposition B)
+
+For one direction (n, m), the radius is r_ε(n, m) = inf{s ≥ 0 : D_{n,m}(s′) ≤ ε for all s′ ≥ s}, on the coordinate scale (map it to t through s = −k ln F̄(t) for the parent in use). Because D_{n,m} decreases strictly from H_tot to 0 (Proposition B), r_ε = 0 if H_tot(n, m) ≤ ε, since the residual laws are then within ε at every threshold, and otherwise r_ε is the s_ε that solves D_{n,m}(s) = ε. The two-sided radius is the larger of the two one-sided radii. The asymptote |n − m|/√(2ε) is not accurate at moderate ε: for (2, 1) and ε = 0.01 the one-sided radius is 5.802, against 7.071, and it is also the two-sided radius of {1, 2}, since D_{1,2}(5.802) = 0.0094 < 0.01. Adjacent large indices behave differently: H_tot(51, 50) = 0.009967 ≤ 0.01 and H_tot(50, 51) = 0.010033, so at ε = 0.01 their residual laws are within ε at every threshold in one direction and nearly so in the other. The radius is therefore never printed without H_tot and both conditioning probabilities, P(U_n > r_ε) = Γ(n, r_ε)/Γ(n) and P(U_m > r_ε) = Γ(m, r_ε)/Γ(m). **Code and tests.** `apps.design.indistinguishability_radius`; `tests/apps/test_design.py::test_radius_one_and_two_sided`, `::test_radius_against_design_checks`.

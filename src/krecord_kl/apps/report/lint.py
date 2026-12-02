@@ -12,6 +12,8 @@ _ABS = re.compile(r"(?<![\w.])(?:[A-Za-z]:[\\/]|/(?:home|Users|tmp|data|mnt|var|
 _BANNED = ("confirmed", "admissible", "passed")
 
 
+NUMPY_REPR = re.compile(r"np\.(?:float|int|uint|bool)\w*\(|np\.(?:True|False)_")
+
 def _read_csv(p):
     with open(p, newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
@@ -43,6 +45,9 @@ def _lint_one(d):
             probs.append(f"unknown kind {k!r}")
         elif FIXED_SENTENCE[k] not in text:
             probs.append(f"fixed sentence of kind {k!r} is missing")
+    for f in [rp] + sorted(d.glob("tables/*.csv")) + sorted(d.glob("figures/*.csv")):
+        if NUMPY_REPR.search(f.read_text(encoding="utf-8", errors="replace")):
+            probs.append(f"{f.relative_to(d).as_posix()}: a numpy scalar was written as its repr (np.float64(...))")
     fig_idx, tab_idx = d / "figures" / "index.csv", d / "tables" / "index.csv"
     figs = _read_csv(fig_idx) if fig_idx.is_file() else []
     tabs = _read_csv(tab_idx) if tab_idx.is_file() else []

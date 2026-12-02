@@ -732,7 +732,10 @@ def _rec_loglik_fn(seqs, family, use_times):
 
     def ll(th):
         with np.errstate(all="ignore"):
-            lp, lsf, lcdf = _rec_logs(family, th, both)
+            try:
+                lp, lsf, lcdf = _rec_logs(family, th, both)
+            except (OverflowError, ValueError):     # exp or log of an extreme trial parameter
+                return -1e300
             lp_a, lsf_a, lcdf_a = lp[:-nlast], lsf[:-nlast], lcdf[:-nlast]
             if use_times:
                 lg = lcdf_a if kind == "upper" else lsf_a

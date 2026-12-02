@@ -299,9 +299,11 @@ def main(argv: list[str] | None = None) -> int:
         a = ap.parse_args(argv)
     except SystemExit as e:                     # argparse: --help (0) or a usage error (2)
         return int(e.code or 0)
+    # a case run reports only usage errors as status 2; any other failure is a defect and keeps its traceback
+    domain = (_Usage,) if a.cmd == "case" else (_Usage, ValueError, ArithmeticError)
     try:
         return {"data": _data, "case": _case, "report": _report, "coord": _coord, "design": _design}[a.cmd](a)
-    except (_Usage, ValueError, ArithmeticError) as e:
+    except domain as e:
         sub = f" {a.sub}" if getattr(a, "sub", None) else ""
         print(f"{PROG} {a.cmd}{sub}: error: {e}", file=sys.stderr)
         return USAGE

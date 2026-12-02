@@ -137,3 +137,17 @@ def test_product_limit_equals_kaplan_meier(kind):
             yq = np.asarray(km.quantiles)
             left = km.probabilities[np.searchsorted(yq, -t, side="left") - 1] if np.searchsorted(yq, -t, side="left") > 0 else 1.0
             assert abs(sf.at(t)[0] - (1 - left)) < 1e-12
+
+
+def test_record_likelihood_survives_extreme_trial_parameters():
+    from krecord_kl.apps.fitting import _rec_loglik_fn
+    from krecord_kl.apps.sequences import extract_k_records
+    seq = extract_k_records(np.random.default_rng(3).weibull(2.0, 200), 1)
+    trials = {"exponential": [[800.0], [-800.0]],
+              "weibull": [[800.0, 0.0], [0.0, 800.0], [-800.0, -800.0]],
+              "gumbel": [[0.0, 800.0], [1e300, -800.0]]}
+    for fam, ths in trials.items():
+        ll = _rec_loglik_fn([seq], fam, True)
+        for th in ths:
+            v = ll(th)                               # must not raise
+            assert v == -1e300 or np.isfinite(v)

@@ -216,3 +216,47 @@ As in round 1, the probing was sampled: an absence of findings in an area is not
   - Fast set: **277 passed** in 106.7 s. Slow set: **7 passed** in 428.6 s.
   - Verification suite: 249 rows in 260.5 s; 0 mismatches against the review's 241-row table on the deterministic rows; `results/verification_results.csv` byte-identical to the file of a21f001.
   - Examples run; the five figures regenerate byte-identically.
+
+## Proof review of theory.md §11 (2026-12-02)
+
+**Scope.** Propositions B′ (R5) and E (R6), which the applications design marks "derived here", and the statements R1–R4 and R7–R10, before any case study was scored on them (acceptance item M2 of `docs/designs/applications_design.md`).
+
+**Reviewer.** Reviewer L, independent of the author and of the earlier design reviewers; read-only (the section and the full `theory.md`), no code run.
+
+**Verdict.** accept with minor revisions. No proof step is wrong; two steps of Proposition E had gaps; references, definitions and status labels were missing in places.
+
+| Item | Assessment |
+|---|---|
+| R5 step 1 (reversed hazard strictly decreasing) | correct |
+| R5 step 2 (centred form and finiteness) | correct with a gap |
+| R5 step 3 (dispersive order) | correct |
+| R5 step 4 (Chebyshev covariance; boundedness of B; integrability) | correct |
+| R5 step 5 (both limits) | correct |
+| Prop. E step 1 (survival function of the jth largest claim) | correct |
+| Prop. E step 2 (V_j given X_(j) > t has the law of G_j given G_j < mu(t)) | correct with a gap |
+| Prop. E step 3 (invariance / injectivity) | correct with a gap |
+| Prop. E step 4 (Poisson-process representation and simulation) | correct |
+| Prop. E closing statement (retention measure of treaties r and r') | correct |
+| Section 11.1 (R1) | correct |
+| Section 11.2 (R2) | correct |
+| Section 11.3 (R3 coverage and counterexample) | correct |
+| Section 11.4 (R4 orientation table) | correct |
+| Section 11.7 (R7 ECOMOR oracle) | correct |
+| Section 11.8 (R8 inequality and the three units) | correct |
+| Section 11.9 (R9 variance ratio) | correct |
+| Section 11.10 (R10 definition and numbers) | correct |
+
+| Finding | Severity | Location | Issue (summary) | Resolution |
+|---|---|---|---|---|
+| F1 | should-fix | 11.6, Proposition E, steps 1-2 | the law of V_j was read off the survival function alone | **Applied.** Step 1 is now the Poisson-process representation; step 2 derives {V_j < μ} ⊆ {X₍ⱼ₎ > t} ⊆ {V_j ≤ μ} and P(V_j = μ) = 0; the "interior of the support" restriction is gone. |
+| F2 | should-fix | 11.6, Proposition E, step 3 | injectivity argued from F-mass without absolute continuity of the order-statistic laws | **Applied.** Step 3 gives the density of X₍ⱼ₎ with respect to dF and the countable F-null intervals of constancy of F̄. |
+| F3 | should-fix | 11.2 (R2) and 11.7 (R7) | R2 and R7 marked classical without a reference | **Applied.** R2 cites Rényi (1962) and Arnold, Balakrishnan and Nagaraja (1998); R7 cites Thépaut (1950) for the treaty and gives the one-line memorylessness proof (citations confirmed by a literature search on 2026-12-02). |
+| F4 | nit | 11.5, statement and steps 2 and 4 | n, m > 0 not stated; finiteness of E X_b and E φ(Y) not fully justified | **Applied.** n, m > 0 stated; E|X_b| < ∞ and E|φ(Y)| < ∞ justified. |
+| F5 | nit | 11.6, closing table remark | the limit remark mixed index pairs and treaty labels | **Applied.** The remark names H_tot(r + 1, r′ + 1) for each row and the three limits. |
+| F6 | nit | 11.1 (R1), first sentence | joint-law statement attributed to the 1976 paper | **Applied.** The 1976 paper is cited for the definition and marginal laws, the book for the joint-law statement. |
+| F7 | nit | 11.8 (R8) | p_n, p_m undefined; fixed R not stated; "s known" too strong | **Applied.** p_a defined; R fixed in advance; the "s known" sentence replaced. |
+| F8 | nit | 11.10 (R10) | radius not defined; one- or two-sided unclear; conditioning probabilities undefined | **Applied.** r_ε defined; the (2, 1) example is one- and two-sided (D_{1,2}(5.802) = 0.0094, recomputed); the conditioning probabilities defined; H_tot(50, 51) = 0.010033 stated (recomputed). |
+| F9 | nit | 11.3 (R3) and section preamble | "exact" for a conservative interval; missing status labels; the preamble anticipated the review | **Applied.** "Exact (conservative)" with Garwood (1936); status labels on R4, R6 and R10; the preamble states the outcome of this review. |
+| F10 | nit | 11.9 (R9) | efficiency restoration shown for k = 1 only | **Applied.** The general-k sentence (checked by hand: Var(ŝ) ≈ k(1 − p)/R at N = Rk/p) and "equal expected numbers of observations". |
+
+**Checks after the revision.** The numbers quoted in the new text were recomputed with the library: D_{1,2}(5.802015) = 0.00938, H_tot(50, 51) = 0.010033, H_tot(51, 50) = 0.009967, and H_tot(2, 3), H_tot(3, 4), H_tot(6, 7) = 0.270363, 0.175828, 0.085642, equal to the retention measures at μ = 50 for treaties (1, 2), (2, 3), (5, 6).

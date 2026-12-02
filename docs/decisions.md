@@ -290,3 +290,42 @@ The ids B′-… and C′-… are those of the panel review (`docs/reviews.md`).
 - **Cost.** These points took about 15 ms for D and D′ together in the scan (development observation). Only orders ≤ 2 with a partner above 60 at s < 1 take this path.
 - **Warnings.** QUADPACK reports roundoff at some of these points although the result is accurate (≤ 4.5 × 10⁻¹³ in the calibration group). The reviewer suggested keeping the warning as the only signal of a failure; it is silenced instead, as in `special.py`, because after the fix it fires on correct values, and the calibration files are the check.
 
+## Applications toolkit (2026-12-01 to 2026-12-02)
+
+The design and its review record are `docs/designs/applications_design.md` and `docs/designs/applications_design_review.md`; the user guide is `docs/apps.md`.
+
+**D53. The toolkit is a subpackage, and the library is unchanged.**
+- **Rule.** `krecord_kl.apps` uses the library's public functions only; no file of `src/krecord_kl/` outside `apps/` changes, and `pyproject.toml` changes only by the `apps` extra, the console script and the test markers (acceptance item M7).
+- **Alternative considered.** An interactive dashboard. Rejected: a command line and reproducible reports can be checked and rerun.
+
+**D54. Every application reports the domain quantity first.**
+- **Problem.** By Propositions A, A′ and E the measure at a fixed threshold is a known function of one probability, so a case study that led with the measure would present a transformation as a finding.
+- **Rule.** Each report leads with the breaking fraction, return level, premium or design size; the measure follows with its conditioning probabilities and the fixed sentence of its kind; a matched-parents figure shows what the measure cannot distinguish.
+
+**D55. A pre-registered primary gate decides whether a stationary analysis is reported.**
+- **Rule.** G1 and G2 (and, for claims, the dispersion of yearly counts) in one Holm family at 0.05, permutation nulls with B = 9999. A rejection is a finding; the stationary results then appear only as a sensitivity analysis or not at all.
+- **Evidence.** Venice and Fort Collins TMAX are rejected (Holm-adjusted p = 0.0004), and both insurance portfolios are rejected (`docs/apps.md`, Results).
+
+**D56. The output guard refuses columns of observations by a count-and-fraction rule** (`docs/apps.md`, deviation 1).
+- **Problem.** The design's rule refused any column with a match; coarsely rounded data (two decimals) match unrelated summaries by coincidence, and derived probabilities reach exact 0 and 1.
+- **Rule.** At least 20 finite values, of which at least 5 and at least half match; exact 0 and 1 are not match targets. Evidence: `tests/apps/test_report.py::test_raw_guard`, `::test_raw_guard_ignores_exact_zero_and_one`.
+
+**D57. The toolkit fits the Weibull, Gumbel and GEV laws itself** (deviation 2).
+- **Problem.** The generic scipy fits took 15–51 ms per fit, and the bootstraps need about 10⁴ fits per case.
+- **Rule.** Profile score for the Weibull shape; L-BFGS-B with the analytic gradient from an L-moment start for the GEV. Evidence: never worse than scipy in log-likelihood (largest difference 7 × 10⁻⁸); 8–9 times faster (`docs/apps.md`, Costs).
+
+**D58. Record counts of claims use random orders within each time** (deviation 4).
+- **Problem.** The Secura rows are sorted by claim size, so the counts in file order were 1 forward and 370 backward; claims sharing a date or year have no recorded order.
+- **Rule.** `checks.record_count_orders`: sort by time, 200 random orders within ties of time, the median count and the largest p-value. Evidence: `tests/apps/test_checks.py::test_record_count_orders_ignores_row_order_within_time`.
+
+**D59. Convergence of the r-largest fit is judged by the gradient** (deviation 3).
+- **Problem.** L-BFGS-B reported failure for Venice (J = 3, trend) at an optimum: largest gradient component 1.3 × 10⁻⁴, and a BFGS restart returned the same log-likelihood, −1218.17050336.
+- **Rule.** `converged` is the gradient test used by the other fits.
+
+**D60. Numbers are written from Python floats, and the lint rejects numpy reprs.**
+- **Problem.** Under numpy 2 the repr of a numpy scalar is `np.float64(…)`, and the fixed formatter used `repr` on any float subclass; Table 2.5 of the first full climate run held 216 such cells. The quick runs had not been inspected for it.
+- **Rule.** `_io.fmt` converts numpy scalars first; `report lint` reports any numpy repr in a report or CSV. Evidence: `tests/apps/test_report.py::test_fixed_formatter_writes_numpy_scalars_as_numbers`; the climate case was rerun.
+
+**D61. The records-only likelihood returns −10³⁰⁰ for trial parameters that overflow.**
+- **Problem.** In the full reliability run an L-BFGS-B trial step reached a log-shape whose exponential overflowed; `math.exp` raised before the existing guard for non-finite values. The quick runs never reached such a replicate.
+- **Rule.** Overflow and domain errors inside the likelihood return −10³⁰⁰, so the optimiser backtracks. Evidence: `tests/apps/test_fitting.py::test_record_likelihood_survives_extreme_trial_parameters`.
