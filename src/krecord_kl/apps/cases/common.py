@@ -101,7 +101,7 @@ def _synthetic(dataset_id, rng):
     if dataset_id == "fort_collins_precip":
         d = np.arange(np.datetime64("1900-01-01"), np.datetime64("2000-01-01"))
         wet = rng.random(d.size) < 0.2
-        prec = np.where(wet, np.round(rng.gamma(0.7, 0.25, d.size), 2), 0.0)
+        prec = np.where(wet, np.round(rng.gamma(0.7, 0.5, d.size), 2), 0.0)
         y = d.astype("datetime64[Y]").astype(int) + 1970
         mo = d.astype("datetime64[M]").astype(int) % 12 + 1
         dd = (d - d.astype("datetime64[M]")).astype(int) + 1

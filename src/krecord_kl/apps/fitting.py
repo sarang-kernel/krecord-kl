@@ -644,7 +644,7 @@ def fit_rlargest_gev(top, J, *, trend=False, years=None):
     ll = -float(min(r1.fun, r2.fun))
     names = ["mu0", "mu1", "log_sigma", "xi"] if trend else ["mu0", "log_sigma", "xi"]
     gll = lambda t: _rl_loglik(t, tops, yrs, ybar, trend, packed)
-    conv = bool(r2.success) and _converged(gll, th, ll)
+    conv = _converged(gll, th, ll)  # gradient test; L-BFGS-B can stop on line-search precision at the optimum
     cov, se = _cov_se(gll, th, names)
     p = dict(zip(names, map(float, th)))
     p["sigma"] = math.exp(p["log_sigma"])

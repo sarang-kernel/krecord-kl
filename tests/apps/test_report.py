@@ -66,3 +66,12 @@ def test_raw_guard():
         g.check("v", obs * 1000)                    # after unit conversion
     g.check("short", obs[:10])                      # too few rows
     g.check("other", np.linspace(5, 6, 50))
+
+
+def test_raw_guard_ignores_exact_zero_and_one():
+    obs = np.concatenate([np.zeros(40), np.ones(5), np.round(np.random.default_rng(1).gamma(0.7, 0.5, 60), 2)])
+    g = RawGuard({"prec": obs})
+    g.check("sf", np.r_[np.zeros(30), np.linspace(0.2, 0.9, 20)])      # survival beyond an end-point
+    g.check("cdf", np.ones(30))
+    with pytest.raises(RawDataError):
+        g.check("v", obs[45:])
