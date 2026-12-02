@@ -1,0 +1,522 @@
+#!/usr/bin/env python
+"""Compute every number printed in the revised manuscript and write them as LaTeX macros.
+
+Usage::
+
+    python scripts/revision_numbers.py [--out-dir manuscript/revised]
+
+Writes ``numbers.tex`` (one ``\setval{key}{printed value}`` per number; the manuscript
+prints each through ``\val{key}``) and ``numbers_full.csv`` (key, printed value, value
+at 15 significant digits, source).  Theory values come from the ``krecord_kl`` library
+on the mp backend at ``DPS`` digits, checked against the double-precision backend.
+Application values are read from the committed case-study results in
+``results/apps/<case>/`` and from the cross-check files in ``crosscheck/``.  Statements
+the manuscript makes about the values are asserted, so the script fails instead of
+writing numbers that contradict the text.  The output is deterministic.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import math
+import sys
+from decimal import ROUND_HALF_EVEN, Decimal
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import mpmath as mp  # noqa: E402
+
+import krecord_kl as kk  # noqa: E402
+from krecord_kl import bounds as kb  # noqa: E402
+from krecord_kl import characterization as kc  # noqa: E402
+from krecord_kl import measures as km  # noqa: E402
+from krecord_kl.parents import Exponential  # noqa: E402
+
+DPS = 30
+FLOAT_RTOL = 1e-9
+APPS = ROOT / "results" / "apps"
+
+
+def _dec(x):
+    return Decimal(mp.nstr(mp.mpf(x), 25, strip_zeros=False)) if not isinstance(x, (int, Decimal)) else Decimal(x)
+
+
+def fixed(x, decimals):
+    q = _dec(x).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_EVEN)
+    if q == 0:
+        q = abs(q)
+    return f"{q:.{decimals}f}"
+
+
+def sig(x, digits):
+    """digits significant digits, positional notation, thin-space thousands."""
+    d = _dec(x)
+    if d == 0:
+        return "0"
+    e = d.adjusted()
+    q = d.quantize(Decimal(1).scaleb(e - digits + 1), rounding=ROUND_HALF_EVEN)
+    s = f"{q:f}"
+    neg = s.startswith("-")
+    s = s.lstrip("-")
+    ip, _, fp = s.partition(".")
+    if len(ip) > 4:
+        groups = []
+        while len(ip) > 3:
+            groups.insert(0, ip[-3:])
+            ip = ip[:-3]
+        groups.insert(0, ip)
+        ip = "\\,".join(groups)
+    out = ip + ("." + fp if fp else "")
+    return ("-" if neg else "") + out
+
+
+def sci(x, digits):
+    d = _dec(x)
+    e = d.adjusted()
+    m = (d.scaleb(-e)).quantize(Decimal(1).scaleb(-(digits - 1)), rounding=ROUND_HALF_EVEN)
+    if abs(m) >= 10:
+        m, e = m / 10, e + 1
+    mant = f"{m:f}"
+    return f"\\ensuremath{{{mant}\\times 10^{{{e}}}}}"
+
+
+def close(a, b, rtol=FLOAT_RTOL):
+    a, b = float(a), float(b)
+    return abs(a - b) <= rtol * max(1.0, abs(a), abs(b))
+
+
+def full(x):
+    try:
+        return mp.nstr(mp.mpf(x), 15)
+    except (TypeError, ValueError):
+        return str(x)
+
+
+class Collector:
+    def __init__(self):
+        self.items = []  # (key, printed, full, source)
+        self.keys = set()
+
+    def _add(self, key, printed, value, source):
+        assert key not in self.keys, key
+        self.keys.add(key)
+        self.items.append((key, printed, full(value), source))
+
+    def given(self, key, text):
+        self._add(key, str(text), str(text), "input parameter")
+
+    def fix(self, key, x, decimals, source):
+        self._add(key, fixed(x, decimals), x, source)
+
+    def sig(self, key, x, digits, source):
+        self._add(key, sig(x, digits), x, source)
+
+    def sci(self, key, x, digits, source):
+        self._add(key, sci(x, digits), x, source)
+
+    def count(self, key, n, source):
+        self._add(key, str(int(n)), int(n), source)
+
+    def text(self, key, text, source):
+        self._add(key, text, text, source)
+
+
+def rows(path):
+    with open(path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def one(rs, **kw):
+    hit = [r for r in rs if all(str(r[k]) == str(v) for k, v in kw.items())]
+    assert len(hit) == 1, (kw, len(hit))
+    return hit[0]
+
+
+def f(r, col):
+    return float(r[col])
+
+
+# ---------------------------------------------------------------- theory
+def theory(c):
+    mpD = lambda n, m, s: kk.D(n, m, s, backend="mp", dps=DPS)  # noqa: E731
+    for (n, m) in ((3, 1), (2, 1)):
+        tot = kk.total_kl(n, m, backend="mp", dps=DPS)
+        assert close(tot, kk.total_kl(n, m))
+        c.fix(f"thy.tot{n}{m}", tot, 4, f"total_kl({n}, {m}, mp)")
+    with mp.workdps(DPS):
+        lim = mp.log(3) + mp.mpf(1) / 3 - 1
+    Dp = kk.D_past(3, 1, 1e-6, backend="mp", dps=DPS)
+    assert abs(float(Dp) - float(lim)) < 1e-5
+    c.fix("thy.pastlim31", lim, 4, "ln 3 + 1/3 - 1 (limit of D_past(3, 1, u) as u -> 0)")
+    kvl = kk.D_kvl(1, 2, 5, 3.0, backend="mp", dps=DPS)
+    with mp.workdps(DPS):
+        r = mp.mpf(5) / 2
+        assert abs(kvl - (r - 1 - mp.log(r))) < mp.mpf(10) ** -25
+    c.fix("thy.kvl125", kvl, 4, "D_kvl(1, 2, 5, s, mp) = r - 1 - ln r, r = 5/2")
+    for n in (2, 3, 5):
+        with mp.workdps(DPS):
+            th = mp.e ** mp.digamma(n)
+        c.fix(f"thy.epsi{n}", th, 4, f"exp(psi({n}))")
+    a, b = mpD(3, 1, 1), mpD(2, 1, 1)
+    assert a > b
+    c.fix("thy.D31at1", a, 4, "D(3, 1, 1, mp)")
+    c.fix("thy.D21at1", b, 4, "D(2, 1, 1, mp)")
+    # conditioning of the inversion near s = 0 for min(n, m) >= 2
+    s0 = 1e-7
+    h0 = float(kk.D(3, 2, s0))
+    kap = kc.condition_number(3, 2, 1, s0, h0)
+    assert 1e6 < kap < 1e7
+    c.sci("thy.kappa", kap, 2, "condition_number(3, 2, 1, 1e-7, D(3, 2, 1e-7))")
+    c.text("thy.kappaS", "\\ensuremath{10^{-7}}", "input parameter")
+    # large-s expansion: coefficients of (2, 1) and the accuracy of the leading term at s = 100
+    co = kk.asymptotic_coeffs(2, 1)
+    fr = [Fraction(float(x)).limit_denominator(1000) for x in co[2:6]]
+    assert fr == [Fraction(1, 2), Fraction(-4, 3), Fraction(13, 4), Fraction(-46, 5)], fr
+    for i, q in enumerate(fr, start=2):
+        assert abs(float(co[i]) - q.numerator / q.denominator) < 1e-12
+    D100 = mpD(3, 1, 100)
+    lead = mp.mpf(4) / (2 * 100 ** 2)
+    two = lead + (4 * (3 - 3) - mp.mpf(8) / 3) / mp.mpf(100) ** 3
+    c.sci("thy.D31at100", D100, 4, "D(3, 1, 100, mp)")
+    c.sci("thy.lead31at100", lead, 4, "d^2/(2 s^2) at d = 2, s = 100")
+    c.sci("thy.two31at100", two, 4, "two-term expansion at d = 2, n = 3, s = 100")
+    assert abs(two - D100) < abs(lead - D100)
+    # Example: exponential parent, two pairs, three times (Table 2)
+    P = Exponential(rate=1.5)
+    c.given("ex.a", "1.5")
+    c.given("ex.k", 2)
+    for i, t in enumerate(("0.2", "0.7", "1.4"), start=1):
+        c.given(f"ex.t{i}", t)
+        s = km.gamma_scale_point(P, 2, t, backend="mp", dps=DPS)
+        c.fix(f"ex.s{i}", s, 4, f"gamma_scale_point(Exponential(1.5), 2, {t}, mp)")
+        for tag, (n, m) in (("A", (2, 5)), ("B", (3, 1))):
+            H = km.residual_kl(P, n, m, 2, t, backend="mp", dps=DPS)
+            ratio = km.hazard_ratio(P, n, m, 2, t, backend="mp", dps=DPS)
+            with mp.workdps(DPS + 10):
+                L = mp.log(ratio)
+                rho = 1 / ratio
+                R = rho - 1 - mp.log(rho)
+            b1 = kb.residual_hazard_bound(P, n, m, 2, float(t))
+            bd = kb.residual_derivative_bound(P, n, m, 2, float(t))
+            assert close(H, km.residual_kl(P, n, m, 2, float(t)))
+            assert close(L, b1.bound) and close(R, bd.bound) and b1.holds and bd.holds
+            assert H <= R
+            if n < m:
+                assert 0 < H <= L and R < L
+            else:
+                assert L <= 0
+            c.fix(f"ex.H{tag}{i}", H, 4, f"residual_kl(Exponential(1.5), {n}, {m}, 2, {t}, mp)")
+            c.fix(f"ex.L{tag}{i}", L, 4, f"ln hazard_ratio(Exponential(1.5), {n}, {m}, 2, {t}, mp)")
+            c.fix(f"ex.R{tag}{i}", R, 4, f"rho - 1 - ln rho at (Exponential(1.5), {n}, {m}, 2, {t})")
+    Hkey = km.residual_kl(P, 3, 1, 2, "0.7", backend="mp", dps=DPS)
+    c.fix("ex.key", Hkey, 10, "residual_kl(Exponential(1.5), 3, 1, 2, 0.7, mp)")
+
+
+# ---------------------------------------------------------------- inference and design
+def design(c):
+    # expected numbers of k-record values among N observations (R2)
+    for N in (100,):
+        for k in (1, 2):
+            e = 1 + sum(Fraction(k, i) for i in range(k + 1, N + 1))
+            c.fix(f"des.recN{N}k{k}", mp.mpf(e.numerator) / e.denominator, 3, f"1 + sum k/i, N = {N}, k = {k}")
+    # efficiency ratio of records-only to full-sample at equal cost (R9)
+    for tag, p in (("a", "0.5"), ("b", "0.1"), ("c", "0.01"), ("d", "0.001")):
+        c.given(f"des.p{tag}", p)
+        with mp.workdps(DPS):
+            pp = mp.mpf(p)
+            c.fix(f"des.eff{tag}", mp.log(1 / pp) / (1 - pp), 3, f"ln(1/p)/(1 - p), p = {p}")
+    # indistinguishability radius (R10), from the design case study
+    rr = rows(APPS / "design/tables/radius.csv")
+    r21 = one(rr, n=2, m=1, eps=0.01, sided="one")
+    rad = f(r21, "s_eps")
+    assert abs(float(kk.D(2, 1, rad)) - 0.01) < 1e-10
+    c.given("des.eps", "0.01")
+    c.fix("des.radius", rad, 3, "results/apps/design/tables/radius.csv (2, 1, 0.01, one)")
+    c.fix("des.asym", f(r21, "asymptote"), 3, "radius.csv asymptote |d|/sqrt(2 eps)")
+    c.sig("des.radpn", f(r21, "cond_prob_n"), 3, "radius.csv cond_prob_n")
+    c.sig("des.radpm", f(r21, "cond_prob_m"), 3, "radius.csv cond_prob_m")
+    d12 = kk.D(1, 2, round(rad, 3), backend="mp", dps=DPS)
+    assert d12 < 0.01
+    c.sig("des.D12rad", d12, 2, "D(1, 2, radius rounded to 3 decimals, mp)")
+    t5150, t5051 = kk.total_kl(51, 50, backend="mp", dps=DPS), kk.total_kl(50, 51, backend="mp", dps=DPS)
+    assert t5150 <= 0.01 < t5051
+    c.sig("des.tot5150", t5150, 4, "total_kl(51, 50, mp)")
+    c.sig("des.tot5051", t5051, 5, "total_kl(50, 51, mp)")
+    # necessary numbers of replicates (R8)
+    rp = one(rows(APPS / "design/tables/replicates.csv"), n=2, m=1, s=1.0, alpha=0.05, beta=0.05)
+    c.given("des.alpha", "0.05")
+    c.sig("des.repA", f(rp, "a_values_R"), 4, "replicates.csv a_values_R (2, 1, s = 1, 0.05, 0.05)")
+    c.sig("des.repB", f(rp, "b_sequences_R"), 4, "replicates.csv b_sequences_R")
+    c.sig("des.repC", f(rp, "c_sequences_R"), 4, "replicates.csv c_sequences_R")
+    assert f(rp, "c_sequences_R") < f(rp, "b_sequences_R") < f(rp, "a_values_R")
+    # coverage study
+    cov = rows(APPS / "design/tables/coverage.csv")
+    c.count("des.cells", len(cov), "coverage.csv rows")
+    reps = {r["route"]: int(float(r["reps"])) for r in cov}
+    other = {v for k, v in reps.items() if k not in ("gev-return-level", "weibull-param-bootstrap")}
+    assert len(other) == 1
+    c.count("des.repsmax", other.pop(), "coverage.csv reps (all other routes)")
+    c.count("des.repsweib", reps["weibull-param-bootstrap"], "coverage.csv reps (Weibull parametric bootstrap)")
+    c.count("des.repsmin", reps["gev-return-level"], "coverage.csv reps (GEV return level)")
+    short = [r for r in cov if f(r, "coverage") < f(r, "nominal") - 3 * f(r, "coverage_se")]
+    c.count("des.short", len(short), "coverage.csv rows below nominal by more than 3 SE")
+    gf = [r for r in short if r["route"] == "garwood-fixed"]
+    npb = sorted((r for r in short if r["route"] == "np-bootstrap"), key=lambda r: int(float(r["N"])))
+    assert len(gf) == 1 and len(npb) == 2 and len(short) == 3
+    c.fix("des.covGF", f(gf[0], "coverage"), 3, "coverage.csv garwood-fixed")
+    c.fix("des.covNP50", f(npb[0], "coverage"), 3, "coverage.csv np-bootstrap N = 50")
+    c.fix("des.covNP200", f(npb[1], "coverage"), 3, "coverage.csv np-bootstrap N = 200")
+    rb = rows(APPS / "design/tables/readback.csv")
+    c.sci("des.readback", max(f(r, "rel_error") for r in rb), 2, "readback.csv max rel_error")
+    # retention measure of ECOMOR treaties (Proposition E), Table 4
+    for i, mu in enumerate(("0.5", "1", "2", "5", "10", "50"), start=1):
+        c.given(f"ret.mu{i}", mu)
+        for (r, rp_) in ((1, 2), (2, 3), (5, 6)):
+            v = kk.D_past(r + 1, rp_ + 1, float(mu), backend="mp", dps=DPS)
+            assert close(v, kk.D_past(r + 1, rp_ + 1, float(mu)))
+            c.sig(f"ret.r{r}.mu{i}", v, 4, f"D_past({r + 1}, {rp_ + 1}, {mu}, mp)")
+    for (r, rp_) in ((1, 2), (2, 3), (5, 6)):
+        c.sig(f"ret.tot{r}", kk.total_kl(r + 1, rp_ + 1, backend="mp", dps=DPS), 4, f"total_kl({r + 1}, {rp_ + 1}, mp)")
+
+
+# ---------------------------------------------------------------- numerics and cross-checks
+def numerics(c):
+    acc = [r for r in rows(ROOT / "results/diagrams/accuracy_map.csv") if r["rel_error"].strip()]
+    wD = max(f(r, "rel_error") for r in acc if r["function"] == "D")
+    wP = max(f(r, "rel_error") for r in acc if r["function"] == "D_prime")
+    wAll = max(f(r, "rel_error") for r in acc)
+    assert wAll == wP and wAll < 1e-10
+    c.sci("num.worstD", wD, 2, "results/diagrams/accuracy_map.csv, D")
+    c.sci("num.worstDp", wP, 2, "results/diagrams/accuracy_map.csv, D_prime (largest of all functions)")
+    R = rows(ROOT / "crosscheck/r/comparison.csv")
+    assert all(r["mp_status"] == "ok" for r in R)
+    c.count("num.Rpoints", len(R), "crosscheck/r/comparison.csv rows (all mp_status ok)")
+    dig = sorted(float(r["digits_mp"]) for r in R)
+    med = (dig[len(dig) // 2] + dig[(len(dig) - 1) // 2]) / 2
+    c.fix("num.Rmed", med, 1, "median digits_mp")
+    A = rows(ROOT / "crosscheck/julia/out/arb_results.csv")
+    c.count("num.Arb", len(A), "crosscheck/julia/out/arb_results.csv rows")
+    fl = [r for r in A if r["float_ok"].strip().lower() in ("true", "false")]
+    bad = [r for r in fl if r["float_ok"].strip().lower() == "false"]
+    assert len(bad) == 1 and r_is(bad[0], "Dprime", 240, 239, 1)
+    c.count("num.ArbFloat", len(fl), "rows with a float verdict")
+    c.count("num.ArbFloatOk", len(fl) - len(bad), "rows with float_ok true")
+    c.count("num.ArbOver", len(A) - len(fl), "rows where the float backend overflows (no verdict)")
+    mpok = [r for r in A if r["mp_ok"].strip().lower() == "true"]
+    mpall = [r for r in A if r["mp_ok"].strip().lower() in ("true", "false")]
+    assert len(mpok) == len(mpall)
+    c.count("num.ArbMp", len(mpok), "rows with mp_ok true (all mp rows)")
+    mperr = max(ball_upper(r["mp_relerr_ball"]) for r in mpok)
+    assert mperr < 1e-40
+    c.sci("num.ArbMpErr", mperr, 2, "largest upper end of mp_relerr_ball over the mp rows")
+    L = rows(ROOT / "crosscheck/lean/audit_axioms.csv")
+    std = {"propext", "Classical.choice", "Quot.sound"}
+    assert all(set(r["axioms"].split()) <= std for r in L)
+    c.count("num.Lean", len(L), "crosscheck/lean/audit_axioms.csv rows (standard axioms only)")
+    V = rows(ROOT / "results/verification_results.csv")
+    c.count("num.Vrows", len(V), "results/verification_results.csv rows")
+    c.count("num.Vchecks", len({r["check"] for r in V}), "distinct checks")
+
+
+def ball_upper(text):
+    """Upper end of |x| for an Arb ball printed as '[mid +/- rad]' or '[+/- rad]'."""
+    import re
+    m = re.match(r"\[\s*([-+0-9.eE]+)?\s*(?:\+/-\s*([-+0-9.eE]+))?\s*\]", text.strip())
+    assert m, text
+    mid = abs(float(m.group(1))) if m.group(1) else 0.0
+    rad = float(m.group(2)) if m.group(2) else 0.0
+    return mid + rad
+
+
+def r_is(r, q, n, m, s):
+    return r["quantity"] == q and float(r["n"]) == n and float(r["m"]) == m and float(r["s"]) == s
+
+
+# ---------------------------------------------------------------- applications
+def reliability(c):
+    card = {r["field"]: r["value"] for r in rows(APPS / "reliability/tables/data_card.csv")}
+    c.count("cs1.N", int(card["n"]), "reliability data_card n")
+    co = rows(APPS / "reliability/tables/coordinates.csv")
+    cp = one(co, t="1.0", k=1, method="Clopper-Pearson (exact)", n=2, m=1)
+    wb = one(co, t="1.0", k=1, method="Weibull parametric bootstrap", n=2, m=1)
+    c.given("cs1.t", "1.0")
+    for tag, r in (("cp", cp), ("wb", wb)):
+        c.sig(f"cs1.F{tag}", f(r, "F"), 3, f"coordinates.csv F ({r['method']})")
+        c.sig(f"cs1.F{tag}lo", f(r, "F_low"), 3, "coordinates.csv F_low")
+        c.sig(f"cs1.F{tag}hi", f(r, "F_high"), 3, "coordinates.csv F_high")
+    c.fix("cs1.M", f(cp, "measure"), 3, "coordinates.csv measure (CP, k = 1, (2, 1))")
+    c.fix("cs1.Mlo", f(cp, "measure_low"), 3, "measure_low")
+    c.fix("cs1.Mhi", f(cp, "measure_high"), 3, "measure_high")
+    assert f(cp, "measure_low") < f(cp, "measure") < f(cp, "measure_high")
+    t13 = one(co, t="1.3", k=1, method="Clopper-Pearson (exact)", n=2, m=1)
+    c.given("cs1.t2", "1.3")
+    c.sig("cs1.F13", f(t13, "F"), 3, "coordinates.csv F at t = 1.3")
+    mpar = rows(APPS / "reliability/tables/matched_parents.csv")
+    ms = {round(f(r, "measure_21"), 12) for r in mpar}
+    assert len(ms) == 1
+    c.fix("cs1.matchM", f(mpar[0], "measure_21"), 4, "matched_parents.csv measure_21 (common)")
+    for r in mpar:
+        c.fix(f"cs1.B1{r['family']}", f(r, "B1_life"), 3, f"matched_parents.csv B1_life ({r['family']})")
+
+
+def climate(c):
+    cards = rows(APPS / "climate/tables/data_cards.csv")
+    for tag, name in (("fcp", "Fort Collins precipitation"), ("ven", "Venice sea level"), ("fct", "Fort Collins TMAX"),
+                      ("cpt", "Central Park TMAX"), ("cpp", "Central Park precipitation"), ("pot", "Potomac discharge")):
+        r = one(cards, series=name)
+        c.count(f"cs2.{tag}.y0", int(r["first_year"]), f"data_cards first_year ({name})")
+        c.count(f"cs2.{tag}.y1", int(r["last_year"]), f"data_cards last_year ({name})")
+        if tag == "cpt":
+            c.count(f"cs2.{tag}.N", int(r["years"]), f"data_cards years ({name})")
+    g = rows(APPS / "climate/tables/gates.csv")
+    rej = [r for r in g if r["verdict"] == "rejected"]
+    assert {r["series"] for r in rej} == {"Venice sea level", "Fort Collins TMAX"}
+    c.sig("cs2.rejp", max(f(r, "holm_adjusted") for r in rej), 1, "gates.csv Holm-adjusted p (rejected series)")
+    g2 = one(g, series="Fort Collins precipitation", test="G2 lag-1 rank autocorrelation")
+    c.sig("cs2.fcpG2raw", f(g2, "p_value"), 2, "gates.csv FC precipitation G2 raw p")
+    c.sig("cs2.fcpG2holm", f(g2, "holm_adjusted"), 2, "gates.csv FC precipitation G2 Holm p")
+    rl = rows(APPS / "climate/tables/return_levels.csv")
+    for tag, name, dg in (("fcp", "Fort Collins precipitation", 4), ("cpt", "Central Park TMAX", 4),
+                          ("cpp", "Central Park precipitation", 4), ("pot", "Potomac discharge", 5)):
+        r = one(rl, series=name, T=100, k=1, n=2, m=1)
+        c.sig(f"cs2.{tag}.t100", f(r, "t_hat"), dg, f"return_levels.csv t_hat ({name}, T = 100)")
+        c.sig(f"cs2.{tag}.t100lo", f(r, "t_low"), dg, "t_low")
+        c.sig(f"cs2.{tag}.t100hi", f(r, "t_high"), dg, "t_high")
+        c.sig(f"cs2.{tag}.ex50", f(r, "true_exceedance_q50"), 2, "true_exceedance_q50")
+        c.sig(f"cs2.{tag}.ex05", f(r, "true_exceedance_q05"), 2, "true_exceedance_q05")
+        c.sig(f"cs2.{tag}.ex95", f(r, "true_exceedance_q95"), 2, "true_exceedance_q95")
+    r = one(rl, series="Fort Collins precipitation", T=100, k=1, n=2, m=1)
+    c.fix("cs2.D21", f(r, "measure_data_free"), 5, "return_levels.csv measure_data_free, (2, 1), T = 100")
+    r3 = one(rl, series="Fort Collins precipitation", T=100, k=1, n=3, m=1)
+    c.fix("cs2.D31", f(r3, "measure_data_free"), 5, "return_levels.csv measure_data_free, (3, 1), T = 100")
+    assert close(f(r, "measure_data_free"), kk.D(2, 1, math.log(100)))
+    vr = rows(APPS / "climate/tables/venice_rlargest.csv")
+    v3 = one(vr, J=3, trend="linear in location")
+    v1 = one(vr, J=1, trend="linear in location")
+    assert all(x["residual_gate"] == "not rejected" for x in vr if x["trend"] == "linear in location")
+    c.fix("cs2.ven.trend", 100 * f(v3, "mu1_per_year"), 1, "venice_rlargest.csv 100 mu1 (J = 3, trend)")
+    c.fix("cs2.ven.trendse", 100 * f(v3, "mu1_se"), 1, "venice_rlargest.csv 100 mu1_se")
+    c.fix("cs2.ven.t100", f(v3, "t100_2011"), 1, "t100_2011 (J = 3, trend)")
+    c.fix("cs2.ven.t100lo", f(v3, "t100_low"), 1, "t100_low")
+    c.fix("cs2.ven.t100hi", f(v3, "t100_high"), 1, "t100_high")
+    c.fix("cs2.ven.w1", f(v1, "t100_width"), 1, "t100_width (J = 1, trend)")
+    c.fix("cs2.ven.w3", f(v3, "t100_width"), 1, "t100_width (J = 3, trend)")
+    ro = rows(APPS / "climate/tables/records_only_fit.csv")
+    full_ = one(ro, series="Central Park TMAX", fit="Gumbel, full series")
+    rec = one(ro, series="Central Park TMAX", fit="Gumbel, k = 1 records with times")
+    c.count("cs2.cpt.nrec", int(rec["values_used"]), "records_only_fit.csv values_used (records)")
+    c.fix("cs2.cpt.serec", f(rec, "loc_se"), 2, "records_only_fit.csv loc_se (records)")
+    c.fix("cs2.cpt.sefull", f(full_, "loc_se"), 2, "records_only_fit.csv loc_se (full)")
+    c.fix("cs2.cpt.ratio", f(rec, "loc_se") / f(full_, "loc_se"), 1, "ratio of the two standard errors")
+    tp = rows(APPS / "climate/figures/trend_power.csv")
+    hi, zero = one(tp, slope="0.02"), one(tp, slope="0.0")
+    c.given("cs2.slope", "0.02")
+    c.fix("cs2.powG1", f(hi, "power_G1"), 2, "trend_power.csv power_G1 at slope 0.02")
+    c.fix("cs2.powRT3", f(hi, "power_record_trend_k3"), 2, "power_record_trend_k3")
+    c.fix("cs2.powRC1", f(hi, "power_record_count_k1"), 2, "power_record_count_k1")
+    c.fix("cs2.powRT1", f(hi, "power_record_trend_k1"), 2, "power_record_trend_k1")
+    assert f(hi, "power_record_trend_k1") < f(hi, "power_record_trend_k3")
+    c.fix("cs2.nulG1", f(zero, "power_G1"), 3, "power_G1 at slope 0")
+    c.fix("cs2.nulRT3", f(zero, "power_record_trend_k3"), 3, "power_record_trend_k3 at slope 0")
+    c.fix("cs2.nulRC1", f(zero, "power_record_count_k1"), 3, "power_record_count_k1 at slope 0")
+
+
+def insurance(c):
+    cards = rows(APPS / "insurance/tables/data_cards.csv")
+    for tag, name in (("dan", "Danish fire"), ("sec", "Secura Re")):
+        r = one(cards, portfolio=name)
+        c.count(f"cs3.{tag}.N", int(r["claims"]), f"data_cards claims ({name})")
+        c.count(f"cs3.{tag}.y0", int(r["first_year"]), "first_year")
+        c.count(f"cs3.{tag}.y1", int(r["last_year"]), "last_year")
+        c.sig(f"cs3.{tag}.rep", f(r, "reporting_threshold"), 2, "reporting_threshold")
+    g = rows(APPS / "insurance/tables/gates.csv")
+    for tag, name in (("dan", "Danish fire"), ("sec", "Secura Re")):
+        g1 = one(g, portfolio=name, test="G1 Mann-Kendall")
+        c.sig(f"cs3.{tag}.tau", f(g1, "statistic"), 2, f"gates.csv Kendall tau ({name})")
+        c.sci(f"cs3.{tag}.taup", f(g1, "holm_adjusted"), 2, "gates.csv Holm-adjusted p") if f(g1, "holm_adjusted") < 1e-3 \
+            else c.sig(f"cs3.{tag}.taup", f(g1, "holm_adjusted"), 1, "gates.csv Holm-adjusted p")
+        assert g1["verdict"] == "rejected"
+    pr = rows(APPS / "insurance/tables/premiums.csv")
+    dm = one(pr, portfolio="Danish fire", threshold="10.0", run="main", r=1, treaty="ecomor")
+    sm = [r for r in pr if r["portfolio"] == "Secura Re" and r["run"] == "main" and r["r"] == "1" and r["treaty"] == "ecomor"]
+    assert len(sm) == 1
+    sm = sm[0]
+    c.fix("cs3.dan.xi", f(dm, "xi"), 3, "premiums.csv xi (Danish, u = 10)")
+    c.sig("cs3.dan.xilo", f(dm, "xi_low"), 2, "xi_low")
+    c.sig("cs3.dan.xihi", f(dm, "xi_high"), 3, "xi_high")
+    c.sig("cs3.dan.frac", f(dm, "frac_param_xi_ge_0_5"), 2, "frac_param_xi_ge_0_5")
+    sens = sorted((r for r in pr if r["portfolio"] == "Danish fire" and r["run"] != "main" and r["r"] == "1"
+                   and r["treaty"] == "ecomor"), key=lambda r: float(r["threshold"]))
+    assert [float(r["threshold"]) for r in sens] == [5.0, 20.0]
+    c.fix("cs3.dan.xi5", f(sens[0], "xi"), 3, "premiums.csv xi (Danish, sensitivity u = 5)")
+    c.fix("cs3.dan.xi20", f(sens[1], "xi"), 3, "premiums.csv xi (Danish, sensitivity u = 20)")
+    c.sig("cs3.dan.med", f(dm, "median"), 3, "premiums.csv median (Danish, ECOMOR r = 1)")
+    c.sig("cs3.dan.medlo", f(dm, "median_param_low"), 3, "median_param_low")
+    c.sig("cs3.dan.medhi", f(dm, "median_param_high"), 3, "median_param_high")
+    c.fix("cs3.sec.xi", f(sm, "xi"), 3, "premiums.csv xi (Secura)")
+    c.sig("cs3.sec.u", f(sm, "threshold"), 2, "premiums.csv threshold (Secura)")
+    rt = rows(APPS / "insurance/tables/retention.csv")
+    d20 = one(rt, portfolio="Danish fire", t="20.0", r=1, r_prime=2)
+    c.given("cs3.t", "20")
+    c.sig("cs3.mu", f(d20, "mu"), 3, "retention.csv mu (Danish, t = 20)")
+    c.fix("cs3.M", f(d20, "measure"), 3, "retention.csv measure (1, 2)")
+    c.fix("cs3.Mlo", f(d20, "measure_low"), 3, "measure_low")
+    c.fix("cs3.Mhi", f(d20, "measure_high"), 3, "measure_high")
+    mt = rows(APPS / "insurance/tables/matched_tails.csv")
+    gp = one(mt, family="genpareto", r=1)
+    ln = [r for r in mt if r["family"] != "genpareto" and r["r"] == "1"]
+    assert len(ln) == 1
+    ln = ln[0]
+    assert abs(f(gp, "retention_12") - f(ln, "retention_12")) < 1e-12
+    c.fix("cs3.matchM", f(gp, "retention_12"), 3, "matched_tails.csv retention_12 (common)")
+    c.sig("cs3.medGP", f(gp, "ecomor_median"), 3, "matched_tails.csv ecomor_median (GPD, r = 1)")
+    c.sig("cs3.medLN", f(ln, "ecomor_median"), 3, "matched_tails.csv ecomor_median (lognormal, r = 1)")
+
+
+def software(c):
+    c.given("sw.version", kk.__version__)
+
+
+def render(c):
+    tex = io.StringIO()
+    tex.write("% Generated by scripts/revision_numbers.py from the krecord_kl library and the committed\n")
+    tex.write("% results (results/apps, results/diagrams, crosscheck). Do not edit.\n")
+    tex.write("\\def\\setval#1#2{\\expandafter\\def\\csname val@#1\\endcsname{#2}}\n")
+    for key, printed, _, _ in c.items:
+        tex.write(f"\\setval{{{key}}}{{{printed}}}\n")
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(["key", "printed", "value", "source"])
+    for row in c.items:
+        w.writerow(row)
+    return tex.getvalue(), out.getvalue()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "revised"))
+    a = ap.parse_args(argv)
+    mp.mp.dps = DPS
+    c = Collector()
+    theory(c)
+    design(c)
+    numerics(c)
+    reliability(c)
+    climate(c)
+    insurance(c)
+    software(c)
+    tex, csv_text = render(c)
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "numbers.tex").write_text(tex, encoding="utf-8", newline="\n")
+    (out / "numbers_full.csv").write_text(csv_text, encoding="utf-8", newline="\n")
+    print(f"wrote {len(c.items)} numbers to {out / 'numbers.tex'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -5,6 +5,8 @@
 The library (`src/krecord_kl/` outside `apps/`) is unchanged; the version number stays 1.0.0.
 
 - **Corrected manuscript** (`manuscript/corrected/`): the paper's errors corrected on the gamma scale, with a change list, a difference document and the numbers it quotes, each traced to the library.
+- **Full revision** (`manuscript/revised/`): the paper restructured around the reduction to the gamma scale (Theorems 3.1, 4.1, 4.4, 5.1, 5.3 and 6.1), with sections on inference and design, numerical evaluation and four applications. Its 222 numbers come from `scripts/revision_numbers.py` and its four figures from `scripts/revision_figures.py`; `scripts/check_manuscript_numbers.py --target revised` checks both. `REVISION_NOTES.md` records where each item of the submitted version went.
+- **Diagrams** (`scripts/make_diagrams.py`, `docs/diagrams.md`, `results/diagrams/`): evaluation regimes from the library's branch rules, accuracy maps from the calibration files, the import graph, the verification registry and the cross-check agreement.
 - **Cross-checks** (`crosscheck/`, `docs/verification.md` §6): R with MPFR, Lean 4 proofs of the algebraic identities, and Julia with Arb ball arithmetic (301 values certified; the mp backend agrees to at least 41 digits).
 - **Applications toolkit** `krecord_kl.apps` (`docs/apps.md`, `docs/api_apps.md`):
   - record sequences, coordinates s, u and μ with exact and bootstrap intervals, the measures through their monotone maps, the primary gate (G1, G2, Holm) and record statistics, fits (full-sample, GPD tail, r-largest, records-only), extremes, ECOMOR and LCR treaties, data-free design calculations, simulation studies;

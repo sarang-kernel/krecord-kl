@@ -7,3 +7,9 @@ dist/
 results/quick/
 docs_html/
 data/cache/
+
+# LaTeX build byproducts of the manuscripts
+manuscript/*/*.aux
+manuscript/*/*.log
+manuscript/*/*.out
+manuscript/*/*.toc
