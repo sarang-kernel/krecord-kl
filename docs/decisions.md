@@ -329,3 +329,35 @@ The design and its review record are `docs/designs/applications_design.md` and `
 **D61. The records-only likelihood returns −10³⁰⁰ for trial parameters that overflow.**
 - **Problem.** In the full reliability run an L-BFGS-B trial step reached a log-shape whose exponential overflowed; `math.exp` raised before the existing guard for non-finite values. The quick runs never reached such a replicate.
 - **Rule.** Overflow and domain errors inside the likelihood return −10³⁰⁰, so the optimiser backtracks. Evidence: `tests/apps/test_fitting.py::test_record_likelihood_survives_extreme_trial_parameters`.
+
+## Review round of 2 December 2026
+
+Findings are cited by reviewer label and number (`docs/reviews.md`, "Review round of 2 December 2026").
+
+**D62. Fits are accepted on the Newton decrement and end with safeguarded Newton steps** (M12, N4, O10; supersedes the rule of D59).
+- **Problem.** The rule max|∂ℓ/∂θ| < 10⁻³(1 + |ℓ|) depends on the units of the data and loosens as the log-likelihood grows. For a Gumbel sample of the size and scale of the Venice J = 3 fit (n = 375, scale 20) its tolerance is 1.73, and points 0.5 to 2 standard errors from the location estimate passed it (M12).
+- **Rule.** A fit is converged when the observed information −H is positive definite and the Newton decrement g′(−H)⁻¹g is below 10⁻⁶. Every fitter (`fit_parent` including the second GEV start, `fit_gpd_tail`, `fit_rlargest_gev`, `fit_from_records`) ends with safeguarded Newton steps from the optimiser's point. The Hessian step floor was raised from 10⁻³ to 10⁻². Evidence: `tests/apps/test_fitting.py::test_convergence_rule_is_scale_free`.
+
+**D63. The records-only Weibull fit starts from several shapes** (M2, N2).
+- **Problem.** `fit_from_records` started L-BFGS-B once, at shape 1. For the reliability truth (shape 5.78) a fifth to a quarter of fits stopped far below the maximum, so the T3/ML rows of the designs table measured failed optimisations.
+- **Rule.** Starts at shapes 1, 2, 5 and 10 with the scale started at the median record value; the best start is polished by Nelder–Mead and finished by Newton steps (D62). Evidence: `tests/apps/test_studies.py::test_record_fit_with_survivor_counts_reaches_the_optimum` (slow); in the full runs at 336e052 the T3/ML rows with the Weibull as truth have coverage 0.938 to 0.948, and no fit failed.
+
+**D64. Failed fits in the design simulations are counted and excluded.**
+- **Problem.** A non-converged ML fit entered the RMSE and coverage of its row as if it were an estimate.
+- **Rule.** `DesignRun.n_failed` counts fits that did not converge under D62; they are excluded from the row, and the basis column states the count.
+
+**D65. The raw-data guard checks columns from 5 values; order and count columns are exempted by name** (M13, N10, O13).
+- **Problem.** With a floor of 20 values the guard never checked short columns, which are the ones most likely to hold record values (a series has 3 to 10 records).
+- **Rule.** The floor is 5 values. Integer columns that hold record orders or claim counts (`r`, `r_prime`, `claims_above`) are exempted by name where they are written, since small integers match observed counts by coincidence. The guard remains an exact-equality tripwire: it does not detect transformed data, and its documentation now says so. Evidence: `tests/apps/test_report.py::test_guard_refuses_a_short_column_of_record_values`.
+
+**D66. The empirical distribution function of case study 1 is written on a 0.1 grid** (M13, O13).
+- **Problem.** On a 200-point grid (step about 0.01, the resolution of the glass fibre strengths) the ECDF column determined every observation.
+- **Rule.** The CSV behind the ECDF figure uses a grid of step 0.1; the figure caption says so.
+
+**D67. The library version stays 1.0.0; the manuscript names the commit of the case runs** (N11).
+- **Problem.** The fixes of this round changed the toolkit (`krecord_kl.apps`) but not the library core, so a version bump of the package would misdescribe the core, while 1.0.0 alone does not identify the toolkit code.
+- **Rule.** The availability statement of the revision gives the commit from which all four case studies were run; `scripts/revision_numbers.py` reads it from each `provenance.csv` and asserts that the four agree and that the code state was clean.
+
+**D68. The verification-suite sentence moves from the paper to the documentation** (O12).
+- **Problem.** The sentence called all 249 rows of `results/verification_results.csv` checks of the revised formulas, but 33 of them have status FAIL (statements of the submitted paper that the checks refute) and some are informational.
+- **Rule.** The paper reports the independent checks (R, Arb, Lean); `docs/verification.md` describes the suite and its statuses.

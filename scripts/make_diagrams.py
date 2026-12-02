@@ -90,6 +90,19 @@ def accuracy_map():
     import csv
     grid = list(csv.DictReader(open(ROOT / "results/calibration/calibration_grid.csv", encoding="utf-8")))
     bys = list(csv.DictReader(open(ROOT / "results/calibration/calibration_by_s.csv", encoding="utf-8")))
+    if any(not r["rel_error"].strip() for r in grid):
+        raise ValueError("blank rel_error in results/calibration/calibration_grid.csv")
+    # blank cells of the by-s pivot are allowed only where scripts/calibrate.py records no error:
+    # D_past is evaluated for s <= 1e6, and D_past_prime and the reverse hazard are skipped where the
+    # 25-digit reference is below 1e-290 (s of about 700 and above)
+    for r in bys:
+        s_ = float(r["s"])
+        for c, v in r.items():
+            if c == "s" or v.strip():
+                continue
+            ok = (c == "D_past" and s_ > 1e6) or (c in ("D_past_prime", "gamma_reverse_hazard") and s_ >= 700)
+            if not ok:
+                raise ValueError(f"unexpected blank {c} at s = {s_:g} in results/calibration/calibration_by_s.csv")
     fig = plt.figure(figsize=(7.0, 3.3), constrained_layout=True)
     gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.25])
     rows = []

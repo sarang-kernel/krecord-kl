@@ -79,14 +79,14 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 
 **Data.** `python -m krecord_kl.apps data fetch --all` downloads the seven data sets; `data/manifest.csv` pins the SHA-256 of every raw and processed file, and a later fetch or `data verify` reports any difference as drift. The CRAN packages are pinned by version (ismev 1.43, evd 2.3-7.1, extRemes 2.2-1, fitdistrplus 1.2-6, ReIns 1.0.16); the GHCN-Daily extract ends on 2025-12-31 and the USGS extract on 2025-09-30.
 
-**Commands and recorded run times** (commit f7667e9; the four cases ran concurrently on 8 cores, Windows):
+**Commands and recorded run times** (commit 336e052; the four cases ran concurrently on 8 cores, Windows):
 
 | Command | Time |
 |---|---|
-| `python -m krecord_kl.apps case run reliability` | 579 s |
-| `python -m krecord_kl.apps case run climate` | 819 s |
-| `python -m krecord_kl.apps case run insurance` | 171 s |
-| `python -m krecord_kl.apps case run design` | 682 s |
+| `python -m krecord_kl.apps case run reliability` | 997 s |
+| `python -m krecord_kl.apps case run climate` | 1038 s |
+| `python -m krecord_kl.apps case run insurance` | 276 s |
+| `python -m krecord_kl.apps case run design` | 1050 s |
 | `python -m krecord_kl.apps case run <case> --quick` | 13–75 s per case |
 | `pytest -q tests/apps` (fast) | about 30 s |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |

@@ -161,6 +161,14 @@ def theory(c):
         with mp.workdps(DPS):
             th = mp.e ** mp.digamma(n)
         c.fix(f"thy.epsi{n}", th, 4, f"exp(psi({n}))")
+    # Proposition 5.4 in both directions: H_tot <= ln(f_n/f_m)(t) iff (n - m)(ln s - psi(n)) >= 0
+    with mp.workdps(DPS):
+        for (n, m) in ((3, 1), (1, 2), (2, 5)):
+            th = mp.e ** mp.digamma(n)
+            tot = kk.total_kl(n, m, backend="mp", dps=DPS)
+            for s_ in (th / 2, th * 2):
+                lr = mp.loggamma(m) - mp.loggamma(n) + (n - m) * mp.log(s_)
+                assert (tot <= lr) == ((n > m) == (s_ >= th)), (n, m, s_)
     a, b = mpD(3, 1, 1), mpD(2, 1, 1)
     assert a > b
     c.fix("thy.D31at1", a, 4, "D(3, 1, 1, mp)")
@@ -300,6 +308,11 @@ def numerics(c):
     wP = max(f(r, "rel_error") for r in acc if r["function"] == "D_prime")
     wAll = max(f(r, "rel_error") for r in acc)
     assert wAll == wP and wAll < 1e-10
+    svals = [f(r, "s") for r in acc if r["s"].strip()]
+    for key, v in (("num.smin", min(svals)), ("num.smax", max(svals))):
+        e = round(math.log10(v))
+        assert abs(v - 10.0 ** e) < 1e-9 * v
+        c.text(key, f"\\ensuremath{{10^{{{e}}}}}", "results/diagrams/accuracy_map.csv, range of s")
     c.sci("num.worstD", wD, 2, "results/diagrams/accuracy_map.csv, D")
     c.sci("num.worstDp", wP, 2, "results/diagrams/accuracy_map.csv, D_prime (largest of all functions)")
     R = rows(ROOT / "crosscheck/r/comparison.csv")
@@ -333,11 +346,6 @@ def numerics(c):
     std = {"propext", "Classical.choice", "Quot.sound"}
     assert all(set(r["axioms"].split()) <= std for r in L)
     c.count("num.Lean", len(L), "crosscheck/lean/audit_axioms.csv rows (standard axioms only)")
-    V = rows(ROOT / "results/verification_results.csv")
-    c.count("num.Vrows", len(V), "results/verification_results.csv rows")
-    c.count("num.Vchecks", len({r["check"] for r in V}), "distinct checks")
-    c.count("num.Vok", sum(r["status"] == "OK" for r in V), "rows with status OK")
-    c.count("num.Vfail", sum(r["status"] == "FAIL" for r in V), "rows with status FAIL (statement of the submitted paper refuted)")
     from krecord_kl import divergence as dv
     # constants quoted in Section 8
     assert dv.CANCEL_MAX == 1e3 and dv.NEAR_DIAGONAL == 0.25 and dv.S_SMALL == 1.0
@@ -378,6 +386,8 @@ def reliability(c):
     c.given("cs1.t2", "1.3")
     c.sig("cs1.F13", f(t13, "F"), 3, "coordinates.csv F at t = 1.3")
     mpar = rows(APPS / "reliability/tables/matched_parents.csv")
+    for r in mpar:
+        c.text(f"cs1.shape{r['family']}", r["setting"].replace("sigma", "\\sigma"), "matched_parents.csv setting")
     ms = {round(f(r, "measure_21"), 12) for r in mpar}
     assert len(ms) == 1
     c.fix("cs1.matchM", f(mpar[0], "measure_21"), 4, "matched_parents.csv measure_21 (common)")
@@ -444,11 +454,6 @@ def climate(c):
     full_ = one(ro, series="Central Park TMAX", fit="Gumbel, full series")
     rec = one(ro, series="Central Park TMAX", fit="Gumbel, k = 1 records with times")
     c.count("cs2.cpt.nrec", int(rec["values_used"]), "records_only_fit.csv values_used (records)")
-    dz = [r for r in rows(APPS / "reliability/tables/designs.csv") if r["design"] == "T3/ML" and r["parent"] == "Weibull fit"
-          and r["t"] == "1.0"]
-    assert len(dz) == 2
-    c.fix("cs1.t3mlLo", min(f(r, "coverage") for r in dz), 2, "designs.csv T3/ML coverage, Weibull truth, t = 1.0 (min)")
-    c.fix("cs1.t3mlHi", max(f(r, "coverage") for r in dz), 2, "designs.csv T3/ML coverage, Weibull truth, t = 1.0 (max)")
     c.fix("cs2.cpt.serec", f(rec, "loc_se"), 2, "records_only_fit.csv loc_se (records)")
     c.fix("cs2.cpt.sefull", f(full_, "loc_se"), 2, "records_only_fit.csv loc_se (full)")
     c.fix("cs2.cpt.ratio", f(rec, "loc_se") / f(full_, "loc_se"), 1, "ratio of the two standard errors")
@@ -460,6 +465,13 @@ def climate(c):
     c.fix("cs2.powRC1", f(hi, "power_record_count_k1"), 2, "power_record_count_k1")
     c.fix("cs2.powRT1", f(hi, "power_record_trend_k1"), 2, "power_record_trend_k1")
     assert f(hi, "power_record_trend_k1") < f(hi, "power_record_trend_k3")
+    mid = one(tp, slope="0.008")
+    c.given("cs2.slopemid", "0.008")
+    c.fix("cs2.powG1mid", f(mid, "power_G1"), 2, "power_G1 at slope 0.008")
+    c.fix("cs2.powRT3mid", f(mid, "power_record_trend_k3"), 2, "power_record_trend_k3 at slope 0.008")
+    c.fix("cs2.powRC1mid", f(mid, "power_record_count_k1"), 2, "power_record_count_k1 at slope 0.008")
+    for row in (mid, hi):
+        assert f(row, "power_G1") >= f(row, "power_record_trend_k3") > f(row, "power_record_count_k1")
     c.fix("cs2.nulG1", f(zero, "power_G1"), 3, "power_G1 at slope 0")
     c.fix("cs2.nulRT3", f(zero, "power_record_trend_k3"), 3, "power_record_trend_k3 at slope 0")
     c.fix("cs2.nulRC1", f(zero, "power_record_count_k1"), 3, "power_record_count_k1 at slope 0")
@@ -486,12 +498,15 @@ def insurance(c):
     assert len(sm) == 1
     sm = sm[0]
     c.fix("cs3.dan.xi", f(dm, "xi"), 3, "premiums.csv xi (Danish, u = 10)")
-    c.sig("cs3.dan.xilo", f(dm, "xi_low"), 2, "xi_low")
-    c.sig("cs3.dan.xihi", f(dm, "xi_high"), 3, "xi_high")
+    c.fix("cs3.dan.xilo", f(dm, "xi_low"), 3, "xi_low")
+    c.fix("cs3.dan.xihi", f(dm, "xi_high"), 3, "xi_high")
     c.sig("cs3.dan.frac", f(dm, "frac_param_xi_ge_0_5"), 2, "frac_param_xi_ge_0_5")
     sens = sorted((r for r in pr if r["portfolio"] == "Danish fire" and r["run"] != "main" and r["r"] == "1"
                    and r["treaty"] == "ecomor"), key=lambda r: float(r["threshold"]))
     assert [float(r["threshold"]) for r in sens] == [5.0, 20.0]
+    c.sig("cs3.dan.u", f(dm, "threshold"), 2, "premiums.csv threshold (Danish main run)")
+    c.sig("cs3.dan.u5", f(sens[0], "threshold"), 1, "premiums.csv threshold (Danish sensitivity)")
+    c.sig("cs3.dan.u20", f(sens[1], "threshold"), 2, "premiums.csv threshold (Danish sensitivity)")
     c.fix("cs3.dan.xi5", f(sens[0], "xi"), 3, "premiums.csv xi (Danish, sensitivity u = 5)")
     c.fix("cs3.dan.xi20", f(sens[1], "xi"), 3, "premiums.csv xi (Danish, sensitivity u = 20)")
     c.sig("cs3.dan.med", f(dm, "median"), 3, "premiums.csv median (Danish, ECOMOR r = 1)")
@@ -500,12 +515,14 @@ def insurance(c):
     c.fix("cs3.sec.xi", f(sm, "xi"), 3, "premiums.csv xi (Secura)")
     c.sig("cs3.sec.u", f(sm, "threshold"), 2, "premiums.csv threshold (Secura)")
     dd = {(r["portfolio"], r["test"]): r for r in g}
-    for key, port, test in (("dan1", "Danish fire", "dispersion above 1"), ("sec1", "Secura Re", "dispersion above 1.2"),
-                            ("dan20", "Danish fire", "dispersion above 20"), ("dan10", "Danish fire", "dispersion above 10"),
-                            ("sec5", "Secura Re", "dispersion above 5"), ("sec25", "Secura Re", "dispersion above 2.5")):
+    for key, port, test in (("dan1", "Danish fire", "dispersion above 1"), ("dan20", "Danish fire", "dispersion above 20")):
         hv = f(dd[(port, test)], "holm_adjusted")
         c.sig(f"cs3.disp.{key}", hv, 1 if hv < 0.01 else 2, f"insurance gates.csv Holm-adjusted p, {port}, {test}")
     assert f(dd[("Danish fire", "dispersion above 1")], "holm_adjusted") < 0.05
+    # both reporting-threshold tests sit at the Monte Carlo floor 1/(B + 1), so the text writes p <= (B = 9999)
+    for k in (("Danish fire", "dispersion above 1"), ("Secura Re", "dispersion above 1.2")):
+        assert abs(f(dd[k], "p_value") - 1.0 / 10000) < 1e-12
+    assert f(dd[("Danish fire", "dispersion above 1")], "holm_adjusted") == f(dd[("Secura Re", "dispersion above 1.2")], "holm_adjusted")
     assert all(f(dd[k], "holm_adjusted") > 0.05 for k in dd if k[1].startswith("dispersion above")
                and k[1] not in ("dispersion above 1", "dispersion above 1.2"))
     rt = rows(APPS / "insurance/tables/retention.csv")
@@ -525,6 +542,10 @@ def insurance(c):
     assert len(ln) == 1
     ln = ln[0]
     assert abs(f(gp, "retention_12") - f(ln, "retention_12")) < 1e-12
+    import re as _re
+    src3 = (ROOT / "src/krecord_kl/apps/cases/cs3_insurance.py").read_text(encoding="utf-8")
+    lsig = float(_re.search(r'\("lognormal", \{"sigma": ([0-9.]+)\}\)', src3).group(1))
+    c.sig("cs3.lnsigma", lsig, 1, "cs3_insurance.py matched-tail lognormal sigma")
     c.fix("cs3.matchM", f(gp, "retention_12"), 3, "matched_tails.csv retention_12 (common)")
     c.sig("cs3.medGP", f(gp, "ecomor_median"), 3, "matched_tails.csv ecomor_median (GPD, r = 1)")
     c.sig("cs3.medLN", f(ln, "ecomor_median"), 3, "matched_tails.csv ecomor_median (lognormal, r = 1)")
@@ -532,6 +553,13 @@ def insurance(c):
 
 def software(c):
     c.given("sw.version", kk.__version__)
+    commits = set()
+    for case in ("reliability", "climate", "insurance", "design"):
+        pv = {r["key"]: r["value"] for r in rows(APPS / case / "provenance.csv")}
+        commits.add(pv["git_commit"][:7])
+        assert pv.get("git_code_state", "clean") == "clean", (case, pv.get("git_code_state"))
+    assert len(commits) == 1, commits
+    c.text("sw.runcommit", commits.pop(), "results/apps/*/provenance.csv git_commit (all four cases)")
 
 
 def render(c):

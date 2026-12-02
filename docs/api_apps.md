@@ -118,7 +118,7 @@ Data-free design calculations (R8-R10).
 - **`Radius`** (dataclass). Fields: n, m, eps, h_tot_nm, h_tot_mn, s_nm, s_mn, s_two_sided, s_asym, cond_prob_n, cond_prob_m, tv_bound, note.
 - **`ReplicateBound`** (dataclass). Fields: n, m, s, alpha, beta, p_n, p_m, values_only, planning_sequences, k_indicator, sequences_indicator, sequences_all_values.
 - **`Threshold`** (dataclass). Fields: h, n, m, k, s_star, p_star, kappa, t_star, dt_dlnh, note.
-- **`binary_kl(a, c)`** (function). b(a || c) = a ln(a/c) + (1 - a) ln((1 - a)/(1 - c)), in nats.
+- **`binary_kl(a, c)`** (function). b(a || c) = a ln(a/c) + (1 - a) ln((1 - a)/(1 - c)), in nats, for a, c in [0, 1].
 - **`efficiency_table(p_values, k=1)`** (function). R9 variance ratios at equal numbers of observations: records-only ln(1/p)/(1 - p), and 1 for the stopping-count design.
 - **`index_offset_table(n_values, j_values, s_values)`** (function). Log-score penalty D_{n+j,n}(s) of assuming index n when the true index is n + j (Q4.7).
 - **`indistinguishability_radius(n, m, eps)`** (function). One-sided radii (0 when that direction's H_tot <= eps; invert_D is then not called), the two-sided radius, the asymptote |n - m|/sqrt(2 eps), and the conditioning probabilities at the two-sided radius.
@@ -134,7 +134,7 @@ Data-free design calculations (R8-R10).
 Simulation studies of designs, coverage and power.
 
 - **`CoverageRow`** (dataclass). Fields: route, cell, reps, coverage, coverage_se, mean_width.
-- **`DesignRun`** (dataclass). Fields: design, parent, t, size, loaded_mean, destroyed_mean, rel_rmse, coverage, coverage_se, mean_width.
+- **`DesignRun`** (dataclass). Fields: design, parent, t, size, loaded_mean, destroyed_mean, rel_rmse, coverage, coverage_se, mean_width, n_failed.
 - **`coverage_study(route, cells, reps, *, rng, B=None)`** (function). Coverage of the true coordinate (or level) by each route's interval, with its Monte Carlo standard error. By monotonicity, the coverage of the measure interval equals that of the coordinate interval. mean_width is the mean width of the probability interval (the mu interval for "garwood-mu", the level interval for "gev-return-level").
 - **`power_study(N, slopes, reps, k_values, *, rng, cache)`** (function). Rejection rates at 0.05 of G1, the upper forward record-count test and the record trend test, for Gumbel noise plus a linear trend of `slope` standard deviations per observation.
 - **`simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng)`** (function). Simulates the destructive-test designs (lower tail, F(t) the target): T1 Weibull MLE of N strengths; T2 binomial proof test; T3 record-breaking with survivor counts (product limit, and "T3/ML" the parametric fit with times); T4 Poisson count of lower records ("T4/ML" the values-only fit, RMSE only); T5 inverse-sampling proof test (geometric counts).
@@ -185,7 +185,7 @@ Manifest, data cards and environment rows.
 Tables, figures, reports, lint and the output guard.
 
 - **`RawDataError(...)`** (class). A column about to be written looks like individual observations of a data set.
-- **`RawGuard(arrays, min_rows=20, min_matches=5, min_fraction=0.5)`** (class). Tripwire against committing observations: a numeric column with at least min_rows finite values is refused when at least min_matches of them, and at least min_fraction of them, equal observations exactly. The fraction keeps coarsely rounded data (two decimals) from matching unrelated summaries by coincidence; a column of observations matches almost entirely. Exact 0 and 1 are not match targets: derived probabilities reach them legitimately (a survival function beyond a fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing.
+- **`RawGuard(arrays, min_rows=5, min_matches=5, min_fraction=0.5)`** (class). Tripwire against committing observations verbatim: a numeric column with at least min_rows finite values (default 5, so short columns such as a handful of record values are checked too) is refused when at least min_matches of them, and at least min_fraction of them, equal observations exactly. The fraction keeps coarsely rounded data (two decimals) from matching unrelated summaries by coincidence; a column of observations matches almost entirely. Exact 0 and 1 are not match targets: derived probabilities reach them legitimately (a survival function beyond a fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing. The guard matches exact values only: it does not detect transformed observations or summaries fine enough to reconstruct them, which the case studies avoid by construction (for example a coarse ECDF grid).
 - **`Report(case_id, title, kinds, synthetic)`** (class).
 - **`apply_style()`** (function). Sets matplotlib rcParams for every case-study figure.
 - **`lint(report_dir)`** (function). Problems found in report_dir (one case) or in each case directory below it; empty when clean.

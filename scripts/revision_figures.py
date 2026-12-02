@@ -143,7 +143,7 @@ def fig_apps():
     ax.set_xlabel("trend (SD per year)")
     ax.set_ylabel("rejection rate")
     ax.set_title("power, 100 annual maxima")
-    ax.legend(fontsize=5.5, loc="center right", frameon=False)
+    ax.legend(fontsize=5.5, loc="lower right", bbox_to_anchor=(1.0, 0.12), frameon=False)
     panel_letter(ax, "b")
     # c: case study 3, matched tails
     ax = axs[1, 0]
