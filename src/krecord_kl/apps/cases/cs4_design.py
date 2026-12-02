@@ -263,9 +263,8 @@ def run(ctx):
         axs[0].legend(loc="upper right")
         sec = axs[0].secondary_xaxis("top", functions=(lambda v: np.exp(np.clip(v, -700, 700)),
                                                        lambda v: np.log(np.clip(v, 1e-300, None))))
-        sec.set_xscale("log")
-        tks = [1e2, 1e4, 1e8, 1e16, 1e24]
-        sec.set_xticks(tks, ["$10^2$", "$10^4$", "$10^8$", "$10^{16}$", "$10^{24}$"])
+        tks = [1e1, 1e2, 1e4, 1e8, 1e24]               # positions s = ln T on the parent's log axis
+        sec.set_xticks(tks, ["$10$", "$10^2$", "$10^4$", "$10^8$", "$10^{24}$"])
         sec.set_xticks([], minor=True)
         sec.tick_params(labelsize=6)
         sec.set_xlabel("return period T = e^s (k = 1)", fontsize=7)
