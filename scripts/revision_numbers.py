@@ -393,6 +393,14 @@ def reliability(c):
     c.fix("cs1.matchM", f(mpar[0], "measure_21"), 4, "matched_parents.csv measure_21 (common)")
     for r in mpar:
         c.fix(f"cs1.B1{r['family']}", f(r, "B1_life"), 3, f"matched_parents.csv B1_life ({r['family']})")
+    # the Weibull fitted to the strengths, for comparison with the illustrative shapes (review finding O3): two points
+    # of its distribution function (coordinates.csv, t = 1.0 and 1.3) give its shape and scale exactly
+    wb = {float(r["t"]): f(r, "F") for r in co if r["method"] == "Weibull parametric bootstrap" and r["k"] == "1"}
+    H1, H13 = -math.log1p(-wb[1.0]), -math.log1p(-wb[1.3])
+    cw = math.log(H13 / H1) / math.log(1.3)
+    lw = H1 ** (-1.0 / cw)
+    c.fix("cs1.fitc", cw, 2, "Weibull shape from coordinates.csv F at t = 1.0 and 1.3 (fitted Weibull)")
+    c.fix("cs1.B1fit", lw * (-math.log(0.99)) ** (1.0 / cw), 3, "B1 life of the fitted Weibull (same source)")
 
 
 def climate(c):
@@ -437,15 +445,15 @@ def climate(c):
     c.fix("cs2.ven.t100hi", f(v3, "t100_high"), 1, "t100_high")
     c.fix("cs2.ven.w1", f(v1, "t100_width"), 1, "t100_width (J = 1, trend)")
     c.fix("cs2.ven.w3", f(v3, "t100_width"), 1, "t100_width (J = 3, trend)")
-    c.count("cs2.ven.bf1", int(v1["bootstrap_failed"]), "bootstrap_failed (J = 1, trend)")
-    c.count("cs2.ven.bf3", int(v3["bootstrap_failed"]), "bootstrap_failed (J = 3, trend)")
-    import re as _re
-    src = (ROOT / "src/krecord_kl/apps/cases/cs2_climate.py").read_text(encoding="utf-8")
-    nperm = int(_re.search(r"permutations 999 instead of (\d+)", src).group(1))
-    bven = int(_re.search(r"Venice J-largest bootstrap 19 \((\d+)\)", src).group(1))
+    from krecord_kl.apps.cases import cs2_climate as _cs2   # sizes from the code constants (review finding M10)
+    nperm, bven = _cs2.NPERM[0], _cs2.VENICE_B[0]
     assert abs(min(f(r, "p_value") for r in rej) - 2 / (nperm + 1)) < 1e-12
-    c.count("cs2.nperm", nperm, "cs2_climate.py full-mode permutations of the gate")
-    c.count("cs2.ven.B", bven, "cs2_climate.py full-mode Venice J-largest bootstrap size")
+    c.count("cs2.nperm", nperm, "cs2_climate.NPERM (full mode): permutations of the gate")
+    c.count("cs2.ven.B", bven, "cs2_climate.VENICE_B (full mode): Venice r-largest bootstrap size")
+    # the text says that no refit failed (review findings M28, O6); every Venice row must agree
+    assert all(int(x["bootstrap_failed"]) == 0 for x in vr), [x["bootstrap_failed"] for x in vr]
+    from krecord_kl.apps import checks as _checks
+    c.count("cs2.long", _checks._LONG, "checks._LONG: series longer than this use asymptotic nulls")
     vg = [r for r in g if r["series"].startswith("Venice standardised residuals") and r["test"].startswith("G2")]
     assert len(vg) == 3 and all(r["verdict"] == "not rejected" for r in vg)
     c.sig("cs2.ven.g2lo", min(f(r, "p_value") for r in vg), 2, "gates.csv Venice residual G2 raw p (min over J)")
@@ -515,13 +523,17 @@ def insurance(c):
     c.fix("cs3.sec.xi", f(sm, "xi"), 3, "premiums.csv xi (Secura)")
     c.sig("cs3.sec.u", f(sm, "threshold"), 2, "premiums.csv threshold (Secura)")
     dd = {(r["portfolio"], r["test"]): r for r in g}
+    c.count("cs3.disp.lev20", 20, "gates.csv test 'dispersion above 20' (Danish dispersion level)")
+    c.given("cs3.sec.knot", "2.6")   # Beirlant et al. (2004, Section 6.2.4), as reported in secondary sources
+    assert ("Danish fire", "dispersion above 20") in dd
     for key, port, test in (("dan1", "Danish fire", "dispersion above 1"), ("dan20", "Danish fire", "dispersion above 20")):
         hv = f(dd[(port, test)], "holm_adjusted")
         c.sig(f"cs3.disp.{key}", hv, 1 if hv < 0.01 else 2, f"insurance gates.csv Holm-adjusted p, {port}, {test}")
     assert f(dd[("Danish fire", "dispersion above 1")], "holm_adjusted") < 0.05
-    # both reporting-threshold tests sit at the Monte Carlo floor 1/(B + 1), so the text writes p <= (B = 9999)
+    # both reporting-threshold tests sit at the Monte Carlo floor 1/(B + 1), so the text writes p <=
+    from krecord_kl.apps.cases import cs3_insurance as _cs3
     for k in (("Danish fire", "dispersion above 1"), ("Secura Re", "dispersion above 1.2")):
-        assert abs(f(dd[k], "p_value") - 1.0 / 10000) < 1e-12
+        assert abs(f(dd[k], "p_value") - 1.0 / (_cs3.GATE_B[0] + 1)) < 1e-12
     assert f(dd[("Danish fire", "dispersion above 1")], "holm_adjusted") == f(dd[("Secura Re", "dispersion above 1.2")], "holm_adjusted")
     assert all(f(dd[k], "holm_adjusted") > 0.05 for k in dd if k[1].startswith("dispersion above")
                and k[1] not in ("dispersion above 1", "dispersion above 1.2"))
@@ -559,7 +571,19 @@ def software(c):
         commits.add(pv["git_commit"][:7])
         assert pv.get("git_code_state", "clean") == "clean", (case, pv.get("git_code_state"))
     assert len(commits) == 1, commits
-    c.text("sw.runcommit", commits.pop(), "results/apps/*/provenance.csv git_commit (all four cases)")
+    run = commits.pop()
+    # the paper cites the run commit, so the code that produced the results must be the code in this tree
+    # (review finding O24): src/ of the working tree must equal src/ of the run commit
+    if (ROOT / ".git").exists():
+        import shutil
+        import subprocess
+        gitexe = shutil.which("git")
+        assert gitexe, "git is needed to compare src/ with the run commit"
+        res = subprocess.run([gitexe, "diff", "--quiet", "--no-textconv", run, "--", "src"], cwd=ROOT)
+        assert res.returncode == 0, f"src/ differs from the case-run commit {run}; rerun the cases"
+    else:
+        print(f"note: not a git checkout; src/ was not compared with the run commit {run}", file=sys.stderr)
+    c.text("sw.runcommit", run, "results/apps/*/provenance.csv git_commit (all four cases); src/ equal to it")
 
 
 def render(c):

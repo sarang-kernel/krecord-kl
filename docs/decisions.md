@@ -336,7 +336,7 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 
 **D62. Fits are accepted on the Newton decrement and end with safeguarded Newton steps** (M12, N4, O10; supersedes the rule of D59).
 - **Problem.** The rule max|∂ℓ/∂θ| < 10⁻³(1 + |ℓ|) depends on the units of the data and loosens as the log-likelihood grows. For a Gumbel sample of the size and scale of the Venice J = 3 fit (n = 375, scale 20) its tolerance is 1.73, and points 0.5 to 2 standard errors from the location estimate passed it (M12).
-- **Rule.** A fit is converged when the observed information −H is positive definite and the Newton decrement g′(−H)⁻¹g is below 10⁻⁶. Every fitter (`fit_parent` including the second GEV start, `fit_gpd_tail`, `fit_rlargest_gev`, `fit_from_records`) ends with safeguarded Newton steps from the optimiser's point. The Hessian step floor was raised from 10⁻³ to 10⁻². Evidence: `tests/apps/test_fitting.py::test_convergence_rule_is_scale_free`.
+- **Rule.** A fit is converged when the observed information −H is positive definite and the Newton decrement g′(−H)⁻¹g is below 10⁻⁶. Every fitter (`fit_parent` including the second GEV start, `fit_gpd_tail`, `fit_rlargest_gev`, `fit_from_records`) ends with safeguarded Newton steps from the optimiser's point. The Hessian step floor was raised from 10⁻³ to 10⁻² (superseded by D69, which scales the steps to the curvature). Evidence: `tests/apps/test_fitting.py::test_convergence_rule_is_scale_free`.
 
 **D63. The records-only Weibull fit starts from several shapes** (M2, N2).
 - **Problem.** `fit_from_records` started L-BFGS-B once, at shape 1. For the reliability truth (shape 5.78) a fifth to a quarter of fits stopped far below the maximum, so the T3/ML rows of the designs table measured failed optimisations.
@@ -348,7 +348,7 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 
 **D65. The raw-data guard checks columns from 5 values; order and count columns are exempted by name** (M13, N10, O13).
 - **Problem.** With a floor of 20 values the guard never checked short columns, which are the ones most likely to hold record values (a series has 3 to 10 records).
-- **Rule.** The floor is 5 values. Integer columns that hold record orders or claim counts (`r`, `r_prime`, `claims_above`) are exempted by name where they are written, since small integers match observed counts by coincidence. The guard remains an exact-equality tripwire: it does not detect transformed data, and its documentation now says so. Evidence: `tests/apps/test_report.py::test_guard_refuses_a_short_column_of_record_values`.
+- **Rule.** The floor is 5 values, so a column of 3 or 4 values (a series with that few records) is still not checked; with at least 5 matches required, a lower floor would not change that. Integer columns that hold record orders or claim counts (`r`, `r_prime`, `claims_above`) are exempted by name where they are written, since small integers match observed counts by coincidence. The guard remains an exact-equality tripwire: it does not detect transformed data, and its documentation now says so. Evidence: `tests/apps/test_report.py::test_guard_refuses_a_short_column_of_record_values`.
 
 **D66. The empirical distribution function of case study 1 is written on a 0.1 grid** (M13, O13).
 - **Problem.** On a 200-point grid (step about 0.01, the resolution of the glass fibre strengths) the ECDF column determined every observation.
@@ -361,3 +361,26 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 **D68. The verification-suite sentence moves from the paper to the documentation** (O12).
 - **Problem.** The sentence called all 249 rows of `results/verification_results.csv` checks of the revised formulas, but 33 of them have status FAIL (statements of the submitted paper that the checks refute) and some are informational.
 - **Rule.** The paper reports the independent checks (R, Arb, Lean); `docs/verification.md` describes the suite and its statuses.
+
+### Second review round (2 December 2026)
+
+**D69. Finite-difference steps follow each parameter's curvature; GEV and GPD likelihoods use log1p** (O10, M29).
+- **Problem.** With steps 10⁻⁴·max(|θᵢ|, 10⁻²) the Newton decrement of D62 was invariant to a change of unit but not to a shift of origin or to tiny raw parameters: a Gumbel location near 0 at a large scale gave no standard error, a Weibull scale below 3 × 10⁻⁶ or an exponential rate below 10⁻⁷ was flagged as not converged, and data whose level is about 5000 times their spread lost every fit and bootstrap refit. Near ξ = 0 the GEV ξξ-curvature was rounding noise, because ln(1 + ξw) was formed before the logarithm and the likelihood switched to the Gumbel limit at |ξ| < 10⁻⁶.
+- **Rule.** `fitting._steps` grows a trial step while the second difference is rounding noise, shrinks it while it leaves the parameter space (penalty values ≤ −10⁹ count as outside), and then sets it so that the second difference is about max(10⁻⁶, 10⁻⁹|ℓ|): a fixed fraction of the parameter's standard error. Gradient, Hessian, Newton decrement and standard errors use these steps. The GEV, GPD and r-largest likelihoods use log1p and switch to the limit only at |ξ| < 10⁻¹². Evidence: `test_convergence_and_standard_errors_do_not_depend_on_location_or_units` (shifts 0 to 10⁶ at scale 2 × 10⁵, units 10⁻⁹ to 10¹²: identical verdicts, standard errors equal to 10⁻⁵), `test_gev_curvature_is_smooth_through_the_gumbel_limit` (against a 50-digit second difference at ξ = 0, 10⁻⁹, 10⁻⁷, 10⁻⁵).
+
+**D70. The second GEV start runs from ξ = +0.05 and −0.05** (M11).
+- **Problem.** Started at ξ = 0, the second fit did not move, because the objective is flat in ξ inside its Gumbel branch, and the convergence test certified the Gumbel point (its numerical ξ-gradient was 0).
+- **Rule.** Both starts are run and the better kept. Evidence: `test_gev_second_start_leaves_the_gumbel_point`.
+
+**D71. The r-largest fit starts from the toolkit's GEV fit of the annual maxima** (M28).
+- **Problem.** `scipy.stats.genextreme.fit`, the earlier start, returned ξ near −4 on some bootstrap samples; the fit then stopped at the edge of the support, so the Venice bootstrap "failures" (12 and 7 of 199) were optimiser failures of atypical samples.
+- **Rule.** Start from `_fit_gev` of the maxima (an L-moment start); scipy's start is a fallback when that fit does not converge. Venice rows note when more than 5 % of refits fail, the rule of `coords.coord_from_fit`. Evidence: `test_rlargest_refits_converge_from_the_toolkit_start` (60 Venice-like refits, 2 failures with the old start, none now).
+
+**D72. Bootstrap refits that do not converge are excluded and counted everywhere** (O19, N27).
+- **Rule.** The insurance parametric and year-block bootstraps now drop refits that do not converge, as the GEV and r-largest bootstraps did; `premiums.csv` gives B and the failures of each scheme, `return_levels.csv` the GEV refit failures, `records_only_fit.csv` the convergence of each fit.
+
+**D73. Excluded design replicates are counted by cause** (M32).
+- **Rule.** `DesignRun.n_too_few` counts replicates with fewer than 5 record values; `n_failed` counts fits that raised or did not converge. The basis column names both, and a row with more than 5 % excluded says that it describes the successful replicates only. Evidence: `tests/apps/test_studies.py::test_excluded_replicates_are_counted_by_cause`.
+
+**D74. Bounded work for extreme inputs** (O19, O11).
+- **Rule.** `quantile_from_sample` computes the smallest sample size with a distribution-free interval in closed form (rank l ≥ 1 needs (1 − q)ᴺ < α/2, rank u ≤ N needs qᴺ ≤ α/2); `simulate_record_values(until_passing=…)` refuses a threshold whose coordinate exceeds `max_records` (10⁶); `binary_kl` uses the ratio a/c and log1p, so it stays accurate for probabilities far below 10⁻¹⁶. Evidence: `test_quantile_sample_size_closed_form_is_the_smallest_valid_size`, `test_until_passing_is_capped`, `test_binary_kl_and_indicator_bounds_are_accurate_for_tiny_probabilities`.

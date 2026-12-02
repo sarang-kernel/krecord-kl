@@ -14,7 +14,7 @@ Record sequences: extraction, simulation, record-count laws (R1, R2).
 - **`extract_k_records(x, k=1, kind='upper', ties='strict')`** (function). k-record values of an observed series (stopping rule ("fixed", None)).
 - **`record_count_pmf(N, k=1)`** (function). Exact Poisson-binomial law of the number of k-record values (R2), by convolution.
 - **`record_count_variance(N, k=1)`** (function). Variance of the number of k-record values: sum_{i=k+1}^N (k/i)(1 - k/i).
-- **`simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind='upper', rng)`** (function). Record values only, from the Poisson process of R1.
+- **`simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind='upper', rng, max_records=1000000)`** (function). Record values only, from the Poisson process of R1.
 - **`simulate_sequences(parent, k, R, *, until_passing=None, n_obs=None, kind='upper', rng, max_obs=10000000)`** (function). Observation-level simulation: draws with parent.rvs in blocks of 4096 and extracts records.
 
 ## `krecord_kl.apps.coords`
@@ -134,7 +134,7 @@ Data-free design calculations (R8-R10).
 Simulation studies of designs, coverage and power.
 
 - **`CoverageRow`** (dataclass). Fields: route, cell, reps, coverage, coverage_se, mean_width.
-- **`DesignRun`** (dataclass). Fields: design, parent, t, size, loaded_mean, destroyed_mean, rel_rmse, coverage, coverage_se, mean_width, n_failed.
+- **`DesignRun`** (dataclass). Fields: design, parent, t, size, loaded_mean, destroyed_mean, rel_rmse, coverage, coverage_se, mean_width, n_failed, n_too_few.
 - **`coverage_study(route, cells, reps, *, rng, B=None)`** (function). Coverage of the true coordinate (or level) by each route's interval, with its Monte Carlo standard error. By monotonicity, the coverage of the measure interval equals that of the coordinate interval. mean_width is the mean width of the probability interval (the mu interval for "garwood-mu", the level interval for "gev-return-level").
 - **`power_study(N, slopes, reps, k_values, *, rng, cache)`** (function). Rejection rates at 0.05 of G1, the upper forward record-count test and the record trend test, for Gumbel noise plus a linear trend of `slope` standard deviations per observation.
 - **`simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng)`** (function). Simulates the destructive-test designs (lower tail, F(t) the target): T1 Weibull MLE of N strengths; T2 binomial proof test; T3 record-breaking with survivor counts (product limit, and "T3/ML" the parametric fit with times); T4 Poisson count of lower records ("T4/ML" the values-only fit, RMSE only); T5 inverse-sampling proof test (geometric counts).

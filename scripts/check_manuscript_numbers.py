@@ -75,7 +75,7 @@ def check_keys_and_literals():
     body = strip_comments(tex)
     body = body.split(r"\begin{document}", 1)[1].split(r"\begin{thebibliography}", 1)[0]
     body = re.sub(r"\\val\{[^}]+\}", "", body)
-    body = re.sub(r"\\(label|ref|eqref|citet|citep|cite)\{[^}]*\}", "", body)  # keys such as ex:5.1
+    body = re.sub(r"\\(label|ref|eqref|citet|citep|cite)(\[[^\]]*\])*\{[^}]*\}", "", body)  # keys such as ex:5.1 and locators such as [Section~6.2.4]
     body = re.sub(r"\\vspace\{[^}]*\}", "", body)
     body = re.sub(r"\\includegraphics(\[[^\]]*\])?\{[^}]*\}", "", body)
     literals = re.findall(r"(?<![\w.])\d*\.\d+", body)
