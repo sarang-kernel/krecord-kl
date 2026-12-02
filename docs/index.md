@@ -12,6 +12,7 @@
 | [api.md](api.md) | every public function, with its signature and behaviour |
 | [apps.md](apps.md) | the applications toolkit: data, the four case studies and their results, the command line, costs, deviations from the design |
 | [api_apps.md](api_apps.md) | every public function of the toolkit (generated from the code) |
+| [diagrams.md](diagrams.md) | figures generated from the code: evaluation regimes, accuracy maps, the import graph, the verification registry and the cross-checks |
 | [reproducibility.md](reproducibility.md) | environment, versions, commands, run times and seeds |
 | [designs/krecord_kl_design.md](designs/krecord_kl_design.md) | the design (version 2) |
 | [designs/design_review_resolution.md](designs/design_review_resolution.md) | the design-review findings and how each was resolved |
