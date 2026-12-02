@@ -85,6 +85,8 @@ def coord_from_sample(x, t, k=1, kind="upper", level=0.95):
         raise ValueError("empty sample")
     if np.isnan(x).any():
         raise ValueError("x contains NaN")
+    if not np.isfinite(t):
+        raise ValueError("t must be finite")
     N = int(x.size)
     n = int(np.sum(x > t)) if kind == "upper" else int(np.sum(x <= t))
     lo, hi = _clopper_pearson(n, N, level)
@@ -130,6 +132,8 @@ def coord_from_counts(L, t, k=1, kind="lower", level=0.95):
     if kind not in ("upper", "lower"):
         raise ValueError(f"kind must be 'upper' or 'lower', got {kind!r}")
     _check_level(level)
+    if k != int(k) or k < 1:
+        raise ValueError("the negative-binomial interval needs an integer k >= 1")
     L = np.asarray(L, dtype=float).ravel()
     if L.size == 0 or np.any(L < k) or np.any(L != np.round(L)):
         raise ValueError("L must hold integer counts, each at least k")

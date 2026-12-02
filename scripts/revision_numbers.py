@@ -239,6 +239,9 @@ def design(c):
     c.fix("des.asym", f(r21, "asymptote"), 3, "radius.csv asymptote |d|/sqrt(2 eps)")
     c.sig("des.radpn", f(r21, "cond_prob_n"), 3, "radius.csv cond_prob_n")
     c.sig("des.radpm", f(r21, "cond_prob_m"), 3, "radius.csv cond_prob_m")
+    r12 = one(rr, n=1, m=2, eps=0.01, sided="one")
+    assert f(r12, "s_eps") < rad and close(one(rr, n=1, m=2, eps=0.01, sided="two")["s_eps"], rad)
+    c.fix("des.radius12", f(r12, "s_eps"), 3, "radius.csv (1, 2, 0.01, one)")
     d12 = kk.D(1, 2, round(rad, 3), backend="mp", dps=DPS)
     assert d12 < 0.01
     c.sig("des.D12rad", d12, 2, "D(1, 2, radius rounded to 3 decimals, mp)")
@@ -268,6 +271,13 @@ def design(c):
     npb = sorted((r for r in short if r["route"] == "np-bootstrap"), key=lambda r: int(float(r["N"])))
     assert len(gf) == 1 and len(npb) == 2 and len(short) == 3
     c.fix("des.covGF", f(gf[0], "coverage"), 3, "coverage.csv garwood-fixed")
+    c.count("des.covGF.R", int(float(gf[0]["R"])), "coverage.csv garwood-fixed R (short cell)")
+    c.count("des.covGF.len", int(float(gf[0]["length"])), "coverage.csv garwood-fixed length")
+    gf_all = [r for r in cov if r["route"] == "garwood-fixed"]
+    gf_ok = [r for r in gf_all if r is not gf[0]]
+    assert len(gf_ok) == 1 and abs(float(gf_ok[0]["p"]) - math.exp(-1)) < 1e-3
+    c.count("des.covGF.R2", int(float(gf_ok[0]["R"])), "coverage.csv garwood-fixed R (other cell)")
+    c.fix("des.covGF2", f(gf_ok[0], "coverage"), 3, "coverage.csv garwood-fixed coverage (other cell)")
     c.fix("des.covNP50", f(npb[0], "coverage"), 3, "coverage.csv np-bootstrap N = 50")
     c.fix("des.covNP200", f(npb[1], "coverage"), 3, "coverage.csv np-bootstrap N = 200")
     rb = rows(APPS / "design/tables/readback.csv")
@@ -303,9 +313,15 @@ def numerics(c):
     fl = [r for r in A if r["float_ok"].strip().lower() in ("true", "false")]
     bad = [r for r in fl if r["float_ok"].strip().lower() == "false"]
     assert len(bad) == 1 and r_is(bad[0], "Dprime", 240, 239, 1)
+    inf_ok = [r for r in fl if r["float_relerr_ball"].strip() == "overflow"]
+    assert len(inf_ok) == 3 and all(r["float_ok"].strip().lower() == "true" and r["quantity"] == "corollary_D_bound"
+                                    and "beyond the double range" in r["note"] for r in inf_ok)
+    nofloat = [r for r in A if r["float_ok"].strip().lower() not in ("true", "false")]
+    assert all(r["float_value"].strip() in ("", "nan") for r in nofloat)
     c.count("num.ArbFloat", len(fl), "rows with a float verdict")
-    c.count("num.ArbFloatOk", len(fl) - len(bad), "rows with float_ok true")
-    c.count("num.ArbOver", len(A) - len(fl), "rows where the float backend overflows (no verdict)")
+    c.count("num.ArbFloatFin", len(fl) - len(bad) - len(inf_ok), "float_ok true with a finite float value")
+    c.count("num.ArbInf", len(inf_ok), "float value +inf, exact value beyond the double range (float_ok true)")
+    c.count("num.ArbNoFloat", len(nofloat), "rows compared at arbitrary precision only (no float value)")
     mpok = [r for r in A if r["mp_ok"].strip().lower() == "true"]
     mpall = [r for r in A if r["mp_ok"].strip().lower() in ("true", "false")]
     assert len(mpok) == len(mpall)
@@ -320,6 +336,12 @@ def numerics(c):
     V = rows(ROOT / "results/verification_results.csv")
     c.count("num.Vrows", len(V), "results/verification_results.csv rows")
     c.count("num.Vchecks", len({r["check"] for r in V}), "distinct checks")
+    c.count("num.Vok", sum(r["status"] == "OK" for r in V), "rows with status OK")
+    c.count("num.Vfail", sum(r["status"] == "FAIL" for r in V), "rows with status FAIL (statement of the submitted paper refuted)")
+    from krecord_kl import divergence as dv
+    # constants quoted in Section 8
+    assert dv.CANCEL_MAX == 1e3 and dv.NEAR_DIAGONAL == 0.25 and dv.S_SMALL == 1.0
+    assert dv.GL_MAX_ORDER == 60.0 and dv.ASYM_TOL == 1e-15 and dv.ASYM_ORDER == 12
 
 
 def ball_upper(text):
@@ -405,10 +427,28 @@ def climate(c):
     c.fix("cs2.ven.t100hi", f(v3, "t100_high"), 1, "t100_high")
     c.fix("cs2.ven.w1", f(v1, "t100_width"), 1, "t100_width (J = 1, trend)")
     c.fix("cs2.ven.w3", f(v3, "t100_width"), 1, "t100_width (J = 3, trend)")
+    c.count("cs2.ven.bf1", int(v1["bootstrap_failed"]), "bootstrap_failed (J = 1, trend)")
+    c.count("cs2.ven.bf3", int(v3["bootstrap_failed"]), "bootstrap_failed (J = 3, trend)")
+    import re as _re
+    src = (ROOT / "src/krecord_kl/apps/cases/cs2_climate.py").read_text(encoding="utf-8")
+    nperm = int(_re.search(r"permutations 999 instead of (\d+)", src).group(1))
+    bven = int(_re.search(r"Venice J-largest bootstrap 19 \((\d+)\)", src).group(1))
+    assert abs(min(f(r, "p_value") for r in rej) - 2 / (nperm + 1)) < 1e-12
+    c.count("cs2.nperm", nperm, "cs2_climate.py full-mode permutations of the gate")
+    c.count("cs2.ven.B", bven, "cs2_climate.py full-mode Venice J-largest bootstrap size")
+    vg = [r for r in g if r["series"].startswith("Venice standardised residuals") and r["test"].startswith("G2")]
+    assert len(vg) == 3 and all(r["verdict"] == "not rejected" for r in vg)
+    c.sig("cs2.ven.g2lo", min(f(r, "p_value") for r in vg), 2, "gates.csv Venice residual G2 raw p (min over J)")
+    c.sig("cs2.ven.g2hi", max(f(r, "p_value") for r in vg), 2, "gates.csv Venice residual G2 raw p (max over J)")
     ro = rows(APPS / "climate/tables/records_only_fit.csv")
     full_ = one(ro, series="Central Park TMAX", fit="Gumbel, full series")
     rec = one(ro, series="Central Park TMAX", fit="Gumbel, k = 1 records with times")
     c.count("cs2.cpt.nrec", int(rec["values_used"]), "records_only_fit.csv values_used (records)")
+    dz = [r for r in rows(APPS / "reliability/tables/designs.csv") if r["design"] == "T3/ML" and r["parent"] == "Weibull fit"
+          and r["t"] == "1.0"]
+    assert len(dz) == 2
+    c.fix("cs1.t3mlLo", min(f(r, "coverage") for r in dz), 2, "designs.csv T3/ML coverage, Weibull truth, t = 1.0 (min)")
+    c.fix("cs1.t3mlHi", max(f(r, "coverage") for r in dz), 2, "designs.csv T3/ML coverage, Weibull truth, t = 1.0 (max)")
     c.fix("cs2.cpt.serec", f(rec, "loc_se"), 2, "records_only_fit.csv loc_se (records)")
     c.fix("cs2.cpt.sefull", f(full_, "loc_se"), 2, "records_only_fit.csv loc_se (full)")
     c.fix("cs2.cpt.ratio", f(rec, "loc_se") / f(full_, "loc_se"), 1, "ratio of the two standard errors")
@@ -459,6 +499,15 @@ def insurance(c):
     c.sig("cs3.dan.medhi", f(dm, "median_param_high"), 3, "median_param_high")
     c.fix("cs3.sec.xi", f(sm, "xi"), 3, "premiums.csv xi (Secura)")
     c.sig("cs3.sec.u", f(sm, "threshold"), 2, "premiums.csv threshold (Secura)")
+    dd = {(r["portfolio"], r["test"]): r for r in g}
+    for key, port, test in (("dan1", "Danish fire", "dispersion above 1"), ("sec1", "Secura Re", "dispersion above 1.2"),
+                            ("dan20", "Danish fire", "dispersion above 20"), ("dan10", "Danish fire", "dispersion above 10"),
+                            ("sec5", "Secura Re", "dispersion above 5"), ("sec25", "Secura Re", "dispersion above 2.5")):
+        hv = f(dd[(port, test)], "holm_adjusted")
+        c.sig(f"cs3.disp.{key}", hv, 1 if hv < 0.01 else 2, f"insurance gates.csv Holm-adjusted p, {port}, {test}")
+    assert f(dd[("Danish fire", "dispersion above 1")], "holm_adjusted") < 0.05
+    assert all(f(dd[k], "holm_adjusted") > 0.05 for k in dd if k[1].startswith("dispersion above")
+               and k[1] not in ("dispersion above 1", "dispersion above 1.2"))
     rt = rows(APPS / "insurance/tables/retention.csv")
     d20 = one(rt, portfolio="Danish fire", t="20.0", r=1, r_prime=2)
     c.given("cs3.t", "20")
@@ -466,6 +515,10 @@ def insurance(c):
     c.fix("cs3.M", f(d20, "measure"), 3, "retention.csv measure (1, 2)")
     c.fix("cs3.Mlo", f(d20, "measure_low"), 3, "measure_low")
     c.fix("cs3.Mhi", f(d20, "measure_high"), 3, "measure_high")
+    c.sig("cs3.mulo", f(d20, "mu_low"), 3, "retention.csv mu_low (Garwood)")
+    c.sig("cs3.muhi", f(d20, "mu_high"), 3, "retention.csv mu_high (Garwood)")
+    c.sig("cs3.muyblo", f(d20, "mu_yearblock_low"), 3, "retention.csv mu_yearblock_low")
+    c.sig("cs3.muybhi", f(d20, "mu_yearblock_high"), 3, "retention.csv mu_yearblock_high")
     mt = rows(APPS / "insurance/tables/matched_tails.csv")
     gp = one(mt, family="genpareto", r=1)
     ln = [r for r in mt if r["family"] != "genpareto" and r["r"] == "1"]

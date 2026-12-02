@@ -33,3 +33,21 @@ CELLS = {"cp-upper": {"parent": Exponential(1), "p": 0.3, "N": 30}, "cp-lower": 
 def test_each_route_runs_on_one_small_cell(route):
     r = coverage_study(route, [CELLS[route]], 3, rng=np.random.default_rng(2), B=19)[0]
     assert 0 <= r.coverage <= 1 and r.reps == 3 and np.isfinite(r.mean_width)
+
+
+@pytest.mark.slow
+def test_record_fit_with_survivor_counts_reaches_the_optimum():
+    """The survivor-count records fit (design T3/ML) uses strictly more information than the
+    values-only fit (T4/ML), so at 50 sequences its error must not be larger, and its Wald
+    interval must cover near the nominal level. A single start at shape 1 stopped far from the
+    maximum in about a quarter of the fits (review findings M2/N2)."""
+    from krecord_kl.apps.fitting import parent_from_params
+    from krecord_kl.apps.studies import simulate_destructive_designs
+    par = parent_from_params("weibull", {"c": 5.781, "scale": 1.628})
+    runs = simulate_destructive_designs(par, 1.0, ["T3/ML", "T4/ML"], {"T3/ML": [50], "T4/ML": [50]}, 150,
+                                        rng=np.random.default_rng(20261202))
+    t3 = next(r for r in runs if r.design == "T3/ML")
+    t4 = next(r for r in runs if r.design == "T4/ML")
+    assert t3.rel_rmse <= t4.rel_rmse, (t3.rel_rmse, t4.rel_rmse)
+    assert getattr(t3, "n_failed", 0) == 0
+    assert t3.coverage >= 0.90

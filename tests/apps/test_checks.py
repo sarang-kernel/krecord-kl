@@ -150,3 +150,9 @@ def test_record_count_orders_ignores_row_order_within_time():
     b = record_count_orders(x[srt], yr[srt], M=50, rng=np.random.default_rng(3))
     assert abs(a.statistic - b.statistic) <= 1.0
     assert 1 < a.statistic < 20
+
+
+def test_gate_omits_g2_for_very_short_series():
+    from krecord_kl.apps.checks import gate
+    g = gate([3.0, 1.0, 2.0], B=99, rng=np.random.default_rng(1))
+    assert len(g.tests) == 1 and any("fewer than 4" in n for n in g.notes)

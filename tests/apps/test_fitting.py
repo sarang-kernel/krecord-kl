@@ -151,3 +151,49 @@ def test_record_likelihood_survives_extreme_trial_parameters():
         for th in ths:
             v = ll(th)                               # must not raise
             assert v == -1e300 or np.isfinite(v)
+
+
+def test_gev_gradient_matches_finite_difference_near_gumbel_limit():
+    """The analytic gradient of the GEV negative log-likelihood agrees with central finite
+    differences on both sides of the Gumbel branch boundary |xi| = 1e-6."""
+    from krecord_kl.apps.fitting import _gev_nll_grad
+    rng = np.random.default_rng(20261202)
+    x = rng.gumbel(10.0, 2.0, size=50)
+    for xi in (0.0, 1e-7, -1e-7, 1e-5, -1e-5, 0.2):
+        th = np.array([9.5, np.log(1.8), xi])
+        _, g = _gev_nll_grad(th, x)
+        for i in range(3):
+            # inside the branch the likelihood is evaluated at xi = 0, so the xi-difference uses
+            # points of the general formula on both sides (|xi +- h| >> 1e-6)
+            h = 1e-4 if (i == 2 and abs(xi) < 1e-6) else 1e-7
+            e = np.zeros(3)
+            e[i] = h
+            fd = (_gev_nll_grad(th + e, x)[0] - _gev_nll_grad(th - e, x)[0]) / (2 * h)
+            assert abs(g[i] - fd) <= 1e-3 * max(1.0, abs(fd)), (xi, i, g[i], fd)
+
+
+def test_spliced_gpd_cumulative_hazard_beyond_end_point_is_infinite():
+    from krecord_kl.apps.fitting import SplicedGPD
+    rng = np.random.default_rng(3)
+    x = rng.exponential(5.0, size=300)
+    p = SplicedGPD(x, 5.0, -0.25, 2.0)          # end point u - sigma/xi = 13
+    v = p._cum(np.array([12.0, 13.0, 14.0, 100.0]))
+    assert np.isfinite(v[0]) and np.all(np.isinf(v[1:])) and not np.any(np.isnan(v))
+
+
+def test_convergence_rule_is_scale_free():
+    """A Gumbel fit moved half a standard error away from the maximum is not accepted as
+    converged, and the verdicts do not change when the data are multiplied by 1e4 (the raw
+    gradient rule accepted points two standard errors away; review findings M12/N4/O10)."""
+    from krecord_kl.apps.fitting import _converged, _loglik_factory, fit_parent
+    rng = np.random.default_rng(11)
+    x = rng.gumbel(100.0, 20.0, size=375)
+    for scale in (1.0, 1e4):
+        xs = x * scale
+        m = fit_parent(xs, "gumbel")
+        names, f = _loglik_factory("gumbel", xs, {})
+        th = np.array([m.params[n] for n in names])
+        assert m.converged and _converged(f, th, f(th))
+        off = th.copy()
+        off[names.index("loc")] += 0.5 * m.se["loc"]
+        assert not _converged(f, off, f(off))

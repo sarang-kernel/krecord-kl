@@ -64,3 +64,20 @@ def test_index_offset_and_efficiency_against_design_checks():
     for r in check_rows("efficiency"):
         p = float(r["params"]["p"])
         assert abs(efficiency_table([p])[0]["records_only"] - float(r["value"])) < 1e-12
+
+
+def test_binary_kl_boundaries():
+    assert binary_kl(1.0, 1.0) == 0.0 and binary_kl(0.0, 0.0) == 0.0
+    assert binary_kl(0.5, 0.0) == float("inf") and binary_kl(0.5, 1.0) == float("inf")
+    with pytest.raises(ValueError):
+        binary_kl(0.5, 1.5)
+
+
+def test_replicates_at_the_ends_of_the_coordinate_scale():
+    """At s = 0 the exceedance indicator carries no information and the sequence-level
+    divergence is H_tot; far in the tail both conditioning probabilities vanish."""
+    import krecord_kl as kk
+    rb0 = replicates_lower_bound(2, 1, 0.0)
+    assert rb0.k_indicator == pytest.approx((float(kk.total_kl(2, 1)), float(kk.total_kl(1, 2))), rel=1e-12)
+    rb_far = replicates_lower_bound(2, 1, 900.0)
+    assert rb_far.sequences_indicator == float("inf")

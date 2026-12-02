@@ -84,7 +84,7 @@ def _hessian(f, theta, rel=1e-4):
     theta = np.asarray(theta, dtype=float)
     p = theta.size
     H = np.zeros((p, p))
-    hs = [rel * max(abs(v), 1e-3) for v in theta]
+    hs = [rel * max(abs(v), 1e-2) for v in theta]   # floor keeps the second differences above rounding noise
     for i in range(p):
         for j in range(i, p):
             ei = np.zeros(p)
@@ -96,12 +96,51 @@ def _hessian(f, theta, rel=1e-4):
     return H
 
 
-def _converged(f, theta, ll):
-    if not np.isfinite(ll):
-        return False
+def _newton_step(f, theta):
+    """Gradient, Newton step and Newton decrement g'(-H)^{-1} g of the log-likelihood f at theta;
+    None where the derivatives are not finite or -H is not positive definite."""
     with np.errstate(all="ignore"):
         g = _grad(f, theta)
-    return bool(np.all(np.isfinite(g)) and np.max(np.abs(g)) < 1e-3 * (1 + abs(ll)))
+        H = _hessian(f, theta)
+    if not (np.all(np.isfinite(g)) and np.all(np.isfinite(H))):
+        return None
+    try:
+        np.linalg.cholesky(-H)
+    except np.linalg.LinAlgError:
+        return None
+    step = np.linalg.solve(-H, g)
+    return step, float(g @ step)
+
+
+def _newton_finish(f, theta, ll, max_iter=8):
+    """Safeguarded Newton iterations on the log-likelihood f from theta (each accepted step
+    increases f); returns (theta, ll). Leaves theta unchanged where -H is not positive definite."""
+    theta = np.asarray(theta, dtype=float).copy()
+    for _ in range(max_iter):
+        ns = _newton_step(f, theta)
+        if ns is None or ns[1] < 1e-12:
+            break
+        step, t = ns[0], 1.0
+        while t > 1e-6:
+            cand = theta + t * step
+            lc = f(cand)
+            if np.isfinite(lc) and lc >= ll:
+                theta, ll = cand, float(lc)
+                break
+            t /= 2
+        else:
+            break
+    return theta, ll
+
+
+def _converged(f, theta, ll, tol=1e-6):
+    """Scale-free convergence test: at theta, -H is positive definite and the Newton decrement
+    g'(-H)^{-1} g (twice the log-likelihood gain of a full Newton step) is below tol. Unlike a test
+    on the raw gradient, it does not depend on the units of the data or the parametrisation."""
+    if not np.isfinite(ll):
+        return False
+    ns = _newton_step(f, theta)
+    return bool(ns is not None and ns[1] < tol)
 
 
 def _cov_se(f, theta, names):
@@ -259,7 +298,8 @@ def _gev_nll_grad(th, x):
     if abs(xi) < 1e-6:
         e = np.exp(-w)
         f = n * ls + np.sum(w) + np.sum(e)
-        g = np.array([(-n + np.sum(e)) / sg, n - np.sum(w) + np.sum(w * e), np.sum(w * w * (1 - e)) / 2 - np.sum(w)])
+        # d/dxi of the negative log-likelihood at xi = 0: sum(w + w^2 (e^{-w} - 1) / 2)
+        g = np.array([(-n + np.sum(e)) / sg, n - np.sum(w) + np.sum(w * e), np.sum(w * w * (e - 1)) / 2 + np.sum(w)])
         return float(f), g
     a = 1 + xi * w
     if np.any(a <= 0):
@@ -394,6 +434,8 @@ def fit_parent(x, family, floc="auto"):
     names, f = _loglik_factory(family, x, fixed)
     theta = np.array([p[n] for n in names])
     ll = f(theta)
+    theta, ll = _newton_finish(f, theta, ll)
+    p.update(dict(zip(names, map(float, theta))))
     conv = _converged(f, theta, ll)
     if family == "gev" and not conv:
         # second start from the Gumbel fit (xi = 0), only after a failed first fit
@@ -401,9 +443,10 @@ def fit_parent(x, family, floc="auto"):
         p2 = _fit_gev(x, start=[g["loc"], math.log(g["sigma"]), 0.0])
         th2 = np.array([p2[n] for n in names])
         ll2 = f(th2)
+        th2, ll2 = _newton_finish(f, th2, ll2) if np.isfinite(ll2) else (th2, ll2)
         if np.isfinite(ll2) and ll2 > ll:
             theta, ll = th2, ll2
-            p.update(p2)
+            p.update(dict(zip(names, map(float, theta))))
         conv = _converged(f, theta, ll)
         notes.append("gev: second start from the Gumbel fit was run")
     cov, se = _cov_se(f, theta, names)
@@ -477,8 +520,11 @@ class SplicedGPD(Parent):
         if abs(self.xi) < 1e-6:
             out[~lo] = y_u + z / self.sigma
         else:
+            arg = self.xi * z / self.sigma
             with np.errstate(all="ignore"):
-                out[~lo] = y_u + np.log1p(self.xi * z / self.sigma) / self.xi
+                tail = y_u + np.log1p(arg) / self.xi
+            # beyond the finite end point u - sigma/xi (xi < 0) the survival function is 0
+            out[~lo] = np.where(arg <= -1.0, np.inf, tail)
         return out
 
     def _slope(self, x):
@@ -551,6 +597,10 @@ def fit_gpd_tail(x, threshold, periods=None):
 
     theta = np.array([xi, sigma])
     lval = ll(theta)
+    theta, lval = _newton_finish(ll, theta, lval)
+    if float(theta[0]) != xi or float(theta[1]) != sigma:
+        xi, sigma = float(theta[0]), float(theta[1])
+        parent = SplicedGPD(x, u, xi, sigma)
     cov, se = _cov_se(ll, theta, ["xi", "sigma"])
     params = {"xi": xi, "sigma": sigma, "threshold": u, "p_above": parent.p_above}
     N = int(x.size)
@@ -644,7 +694,8 @@ def fit_rlargest_gev(top, J, *, trend=False, years=None):
     ll = -float(min(r1.fun, r2.fun))
     names = ["mu0", "mu1", "log_sigma", "xi"] if trend else ["mu0", "log_sigma", "xi"]
     gll = lambda t: _rl_loglik(t, tops, yrs, ybar, trend, packed)
-    conv = _converged(gll, th, ll)  # gradient test; L-BFGS-B can stop on line-search precision at the optimum
+    th, ll = _newton_finish(gll, th, ll)
+    conv = _converged(gll, th, ll)  # Newton decrement; L-BFGS-B can stop on line-search precision at the optimum
     cov, se = _cov_se(gll, th, names)
     p = dict(zip(names, map(float, th)))
     p["sigma"] = math.exp(p["log_sigma"])
@@ -793,22 +844,36 @@ def fit_from_records(seqs, family, use_times=False):
                              "(stopping ('fixed', None)); use use_times=True")
     ll = _rec_loglik_fn(seqs, family, use_times)
     a = _exp_rate_start(seqs, use_times)
+    v = np.concatenate([q.values for q in seqs])
     if family == "exponential":
-        th0 = [math.log(a)]
+        starts = [[math.log(a)]]
     elif family == "weibull":
-        th0 = [0.0, -math.log(a)]
+        # several shape starts: a single start at c = 1 stops far from the optimum when the true
+        # shape is large (review findings M2/N2); the scale start is the median record value
+        lm = math.log(float(np.median(v))) if np.all(v > 0) else -math.log(a)
+        starts = [[0.0, -math.log(a)]] + [[math.log(c0), lm] for c0 in (2.0, 5.0, 10.0)]
     else:
-        v = np.concatenate([q.values for q in seqs])
         sd = float(np.std(v)) or 1.0
         sig = sd * math.sqrt(6) / math.pi
-        th0 = [float(np.mean(v)) - 0.5772156649 * sig, math.log(sig)]
+        starts = [[float(np.mean(v)) - 0.5772156649 * sig, math.log(sig)]]
     if family == "exponential" and seqs[0].kind == "upper" and not use_times:
-        th = np.array(th0)
+        th = np.array(starts[0])
     else:
+        best = None
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            res = optimize.minimize(lambda t: -ll(t), th0, method="L-BFGS-B", options={"gtol": 1e-8, "maxiter": 5000})
-        th = res.x
+            for th0 in starts:
+                if not np.isfinite(ll(th0)):
+                    continue
+                res = optimize.minimize(lambda t: -ll(t), th0, method="L-BFGS-B", options={"gtol": 1e-8, "maxiter": 5000})
+                if np.isfinite(res.fun) and (best is None or res.fun < best.fun):
+                    best = res
+            if best is None:
+                raise ValueError("the record likelihood is not finite at any start")
+            nm = optimize.minimize(lambda t: -ll(t), best.x, method="Nelder-Mead",
+                                   options={"xatol": 1e-10, "fatol": 1e-12, "maxiter": 4000})
+        th = nm.x if nm.fun < best.fun else best.x
+        th, _ = _newton_finish(ll, th, ll(th))
     lval = ll(th)
     p, fr = _rec_frozen(family, th)
     names = list(p)

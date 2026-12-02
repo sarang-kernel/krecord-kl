@@ -276,7 +276,9 @@ def verification():
     checks = sorted({r["check"] for r in rows}, key=lambda c: int(c[1:]))
     counts = {c: {g: 0 for g in GROUP_ORDER} for c in checks}
     for r in rows:
-        counts[r["check"]][STATUS_GROUP.get(r["status"], "value recorded, no claim")] += 1
+        if r["status"] not in STATUS_GROUP:
+            raise ValueError(f"unknown status {r['status']!r} in results/verification_results.csv")
+        counts[r["check"]][STATUS_GROUP[r["status"]]] += 1
     items = len({r["paper_item"] for r in rows})
     tot = {g: sum(counts[c][g] for c in checks) for g in GROUP_ORDER}
     fig = plt.figure(figsize=(7.0, 3.6), constrained_layout=True)

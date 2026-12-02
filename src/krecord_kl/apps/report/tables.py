@@ -13,14 +13,16 @@ class RawDataError(ValueError):
 
 
 class RawGuard:
-    """Tripwire against committing observations: a numeric column with at least min_rows finite
-    values is refused when at least min_matches of them, and at least min_fraction of them, equal
+    """Tripwire against committing observations verbatim: a numeric column with at least min_rows finite
+    values (default 5, so short columns such as a handful of record values are checked too) is refused when at least min_matches of them, and at least min_fraction of them, equal
     observations exactly. The fraction keeps coarsely rounded data (two decimals) from matching
     unrelated summaries by coincidence; a column of observations matches almost entirely. Exact 0 and
     1 are not match targets: derived probabilities reach them legitimately (a survival function beyond a
-    fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing."""
+    fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing. The guard
+    matches exact values only: it does not detect transformed observations or summaries fine enough to
+    reconstruct them, which the case studies avoid by construction (for example a coarse ECDF grid)."""
 
-    def __init__(self, arrays, min_rows=20, min_matches=5, min_fraction=0.5):
+    def __init__(self, arrays, min_rows=5, min_matches=5, min_fraction=0.5):
         vals = []
         for v in (arrays or {}).values():
             a = np.asarray(v, dtype=float).ravel()

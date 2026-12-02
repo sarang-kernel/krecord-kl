@@ -64,7 +64,9 @@ def test_raw_guard():
         g.check("v", obs)
     with pytest.raises(RawDataError):
         g.check("v", obs * 1000)                    # after unit conversion
-    g.check("short", obs[:10])                      # too few rows
+    g.check("short", obs[:4])                       # fewer than min_rows (5) values
+    with pytest.raises(RawDataError):
+        g.check("ten", obs[:10])                    # short columns are checked too
     g.check("other", np.linspace(5, 6, 50))
 
 
@@ -81,3 +83,13 @@ def test_fixed_formatter_writes_numpy_scalars_as_numbers(tmp_path):
     from krecord_kl.apps._io import write_rows
     b = write_rows(tmp_path / "x.csv", ["a", "b", "c", "d"], [(np.float64(0.25), np.int64(3), np.bool_(True), np.float32(0.5))])
     assert b.decode("utf-8").splitlines()[1] == "0.25,3,true,0.5"
+
+
+def test_guard_refuses_a_short_column_of_record_values():
+    """Six record values of a series are refused although the column is shorter than 20."""
+    from krecord_kl.apps.report.tables import RawDataError, RawGuard
+    obs = np.array([31.7, 33.9, 35.0, 36.1, 37.2, 38.9, 30.2, 29.8, 32.4, 34.4])
+    g = RawGuard({"tmax": obs})
+    with pytest.raises(RawDataError):
+        g.check("records", [31.7, 33.9, 35.0, 36.1, 37.2, 38.9])
+    g.check("summary", [0.25, 0.5, 0.75, 31.7, 2.0])   # one coincidence: allowed

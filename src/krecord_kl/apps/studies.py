@@ -3,6 +3,7 @@ coverage for each estimation route, and the power of the gate and record statist
 from __future__ import annotations
 
 import math
+import dataclasses
 from dataclasses import dataclass
 
 import numpy as np
@@ -34,6 +35,7 @@ class DesignRun:
     coverage: float | None
     coverage_se: float | None
     mean_width: float | None
+    n_failed: int = 0
 
 
 @dataclass(frozen=True)
@@ -148,6 +150,8 @@ def simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng):
                     else:
                         try:
                             m = fit_from_records(seqs, "weibull", use_times=(dsg == "T3/ML"))
+                            if not m.converged:
+                                raise ValueError("record fit did not converge")
                             f, ci = _wald_F(m, t) if dsg == "T3/ML" else (float(m.parent.cdf(t)), None)
                         except ValueError:
                             f, ci = math.nan, None
@@ -157,8 +161,9 @@ def simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng):
                 cis = []
             e = np.asarray(est, dtype=float)
             ok = np.isfinite(e)
-            out.append(_summ(dsg, pname, t, size, F, e[ok], [c for c, o in zip(cis, ok) if o] if cis else [],
-                             np.asarray(loaded)[ok], np.asarray(destroyed)[ok]))
+            run = _summ(dsg, pname, t, size, F, e[ok], [c for c, o in zip(cis, ok) if o] if cis else [],
+                        np.asarray(loaded)[ok], np.asarray(destroyed)[ok])
+            out.append(dataclasses.replace(run, n_failed=int((~ok).sum())))
     return out
 
 

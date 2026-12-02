@@ -62,9 +62,15 @@ class Threshold:
 
 
 def binary_kl(a, c):
-    """b(a || c) = a ln(a/c) + (1 - a) ln((1 - a)/(1 - c)), in nats."""
-    if not (0 <= a <= 1 and 0 < c < 1):
-        raise ValueError("need 0 <= a <= 1 and 0 < c < 1")
+    """b(a || c) = a ln(a/c) + (1 - a) ln((1 - a)/(1 - c)), in nats, for a, c in [0, 1].
+
+    b(a || a) = 0, including a = 0 and a = 1; b(a || c) = inf when c is 0 or 1 and a != c."""
+    if not (0 <= a <= 1 and 0 <= c <= 1):
+        raise ValueError("need 0 <= a <= 1 and 0 <= c <= 1")
+    if a == c:
+        return 0.0
+    if (c == 0.0 and a > 0) or (c == 1.0 and a < 1):
+        return math.inf
     return float(special.xlogy(a, a) - special.xlogy(a, c) + special.xlogy(1 - a, 1 - a) - special.xlogy(1 - a, 1 - c))
 
 

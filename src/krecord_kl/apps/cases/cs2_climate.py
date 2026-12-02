@@ -646,7 +646,7 @@ def _text(rep, res, ok, rejected, vrows, power, fixed_rows):
               "function of F-bar(t) only (Table 2.4). Trend detection comes from G1, not from the measure or the record "
               "counts (Figure 2.2)."),
         cannot=("Parents that agree at one level have the same measure there and different extreme quantiles "
-                "(Figure 2.5); a single series gives about ln N + 0.58 records, so record statistics have low power "
+                "(Figure 2.5); a single series gives about ln N + 0.58 records, so record-count tests have little power and record trend tests are less powerful than a rank test "
                 "(Figure 2.2) and records-only fits are imprecise (Table 2.7)."))
     lines = []
     for sid in ok:

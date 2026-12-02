@@ -146,3 +146,11 @@ def test_fixed_length_coverage_fails():
     r = coverage_study("garwood-fixed", [{"parent": Exponential(1.0), "p": math.exp(-1.0), "R": 50, "k": 2,
                                           "length": 4}], 1000, rng=rng)[0]
     assert r.coverage < 0.8
+
+
+def test_coordinate_inputs_are_checked():
+    from krecord_kl.apps.coords import coord_from_counts, coord_from_sample
+    with pytest.raises(ValueError):
+        coord_from_sample([1.0, 2.0, 3.0], float("nan"))
+    with pytest.raises(ValueError):
+        coord_from_counts([3, 4, 5], 1.0, k=1.5)

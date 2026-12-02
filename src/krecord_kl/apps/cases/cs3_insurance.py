@@ -259,7 +259,7 @@ def run(ctx):
     write_table(rows, T / "premiums.csv", guard=guard, exempt=("threshold",))
     rep.table(T / "premiums.csv", "Expected annual payout (or 'infinite' where xi >= 1), standard deviation (none where "
               "xi >= 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap "
-              "intervals of the median, P(N < r + 1), and the mean of the empirical yearly payouts, for ECOMOR and LCR "
+              "intervals of the median, P(N < r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR "
               "treaties of order r = 1-10; then the threshold-sensitivity runs.", template="none", source="data",
               measure="no", section=prem_sec)
 

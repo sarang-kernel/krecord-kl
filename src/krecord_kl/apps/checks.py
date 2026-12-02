@@ -197,7 +197,9 @@ def gate(x, time=None, alpha=0.05, B=9999, *, rng, cache=None, extra=(), within_
     x = np.asarray(x, dtype=float).ravel()
     tests = [mann_kendall_test(x, time, B, rng=rng, cache=cache)]
     notes = []
-    if time is None:
+    if x.size < 4:
+        notes.append("G2 omitted: fewer than 4 observations")
+    elif time is None:
         tests.append(lag1_rank_test(x, B, rng=rng, cache=cache))
     else:
         tm = np.asarray(time, dtype=float).ravel()

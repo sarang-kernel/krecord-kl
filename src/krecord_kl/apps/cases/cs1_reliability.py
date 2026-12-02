@@ -156,7 +156,8 @@ def run(ctx):
                                         "loaded_mean": r.loaded_mean, "destroyed_mean": r.destroyed_mean,
                                         "rel_rmse": r.rel_rmse, "coverage": r.coverage, "coverage_se": r.coverage_se,
                                         "mean_width": r.mean_width,
-                                        "basis": f"{reps_ml if '/ML' in r.design else reps_main} simulated experiments"})
+                                        "basis": f"{reps_ml if '/ML' in r.design else reps_main} simulated experiments"
+                                 + (f"; {r.n_failed} fits not converged, excluded" if r.n_failed else "")})
     write_table(design_rows, T / "designs.csv", guard=guard, exempt=("t", "size"))
     rep.table(T / "designs.csv", "Destructive-test designs T1-T5 at each load and size, for the fitted Weibull and "
               "the fitted lognormal as truth: mean fibres loaded and destroyed, relative RMSE of F-hat(t), and the "
@@ -187,17 +188,21 @@ def run(ctx):
         grid = np.linspace(0.4, 2.4, 200)
         ecdf = np.array([np.mean(x <= g) for g in grid])
         band = [stats.binomtest(int(round(e * x.size)), x.size).proportion_ci(method="exact") for e in ecdf]
+        # the CSV holds the empirical distribution on a grid of step 0.1, ten times the 0.01 resolution of
+        # the data, so the observations cannot be read back from it (review findings M13/O13)
+        gcsv = np.round(np.arange(0.4, 2.4 + 1e-9, 0.1), 10)
+        ecsv = np.array([np.mean(x <= g) for g in gcsv])
+        bcsv = [stats.binomtest(int(round(e * x.size)), x.size).proportion_ci(method="exact") for e in ecsv]
         fig, ax = plt.subplots(figsize=(4.6, 3.0), constrained_layout=True)
         xs = np.sort(x)
         ax.step(xs, np.arange(1, xs.size + 1) / xs.size, where="post", color=PALETTE["black"], lw=0.9,
                 label="empirical (63 fibres)")
         ax.fill_between(grid, [b.low for b in band], [b.high for b in band], step="post", color=PALETTE["grey"],
                         alpha=0.25, lw=0, label="pointwise 95 % Clopper-Pearson band")
-        data = {"grid": grid, "ecdf": ecdf, "band_low": [b.low for b in band], "band_high": [b.high for b in band]}
+        data = {"grid": gcsv, "ecdf": ecsv, "band_low": [b.low for b in bcsv], "band_high": [b.high for b in bcsv]}
         for (fam, m), col in zip(fits.items(), SERIES):
-            cdf = m.parent.cdf(grid)
-            ax.plot(grid, cdf, color=col, label=f"{fam} fit")
-            data[f"cdf_{fam}"] = cdf
+            ax.plot(grid, m.parent.cdf(grid), color=col, label=f"{fam} fit")
+            data[f"cdf_{fam}"] = m.parent.cdf(gcsv)
         for t in LOADS:
             ax.axvline(t, color=PALETTE["grey"], lw=0.7, ls=":")
             ax.text(t + 0.015, 0.55, f"t = {t:g}", ha="left", va="bottom", fontsize=6, color=PALETTE["grey"])
@@ -208,7 +213,8 @@ def run(ctx):
         save_figure(fig, Fd / "ecdf_fits.png", data, guard=guard, exempt=("grid",))
         plt.close(fig)
         rep.figure(Fd / "ecdf_fits.png", "Empirical distribution of the 63 breaking strengths (observations drawn in "
-                   "the image only; source: Smith and Naylor 1987 via R package ismev, GPL >= 2) with its pointwise "
+                   "the image only; the CSV gives the empirical distribution, its band and the fitted curves on a grid of "
+                   "step 0.1, coarser than the 0.01 resolution of the data; source: Smith and Naylor 1987 via R package ismev, GPL >= 2) with its pointwise "
                    "Clopper-Pearson band and the fitted Weibull, lognormal and gamma distribution functions; dotted "
                    "lines mark the proof loads.")
         # Figure 1.2
@@ -296,7 +302,9 @@ def run(ctx):
         decision=(f"At a single proof load, use the inverse-sampling proof test T5 (or the binomial proof test T2): per "
                   f"fibre destroyed they estimate F(t) with the smallest error, and T5 destroys one fibre per "
                   f"sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = "
-                  f"{cp10['u']:.3g} at t = 1.0) and are worth it only when F is wanted at several loads. The "
+                  f"{cp10['u']:.3g} at t = 1.0 from the sample, {-math.log(float(fits['weibull'].parent.cdf(1.0))):.3g} "
+                  f"under the fitted Weibull used in the simulated rows); they may pay off when F is wanted at several "
+                  f"loads, which this study does not assess. The "
                   f"simulated rows of Table 1.3 confirm the analytic rows; T4 (records only) is less precise than T5, "
                   f"as R9 predicts."),
         adds=("At a fixed load, the measure D-bar_{n,m}(u) is a function of F(t) alone and adds no statistical "
