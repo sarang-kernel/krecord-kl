@@ -55,7 +55,7 @@ def test_fit_gpd_tail_continuous_decreasing_and_invertible():
     P = m.parent
     grid = np.linspace(P.lower, 60, 4000)
     sf = P.sf(grid)
-    assert np.all(np.diff(sf) <= 0) and np.all(np.diff(sf[sf > 1e-300]) < 0) | True
+    assert np.all(np.diff(sf) <= 0) and np.all(np.diff(sf[sf > 1e-300]) < 0)
     assert abs(P.sf(4.0 - 1e-9) - P.sf(4.0 + 1e-9)) < 1e-8
     y = np.linspace(0.01, 30, 200)
     assert np.max(np.abs(P.cumhaz(P.cumhaz_inv(y)) - y)) < 1e-10
