@@ -13,16 +13,18 @@ class RawDataError(ValueError):
 
 
 class RawGuard:
-    """Tripwire against committing observations: a numeric column with at least min_rows values,
-    of which at least min_matches equal observations exactly, is refused."""
+    """Tripwire against committing observations: a numeric column with at least min_rows finite
+    values is refused when at least min_matches of them, and at least min_fraction of them, equal
+    observations exactly. The fraction keeps coarsely rounded data (two decimals) from matching
+    unrelated summaries by coincidence; a column of observations matches almost entirely."""
 
-    def __init__(self, arrays, min_rows=20, min_matches=5):
+    def __init__(self, arrays, min_rows=20, min_matches=5, min_fraction=0.5):
         vals = []
         for v in (arrays or {}).values():
             a = np.asarray(v, dtype=float).ravel()
             vals.append(a[np.isfinite(a)])
         self._obs = np.unique(np.concatenate(vals)) if vals else np.zeros(0)
-        self.min_rows, self.min_matches = int(min_rows), int(min_matches)
+        self.min_rows, self.min_matches, self.min_fraction = int(min_rows), int(min_matches), float(min_fraction)
 
     def check(self, name, column):
         try:
@@ -33,7 +35,7 @@ class RawGuard:
         if a.size < self.min_rows or self._obs.size == 0:
             return
         hits = int(np.isin(a, self._obs).sum())
-        if hits >= self.min_matches:
+        if hits >= self.min_matches and hits >= self.min_fraction * a.size:
             raise RawDataError(f"column {name!r}: {hits} of {a.size} values equal observations of the data")
 
 

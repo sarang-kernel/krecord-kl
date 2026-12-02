@@ -581,25 +581,35 @@ def fit_gpd_tail(x, threshold, periods=None):
 
 
 # ------------------------------------------------------------------ r-largest GEV
-def _rl_loglik(theta, tops, yrs, ybar, trend):
+def _rl_pack(tops):
+    """(Y, J) array of the top values, NaN-padded, and the count per year."""
+    J = max(z.size for z in tops)
+    Z = np.full((len(tops), J), np.nan)
+    for i, z in enumerate(tops):
+        Z[i, :z.size] = z
+    return Z, np.array([z.size for z in tops])
+
+
+def _rl_loglik(theta, tops, yrs, ybar, trend, _packed=None):
+    """r-largest GEV log-likelihood (vectorised over years)."""
     if trend:
         mu0, mu1, lsig, xi = theta
     else:
         mu0, lsig, xi = theta
         mu1 = 0.0
+    Z, cnt = _packed if _packed is not None else _rl_pack(tops)
     sig = math.exp(lsig)
-    total = 0.0
-    for z, y in zip(tops, yrs):
-        mu = mu0 + mu1 * (y - ybar)
-        w = (z - mu) / sig
-        if abs(xi) < 1e-6:
-            total += -math.exp(-w[-1]) - z.size * lsig - float(np.sum(w))
-        else:
-            a = 1.0 + xi * w
-            if np.any(a <= 0):
-                return -1e10
-            total += -a[-1] ** (-1.0 / xi) - z.size * lsig - (1.0 / xi + 1.0) * float(np.sum(np.log(a)))
-    return total
+    mu = (mu0 + mu1 * (np.asarray(yrs, dtype=float) - ybar))[:, None]
+    W = (Z - mu) / sig
+    ok = np.isfinite(W)
+    wlast = W[np.arange(W.shape[0]), cnt - 1]
+    if abs(xi) < 1e-6:
+        return float(-np.sum(np.exp(-wlast)) - cnt.sum() * lsig - np.sum(W[ok]))
+    A = 1.0 + xi * W
+    if np.any(A[ok] <= 0):
+        return -1e10
+    alast = 1.0 + xi * wlast
+    return float(-np.sum(alast ** (-1.0 / xi)) - cnt.sum() * lsig - (1.0 / xi + 1.0) * np.sum(np.log(A[ok])))
 
 
 def fit_rlargest_gev(top, J, *, trend=False, years=None):
@@ -624,15 +634,16 @@ def fit_rlargest_gev(top, J, *, trend=False, years=None):
         warnings.simplefilter("ignore")
         c0, l0, s0 = stats.genextreme.fit(maxima)
     x0 = [l0, 0.0, math.log(s0), -c0] if trend else [l0, math.log(s0), -c0]
-    f = lambda th: -_rl_loglik(th, tops, yrs, ybar, trend)
+    packed = _rl_pack(tops)
+    f = lambda th: -_rl_loglik(th, tops, yrs, ybar, trend, packed)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        r1 = optimize.minimize(f, x0, method="Nelder-Mead", options={"xatol": 1e-9, "fatol": 1e-10, "maxiter": 40000})
+        r1 = optimize.minimize(f, x0, method="Nelder-Mead", options={"xatol": 1e-8, "fatol": 1e-10, "maxiter": 20000})
         r2 = optimize.minimize(f, r1.x, method="L-BFGS-B", options={"gtol": 1e-8, "maxiter": 5000})
     th = r2.x if r2.fun <= r1.fun else r1.x
     ll = -float(min(r1.fun, r2.fun))
     names = ["mu0", "mu1", "log_sigma", "xi"] if trend else ["mu0", "log_sigma", "xi"]
-    gll = lambda t: _rl_loglik(t, tops, yrs, ybar, trend)
+    gll = lambda t: _rl_loglik(t, tops, yrs, ybar, trend, packed)
     conv = bool(r2.success) and _converged(gll, th, ll)
     cov, se = _cov_se(gll, th, names)
     p = dict(zip(names, map(float, th)))
@@ -688,28 +699,48 @@ def _rec_frozen(family, th):
     return p, _frozen(family, p)
 
 
+def _rec_logs(family, th, x):
+    """(log f, log Fbar, log F) at x for the record families, in closed form."""
+    if family == "exponential":
+        a = math.exp(th[0])
+        lsf = -a * x
+        return math.log(a) + lsf, lsf, np.log(-np.expm1(lsf))
+    if family == "weibull":
+        c, lam = math.exp(th[0]), math.exp(th[1])
+        lz = np.log(x) - math.log(lam)
+        zc = np.exp(c * lz)
+        return math.log(c) - math.log(lam) + (c - 1) * lz - zc, -zc, np.log(-np.expm1(-zc))
+    loc, sg = th[0], math.exp(th[1])
+    w = (x - loc) / sg
+    e = np.exp(-w)
+    lcdf = -e
+    return -math.log(sg) - w - e, np.log(-np.expm1(-e)), lcdf
+
+
 def _rec_loglik_fn(seqs, family, use_times):
     kind = seqs[0].kind
     k = seqs[0].k
     vals = [np.asarray(q.values, dtype=float) for q in seqs]
     allv = np.concatenate(vals)
     last = np.array([v[-1] for v in vals])
-    Ns = np.array([v.size for v in vals], dtype=float)
+    nlast = len(vals)
+    Ns = float(sum(v.size for v in vals))
     surv = np.concatenate([np.asarray(q.survivors, dtype=float) for q in seqs]) if use_times else None
+    if family == "weibull" and np.any(allv <= 0):
+        raise ValueError("Weibull record likelihood needs positive record values")
+    both = np.concatenate([allv, last])
 
     def ll(th):
-        _, fr = _rec_frozen(family, th)
         with np.errstate(all="ignore"):
-            lp = fr.logpdf(allv)
+            lp, lsf, lcdf = _rec_logs(family, th, both)
+            lp_a, lsf_a, lcdf_a = lp[:-nlast], lsf[:-nlast], lcdf[:-nlast]
             if use_times:
-                lg = fr.logcdf(allv) if kind == "upper" else fr.logsf(allv)
-                terms = lp + np.where(surv > 0, surv * lg, 0.0)
-                v = float(np.sum(terms))
+                lg = lcdf_a if kind == "upper" else lsf_a
+                v = float(np.sum(lp_a) + np.sum(np.where(surv > 0, surv * lg, 0.0)))
+            elif kind == "upper":
+                v = float(Ns * math.log(k) + np.sum(lp_a - lsf_a) + k * np.sum(lsf[-nlast:]))
             else:
-                if kind == "upper":
-                    v = float(np.sum(Ns) * math.log(k) + np.sum(lp - fr.logsf(allv)) + k * np.sum(fr.logsf(last)))
-                else:
-                    v = float(np.sum(Ns) * math.log(k) + np.sum(lp - fr.logcdf(allv)) + k * np.sum(fr.logcdf(last)))
+                v = float(Ns * math.log(k) + np.sum(lp_a - lcdf_a) + k * np.sum(lcdf[-nlast:]))
         return v if np.isfinite(v) else -1e300
     return ll
 
