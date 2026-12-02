@@ -39,8 +39,8 @@ The package needs no network access at run time.
 | `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README and the 12 documents in one file, with the 5 figures embedded and the links between documents working offline | about 10 s |
 | `python scripts/calibrate.py` | the six files in `results/calibration/` | about 40 s (33 s of computation in the latest run) |
 | `python scripts/dev_measurements.py` | `results/dev_measurements.csv`: 64 development measurements, each with the document that quotes it | about 15 s |
-| `pytest -q` | 431 fast tests (278 under `tests/`, 153 under `tests/apps/`) | 72 s in the latest run (2026-12-02) |
-| `pytest -q -m slow` | 20 slow tests (7 library, including a full suite run against the review table; 13 toolkit) | 677 s in the latest run, together with the 7 data tests (`-m "(slow or data) and not network"`) |
+| `pytest -q` | 442 fast tests (278 under `tests/`, 164 under `tests/apps/`) | 72 s on an idle machine before the second review round (431 tests); 212 s in the latest run, concurrent with the slow tests (2026-12-02) |
+| `pytest -q -m slow` | 20 slow tests (7 library, including a full suite run against the review table; 13 toolkit) | 677 s on an idle machine, together with the 7 data tests (`-m "(slow or data) and not network"`); 1310 s in the latest run, concurrent with other work |
 
 The calibration tables in `results/calibration/` are written by `scripts/calibrate.py` (panel review B′-F4, C′-F6; until then they had been written by hand, without a kept script, and this paragraph wrongly attributed them to the calibration tests, which only assert maxima):
 - `calibration_grid.csv`: every point of the calibration grid;
@@ -79,21 +79,21 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 
 **Data.** `python -m krecord_kl.apps data fetch --all` downloads the seven data sets; `data/manifest.csv` pins the SHA-256 of every raw and processed file, and a later fetch or `data verify` reports any difference as drift. The CRAN packages are pinned by version (ismev 1.43, evd 2.3-7.1, extRemes 2.2-1, fitdistrplus 1.2-6, ReIns 1.0.16); the GHCN-Daily extract ends on 2025-12-31 and the USGS extract on 2025-09-30.
 
-**Commands and recorded run times** (commit 336e052; the four cases ran concurrently on 8 cores, Windows):
+**Commands and recorded run times** (commit 7ab5e5e; the four cases ran concurrently on 8 cores, Windows):
 
 | Command | Time |
 |---|---|
-| `python -m krecord_kl.apps case run reliability` | 997 s |
-| `python -m krecord_kl.apps case run climate` | 1038 s |
-| `python -m krecord_kl.apps case run insurance` | 276 s |
-| `python -m krecord_kl.apps case run design` | 1050 s |
+| `python -m krecord_kl.apps case run reliability` | 955 s |
+| `python -m krecord_kl.apps case run climate` | 525 s |
+| `python -m krecord_kl.apps case run insurance` | 249 s |
+| `python -m krecord_kl.apps case run design` | 1109 s |
 | `python -m krecord_kl.apps case run <case> --quick` | 13–75 s per case |
-| `pytest -q tests/apps` (fast) | about 30 s (153 tests) |
+| `pytest -q tests/apps` (fast) | about 30 s (164 tests) |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
 
 **Seeds.** Case study 1 uses 20261201, case study 2 20261202, case study 3 20261203 and case study 4 20261204 (`--seed` overrides). Each section draws from `numpy.random.default_rng(SeedSequence(seed, spawn_key=(stable_hash(section),)))`, with `stable_hash` a SHA-256 of the section name, so a section's numbers do not depend on which other sections ran.
 
-**Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs).
+**Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs). After the second review round the four cases were run from 30cb12f, 07c6ed2 and 7ab5e5e, whose source differs only in the wording rule of the reliability decision text; all three runs gave byte-identical tables, figures, figure-data files and reports.
 
 ## Repository history
 

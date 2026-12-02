@@ -386,3 +386,13 @@ Three findings were should-fix: the finite-difference steps of the convergence r
 | O21 | nit | The provenance of the GPD thresholds was dropped. | **Applied.** The paper and `docs/apps.md` give the levels of McNeil (1997) and Beirlant et al. (2004, §6.2.4) and keep "not selected by a formal procedure"; these choices were checked through secondary accounts only. |
 | O23 | nit | The decision text's conclusion ignores the sign it computes. | **Applied** (as M30). |
 | O24 | nit | Nothing checks that the released source equals that of the run commit. | **Applied.** `revision_numbers.py` asserts `git diff --quiet <run commit> -- src` (working tree against the run commit). |
+
+## Drift check after the second review round (2026-12-02, commit 7ab5e5e)
+
+The documents were checked against the code after the fixes D69–D74 and the rerun of the case studies.
+
+- **Behaviour changed in this round** (finite-difference steps, the second GEV start, the r-largest start, failed refits, `binary_kl`, `quantile_from_sample`, `simulate_record_values`): no document describes the earlier behaviour except the decision log and the review records, which describe it as superseded. `docs/api_apps.md` was regenerated (`max_records`, `DesignRun.n_too_few`) and `gen_api_apps.py --check` passes.
+- **Numbers quoted from the runs** (`docs/apps.md`, results section): the Venice interval for one value per year (27.7 cm), the over-dispersion results at the reporting thresholds and at the retention levels, and the wording of the design replicates were corrected; every other number agrees with the tables of the run from 7ab5e5e.
+- **Counts and timings**: test counts (442 fast; 27 slow and data) and run times updated in `CHANGELOG.md`, `docs/reproducibility.md` and `docs/verification.md`.
+- **Generated manuscript numbers**: `check_manuscript_numbers.py` passes for both manuscripts; the run commit cited by the revision is 7ab5e5e, and `src/` of the working tree equals that commit.
+- **Terms**: no local path, user name or session identifier in any file or commit message of the history (see `docs/reproducibility.md`, Repository history).

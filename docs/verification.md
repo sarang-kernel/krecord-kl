@@ -103,7 +103,7 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 
 ## 5. Tests
 
-`pytest -q` runs the fast set: 431 tests on 2 December 2026, 278 under `tests/` (the library, listed below) and 153 under `tests/apps/` (the toolkit, `docs/apps.md`), in 72 s. `pytest -q -m slow` runs the slow set: 20 tests, 7 for the library and 13 for the toolkit. The 7 data tests need the filled cache and the 7 network tests need access to the data hosts. The latest counts and results are recorded in `CHANGELOG.md`.
+`pytest -q` runs the fast set: 442 tests on 2 December 2026, 278 under `tests/` (the library, listed below) and 164 under `tests/apps/` (the toolkit, `docs/apps.md`), in 212 s while the slow set ran alongside (72 s on an idle machine for the 431 tests before the second review round). `pytest -q -m slow` runs the slow set: 20 tests, 7 for the library and 13 for the toolkit. The 7 data tests need the filled cache and the 7 network tests need access to the data hosts. The latest counts and results are recorded in `CHANGELOG.md`.
 
 | File | Tests |
 |---|---|

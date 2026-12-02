@@ -206,7 +206,7 @@ Unit costs on the current code (Windows, Python 3.11.16, numpy 2.4.6, scipy 1.17
 
 The Weibull, Gumbel and GEV fits are the toolkit's own maximum-likelihood fits (a profile score for the Weibull shape; L-BFGS-B with the analytic gradient from an L-moment start for the GEV). They replace the generic scipy fits for speed; `tests/apps/test_fitting.py` checks that they never reach a lower log-likelihood than scipy (largest difference found 7 × 10⁻⁸). Before vectorisation the r-largest fit took 4.2 s and the records-only fit 99 ms.
 
-**Full runs** (commit 336e052, code tree clean, the four cases run concurrently on 8 cores): reliability 997 s, climate 1038 s, insurance 276 s, design 1050 s. At commit f7667e9, before the review round of 2 December 2026, they took 579, 819, 171 and 682 s; the increase is expected from the Newton steps that now end every fit and from the four starts of the records-only fit. The design estimated 209, 555, 76 and 854 s for single runs.
+**Full runs** (commit 7ab5e5e, code tree clean, the four cases run concurrently on 8 cores): reliability 955 s, climate 525 s, insurance 249 s, design 1109 s. At commit 336e052, before the second review round, they took 997, 1038, 276 and 1050 s, and at commit f7667e9, before the first, 579, 819, 171 and 682 s; the increase over f7667e9 is expected from the Newton steps that now end every fit and from the four starts of the records-only fit. The climate case takes about half as long since the fitting changes of the second review round; the cause was not profiled. Timings of concurrent runs vary with the load of the machine. The design estimated 209, 555, 76 and 854 s for single runs.
 
 ## Deviations from the design
 
