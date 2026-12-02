@@ -152,3 +152,17 @@ def test_reliability_decision_text_follows_the_sign_of_the_deviation():
     assert "agree within 3 % for T1 (N = 50)" in text
     assert "understate" not in text and "optimistic" not in text
 
+
+def test_reliability_decision_text_states_only_what_the_table_shows():
+    from krecord_kl.apps.cases.cs1_reliability import _check_text
+    # a design simulated at one size has no smallest size; a misspecified coverage above the Weibull-truth
+    # minimum does not 'fall' (review finding M30)
+    rows = [_row("T4", "Weibull fit", 1.0, 5, "analytic", 0.40), _row("T4", "Weibull fit", 1.0, 5, "simulated", 0.90),
+            _row("T5", "Weibull fit", 1.0, 5, "analytic", 0.40), _row("T5", "Weibull fit", 1.0, 5, "simulated", 0.30),
+            _row("T5", "Weibull fit", 1.0, 50, "analytic", 0.10), _row("T5", "Weibull fit", 1.0, 50, "simulated", 0.10),
+            _row("T3/ML", "Weibull fit", 1.0, 50, "simulated", 0.1, 0.90),
+            _row("T3/ML", "lognormal fit", 1.0, 50, "simulated", 0.2, 0.93)]
+    text = _check_text(rows)
+    assert "T4" not in text and "overstate it for T5 (R = 5) by up to 25 %" in text
+    assert "falls to" not in text and "is at least 0.93" in text
+

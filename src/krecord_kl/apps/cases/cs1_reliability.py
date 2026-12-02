@@ -83,7 +83,9 @@ def _basis(r, reps):
 def _check_text(design_rows):
     """How the simulated rows of the designs table compare with the analytic (large-sample) rows, and the
     coverage of the record likelihood with survivor counts (T3/ML) under each truth; computed, not fixed
-    prose. The verdict for the smallest sizes follows the sign of each design's deviation."""
+    prose. The verdict for the smallest sizes follows the sign of each design's deviation; a design simulated at
+    one size only has no smallest size and is left out; the misspecified coverage 'falls to' its value only when
+    that value is below every coverage with the Weibull as truth."""
     an = {(r["design"], r["parent"], r["t"], r["size"]): r for r in design_rows if r["kind"] == "analytic"}
     sims = [r for r in design_rows if r["kind"] == "simulated"]
     large, small = [], {}
@@ -92,6 +94,8 @@ def _check_text(design_rows):
         if a is None or not (np.isfinite(a["rel_rmse"]) and np.isfinite(r["rel_rmse"])):
             continue
         sizes = sorted({q["size"] for q in sims if q["design"] == r["design"]})
+        if len(sizes) < 2:
+            continue
         dev = r["rel_rmse"] / a["rel_rmse"] - 1.0
         if r["size"] == sizes[0]:
             key = (r["design"], r["size"])
@@ -129,7 +133,8 @@ def _check_text(design_rows):
                  f"(T3/ML) covers {min(wb):.3g} to {max(wb):.3g}")
         if ln:
             w = min(ln, key=lambda r: r["coverage"])
-            text += (f"; with the lognormal as truth the Weibull likelihood is misspecified, and its coverage falls to "
+            verb = "falls to" if w["coverage"] < min(wb) else "is at least"
+            text += (f"; with the lognormal as truth the Weibull likelihood is misspecified, and its coverage {verb} "
                      f"{w['coverage']:.3g} at t = {w['t']:g} with {w['size']} sequences")
         text += "."
     return text.strip()
