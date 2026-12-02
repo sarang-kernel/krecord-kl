@@ -9,6 +9,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+def _portable(text):
+    """Defaults that resolve to paths on the build machine (the data cache) are written by name, so the
+    generated file does not depend on where the repository was checked out."""
+    from krecord_kl.apps.data.registry import DEFAULT_CACHE
+    text = text.replace(repr(DEFAULT_CACHE), "DEFAULT_CACHE")
+    if str(ROOT) in text or str(ROOT.as_posix()) in text:
+        raise SystemExit(f"absolute path of the build machine in a signature: {text}")
+    return text
+
+
 MODULES = [
     ("krecord_kl.apps.sequences", "Record sequences: extraction, simulation, record-count laws (R1, R2)"),
     ("krecord_kl.apps.coords", "Coordinates s, u and mu with intervals (R3, R4)"),
@@ -51,6 +61,7 @@ def _entries(modname):
             sig = str(inspect.signature(obj))
         except (TypeError, ValueError):
             sig = "(...)"
+        sig = _portable(sig)
         kind = "dataclass" if inspect.isclass(obj) and dataclasses.is_dataclass(obj) else (
             "class" if inspect.isclass(obj) else "function")
         doc = _first_para(obj)
