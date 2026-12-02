@@ -287,6 +287,36 @@ def record_count_test(x, k=1, kind="upper", direction="forward", ties="strict", 
     return StatResult(name, c, _two_sided(c, null), "two-sided", N, "permutation", {**det, "B": int(B)})
 
 
+def record_count_orders(x, time, k=1, kind="upper", direction="forward", ties="strict", B=9999, M=200, *, rng):
+    """record_count_test when observations sharing a time have no known order (claims of one year, of one day).
+    Rows are sorted by time and, M times, put in a random order within each group of equal times. The null
+    does not depend on the order and is computed once (exact for untied x, B permutations otherwise).
+    Statistic: the median count over the M orders; p-value: the largest two-sided p-value over them
+    (conservative, as for G2). Descriptive."""
+    x = np.asarray(x, dtype=float).ravel()
+    t = np.asarray(time, dtype=float).ravel()
+    if x.size != t.size:
+        raise ValueError("x and time must have the same length")
+    N = x.size
+    M = max(1, int(M))
+    rows = np.vstack([_signed(x[np.lexsort((rng.random(N), t))], kind, direction) for _ in range(M)])
+    counts = _count_records(rows, int(k), ties)
+    from .sequences import expected_record_count, record_count_variance
+    det = {"expected": expected_record_count(N, k), "variance": record_count_variance(N, k), "k": int(k), "kind": kind,
+           "direction": direction, "orders": M, "count_min": float(counts.min()), "count_max": float(counts.max())}
+    name = f"records {kind} {direction} k={k} (random within-time orders)"
+    if not _tied(x):
+        pmf = record_count_pmf(N, k)
+        ps = [float(min(1.0, 2 * min(pmf[int(round(c)):].sum(), pmf[:int(round(c)) + 1].sum()))) for c in counts]
+        null_kind = "exact-untied"
+    else:
+        null = np.concatenate([_count_records(Xb, int(k), ties) for Xb in _perm_batches(rng, rows[0], int(B))])
+        ps = [_two_sided(float(c), null) for c in counts]
+        null_kind = "permutation"
+        det["B"] = int(B)
+    return StatResult(name, float(np.median(counts)), float(max(ps)), "two-sided", N, null_kind, det)
+
+
 def _trend_stat(X, k, ties):
     X = np.atleast_2d(X)
     uf = _count_records(X, k, ties)

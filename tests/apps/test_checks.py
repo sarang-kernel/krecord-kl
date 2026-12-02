@@ -128,3 +128,25 @@ def test_spacing_test_size():
         m = fit_parent(x, "gev")
         rej += spacing_test(extract_k_records(x, 1), m, B=49, rng=rng).p_value <= 0.05
     assert rej / 60 < 0.05 + 3 * math.sqrt(0.05 * 0.95 / 60)
+
+
+def test_record_count_orders_distinct_times_equals_plain_test():
+    from krecord_kl.apps.checks import record_count_orders, record_count_test
+    x = np.random.default_rng(5).normal(size=60)
+    t = np.arange(60.0)
+    a = record_count_orders(x, t, k=2, M=5, rng=np.random.default_rng(1))
+    b = record_count_test(x, k=2, rng=np.random.default_rng(1))
+    assert a.statistic == b.statistic and a.p_value == pytest.approx(b.p_value)
+    assert a.details["count_min"] == a.details["count_max"]
+
+
+def test_record_count_orders_ignores_row_order_within_time():
+    from krecord_kl.apps.checks import record_count_orders
+    g = np.random.default_rng(7)
+    x = g.exponential(size=200)
+    yr = g.integers(0, 10, size=200).astype(float)
+    srt = np.argsort(-x)                         # rows sorted by size, as in a source file
+    a = record_count_orders(x, yr, M=50, rng=np.random.default_rng(3))
+    b = record_count_orders(x[srt], yr[srt], M=50, rng=np.random.default_rng(3))
+    assert abs(a.statistic - b.statistic) <= 1.0
+    assert 1 < a.statistic < 20
