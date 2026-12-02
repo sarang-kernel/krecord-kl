@@ -1,0 +1,13 @@
+series,fit,values_used,loc,loc_se,sigma,sigma_se,t100,note
+Fort Collins precipitation,"Gumbel, full series",100,1.3988265245625873,0.060599512520924624,0.5784563166131995,0.04736200133629314,4.059811902154825,
+Fort Collins precipitation,"Gumbel, k = 1 records with times",4,,,,,,skipped: fewer than 5 records
+Venice sea level,"Gumbel, full series",125,103.79130636316256,1.815245709988715,19.168491461681167,1.2491202138467223,,gate rejected: comparison of records-only and full-series fits only
+Venice sea level,"Gumbel, k = 1 records with times",9,91.73528194926865,7.08066464344208,15.163191467086149,3.2391808284102064,,gate rejected: comparison of records-only and full-series fits only
+Fort Collins TMAX,"Gumbel, full series",131,35.12981498522723,0.1320542752738865,1.4253993735570412,0.089590501929226,,gate rejected: comparison of records-only and full-series fits only
+Fort Collins TMAX,"Gumbel, k = 1 records with times",6,35.305198455482525,0.37834886382423505,0.7672630771302295,0.15348018397607327,,gate rejected: comparison of records-only and full-series fits only
+Central Park TMAX,"Gumbel, full series",157,35.18969560304591,0.13332935988250333,1.579083781623546,0.09507481064345526,42.45371664009691,
+Central Park TMAX,"Gumbel, k = 1 records with times",6,34.607251812725664,0.6496302134051392,1.140977707103826,0.253875418843108,39.85591952982865,
+Central Park precipitation,"Gumbel, full series",157,66.9515389694908,1.8343877230644996,21.919507736075733,1.4002073965398323,167.78454553292286,
+Central Park precipitation,"Gumbel, k = 1 records with times",5,67.68678172916889,11.045484298210141,22.87656313451109,5.419079908502539,172.9223859436957,
+Potomac discharge,"Gumbel, full series",95,93363.94181792927,4853.423104329276,45336.9538019864,3788.01974050547,301920.69479454256,
+Potomac discharge,"Gumbel, k = 1 records with times",3,,,,,,skipped: fewer than 5 records

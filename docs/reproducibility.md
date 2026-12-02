@@ -73,6 +73,28 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 - **Simulations.** These depend on numpy's generator streams, which numpy keeps stable within a major version.
 - **Platform.** Platform differences in libm can change the last digit of double-precision results, but not the 12-digit values compared in the regression tests.
 
+## Applications toolkit
+
+**Environment.** As above, with pandas 2.3.3, matplotlib 3.11.2 and rdata 1.1.0 (`pip install -e ".[apps]"`). Every case writes the versions it ran with, the git commit and whether the code tree was clean to its `provenance.csv`.
+
+**Data.** `python -m krecord_kl.apps data fetch --all` downloads the seven data sets; `data/manifest.csv` pins the SHA-256 of every raw and processed file, and a later fetch or `data verify` reports any difference as drift. The CRAN packages are pinned by version (ismev 1.43, evd 2.3-7.1, extRemes 2.2-1, fitdistrplus 1.2-6, ReIns 1.0.16); the GHCN-Daily extract ends on 2025-12-31 and the USGS extract on 2025-09-30.
+
+**Commands and recorded run times** (commit f7667e9; the four cases ran concurrently on 8 cores, Windows):
+
+| Command | Time |
+|---|---|
+| `python -m krecord_kl.apps case run reliability` | 579 s |
+| `python -m krecord_kl.apps case run climate` | 819 s |
+| `python -m krecord_kl.apps case run insurance` | 171 s |
+| `python -m krecord_kl.apps case run design` | 682 s |
+| `python -m krecord_kl.apps case run <case> --quick` | 13–75 s per case |
+| `pytest -q tests/apps` (fast) | about 30 s |
+| `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
+
+**Seeds.** Case study 1 uses 20261201, case study 2 20261202, case study 3 20261203 and case study 4 20261204 (`--seed` overrides). Each section draws from `numpy.random.default_rng(SeedSequence(seed, spawn_key=(stable_hash(section),)))`, with `stable_hash` a SHA-256 of the section name, so a section's numbers do not depend on which other sections ran.
+
+**Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs).
+
 ## Known limits
 
 - The float backend is calibrated for orders in [0.5, 20] on the full grid. It is also measured (`results/calibration/near_diagonal_and_large_orders.csv`, `extended_cases.csv`, `results/dev_measurements.csv`) and tested for:

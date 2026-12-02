@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased (2026-12-02)
+
+The library (`src/krecord_kl/` outside `apps/`) is unchanged; the version number stays 1.0.0.
+
+- **Corrected manuscript** (`manuscript/corrected/`): the paper's errors corrected on the gamma scale, with a change list, a difference document and the numbers it quotes, each traced to the library.
+- **Cross-checks** (`crosscheck/`, `docs/verification.md` §6): R with MPFR, Lean 4 proofs of the algebraic identities, and Julia with Arb ball arithmetic (301 values certified; the mp backend agrees to at least 41 digits).
+- **Applications toolkit** `krecord_kl.apps` (`docs/apps.md`, `docs/api_apps.md`):
+  - record sequences, coordinates s, u and μ with exact and bootstrap intervals, the measures through their monotone maps, the primary gate (G1, G2, Holm) and record statistics, fits (full-sample, GPD tail, r-largest, records-only), extremes, ECOMOR and LCR treaties, data-free design calculations, simulation studies;
+  - a data layer for seven public data sets with pinned SHA-256, drift detection, restricted redirects and data cards;
+  - a report layer with an output guard against writing observations, a report contract and its lint;
+  - four reproducible case studies (reliability, climate and hydrology, insurance, design) with full runs in `results/apps/`;
+  - the command line `krecord-kl-apps` (`python -m krecord_kl.apps`).
+- **Theory** (`docs/theory.md` §11): the mathematical basis R1–R10 of the toolkit, with Propositions B′ (the past measure is increasing) and E (the retention measure of ECOMOR treaties); both proofs were reviewed independently and the review's findings applied (`docs/reviews.md`).
+- **Defects found and fixed while building the toolkit** (decisions D58–D61): record counts read Secura's size-sorted rows as a time order; the r-largest fit reported a converged optimum as not converged; the records-only likelihood raised on an overflowing trial step; numpy scalars were written as `np.float64(…)` in one table. The return-period axis of `results/apps/design/figures/master_curves.png` placed its ticks at the wrong positions and is fixed.
+- **Tests** (2026-12-02, the code of commit f7667e9): 422 fast tests pass (277 library, 145 toolkit) in 72 s; 19 slow tests (7 library, 12 toolkit, of which 4 also use the data cache) in 570 s; 7 further data tests in 4 s. The 7 network tests were not rerun (the data were fetched on 2026-12-01).
+
 ## 1.0.0 (2026-11-27)
 
 First release.
