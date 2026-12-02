@@ -35,7 +35,8 @@ class DesignRun:
     coverage: float | None
     coverage_se: float | None
     mean_width: float | None
-    n_failed: int = 0
+    n_failed: int = 0          # fits that raised or did not converge, excluded
+    n_too_few: int = 0         # replicates with fewer than 5 record values (no records fit), excluded
 
 
 @dataclass(frozen=True)
@@ -112,6 +113,7 @@ def simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng):
             raise ValueError(f"unknown design {dsg!r}")
         for size in sizes[dsg]:
             est, cis, loaded, destroyed = [], [], [], []
+            too_few = 0
             for _ in range(int(reps)):
                 if dsg in ("T1", "T2"):
                     x = np.asarray(parent.rvs(int(size), rng), dtype=float)
@@ -148,13 +150,18 @@ def simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng):
                         est.append(c.prob)
                         cis.append(c.prob_ci)
                     else:
+                        # excluded replicates are counted by cause (review finding M32)
                         try:
                             m = fit_from_records(seqs, "weibull", use_times=(dsg == "T3/ML"))
-                            if not m.converged:
-                                raise ValueError("record fit did not converge")
-                            f, ci = _wald_F(m, t) if dsg == "T3/ML" else (float(m.parent.cdf(t)), None)
-                        except ValueError:
-                            f, ci = math.nan, None
+                        except ValueError as exc:
+                            m = None
+                            too_few += "fewer than 5 record values" in str(exc)
+                        f, ci = math.nan, None
+                        if m is not None and m.converged:
+                            try:
+                                f, ci = _wald_F(m, t) if dsg == "T3/ML" else (float(m.parent.cdf(t)), None)
+                            except ValueError:
+                                f, ci = math.nan, None
                         est.append(f)
                         cis.append(ci if dsg == "T3/ML" else None)
             if dsg == "T4/ML":
@@ -163,7 +170,7 @@ def simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng):
             ok = np.isfinite(e)
             run = _summ(dsg, pname, t, size, F, e[ok], [c for c, o in zip(cis, ok) if o] if cis else [],
                         np.asarray(loaded)[ok], np.asarray(destroyed)[ok])
-            out.append(dataclasses.replace(run, n_failed=int((~ok).sum())))
+            out.append(dataclasses.replace(run, n_failed=int((~ok).sum()) - too_few, n_too_few=too_few))
     return out
 
 

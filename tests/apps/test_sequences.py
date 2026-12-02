@@ -110,3 +110,11 @@ def test_guard_counterexample_of_R3():
             counts.append(int(np.sum(s.values <= t)))
     c = np.asarray(counts)
     assert abs(c.mean() - 1 / 3) < 3 * c.std() / math.sqrt(c.size)
+
+
+def test_until_passing_is_capped():
+    # review finding O19(b): a threshold far in the tail made the record loop run without bound
+    with pytest.raises(ValueError, match="max_records"):
+        simulate_record_values(Exponential(1.0), 1, 1, until_passing=1e7, rng=np.random.default_rng(0))
+    out = simulate_record_values(Exponential(1.0), 1, 2, until_passing=3.0, rng=np.random.default_rng(0))
+    assert all(q.values[-1] > 3.0 for q in out)

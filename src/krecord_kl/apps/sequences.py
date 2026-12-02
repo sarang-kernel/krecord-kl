@@ -122,12 +122,13 @@ def _passes(value, t0, kind):
     return value > t0 if kind == "upper" else value < t0
 
 
-def simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind="upper", rng):
+def simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind="upper", rng, max_records=10**6):
     """Record values only, from the Poisson process of R1.
 
     The values are parent.cumhaz_inv(S_j / k) (upper) or parent.neglogcdf_inv(S_j / k) (lower),
     with S_j the cumulative sums of Exp(1) draws. Exactly one of n_records (stopping
-    ("records", N)) and until_passing (stopping ("pass", t0)) must be given."""
+    ("records", N)) and until_passing (stopping ("pass", t0)) must be given. With until_passing, a
+    sequence has 1 + Poisson(c0) records, c0 the coordinate of t0; ValueError if c0 exceeds max_records."""
     k = _check_k(k)
     _check_kind(kind)
     if (n_records is None) == (until_passing is None):
@@ -150,6 +151,8 @@ def simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, 
     c0 = parent.s_of_t(t0, k) if kind == "upper" else parent.u_of_t(t0, k)   # coordinate of t0
     if not np.isfinite(c0):
         raise ValueError("until_passing lies beyond the support: the sequence would never stop")
+    if c0 > max_records:
+        raise ValueError(f"until_passing implies about {c0:.3g} records per sequence, more than max_records = {max_records}")
     for _ in range(int(R)):
         S, total = [], 0.0
         while True:

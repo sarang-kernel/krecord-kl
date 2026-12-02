@@ -81,3 +81,24 @@ def test_replicates_at_the_ends_of_the_coordinate_scale():
     assert rb0.k_indicator == pytest.approx((float(kk.total_kl(2, 1)), float(kk.total_kl(1, 2))), rel=1e-12)
     rb_far = replicates_lower_bound(2, 1, 900.0)
     assert rb_far.sequences_indicator == float("inf")
+
+
+def test_binary_kl_and_indicator_bounds_are_accurate_for_tiny_probabilities():
+    # review finding O11: in double precision the (c - a) part of (1 - a) ln((1 - a)/(1 - c)) was lost once a
+    # and c fell below 1e-16, and K_mn turned negative from s of about 50
+    import mpmath as mp
+
+    def b_mp(a, c):
+        return a * mp.log(a / c) + (1 - a) * (mp.log1p(-a) - mp.log1p(-c))
+    for s in (40.0, 50.0, 100.0):
+        with mp.workdps(60):
+            pn, pm = mp.gammainc(2, s, mp.inf, regularized=True), mp.gammainc(1, s, mp.inf, regularized=True)
+            assert binary_kl(float(pn), float(pm)) == pytest.approx(float(b_mp(pn, pm)), rel=1e-9)
+            assert binary_kl(float(pm), float(pn)) == pytest.approx(float(b_mp(pm, pn)), rel=1e-9)
+            knm = b_mp(pn, pm) + pn * mp.mpf(D(2, 1, s, backend="mp", dps=40))
+            kmn = b_mp(pm, pn) + pm * mp.mpf(D(1, 2, s, backend="mp", dps=40))
+            b1, b2 = b_mp(mp.mpf("0.05"), mp.mpf("0.95")), b_mp(mp.mpf("0.05"), mp.mpf("0.95"))
+            ref = float(max(b1 / knm, b2 / kmn))
+        rb = replicates_lower_bound(2, 1, s)
+        assert rb.k_indicator[0] > 0 and rb.k_indicator[1] > 0
+        assert rb.sequences_indicator == pytest.approx(ref, rel=1e-6)

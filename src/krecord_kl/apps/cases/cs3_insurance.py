@@ -23,6 +23,7 @@ from ..report.style import SERIES
 from ..transforms import retention_from_coord, retention_kl
 from .common import CaseResult, RunLog, guard_for, load_dataset, now_utc, provenance_rows
 
+GATE_B = (9999, 999)       # Monte Carlo draws of the gate and dispersion tests: full mode, quick mode
 PORTFOLIOS = {
     "danish_fire": {"label": "Danish fire", "unit": "million DKK", "threshold": 10.0, "sensitivity": (5.0, 20.0),
                     "levels": (10.0, 20.0, 50.0), "dispersion_levels": (1.0, 10.0, 20.0, 50.0), "reporting": 1.0,
@@ -72,7 +73,7 @@ def _portfolio(ctx, did, df, log):
     N = x.size
     out = {"cfg": cfg, "x": x, "years": years, "Y": Y, "N": N, "nu": N / Y, "ties_time": tie_summary(time_),
            "ties_x": tie_summary(x)}
-    Bg = ctx.size(9999, 999)
+    Bg = ctx.size(*GATE_B)
     # ---- gate family
     with log.timed(f"{did}: gate"):
         counts = {lv: np.array([np.sum((years == y) & (x > lv)) for y in labels]) for lv in cfg["dispersion_levels"]}
@@ -102,14 +103,18 @@ def _portfolio(ctx, did, df, log):
         base = _premium_table(m, out["nu"], xi, nP, ctx.rng(f"{did}:premium"))
         par_reps, yb_reps, par_xi = [], [], []
         g = ctx.rng(f"{did}:parametric bootstrap")
-        fails = 0
+        # refits that raise or do not converge are excluded and counted (review findings O19, N27)
+        par_fail = yb_fail = 0
         for _ in range(B):
             try:
                 mb = m.refit(m.sample(g))
+                if not mb.converged:
+                    par_fail += 1
+                    continue
                 par_xi.append(mb.params["xi"])
                 par_reps.append(_premium_table(mb, mb.params["nu"], mb.params["xi"], nB, g))
             except Exception:
-                fails += 1
+                par_fail += 1
         g = ctx.rng(f"{did}:year-block bootstrap")
         yb_mu = {lv: [] for lv in cfg["levels"]}
         yb_xi = []
@@ -118,18 +123,22 @@ def _portfolio(ctx, did, df, log):
                 yb_mu[lv].append(np.sum(sz > lv) / Y)
             try:
                 mb = fit_gpd_tail(sz, cfg["threshold"], periods=pr)
+                if not mb.converged:
+                    yb_fail += 1
+                    continue
                 yb_xi.append(mb.params["xi"])
                 yb_reps.append(_premium_table(mb, mb.params["nu"], mb.params["xi"], nB, g))
             except Exception:
-                fails += 1
+                yb_fail += 1
+        fails = par_fail + yb_fail
         if fails:
-            log.warn(f"{did}: {fails} bootstrap refits failed")
+            log.warn(f"{did}: {par_fail} parametric and {yb_fail} year-block bootstrap refits failed or did not converge")
         sens = {u: _premium_table(fits[u], out["nu"], fits[u].params["xi"], nP, ctx.rng(f"{did}:sensitivity:{u}"))
                 for u in cfg["sensitivity"]}
     labs, top, cnt = period_order_statistics(x, years, R_MAX)
     emp = {(r, tr): float(np.mean(f(top, r))) for r in range(1, R_MAX + 1) for tr, f in (("ecomor", ecomor_payout), ("lcr", lcr_payout))}
     out.update(base=base, par_reps=par_reps, yb_reps=yb_reps, par_xi=np.array(par_xi), yb_xi=np.array(yb_xi), sens=sens,
-               emp=emp, yb_mu=yb_mu, B=B, fails=fails)
+               emp=emp, yb_mu=yb_mu, B=B, fails=fails, par_fail=par_fail, yb_fail=yb_fail)
     return out
 
 
@@ -253,14 +262,19 @@ def run(ctx):
                                 "xi_low": r["xi_ci"][0], "xi_high": r["xi_ci"][1],
                                 "frac_param_xi_ge_0_5": float(np.mean(r["par_xi"] >= 0.5)) if r["par_xi"].size else math.nan,
                                 "frac_param_xi_ge_1": float(np.mean(r["par_xi"] >= 1.0)) if r["par_xi"].size else math.nan,
-                                "frac_yearblock_xi_ge_0_5": float(np.mean(r["yb_xi"] >= 0.5)) if r["yb_xi"].size else math.nan})
+                                "frac_yearblock_xi_ge_0_5": float(np.mean(r["yb_xi"] >= 0.5)) if r["yb_xi"].size else math.nan,
+                                "bootstrap_B": r["B"], "bootstrap_failed_param": r["par_fail"],
+                                "bootstrap_failed_yearblock": r["yb_fail"]})
                 rows.append(row)
     prem_sec = sens_sec if rejected else "Domain results"
-    write_table(rows, T / "premiums.csv", guard=guard, exempt=("threshold", "r"))
+    write_table(rows, T / "premiums.csv", guard=guard,
+                exempt=("threshold", "r", "bootstrap_B", "bootstrap_failed_param", "bootstrap_failed_yearblock"))
     rep.table(T / "premiums.csv", "Expected annual payout (or 'infinite' where xi >= 1), standard deviation (none where "
               "xi >= 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap "
               "intervals of the median, P(N < r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR "
-              "treaties of order r = 1-10; then the threshold-sensitivity runs.", template="none", source="data",
+              "treaties of order r = 1-10; then the threshold-sensitivity runs. The main rows give the number B of "
+              "bootstrap replicates and how many parametric and year-block refits failed or did not converge; "
+              "those are excluded from the intervals.", template="none", source="data",
               measure="no", section=prem_sec)
 
     # ---- Table 3.5 matched tails (Danish)

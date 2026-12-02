@@ -137,6 +137,18 @@ def test_reliability_decision_text_is_computed_from_the_designs_table():
             _row("T3/ML", "Weibull fit", 1.0, 50, "simulated", 0.1, 0.95),
             _row("T3/ML", "lognormal fit", 1.0, 50, "simulated", 0.2, 0.52)]
     text = _check_text(rows)
-    assert "within 3 %" in text and "+50 %" in text
+    assert "within 3 %" in text and "understate the simulated RMSE of T5 (R = 5) by up to 50 %" in text
     assert "covers 0.95 to 0.95" in text and "falls to 0.52 at t = 1 with 50 sequences" in text
+
+
+def test_reliability_decision_text_follows_the_sign_of_the_deviation():
+    from krecord_kl.apps.cases.cs1_reliability import _check_text
+    rows = [_row("T2", "Weibull fit", 1.0, 50, "analytic", 0.50), _row("T2", "Weibull fit", 1.0, 50, "simulated", 0.40),
+            _row("T2", "Weibull fit", 1.0, 500, "analytic", 0.10), _row("T2", "Weibull fit", 1.0, 500, "simulated", 0.10),
+            _row("T1", "Weibull fit", 1.0, 50, "analytic", 0.30), _row("T1", "Weibull fit", 1.0, 50, "simulated", 0.31),
+            _row("T1", "Weibull fit", 1.0, 500, "analytic", 0.10), _row("T1", "Weibull fit", 1.0, 500, "simulated", 0.10)]
+    text = _check_text(rows)
+    assert "overstate it for T2 (N = 50) by up to 20 %" in text
+    assert "agree within 3 % for T1 (N = 50)" in text
+    assert "understate" not in text and "optimistic" not in text
 

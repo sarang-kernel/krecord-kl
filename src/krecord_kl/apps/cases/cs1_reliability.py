@@ -67,26 +67,60 @@ def _analytic(parent, pname, t, weib):
 
 
 
+
+def _basis(r, reps):
+    """Basis column of a simulated design row: the number of experiments and, by cause, the replicates
+    excluded; a row with more than 5 % excluded is conditional on success and says so (review finding M32)."""
+    text = f"{reps} simulated experiments"
+    if r.n_failed:
+        text += f"; {r.n_failed} fits raised or did not converge, excluded"
+    if r.n_too_few:
+        text += f"; {r.n_too_few} with fewer than 5 record values, excluded"
+    if (r.n_failed + r.n_too_few) > 0.05 * reps:
+        text += "; more than 5 % excluded: the row describes the successful replicates only"
+    return text
+
 def _check_text(design_rows):
     """How the simulated rows of the designs table compare with the analytic (large-sample) rows, and the
-    coverage of the record likelihood with survivor counts (T3/ML) under each truth; computed, not fixed prose."""
+    coverage of the record likelihood with survivor counts (T3/ML) under each truth; computed, not fixed
+    prose. The verdict for the smallest sizes follows the sign of each design's deviation."""
     an = {(r["design"], r["parent"], r["t"], r["size"]): r for r in design_rows if r["kind"] == "analytic"}
     sims = [r for r in design_rows if r["kind"] == "simulated"]
-    dev = {}
+    large, small = [], {}
     for r in sims:
         a = an.get((r["design"], r["parent"], r["t"], r["size"]))
         if a is None or not (np.isfinite(a["rel_rmse"]) and np.isfinite(r["rel_rmse"])):
             continue
         sizes = sorted({q["size"] for q in sims if q["design"] == r["design"]})
-        dev.setdefault("small" if r["size"] == sizes[0] else "large", []).append(r["rel_rmse"] / a["rel_rmse"] - 1.0)
+        dev = r["rel_rmse"] / a["rel_rmse"] - 1.0
+        if r["size"] == sizes[0]:
+            key = (r["design"], r["size"])
+            if key not in small or abs(dev) > abs(small[key]):
+                small[key] = dev
+        else:
+            large.append(dev)
+
+    def label(keys):
+        names = [f"{d} ({'N' if d in ('T1', 'T2') else 'R'} = {s})" for d, s in sorted(keys)]
+        return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
     out = []
-    if dev.get("large"):
+    if large:
         out.append(f"At the larger simulated sizes the simulated relative RMSEs agree with the analytic large-sample "
-                   f"values to within {100 * max(abs(v) for v in dev['large']):.0f} %")
-    if dev.get("small"):
-        out.append(f"at the smallest sizes they differ by up to {100 * max(dev['small'], key=abs):+.0f} %, so the "
-                   f"analytic rows are optimistic for small designs")
-    text = ("; ".join(out) + ".") if out else ""
+                   f"values to within {100 * max(abs(v) for v in large):.0f} %.")
+    if small:
+        under = {k: v for k, v in small.items() if v > 0.10}
+        over = {k: v for k, v in small.items() if v < -0.10}
+        close = {k: v for k, v in small.items() if abs(v) <= 0.10}
+        parts = []
+        if under:
+            parts.append(f"the analytic values understate the simulated RMSE of {label(under)} by up to "
+                         f"{100 * max(under.values()):.0f} %")
+        if over:
+            parts.append(f"they overstate it for {label(over)} by up to {100 * -min(over.values()):.0f} %")
+        if close:
+            parts.append(f"they agree within {100 * max(abs(v) for v in close.values()):.0f} % for {label(close)}")
+        out.append("At the smallest sizes " + "; ".join(parts) + ".")
+    text = " ".join(out)
     ml = [r for r in sims if r["design"] == "T3/ML" and np.isfinite(r["coverage"])]
     wb = [r["coverage"] for r in ml if r["parent"] == "Weibull fit"]
     ln = [r for r in ml if r["parent"] != "Weibull fit"]
@@ -99,6 +133,7 @@ def _check_text(design_rows):
                      f"{w['coverage']:.3g} at t = {w['t']:g} with {w['size']} sequences")
         text += "."
     return text.strip()
+
 
 def run(ctx):
     t_start = time.perf_counter()
@@ -190,8 +225,7 @@ def run(ctx):
                                         "loaded_mean": r.loaded_mean, "destroyed_mean": r.destroyed_mean,
                                         "rel_rmse": r.rel_rmse, "coverage": r.coverage, "coverage_se": r.coverage_se,
                                         "mean_width": r.mean_width,
-                                        "basis": f"{reps_ml if '/ML' in r.design else reps_main} simulated experiments"
-                                 + (f"; {r.n_failed} fits not converged, excluded" if r.n_failed else "")})
+                                        "basis": _basis(r, reps_ml if '/ML' in r.design else reps_main)})
     write_table(design_rows, T / "designs.csv", guard=guard, exempt=("t", "size"))
     rep.table(T / "designs.csv", "Destructive-test designs T1-T5 at each load and size, for the fitted Weibull and "
               "the fitted lognormal as truth: mean fibres loaded and destroyed, relative RMSE of F-hat(t), and the "

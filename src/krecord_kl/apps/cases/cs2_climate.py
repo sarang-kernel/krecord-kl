@@ -27,6 +27,8 @@ from ..report.style import SERIES as COLOURS
 from ..data.registry import DATASETS
 from .common import CaseResult, RunLog, guard_for, load_dataset, now_utc, provenance_rows
 
+NPERM = (9999, 999)        # permutations of the gate tests: full mode, quick mode
+VENICE_B = (199, 19)       # parametric bootstrap of the Venice r-largest fits: full, quick
 SERIES = (
     {"id": "fort_prcp", "label": "Fort Collins precipitation", "dataset": "fort_collins_precip", "unit": "in",
      "levels": (2.0, 3.0), "detail": "daily precipitation, R package extRemes data set Fort"},
@@ -94,7 +96,7 @@ def _extract(spec, df):
 def _analyse(ctx, spec, yrs, x, log, nc):
     sid = spec["id"]
     out = {"spec": spec, "years": yrs, "x": x, "N": x.size, "ties": tie_summary(x)}
-    Bg = ctx.size(9999, 999)
+    Bg = ctx.size(*NPERM)
     with log.timed(f"{sid}: gate"):
         g = gate(x, time=yrs.astype(float), B=Bg, rng=ctx.rng(f"{sid}:gate"), cache=nc)
         out["gate"] = g
@@ -134,7 +136,7 @@ def _analyse(ctx, spec, yrs, x, log, nc):
 
 def _venice(ctx, top, yrs, log, nc):
     rows, models, resid = [], {}, {}
-    Bv = ctx.size(199, 19)
+    Bv = ctx.size(*VENICE_B)
     for trend in (False, True):
         for J in VENICE_J:
             with log.timed(f"venice: r-largest J={J} trend={trend}"):
@@ -149,14 +151,17 @@ def _venice(ctx, top, yrs, log, nc):
                        "sigma_se": (m.se or {}).get("sigma", math.nan), "xi": m.params["xi"],
                        "xi_se": (m.se or {}).get("xi", math.nan), "loglik": m.loglik, "converged": m.converged,
                        "t100_2011": t100, "t100_low": float(lo), "t100_high": float(hi), "t100_width": float(hi - lo),
-                       "bootstrap_failed": b.n_failed}
+                       "bootstrap_failed": b.n_failed,
+                       # the rule of coords.coord_from_fit (review finding M28)
+                       "bootstrap_note": ("unreliable: more than 5 % of refits failed" if b.n_failed > 0.05 * b.n_requested
+                                          else "")}
                 if trend:
                     mx = np.array([z[0] for z in top])
                     mu_y = np.array([rlargest_location(m, y) for y in yrs])
                     w = (mx - mu_y) / m.params["sigma"]
                     xi = m.params["xi"]
                     z = w if abs(xi) < 1e-6 else np.log1p(xi * w) / xi
-                    gr = gate(z, time=yrs.astype(float), B=ctx.size(9999, 999), rng=ctx.rng(f"venice:residual gate:{J}"),
+                    gr = gate(z, time=yrs.astype(float), B=ctx.size(*NPERM), rng=ctx.rng(f"venice:residual gate:{J}"),
                               cache=nc)
                     resid[J] = gr
                     row["residual_gate"] = gr.verdict
@@ -346,11 +351,14 @@ def run(ctx):
                                  "cond_prob_n": conditioning_probability(n, s, "upper"),
                                  "cond_prob_m": conditioning_probability(mm, s, "upper"), "nominal_exceedance": 1 / T_,
                                  "true_exceedance_q05": q[0], "true_exceedance_q50": q[1], "true_exceedance_q95": q[2],
+                                 "bootstrap_B": fits.n_requested, "bootstrap_failed": fits.n_failed,
                                  "note": "approximate (parametric percentile bootstrap)"})
-    write_table(rows, T / "return_levels.csv", guard=guard, exempt=("T", "k", "n", "m", "nominal_exceedance"))
+    write_table(rows, T / "return_levels.csv", guard=guard,
+                exempt=("T", "k", "n", "m", "nominal_exceedance", "bootstrap_B", "bootstrap_failed"))
     rep.table(T / "return_levels.csv", "GEV T-year levels t-hat_T with approximate (parametric percentile bootstrap) "
               "intervals; the measure at the T-year level, D_{n,m}(k ln T), which is the same for every data set; and "
-              "the 5 %, 50 % and 95 % points of the true exceedance probability at the estimated level (nominal 1/T). "
+              "the 5 %, 50 % and 95 % points of the true exceedance probability at the estimated level (nominal 1/T); "
+              "and the number of the B GEV refits that failed or did not converge, which are excluded. "
               "A series whose gate rejects has one row, 'gate rejected'.", template="D", source="data", measure="yes")
 
     # ---- Table 2.6 Venice r-largest
@@ -371,7 +379,7 @@ def run(ctx):
         rows.append({"series": sp["label"], "fit": "Gumbel, full series", "values_used": r["N"], "loc": g.params["loc"],
                      "loc_se": (g.se or {}).get("loc", math.nan), "sigma": g.params["sigma"],
                      "sigma_se": (g.se or {}).get("sigma", math.nan),
-                     "t100": math.nan if lab else return_level(g.parent, 100), "note": lab})
+                     "t100": math.nan if lab else return_level(g.parent, 100), "converged": g.converged, "note": lab})
         if gr is None:
             rows.append({"series": sp["label"], "fit": "Gumbel, k = 1 records with times", "values_used": len(r["seq"]),
                          "note": "skipped: fewer than 5 records"})
@@ -379,8 +387,9 @@ def run(ctx):
             rows.append({"series": sp["label"], "fit": "Gumbel, k = 1 records with times", "values_used": len(r["seq"]),
                          "loc": gr.params["loc"], "loc_se": (gr.se or {}).get("loc", math.nan),
                          "sigma": gr.params["sigma"], "sigma_se": (gr.se or {}).get("sigma", math.nan),
-                         "t100": math.nan if lab else return_level(gr.parent, 100), "note": lab})
-    write_table(rows, T / "records_only_fit.csv", guard=guard, exempt=("values_used",))
+                         "t100": math.nan if lab else return_level(gr.parent, 100), "converged": gr.converged,
+                         "note": lab})
+    write_table(rows, T / "records_only_fit.csv", guard=guard, exempt=("values_used", "converged"))
     rep.table(T / "records_only_fit.csv", "Gumbel fitted from the k = 1 records with their times (the survivor-count "
               "likelihood, correct for a fixed-length series) against the Gumbel fit to the full series: parameters "
               "with observed-information standard errors and the 100-year level; what records alone lose.",

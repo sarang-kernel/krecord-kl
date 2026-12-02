@@ -197,3 +197,97 @@ def test_convergence_rule_is_scale_free():
         off = th.copy()
         off[names.index("loc")] += 0.5 * m.se["loc"]
         assert not _converged(f, off, f(off))
+
+
+def test_convergence_and_standard_errors_do_not_depend_on_location_or_units():
+    # review finding O10: finite-difference steps tied to |theta| failed for a location near 0 at a large
+    # scale and for tiny scales or rates; the steps now follow each parameter's curvature
+    x = np.random.default_rng(7).gumbel(0.0, 1.0, 375)
+    ref = fit_parent(x, "gumbel")
+    S = 2.07e5
+    for target in (1e6, 1.0, 1e-3, 0.0):
+        m = fit_parent((x - ref.params["loc"]) * S + target, "gumbel")
+        assert m.converged
+        assert m.se["loc"] / S == pytest.approx(ref.se["loc"], rel=1e-5)
+        assert m.se["sigma"] / S == pytest.approx(ref.se["sigma"], rel=1e-5)
+    w = np.random.default_rng(3).weibull(5.78, 63) * 1.63
+    wref = fit_parent(w, "weibull")
+    for scale in (1e-9, 1e-7, 1e9):
+        m = fit_parent(w * scale, "weibull")
+        assert m.converged and m.se["c"] == pytest.approx(wref.se["c"], rel=1e-4)
+    e = np.random.default_rng(4).exponential(1.0, 100)
+    eref = fit_parent(e, "exponential")
+    for scale in (1e-9, 1e8, 1e12):
+        m = fit_parent(e * scale, "exponential")
+        assert m.converged and m.se["rate"] * scale == pytest.approx(eref.se["rate"], rel=1e-5)
+
+
+def test_gev_curvature_is_smooth_through_the_gumbel_limit():
+    # review finding O10(c): ln(1 + xi w) formed before the logarithm, and a switch to the Gumbel limit at
+    # |xi| < 1e-6, made the xi-xi curvature rounding noise near xi = 0
+    import mpmath as mp
+    from krecord_kl.apps.fitting import _hessian, _loglik_factory
+    x = np.random.default_rng(5).gumbel(0.0, 1.0, 60)
+    g = fit_parent(x, "gumbel")
+    names, f = _loglik_factory("gev", x, {})
+    assert names == ["xi", "loc", "sigma"]
+    loc, sg = mp.mpf(g.params["loc"]), mp.mpf(g.params["sigma"])
+
+    def f_mp(xi):
+        with mp.workdps(50):
+            s = mp.mpf(0)
+            for v in x:
+                w = (mp.mpf(v) - loc) / sg
+                la = mp.log1p(xi * w)
+                s += -mp.log(sg) - (1 / xi + 1) * la - mp.e ** (-la / xi)
+            return s
+    for xi in (0.0, 1e-9, 1e-7, 1e-5):
+        H = _hessian(f, np.array([xi, g.params["loc"], g.params["sigma"]]))
+        with mp.workdps(50):
+            c, h = mp.mpf(xi) if xi else mp.mpf("1e-30"), mp.mpf("1e-8")
+            ref = float((f_mp(c + h) - 2 * f_mp(c) + f_mp(c - h)) / h ** 2)
+        assert H[0, 0] == pytest.approx(ref, rel=1e-4)
+
+
+def test_penalty_values_count_as_outside_the_parameter_space():
+    # review finding N26: the record likelihood maps failures to -1e300 and the r-largest likelihood to
+    # -1e10; both are finite, so a finiteness test let them through
+    from krecord_kl.apps.fitting import _inside
+    assert not _inside(-1e300) and not _inside(-1e10) and not _inside(float("nan")) and not _inside(-math.inf)
+    assert _inside(-1e4) and _inside(0.0)
+
+
+def test_gev_second_start_leaves_the_gumbel_point():
+    # review finding M11: started at xi = 0 the second GEV fit stayed at the Gumbel point, and the
+    # convergence test certified that point although the GEV maximum was several units higher
+    from krecord_kl.apps.fitting import _converged, _fit_gev, _fit_gumbel, _loglik_factory
+    moved = certified = 0
+    for seed in range(10):
+        x = stats.genextreme(-0.25).rvs(60, random_state=seed)
+        names, f = _loglik_factory("gev", x, {})
+        ref = fit_parent(x, "gev")
+        g = _fit_gumbel(x)
+        gum = np.array([0.0, g["loc"], g["sigma"]])
+        if ref.loglik - f(gum) > 1e-3:
+            certified += _converged(f, gum, f(gum))
+            best = max((_fit_gev(x, start=[g["loc"], math.log(g["sigma"]), xi0]) for xi0 in (0.05, -0.05)),
+                       key=lambda p: f(np.array([p[n] for n in names])))
+            moved += f(np.array([best[n] for n in names])) > ref.loglik - 1e-6
+    assert certified == 0 and moved == 10
+
+
+def test_rlargest_refits_converge_from_the_toolkit_start():
+    # review finding M28: started from scipy's genextreme.fit of the annual maxima, about one Venice-like
+    # bootstrap refit in twenty stopped at a degenerate xi near -4 at the edge of the support
+    rng = np.random.default_rng(20261202)
+    years = np.arange(1887, 2012)
+    mu = 106.9 + 0.3415 * (years - years.mean())
+    xi, sg = -0.1092, 15.04
+    top = [np.array([m + sg * ((g ** (-xi)) - 1) / xi]) for m, g in zip(mu, rng.exponential(size=years.size))]
+    model = fit_rlargest_gev(top, 1, trend=True, years=years)
+    assert model.converged
+    fails = 0
+    for _ in range(60):
+        data, yrs = model.sample(rng)
+        fails += not fit_rlargest_gev(data, 1, trend=True, years=yrs).converged
+    assert fails == 0

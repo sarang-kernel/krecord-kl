@@ -69,22 +69,70 @@ class StepSurvival:
 
 
 # ------------------------------------------------------------------ numerical derivatives
-def _grad(f, theta, rel=1e-5):
+_PENALTY = -1e9   # log-likelihood values at or below this are the optimisers' finite out-of-range penalties
+
+
+def _inside(v):
+    return bool(np.isfinite(v) and v > _PENALTY)
+
+
+def _steps(f, theta, f0=None, rel=1e-4, floor=1e-2):
+    """Finite-difference step for each parameter, scaled to the curvature of f along it.
+
+    A trial step rel * max(|theta_i|, floor) is grown while the second difference is rounding noise and
+    shrunk while it leaves the parameter space; the step is then set so that the second difference is
+    about max(1e-6, 1e-9 |f|), i.e. h_i is a fixed small fraction of 1 / sqrt(-f_ii), the parameter's
+    standard-error scale. A rescaling theta_i -> a theta_i rescales h_i by a, so the derivatives in
+    standard-error units, and the Newton decrement built from them, do not depend on the units of the
+    data or on how close a raw parameter is to 0."""
+    theta = np.asarray(theta, dtype=float)
+    if f0 is None:
+        f0 = f(theta)
+    noise = 1e-9 * max(abs(f0), 1.0)
+    d2_target = max(1e-6, noise)
+    hs = np.empty(theta.size)
+    for i in range(theta.size):
+        h = rel * max(abs(theta[i]), floor)
+        e = np.zeros_like(theta)
+        d2 = np.nan
+        for _ in range(60):
+            e[i] = h
+            fp_, fm_ = f(theta + e), f(theta - e)
+            if not (_inside(fp_) and _inside(fm_)):
+                h /= 10.0                      # left the parameter space or the support
+                continue
+            d2 = fp_ - 2.0 * f0 + fm_
+            if abs(d2) < noise and h < 1e12 * max(abs(theta[i]), 1.0):
+                h *= 10.0                      # second difference is rounding noise
+                continue
+            break
+        if np.isfinite(d2) and d2 < 0:
+            h = h * math.sqrt(d2_target / -d2)
+            for _ in range(20):                # the rescaled step must stay inside the parameter space
+                e[i] = h
+                if _inside(f(theta + e)) and _inside(f(theta - e)):
+                    break
+                h /= 10.0
+        hs[i] = h
+    return hs
+
+
+def _grad(f, theta, hs):
     theta = np.asarray(theta, dtype=float)
     g = np.zeros_like(theta)
     for i in range(theta.size):
-        h = rel * max(abs(theta[i]), 1e-3)
         e = np.zeros_like(theta)
-        e[i] = h
-        g[i] = (f(theta + e) - f(theta - e)) / (2 * h)
+        e[i] = hs[i]
+        g[i] = (f(theta + e) - f(theta - e)) / (2 * hs[i])
     return g
 
 
-def _hessian(f, theta, rel=1e-4):
+def _hessian(f, theta, hs=None):
     theta = np.asarray(theta, dtype=float)
+    if hs is None:
+        hs = _steps(f, theta)
     p = theta.size
     H = np.zeros((p, p))
-    hs = [rel * max(abs(v), 1e-2) for v in theta]   # floor keeps the second differences above rounding noise
     for i in range(p):
         for j in range(i, p):
             ei = np.zeros(p)
@@ -100,8 +148,9 @@ def _newton_step(f, theta):
     """Gradient, Newton step and Newton decrement g'(-H)^{-1} g of the log-likelihood f at theta;
     None where the derivatives are not finite or -H is not positive definite."""
     with np.errstate(all="ignore"):
-        g = _grad(f, theta)
-        H = _hessian(f, theta)
+        hs = _steps(f, theta)
+        g = _grad(f, theta, hs)
+        H = _hessian(f, theta, hs)
     if not (np.all(np.isfinite(g)) and np.all(np.isfinite(H))):
         return None
     try:
@@ -135,8 +184,9 @@ def _newton_finish(f, theta, ll, max_iter=8):
 
 def _converged(f, theta, ll, tol=1e-6):
     """Scale-free convergence test: at theta, -H is positive definite and the Newton decrement
-    g'(-H)^{-1} g (twice the log-likelihood gain of a full Newton step) is below tol. Unlike a test
-    on the raw gradient, it does not depend on the units of the data or the parametrisation."""
+    g'(-H)^{-1} g (twice the log-likelihood gain of a full Newton step) is below tol. The decrement is
+    invariant under affine reparametrisation, and the finite-difference steps scale with each parameter's
+    standard error (_steps), so the test does not depend on the units of the data."""
     if not np.isfinite(ll):
         return False
     ns = _newton_step(f, theta)
@@ -252,24 +302,26 @@ def _logpdf_sum(family, p, x):
         if sg <= 0:
             return -np.inf
         w = (x - loc) / sg
-        if abs(xi) < 1e-6:
+        # log1p keeps ln(1 + xi w) / xi accurate for small xi, so the Gumbel limit is needed only at
+        # |xi| < 1e-12, where it differs from the GEV value by O(xi)
+        if abs(xi) < 1e-12:
             return float(-(x.size * math.log(sg) + np.sum(w) + np.sum(np.exp(-w))))
-        a = 1 + xi * w
-        if np.any(a <= 0):
+        xw = xi * w
+        if np.any(xw <= -1):
             return -np.inf
-        la = np.log(a)
+        la = np.log1p(xw)
         return float(-(x.size * math.log(sg) + (1 / xi + 1) * np.sum(la) + np.sum(np.exp(-la / xi))))
     if family == "genpareto":
         xi, sg = p["xi"], p["sigma"]
         z = x - loc
         if sg <= 0 or np.any(z < 0):
             return -np.inf
-        if abs(xi) < 1e-9:
+        if abs(xi) < 1e-12:
             return float(-x.size * math.log(sg) - np.sum(z) / sg)
-        a = 1 + xi * z / sg
-        if np.any(a <= 0):
+        xz = xi * z / sg
+        if np.any(xz <= -1):
             return -np.inf
-        return float(-x.size * math.log(sg) - (1 / xi + 1) * np.sum(np.log(a)))
+        return float(-x.size * math.log(sg) - (1 / xi + 1) * np.sum(np.log1p(xz)))
     with np.errstate(all="ignore"):
         return float(np.sum(_frozen(family, p).logpdf(x)))
 
@@ -302,9 +354,9 @@ def _gev_nll_grad(th, x):
         g = np.array([(-n + np.sum(e)) / sg, n - np.sum(w) + np.sum(w * e), np.sum(w * w * (e - 1)) / 2 + np.sum(w)])
         return float(f), g
     a = 1 + xi * w
-    if np.any(a <= 0):
+    if np.any(xi * w <= -1):
         return 1e10, np.zeros(3)
-    la = np.log(a)
+    la = np.log1p(xi * w)
     tt = np.exp(-la / xi)
     f = n * ls + (1 / xi + 1) * np.sum(la) + np.sum(tt)
     ia = 1 / a
@@ -438,17 +490,20 @@ def fit_parent(x, family, floc="auto"):
     p.update(dict(zip(names, map(float, theta))))
     conv = _converged(f, theta, ll)
     if family == "gev" and not conv:
-        # second start from the Gumbel fit (xi = 0), only after a failed first fit
+        # second start from the Gumbel fit, only after a failed first fit. It starts at xi = +0.05 and
+        # -0.05, not at 0: the objective is flat in xi inside its Gumbel branch, so a start at xi = 0
+        # did not move (review finding M11)
         g = _fit_gumbel(x)
-        p2 = _fit_gev(x, start=[g["loc"], math.log(g["sigma"]), 0.0])
-        th2 = np.array([p2[n] for n in names])
-        ll2 = f(th2)
-        th2, ll2 = _newton_finish(f, th2, ll2) if np.isfinite(ll2) else (th2, ll2)
-        if np.isfinite(ll2) and ll2 > ll:
-            theta, ll = th2, ll2
-            p.update(dict(zip(names, map(float, theta))))
+        for xi0 in (0.05, -0.05):
+            p2 = _fit_gev(x, start=[g["loc"], math.log(g["sigma"]), xi0])
+            th2 = np.array([p2[n] for n in names])
+            ll2 = f(th2)
+            th2, ll2 = _newton_finish(f, th2, ll2) if np.isfinite(ll2) else (th2, ll2)
+            if np.isfinite(ll2) and ll2 > ll:
+                theta, ll = th2, ll2
+                p.update(dict(zip(names, map(float, theta))))
         conv = _converged(f, theta, ll)
-        notes.append("gev: second start from the Gumbel fit was run")
+        notes.append("gev: second start from the Gumbel fit (xi = +0.05 and -0.05) was run")
     cov, se = _cov_se(f, theta, names)
     p = {k_: float(v) for k_, v in p.items()}
     parent = parent_from_params(family, p)
@@ -653,13 +708,13 @@ def _rl_loglik(theta, tops, yrs, ybar, trend, _packed=None):
     W = (Z - mu) / sig
     ok = np.isfinite(W)
     wlast = W[np.arange(W.shape[0]), cnt - 1]
-    if abs(xi) < 1e-6:
+    if abs(xi) < 1e-12:
         return float(-np.sum(np.exp(-wlast)) - cnt.sum() * lsig - np.sum(W[ok]))
-    A = 1.0 + xi * W
-    if np.any(A[ok] <= 0):
+    XW = xi * W
+    if np.any(XW[ok] <= -1):
         return -1e10
-    alast = 1.0 + xi * wlast
-    return float(-np.sum(alast ** (-1.0 / xi)) - cnt.sum() * lsig - (1.0 / xi + 1.0) * np.sum(np.log(A[ok])))
+    # log1p keeps ln(1 + xi w) / xi accurate for small xi (no switch to the Gumbel limit needed above 1e-12)
+    return float(-np.sum(np.exp(-np.log1p(xi * wlast) / xi)) - cnt.sum() * lsig - (1.0 / xi + 1.0) * np.sum(np.log1p(XW[ok])))
 
 
 def fit_rlargest_gev(top, J, *, trend=False, years=None):
@@ -680,22 +735,33 @@ def fit_rlargest_gev(top, J, *, trend=False, years=None):
         raise ValueError("years must have one entry per year")
     ybar = float(yrs.mean())
     maxima = np.array([z[0] for z in tops])
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        c0, l0, s0 = stats.genextreme.fit(maxima)
-    x0 = [l0, 0.0, math.log(s0), -c0] if trend else [l0, math.log(s0), -c0]
     packed = _rl_pack(tops)
     f = lambda th: -_rl_loglik(th, tops, yrs, ybar, trend, packed)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        r1 = optimize.minimize(f, x0, method="Nelder-Mead", options={"xatol": 1e-8, "fatol": 1e-10, "maxiter": 20000})
-        r2 = optimize.minimize(f, r1.x, method="L-BFGS-B", options={"gtol": 1e-8, "maxiter": 5000})
-    th = r2.x if r2.fun <= r1.fun else r1.x
-    ll = -float(min(r1.fun, r2.fun))
-    names = ["mu0", "mu1", "log_sigma", "xi"] if trend else ["mu0", "log_sigma", "xi"]
     gll = lambda t: _rl_loglik(t, tops, yrs, ybar, trend, packed)
-    th, ll = _newton_finish(gll, th, ll)
-    conv = _converged(gll, th, ll)  # Newton decrement; L-BFGS-B can stop on line-search precision at the optimum
+
+    def run(p0):
+        x0 = [p0["loc"], 0.0, math.log(p0["sigma"]), p0["xi"]] if trend else [p0["loc"], math.log(p0["sigma"]), p0["xi"]]
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            r1 = optimize.minimize(f, x0, method="Nelder-Mead", options={"xatol": 1e-8, "fatol": 1e-10, "maxiter": 20000})
+            r2 = optimize.minimize(f, r1.x, method="L-BFGS-B", options={"gtol": 1e-8, "maxiter": 5000})
+        t_ = r2.x if r2.fun <= r1.fun else r1.x
+        t_, l_ = _newton_finish(gll, t_, -float(min(r1.fun, r2.fun)))
+        return t_, l_, _converged(gll, t_, l_)   # Newton decrement; L-BFGS-B can stop at the optimum on line-search precision
+
+    # start from the toolkit's GEV fit of the annual maxima (L-moment start); scipy's genextreme.fit, the
+    # earlier start, returned a degenerate xi near -4 on some bootstrap samples, and the fit then stopped
+    # at the edge of the support (review finding M28). scipy's start is kept as a fallback.
+    th, ll, conv = run(_fit_gev(maxima))
+    if not conv:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            c0, l0, s0 = stats.genextreme.fit(maxima)
+        if s0 > 0 and np.isfinite([c0, l0, s0]).all():
+            th2, ll2, conv2 = run({"loc": l0, "sigma": s0, "xi": -c0})
+            if ll2 > ll:
+                th, ll, conv = th2, ll2, conv2
+    names = ["mu0", "mu1", "log_sigma", "xi"] if trend else ["mu0", "log_sigma", "xi"]
     cov, se = _cov_se(gll, th, names)
     p = dict(zip(names, map(float, th)))
     p["sigma"] = math.exp(p["log_sigma"])
@@ -863,10 +929,12 @@ def fit_from_records(seqs, family, use_times=False):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             for th0 in starts:
-                if not np.isfinite(ll(th0)):
+                # the likelihood maps failures to the finite sentinel -1e300, so test against the penalty
+                # level rather than for finiteness (review finding N26)
+                if not _inside(ll(th0)):
                     continue
                 res = optimize.minimize(lambda t: -ll(t), th0, method="L-BFGS-B", options={"gtol": 1e-8, "maxiter": 5000})
-                if np.isfinite(res.fun) and (best is None or res.fun < best.fun):
+                if _inside(-res.fun) and (best is None or res.fun < best.fun):
                     best = res
             if best is None:
                 raise ValueError("the record likelihood is not finite at any start")

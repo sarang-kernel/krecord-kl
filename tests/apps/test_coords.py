@@ -154,3 +154,17 @@ def test_coordinate_inputs_are_checked():
         coord_from_sample([1.0, 2.0, 3.0], float("nan"))
     with pytest.raises(ValueError):
         coord_from_counts([3, 4, 5], 1.0, k=1.5)
+
+
+def test_quantile_sample_size_closed_form_is_the_smallest_valid_size():
+    # review finding O19(a): the smallest N with a distribution-free interval was found by a search over N
+    # that took minutes for small q; it is now a closed form, checked here against the rank conditions
+    a = 0.05
+
+    def valid(n, q):
+        lo, hi = int(stats.binom.ppf(a / 2, n, q)), int(stats.binom.ppf(1 - a / 2, n, q)) + 1
+        return 1 <= lo and hi <= n
+    for q in (0.5, 0.9, 0.99, 0.999, 1e-3, 1e-7):
+        res = quantile_from_sample(np.arange(3.0), q)
+        n = int(res.note.split(">= ")[1])
+        assert valid(n, q) and not valid(n - 1, q)

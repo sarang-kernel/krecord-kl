@@ -71,7 +71,14 @@ def binary_kl(a, c):
         return 0.0
     if (c == 0.0 and a > 0) or (c == 1.0 and a < 1):
         return math.inf
-    return float(special.xlogy(a, a) - special.xlogy(a, c) + special.xlogy(1 - a, 1 - a) - special.xlogy(1 - a, 1 - c))
+    # a ln(a/c) from the ratio, (1 - a) ln((1 - a)/(1 - c)) with log1p: both stay accurate when a and c
+    # are far below 1e-16, where the (c - a) part of the second term matters (review finding O11)
+    t1 = 0.0
+    if a > 0:
+        r = a / c
+        t1 = a * (math.log(r) if 0 < r < math.inf else math.log(a) - math.log(c))
+    t2 = (1 - a) * (math.log1p(-a) - math.log1p(-c)) if a < 1 else 0.0
+    return max(0.0, float(t1 + t2))
 
 
 def pinsker_tv_bound(h):

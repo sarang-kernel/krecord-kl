@@ -284,13 +284,18 @@ def quantile_from_sample(x, q, level=0.95):
     if 1 <= l_ and u_ <= N:
         return Quantile(q=q, estimate=est, ci=(float(x[l_ - 1]), float(x[u_ - 1])), ranks=(l_, u_), level=level,
                         note=f"distribution-free, ranks {l_} and {u_} of {N}")
-    n = N
-    while True:
+    # smallest n with an interval: rank l >= 1 needs (1 - q)^n < a/2, rank u <= n needs q^n <= a/2
+    # (closed form; the earlier search over n took minutes for small q, review finding O19)
+    n = max(math.floor(math.log(a / 2) / math.log1p(-q)) + 1, math.ceil(math.log(a / 2) / math.log(q)), N + 1)
+    while n > N + 1:                      # guard against rounding at the boundary: step down while still valid
+        l2, u2 = ranks(n - 1)
+        if not (1 <= l2 and u2 <= n - 1):
+            break
+        n -= 1
+    while True:                           # and up until valid
+        l2, u2 = ranks(n)
+        if 1 <= l2 and u2 <= n:
+            break
         n += 1
-        a_, b_ = ranks(n)
-        if 1 <= a_ and b_ <= n:
-            break
-        if n > 10**8:
-            break
     return Quantile(q=q, estimate=est, ci=None, ranks=None, level=level,
                     note=f"no distribution-free interval with N = {N}; it needs N >= {n}")

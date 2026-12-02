@@ -51,3 +51,15 @@ def test_record_fit_with_survivor_counts_reaches_the_optimum():
     assert t3.rel_rmse <= t4.rel_rmse, (t3.rel_rmse, t4.rel_rmse)
     assert getattr(t3, "n_failed", 0) == 0
     assert t3.coverage >= 0.90
+
+
+def test_excluded_replicates_are_counted_by_cause():
+    # review finding M32: replicates with fewer than 5 record values were counted as fits that did not
+    # converge, and a row conditional on success was not flagged
+    from krecord_kl.apps.cases.cs1_reliability import _basis
+    P = Weibull(5.0)
+    runs = simulate_destructive_designs(P, 0.7, ["T3/ML"], {"T3/ML": [1]}, 20, rng=np.random.default_rng(2))
+    r = runs[0]
+    assert r.n_too_few > 0 and r.n_too_few + r.n_failed <= 20
+    text = _basis(r, 20)
+    assert "with fewer than 5 record values, excluded" in text and "more than 5 % excluded" in text
