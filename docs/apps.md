@@ -222,6 +222,10 @@ The design is `docs/designs/applications_design.md` (version 3). The implementat
 8. **Synthetic Fort Collins series.** The generated daily amounts were scaled up (gamma scale 0.5 instead of 0.25) so that the synthetic annual maxima reach the fixed levels and every code path runs.
 9. **Optional item O3** (the exact Neyman–Pearson sample size by simulation) was not run.
 10. **Full runs.** The committed full runs (2026-12-02, code commit 336e052, code tree clean) ran as four concurrent processes on an 8-core machine, so their run-log timings include contention.
+11. **Records-only fits.** The design starts L-BFGS-B once, from the exponential closed form (Weibull shape 1). `fit_from_records` now starts the Weibull fit at shapes 1, 2, 5 and 10 with the scale at the median record value, polishes the best start with Nelder–Mead and ends with Newton steps (D63); the single start stopped far from the optimum in a fifth to a quarter of the T3/ML replicates.
+12. **Failed fits in the design study.** `DesignRun` has a field `n_failed`, not in the design: fits that do not converge are counted, excluded from their row and named in the basis column (D64).
+13. **ECDF grid.** The design writes the Clopper–Pearson band of Figure 1.1 on a 200-point grid; the CSV uses a grid of step 0.1, coarser than the resolution of the data, so that the observations cannot be read back from it (D66).
+14. **Short series.** `gate` omits G2, with a note, for fewer than 4 observations, where the lag-1 rank correlation is not defined; the design omits it only when no observation has a time of its own.
 
 ## Limitations
 

@@ -39,8 +39,8 @@ The package needs no network access at run time.
 | `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README and the 12 documents in one file, with the 5 figures embedded and the links between documents working offline | about 10 s |
 | `python scripts/calibrate.py` | the six files in `results/calibration/` | about 40 s (33 s of computation in the latest run) |
 | `python scripts/dev_measurements.py` | `results/dev_measurements.csv`: 64 development measurements, each with the document that quotes it | about 15 s |
-| `pytest -q` | 277 fast tests | 107 s in the latest run (38–107 s, depending on machine load) |
-| `pytest -q -m slow` | 7 slow tests, including a full suite run against the review table | 429 s in the latest run |
+| `pytest -q` | 431 fast tests (278 under `tests/`, 153 under `tests/apps/`) | 72 s in the latest run (2026-12-02) |
+| `pytest -q -m slow` | 20 slow tests (7 library, including a full suite run against the review table; 13 toolkit) | 677 s in the latest run, together with the 7 data tests (`-m "(slow or data) and not network"`) |
 
 The calibration tables in `results/calibration/` are written by `scripts/calibrate.py` (panel review B′-F4, C′-F6; until then they had been written by hand, without a kept script, and this paragraph wrongly attributed them to the calibration tests, which only assert maxima):
 - `calibration_grid.csv`: every point of the calibration grid;
@@ -88,7 +88,7 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 | `python -m krecord_kl.apps case run insurance` | 276 s |
 | `python -m krecord_kl.apps case run design` | 1050 s |
 | `python -m krecord_kl.apps case run <case> --quick` | 13–75 s per case |
-| `pytest -q tests/apps` (fast) | about 30 s |
+| `pytest -q tests/apps` (fast) | about 30 s (153 tests) |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
 
 **Seeds.** Case study 1 uses 20261201, case study 2 20261202, case study 3 20261203 and case study 4 20261204 (`--seed` overrides). Each section draws from `numpy.random.default_rng(SeedSequence(seed, spawn_key=(stable_hash(section),)))`, with `stable_hash` a SHA-256 of the section name, so a section's numbers do not depend on which other sections ran.
