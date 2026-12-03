@@ -57,26 +57,26 @@ Whether the measure can answer a design question at all, and with which (n, m, k
 | 5 | 6 | 0.01 | two | 0.1033 | 8.516 | 7.071 | 0.07368 | 0.1484 |  |
 | 5 | 6 | 0.001 | two | 0.1033 | 24.57 | 22.36 | 3.841e-07 | 1.978e-06 | a conditioning probability is below 1e-3 at the radius |
 
-**Table `tables/replicates.csv`.** Necessary numbers of replicate units to tell index n from index m (R8), for (a) residual values only, (b) one sequence per unit with its exceedance indicator, (c) one sequence per unit observed in full; s known. Lower bounds from the data-processing inequality; the planning figures of (a) are not bounds. The simulated Neyman-Pearson size (optional item O3) was not run. (data-free)
+**Table `tables/replicates.csv`.** Necessary numbers of replicate units to tell index n from index m (R8), for (a) residual values only, (b) one sequence per unit with its exceedance indicator, (c) one sequence per unit observed in full; s known. Lower bounds from the data-processing inequality; the planning figures of (a) are not bounds. a_np_simulated_R is the smallest number of residual values at which the Neyman-Pearson test reaches the stated errors, by simulation with np_simulations experiments per index (optional item O3); the search starts at the bound a_values_R, so it cannot fall below it. (data-free)
 
-| n | m | s | alpha | beta | cond_prob_n | cond_prob_m | a_values_R | a_planning_sequences_n | a_planning_sequences_m | b_K_nm | b_K_mn | b_sequences_R | c_sequences_R |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 1 | 0.5 | 0.05 | 0.05 | 0.9098 | 0.6065 | 15.08 | 16.58 | 24.87 | 0.4028 | 0.4402 | 6.579 | 6.268 |
-| 2 | 1 | 0.5 | 0.05 | 0.2 | 0.9098 | 0.6065 | 10.85 | 11.93 | 17.89 | 0.4028 | 0.4402 | 4.331 | 3.303 |
-| 2 | 1 | 1 | 0.05 | 0.05 | 0.7358 | 0.3679 | 27.38 | 37.21 | 74.42 | 0.3568 | 0.332 | 7.983 | 6.268 |
-| 2 | 1 | 1 | 0.05 | 0.2 | 0.7358 | 0.3679 | 19.69 | 26.77 | 53.54 | 0.3568 | 0.332 | 5.743 | 3.303 |
-| 2 | 1 | 2 | 0.05 | 0.05 | 0.406 | 0.1353 | 60.04 | 147.9 | 443.6 | 0.2426 | 0.1819 | 14.56 | 6.268 |
-| 2 | 1 | 2 | 0.05 | 0.2 | 0.406 | 0.1353 | 43.19 | 106.4 | 319.2 | 0.2426 | 0.1819 | 10.48 | 3.303 |
-| 2 | 1 | 5 | 0.05 | 0.05 | 0.04043 | 0.006738 | 222.7 | 5509 | 3.305e+04 | 0.03984 | 0.02228 | 118.9 | 6.268 |
-| 2 | 1 | 5 | 0.05 | 0.2 | 0.04043 | 0.006738 | 160.2 | 3963 | 2.378e+04 | 0.03984 | 0.02228 | 85.56 | 3.303 |
-| 3 | 1 | 0.5 | 0.05 | 0.05 | 0.9856 | 0.6065 | 3.685 | 3.739 | 6.076 | 1.145 | 1.444 | 2.314 | 2.3 |
-| 3 | 1 | 0.5 | 0.05 | 0.2 | 0.9856 | 0.6065 | 2.651 | 2.69 | 4.371 | 1.145 | 1.444 | 1.321 | 1.164 |
-| 3 | 1 | 1 | 0.05 | 0.05 | 0.9197 | 0.3679 | 6.359 | 6.914 | 17.29 | 1.107 | 1.12 | 2.394 | 2.3 |
-| 3 | 1 | 1 | 0.05 | 0.2 | 0.9197 | 0.3679 | 4.575 | 4.974 | 12.44 | 1.107 | 1.12 | 1.701 | 1.164 |
-| 3 | 1 | 2 | 0.05 | 0.05 | 0.6767 | 0.1353 | 13.69 | 20.22 | 101.1 | 0.9255 | 0.659 | 4.022 | 2.3 |
-| 3 | 1 | 2 | 0.05 | 0.2 | 0.6767 | 0.1353 | 9.846 | 14.55 | 72.75 | 0.9255 | 0.659 | 2.893 | 1.164 |
-| 3 | 1 | 5 | 0.05 | 0.05 | 0.1247 | 0.006738 | 51.76 | 415.2 | 7682 | 0.2604 | 0.1062 | 24.95 | 2.3 |
-| 3 | 1 | 5 | 0.05 | 0.2 | 0.1247 | 0.006738 | 37.24 | 298.7 | 5526 | 0.2604 | 0.1062 | 17.95 | 1.164 |
+| n | m | s | alpha | beta | cond_prob_n | cond_prob_m | a_values_R | a_planning_sequences_n | a_planning_sequences_m | b_K_nm | b_K_mn | b_sequences_R | c_sequences_R | a_np_simulated_R | np_simulations |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 1 | 0.5 | 0.05 | 0.05 | 0.9098 | 0.6065 | 15.08 | 16.58 | 24.87 | 0.4028 | 0.4402 | 6.579 | 6.268 | 31 | 20000 |
+| 2 | 1 | 0.5 | 0.05 | 0.2 | 0.9098 | 0.6065 | 10.85 | 11.93 | 17.89 | 0.4028 | 0.4402 | 4.331 | 3.303 | 18 | 20000 |
+| 2 | 1 | 1 | 0.05 | 0.05 | 0.7358 | 0.3679 | 27.38 | 37.21 | 74.42 | 0.3568 | 0.332 | 7.983 | 6.268 | 54 | 20000 |
+| 2 | 1 | 1 | 0.05 | 0.2 | 0.7358 | 0.3679 | 19.69 | 26.77 | 53.54 | 0.3568 | 0.332 | 5.743 | 3.303 | 32 | 20000 |
+| 2 | 1 | 2 | 0.05 | 0.05 | 0.406 | 0.1353 | 60.04 | 147.9 | 443.6 | 0.2426 | 0.1819 | 14.56 | 6.268 | 116 | 20000 |
+| 2 | 1 | 2 | 0.05 | 0.2 | 0.406 | 0.1353 | 43.19 | 106.4 | 319.2 | 0.2426 | 0.1819 | 10.48 | 3.303 | 67 | 20000 |
+| 2 | 1 | 5 | 0.05 | 0.05 | 0.04043 | 0.006738 | 222.7 | 5509 | 3.305e+04 | 0.03984 | 0.02228 | 118.9 | 6.268 | 439 | 20000 |
+| 2 | 1 | 5 | 0.05 | 0.2 | 0.04043 | 0.006738 | 160.2 | 3963 | 2.378e+04 | 0.03984 | 0.02228 | 85.56 | 3.303 | 258 | 20000 |
+| 3 | 1 | 0.5 | 0.05 | 0.05 | 0.9856 | 0.6065 | 3.685 | 3.739 | 6.076 | 1.145 | 1.444 | 2.314 | 2.3 | 8 | 20000 |
+| 3 | 1 | 0.5 | 0.05 | 0.2 | 0.9856 | 0.6065 | 2.651 | 2.69 | 4.371 | 1.145 | 1.444 | 1.321 | 1.164 | 5 | 20000 |
+| 3 | 1 | 1 | 0.05 | 0.05 | 0.9197 | 0.3679 | 6.359 | 6.914 | 17.29 | 1.107 | 1.12 | 2.394 | 2.3 | 13 | 20000 |
+| 3 | 1 | 1 | 0.05 | 0.2 | 0.9197 | 0.3679 | 4.575 | 4.974 | 12.44 | 1.107 | 1.12 | 1.701 | 1.164 | 7 | 20000 |
+| 3 | 1 | 2 | 0.05 | 0.05 | 0.6767 | 0.1353 | 13.69 | 20.22 | 101.1 | 0.9255 | 0.659 | 4.022 | 2.3 | 26 | 20000 |
+| 3 | 1 | 2 | 0.05 | 0.2 | 0.6767 | 0.1353 | 9.846 | 14.55 | 72.75 | 0.9255 | 0.659 | 2.893 | 1.164 | 16 | 20000 |
+| 3 | 1 | 5 | 0.05 | 0.05 | 0.1247 | 0.006738 | 51.76 | 415.2 | 7682 | 0.2604 | 0.1062 | 24.95 | 2.3 | 99 | 20000 |
+| 3 | 1 | 5 | 0.05 | 0.2 | 0.1247 | 0.006738 | 37.24 | 298.7 | 5526 | 0.2604 | 0.1062 | 17.95 | 1.164 | 59 | 20000 |
 
 **Table `tables/index_offset.csv`.** Log-score penalty D_{n+j,n}(s) of assuming index n when the true index is n + j (Q4.7), with H_tot(n + j, n); cond_prob_n is P(U_{n+j} > s) and cond_prob_m is P(U_n > s). (data-free)
 
@@ -174,10 +174,10 @@ No time-ordered data are used, so the gates do not apply.
 | id | quantity | parent | n | m | k | t | h | s_recovered | sf_recovered | sf_true | rel_error | kappa | cond_prob_n | cond_prob_m |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | H_exp | H(t) = D_{n,m}(s) | exponential(a=1.5) | 3 | 1 | 2 | 0.7 | 0.2146 | 2.1 | 0.3499 | 0.3499 | 1.244e-12 | 0.824 | 0.6496 | 0.1225 |
-| H_fr | H(t) = D_{n,m}(s) | finite-range(a=2,b=3) | 3 | 1 | 2 | 0.7 | 0.4443 | 1.063 | 0.5878 | 0.5878 | 2.544e-13 | 0.6186 | 0.9078 | 0.3455 |
-| H_weib | H(t) = D_{n,m}(s) | weibull(c=2) | 2 | 5 | 1 | 1.4 | 0.5982 | 1.96 | 0.1409 | 0.1409 | 4.794e-13 | 1.727 | 0.4169 | 0.9509 |
+| H_fr | H(t) = D_{n,m}(s) | finite-range(a=2,b=3) | 3 | 1 | 2 | 0.7 | 0.4443 | 1.063 | 0.5878 | 0.5878 | 2.546e-13 | 0.6186 | 0.9078 | 0.3455 |
+| H_weib | H(t) = D_{n,m}(s) | weibull(c=2) | 2 | 5 | 1 | 1.4 | 0.5982 | 1.96 | 0.1409 | 0.1409 | 4.78e-13 | 1.727 | 0.4169 | 0.9509 |
 | H_2x | H(t) = D_{n,m}(s) | f(x)=2x on (0,1] | 4 | 2 | 3 | 0.2 | 0.7136 | 0.1225 | 0.96 | 0.96 | 1.388e-12 | 2.223 | 1 | 0.9931 |
-| D_large | D_{n,m}(s), large s | (coordinate only) | 3 | 1 | 1 |  | 0.0001973 | 100 | 3.72e-44 | 3.72e-44 | 2.842e-16 | 50.34 | 1.898e-40 | 3.72e-44 |
+| D_large | D_{n,m}(s), large s | (coordinate only) | 3 | 1 | 1 |  | 0.0001973 | 100 | 3.72e-44 | 3.72e-44 | 1.421e-16 | 50.34 | 1.898e-40 | 3.72e-44 |
 
 **Table `tables/coverage.csv`.** Coverage of the true coordinate (or of the true 100-year level) by each route's nominal 95 % interval, with its Monte Carlo standard error and the mean width of the probability interval (of the mu interval for garwood-mu, of the level interval for gev-return-level). By monotonicity, the coverage of the measure interval equals that of the coordinate interval.
 

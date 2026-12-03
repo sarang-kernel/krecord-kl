@@ -26,6 +26,7 @@ apps.data,krecord_kl (public API)
 apps.design,apps.transforms
 apps.design,characterization
 apps.design,krecord_kl (public API)
+apps.extremes,apps.fitting
 apps.fitting,apps.sequences
 apps.fitting,parents
 apps.insurance,apps.fitting

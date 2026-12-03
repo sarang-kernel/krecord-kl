@@ -24,70 +24,70 @@ For each series, whether a stationary analysis can be reported. Fort Collins pre
 | Central Park precipitation | GHCN-Daily USW00094728 PRCP | mm | 1869 | 2025 | 157 | none | 63 | 122 | 0.2 | US federal data (17 U.S.C. 105); US stations only | station moves and inhomogeneities not corrected |
 | Potomac discharge | USGS-01646500 daily mean discharge, water years (October to September) | ft3/s | 1931 | 2025 | 95 | 1930 | 16 | 86 | 100 | US federal data; provisional values may be revised | regulation and withdrawals upstream not corrected; all values approved |
 
-**Table `tables/return_levels.csv`.** GEV T-year levels t-hat_T with approximate (parametric percentile bootstrap) intervals; the measure at the T-year level, D_{n,m}(k ln T), which is the same for every data set; and the 5 %, 50 % and 95 % points of the true exceedance probability at the estimated level (nominal 1/T); and the number of the B GEV refits that failed or did not converge, which are excluded. A series whose gate rejects has one row, 'gate rejected'. (Template D: threshold chosen from the data)
+**Table `tables/return_levels.csv`.** GEV T-year levels t-hat_T with approximate (parametric percentile bootstrap) intervals; the measure at the T-year level, D_{n,m}(k ln T), which is the same for every data set; and the 5 %, 50 % and 95 % points of the true exceedance probability at the estimated level (nominal 1/T); the 95 % profile-likelihood interval of the level (t_profile_low, t_profile_high; Coles 2001, section 3.3.3), beside the bootstrap interval (an infinite end: the deviance stays below the chi-squared point over the whole search range); and the number of the B GEV refits that failed or did not converge, which are excluded. A series whose gate rejects has one row, 'gate rejected'. (Template D: threshold chosen from the data)
 
-| series | T | t_hat | t_low | t_high | k | n | m | s | measure_data_free | cond_prob_n | cond_prob_m | nominal_exceedance | true_exceedance_q05 | true_exceedance_q50 | true_exceedance_q95 | bootstrap_B | bootstrap_failed | note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 3 | 2 | 1 | 6.908 | 0.007465 | 0.007908 | 0.001 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 3 | 3 | 1 | 6.908 | 0.0337 | 0.03177 | 0.001 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 1 | 2 | 1 | 3.912 | 0.01876 | 0.09824 | 0.02 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 1 | 3 | 1 | 3.912 | 0.08774 | 0.2513 | 0.02 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 2 | 2 | 1 | 7.824 | 0.006031 | 0.00353 | 0.0004 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 2 | 3 | 1 | 7.824 | 0.02699 | 0.01577 | 0.0004 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3 | 2 | 1 | 11.74 | 0.002945 | 0.0001019 | 8e-06 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3 | 3 | 1 | 11.74 | 0.01283 | 0.0006528 | 8e-06 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 1 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 1 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 2 | 2 | 1 | 9.21 | 0.004537 | 0.001021 | 0.0001 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 2 | 3 | 1 | 9.21 | 0.02008 | 0.005263 | 0.0001 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3 | 2 | 1 | 13.82 | 0.002189 | 1.482e-05 | 1e-06 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3 | 3 | 1 | 13.82 | 0.009441 | 0.0001102 | 1e-06 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Venice sea level |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | gate rejected |
-| Fort Collins TMAX |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | gate rejected |
-| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 3 | 2 | 1 | 6.908 | 0.007465 | 0.007908 | 0.001 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 3 | 3 | 1 | 6.908 | 0.0337 | 0.03177 | 0.001 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 1 | 2 | 1 | 3.912 | 0.01876 | 0.09824 | 0.02 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 1 | 3 | 1 | 3.912 | 0.08774 | 0.2513 | 0.02 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 2 | 2 | 1 | 7.824 | 0.006031 | 0.00353 | 0.0004 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 2 | 3 | 1 | 7.824 | 0.02699 | 0.01577 | 0.0004 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 3 | 2 | 1 | 11.74 | 0.002945 | 0.0001019 | 8e-06 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 3 | 3 | 1 | 11.74 | 0.01283 | 0.0006528 | 8e-06 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 1 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 1 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 2 | 2 | 1 | 9.21 | 0.004537 | 0.001021 | 0.0001 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 2 | 3 | 1 | 9.21 | 0.02008 | 0.005263 | 0.0001 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 3 | 2 | 1 | 13.82 | 0.002189 | 1.482e-05 | 1e-06 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 3 | 3 | 1 | 13.82 | 0.009441 | 0.0001102 | 1e-06 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 3 | 2 | 1 | 6.908 | 0.007465 | 0.007908 | 0.001 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 3 | 3 | 1 | 6.908 | 0.0337 | 0.03177 | 0.001 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 1 | 2 | 1 | 3.912 | 0.01876 | 0.09824 | 0.02 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 1 | 3 | 1 | 3.912 | 0.08774 | 0.2513 | 0.02 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 2 | 2 | 1 | 7.824 | 0.006031 | 0.00353 | 0.0004 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 2 | 3 | 1 | 7.824 | 0.02699 | 0.01577 | 0.0004 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 3 | 2 | 1 | 11.74 | 0.002945 | 0.0001019 | 8e-06 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 3 | 3 | 1 | 11.74 | 0.01283 | 0.0006528 | 8e-06 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 1 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 1 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 2 | 2 | 1 | 9.21 | 0.004537 | 0.001021 | 0.0001 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 2 | 3 | 1 | 9.21 | 0.02008 | 0.005263 | 0.0001 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 3 | 2 | 1 | 13.82 | 0.002189 | 1.482e-05 | 1e-06 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 3 | 3 | 1 | 13.82 | 0.009441 | 0.0001102 | 1e-06 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
-| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| series | T | t_hat | t_low | t_high | t_profile_low | t_profile_high | k | n | m | s | measure_data_free | cond_prob_n | cond_prob_m | nominal_exceedance | true_exceedance_q05 | true_exceedance_q50 | true_exceedance_q95 | bootstrap_B | bootstrap_failed | note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2.487 | 3.352 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2.487 | 3.352 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2.487 | 3.352 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2.487 | 3.352 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2.487 | 3.352 | 3 | 2 | 1 | 6.908 | 0.007465 | 0.007908 | 0.001 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 10 | 2.814 | 2.445 | 3.206 | 2.487 | 3.352 | 3 | 3 | 1 | 6.908 | 0.0337 | 0.03177 | 0.001 | 0.1 | 0.06797 | 0.1014 | 0.1485 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3.498 | 6.173 | 1 | 2 | 1 | 3.912 | 0.01876 | 0.09824 | 0.02 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3.498 | 6.173 | 1 | 3 | 1 | 3.912 | 0.08774 | 0.2513 | 0.02 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3.498 | 6.173 | 2 | 2 | 1 | 7.824 | 0.006031 | 0.00353 | 0.0004 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3.498 | 6.173 | 2 | 3 | 1 | 7.824 | 0.02699 | 0.01577 | 0.0004 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3.498 | 6.173 | 3 | 2 | 1 | 11.74 | 0.002945 | 0.0001019 | 8e-06 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 50 | 4.32 | 3.388 | 5.673 | 3.498 | 6.173 | 3 | 3 | 1 | 11.74 | 0.01283 | 0.0006528 | 8e-06 | 0.02 | 0.00808 | 0.02044 | 0.04531 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3.927 | 7.996 | 1 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3.927 | 7.996 | 1 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3.927 | 7.996 | 2 | 2 | 1 | 9.21 | 0.004537 | 0.001021 | 0.0001 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3.927 | 7.996 | 2 | 3 | 1 | 9.21 | 0.02008 | 0.005263 | 0.0001 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3.927 | 7.996 | 3 | 2 | 1 | 13.82 | 0.002189 | 1.482e-05 | 1e-06 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Fort Collins precipitation | 100 | 5.099 | 3.782 | 7.239 | 3.927 | 7.996 | 3 | 3 | 1 | 13.82 | 0.009441 | 0.0001102 | 1e-06 | 0.01 | 0.002998 | 0.01036 | 0.02877 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Venice sea level |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | gate rejected |
+| Fort Collins TMAX |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | gate rejected |
+| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 37.99 | 38.86 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 37.99 | 38.86 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 37.99 | 38.86 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 37.99 | 38.86 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 37.99 | 38.86 | 3 | 2 | 1 | 6.908 | 0.007465 | 0.007908 | 0.001 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 10 | 38.38 | 37.96 | 38.79 | 37.99 | 38.86 | 3 | 3 | 1 | 6.908 | 0.0337 | 0.03177 | 0.001 | 0.1 | 0.07419 | 0.1025 | 0.1354 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 39.37 | 40.95 | 1 | 2 | 1 | 3.912 | 0.01876 | 0.09824 | 0.02 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 39.37 | 40.95 | 1 | 3 | 1 | 3.912 | 0.08774 | 0.2513 | 0.02 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 39.37 | 40.95 | 2 | 2 | 1 | 7.824 | 0.006031 | 0.00353 | 0.0004 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 39.37 | 40.95 | 2 | 3 | 1 | 7.824 | 0.02699 | 0.01577 | 0.0004 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 39.37 | 40.95 | 3 | 2 | 1 | 11.74 | 0.002945 | 0.0001019 | 8e-06 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 50 | 39.93 | 39.22 | 40.61 | 39.37 | 40.95 | 3 | 3 | 1 | 11.74 | 0.01283 | 0.0006528 | 8e-06 | 0.02 | 0.009362 | 0.02153 | 0.0396 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 39.79 | 41.79 | 1 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 39.79 | 41.79 | 1 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 39.79 | 41.79 | 2 | 2 | 1 | 9.21 | 0.004537 | 0.001021 | 0.0001 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 39.79 | 41.79 | 2 | 3 | 1 | 9.21 | 0.02008 | 0.005263 | 0.0001 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 39.79 | 41.79 | 3 | 2 | 1 | 13.82 | 0.002189 | 1.482e-05 | 1e-06 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park TMAX | 100 | 40.46 | 39.59 | 41.32 | 39.79 | 41.79 | 3 | 3 | 1 | 13.82 | 0.009441 | 0.0001102 | 1e-06 | 0.01 | 0.003388 | 0.01135 | 0.02544 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 109.9 | 131.5 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 109.9 | 131.5 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 109.9 | 131.5 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 109.9 | 131.5 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 109.9 | 131.5 | 3 | 2 | 1 | 6.908 | 0.007465 | 0.007908 | 0.001 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 10 | 118.9 | 108.7 | 129.3 | 109.9 | 131.5 | 3 | 3 | 1 | 6.908 | 0.0337 | 0.03177 | 0.001 | 0.1 | 0.07356 | 0.1027 | 0.1374 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 146.2 | 201.9 | 1 | 2 | 1 | 3.912 | 0.01876 | 0.09824 | 0.02 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 146.2 | 201.9 | 1 | 3 | 1 | 3.912 | 0.08774 | 0.2513 | 0.02 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 146.2 | 201.9 | 2 | 2 | 1 | 7.824 | 0.006031 | 0.00353 | 0.0004 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 146.2 | 201.9 | 2 | 3 | 1 | 7.824 | 0.02699 | 0.01577 | 0.0004 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 146.2 | 201.9 | 3 | 2 | 1 | 11.74 | 0.002945 | 0.0001019 | 8e-06 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 50 | 166.3 | 141.1 | 194.1 | 146.2 | 201.9 | 3 | 3 | 1 | 11.74 | 0.01283 | 0.0006528 | 8e-06 | 0.02 | 0.009728 | 0.02141 | 0.04134 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 161.4 | 240.7 | 1 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 161.4 | 240.7 | 1 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 161.4 | 240.7 | 2 | 2 | 1 | 9.21 | 0.004537 | 0.001021 | 0.0001 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 161.4 | 240.7 | 2 | 3 | 1 | 9.21 | 0.02008 | 0.005263 | 0.0001 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 161.4 | 240.7 | 3 | 2 | 1 | 13.82 | 0.002189 | 1.482e-05 | 1e-06 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Central Park precipitation | 100 | 188.7 | 153.8 | 230.2 | 161.4 | 240.7 | 3 | 3 | 1 | 13.82 | 0.009441 | 0.0001102 | 1e-06 | 0.01 | 0.003891 | 0.01071 | 0.0262 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1.784e+05 | 2.464e+05 | 1 | 2 | 1 | 2.303 | 0.04019 | 0.3303 | 0.1 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1.784e+05 | 2.464e+05 | 1 | 3 | 1 | 2.303 | 0.1904 | 0.5954 | 0.1 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1.784e+05 | 2.464e+05 | 2 | 2 | 1 | 4.605 | 0.01454 | 0.05605 | 0.01 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
+| Potomac discharge | 10 | 2.045e+05 | 1.748e+05 | 2.403e+05 | 1.784e+05 | 2.464e+05 | 2 | 3 | 1 | 4.605 | 0.06742 | 0.1621 | 0.01 | 0.1 | 0.06482 | 0.1034 | 0.148 | 999 | 0 | approximate (parametric percentile bootstrap) |
 
 *14 further rows in the CSV.*
 
@@ -174,28 +174,28 @@ Verdict (Venice residuals, J = 3 trend fit): not rejected
 - G1 Mann-Kendall: statistic 0.05161, p = 0.4008, Holm-adjusted 0.4008
 - G2 lag-1 rank autocorrelation: statistic 0.184, p = 0.0346, Holm-adjusted 0.0692
 
-**Table `tables/gates.csv`.** G1 and G2 statistics, raw and Holm-adjusted p-values, the verdict, and the range of p-values over jitterings; the Venice standardised residuals of the trend fits follow.
+**Table `tables/gates.csv`.** G1 and G2 statistics, raw and Holm-adjusted p-values, whether each test rejects at the Holm-adjusted level (test_rejects), the verdict of the series' family (verdict), and the range of p-values over jitterings; the Venice standardised residuals of the trend fits follow.
 
-| series | test | statistic | p_value | holm_adjusted | null | verdict | jitter_p_min | jitter_p_max | jitterings |
-|---|---|---|---|---|---|---|---|---|---|
-| Fort Collins precipitation | G1 Mann-Kendall | 0.03605 | 0.5866 | 0.5866 | permutation | not rejected | 0.5634 | 0.6202 | 200 |
-| Fort Collins precipitation | G2 lag-1 rank autocorrelation | -0.2302 | 0.0276 | 0.0552 | permutation | not rejected | 0.026 | 0.0322 | 200 |
-| Venice sea level | G1 Mann-Kendall | 0.4576 | 0.0002 | 0.0004 | permutation | rejected | 0.0002 | 0.0002 | 200 |
-| Venice sea level | G2 lag-1 rank autocorrelation | 0.5497 | 0.0002 | 0.0004 | permutation | rejected | 0.0002 | 0.0002 | 200 |
-| Fort Collins TMAX | G1 Mann-Kendall | 0.3988 | 0.0002 | 0.0004 | permutation | rejected | 0.0002 | 0.0002 | 200 |
-| Fort Collins TMAX | G2 lag-1 rank autocorrelation | 0.3683 | 0.0002 | 0.0004 | permutation | rejected | 0.0002 | 0.0002 | 200 |
-| Central Park TMAX | G1 Mann-Kendall | 0.09676 | 0.0852 | 0.1704 | permutation | not rejected | 0.0518 | 0.1306 | 200 |
-| Central Park TMAX | G2 lag-1 rank autocorrelation | 0.01827 | 0.7352 | 0.7352 | permutation | not rejected | 0.4244 | 0.9988 | 200 |
-| Central Park precipitation | G1 Mann-Kendall | 0.0634 | 0.2328 | 0.3768 | permutation | not rejected | 0.2212 | 0.2472 | 200 |
-| Central Park precipitation | G2 lag-1 rank autocorrelation | 0.09951 | 0.1884 | 0.3768 | permutation | not rejected | 0.1712 | 0.194 | 200 |
-| Potomac discharge | G1 Mann-Kendall | -0.004036 | 0.9756 | 0.9756 | permutation | not rejected | 0.9254 | 0.9698 | 200 |
-| Potomac discharge | G2 lag-1 rank autocorrelation | 0.09735 | 0.2934 | 0.5868 | permutation | not rejected | 0.2756 | 0.3256 | 200 |
-| Venice standardised residuals (J = 1, trend) | G1 Mann-Kendall | -0.00671 | 0.9096 | 0.9096 | permutation-cached | not rejected |  |  | 0 |
-| Venice standardised residuals (J = 1, trend) | G2 lag-1 rank autocorrelation | 0.176 | 0.0428 | 0.0856 | permutation-cached | not rejected |  |  | 0 |
-| Venice standardised residuals (J = 2, trend) | G1 Mann-Kendall | 0.04826 | 0.4322 | 0.4322 | permutation-cached | not rejected |  |  | 0 |
-| Venice standardised residuals (J = 2, trend) | G2 lag-1 rank autocorrelation | 0.1834 | 0.035 | 0.07 | permutation-cached | not rejected |  |  | 0 |
-| Venice standardised residuals (J = 3, trend) | G1 Mann-Kendall | 0.05161 | 0.4008 | 0.4008 | permutation-cached | not rejected |  |  | 0 |
-| Venice standardised residuals (J = 3, trend) | G2 lag-1 rank autocorrelation | 0.184 | 0.0346 | 0.0692 | permutation-cached | not rejected |  |  | 0 |
+| series | test | statistic | p_value | holm_adjusted | null | test_rejects | verdict | jitter_p_min | jitter_p_max | jitterings |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Fort Collins precipitation | G1 Mann-Kendall | 0.03605 | 0.5866 | 0.5866 | permutation | no | not rejected | 0.5634 | 0.6202 | 200 |
+| Fort Collins precipitation | G2 lag-1 rank autocorrelation | -0.2302 | 0.0276 | 0.0552 | permutation | no | not rejected | 0.026 | 0.0322 | 200 |
+| Venice sea level | G1 Mann-Kendall | 0.4576 | 0.0002 | 0.0004 | permutation | yes | rejected | 0.0002 | 0.0002 | 200 |
+| Venice sea level | G2 lag-1 rank autocorrelation | 0.5497 | 0.0002 | 0.0004 | permutation | yes | rejected | 0.0002 | 0.0002 | 200 |
+| Fort Collins TMAX | G1 Mann-Kendall | 0.3988 | 0.0002 | 0.0004 | permutation | yes | rejected | 0.0002 | 0.0002 | 200 |
+| Fort Collins TMAX | G2 lag-1 rank autocorrelation | 0.3683 | 0.0002 | 0.0004 | permutation | yes | rejected | 0.0002 | 0.0002 | 200 |
+| Central Park TMAX | G1 Mann-Kendall | 0.09676 | 0.0852 | 0.1704 | permutation | no | not rejected | 0.0518 | 0.1306 | 200 |
+| Central Park TMAX | G2 lag-1 rank autocorrelation | 0.01827 | 0.7352 | 0.7352 | permutation | no | not rejected | 0.4244 | 0.9988 | 200 |
+| Central Park precipitation | G1 Mann-Kendall | 0.0634 | 0.2328 | 0.3768 | permutation | no | not rejected | 0.2212 | 0.2472 | 200 |
+| Central Park precipitation | G2 lag-1 rank autocorrelation | 0.09951 | 0.1884 | 0.3768 | permutation | no | not rejected | 0.1712 | 0.194 | 200 |
+| Potomac discharge | G1 Mann-Kendall | -0.004036 | 0.9756 | 0.9756 | permutation | no | not rejected | 0.9254 | 0.9698 | 200 |
+| Potomac discharge | G2 lag-1 rank autocorrelation | 0.09735 | 0.2934 | 0.5868 | permutation | no | not rejected | 0.2756 | 0.3256 | 200 |
+| Venice standardised residuals (J = 1, trend) | G1 Mann-Kendall | -0.00671 | 0.9096 | 0.9096 | permutation-cached | no | not rejected |  |  | 0 |
+| Venice standardised residuals (J = 1, trend) | G2 lag-1 rank autocorrelation | 0.176 | 0.0428 | 0.0856 | permutation-cached | no | not rejected |  |  | 0 |
+| Venice standardised residuals (J = 2, trend) | G1 Mann-Kendall | 0.04826 | 0.4322 | 0.4322 | permutation-cached | no | not rejected |  |  | 0 |
+| Venice standardised residuals (J = 2, trend) | G2 lag-1 rank autocorrelation | 0.1834 | 0.035 | 0.07 | permutation-cached | no | not rejected |  |  | 0 |
+| Venice standardised residuals (J = 3, trend) | G1 Mann-Kendall | 0.05161 | 0.4008 | 0.4008 | permutation-cached | no | not rejected |  |  | 0 |
+| Venice standardised residuals (J = 3, trend) | G2 lag-1 rank autocorrelation | 0.184 | 0.0346 | 0.0692 | permutation-cached | no | not rejected |  |  | 0 |
 
 **Table `tables/record_statistics.csv`.** Descriptive record statistics per series and k: the four Foster-Stuart counts with their expectations and two-sided p-values (exact for untied series, permutation for tied), the record trend statistic, and the spacing test of the k = 1 records against the GEV fit.
 

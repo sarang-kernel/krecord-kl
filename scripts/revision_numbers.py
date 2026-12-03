@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Compute every number printed in the revised manuscript and write them as LaTeX macros.
+r"""Compute every number printed in the revised manuscript and write them as LaTeX macros.
 
 Usage::
 

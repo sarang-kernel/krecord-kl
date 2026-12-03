@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Build the marked-up diff of the corrected manuscript against the original source.
+r"""Build the marked-up diff of the corrected manuscript against the original source.
 
 Usage::
 

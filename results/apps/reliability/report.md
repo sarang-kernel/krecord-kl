@@ -146,7 +146,7 @@ The Weibull bootstrap used 999 converged refits of 999.
 
 ## What the measure adds
 
-At a fixed load, the measure D-bar_{n,m}(u) is a function of F(t) alone and adds no statistical information. The coordinate u = -ln F(t) has a reading of its own: it is the expected number of lower records at or above t in one sequence, that is, the extra fibres a record-breaking sequence destroys compared with T5.
+At a fixed load, the measure D-bar_{n,m}(u) is a function of F(t) alone and adds no statistical information. The coordinate u = -ln F(t) has a reading of its own: it is the expected number of lower records above t in one sequence, that is, the extra fibres a record-breaking sequence destroys compared with T5.
 
 > For fixed n, m and k, the measure at a fixed threshold t is a function of F(t) alone, through u = −k ln F(t); it carries no information about the parent beyond F(t).
 

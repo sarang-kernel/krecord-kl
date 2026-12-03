@@ -17,6 +17,8 @@
 
 The suite writes the versions it ran with into the first line of `results/verification_log.txt`.
 
+**Runs of 3 December 2026.** The tests, the R/MPFR comparison, the case studies (from commit 19ac045), the manuscripts and the Maple dry run of that day ran on Linux (2 logical CPUs, 8 GiB RAM) with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1, pandas 3.0.5, matplotlib 3.11.2, rdata 1.1.0 and pytest 9.1.1; R 4.5.3 with Rmpfr 1.1-1, gmp 0.7-5.1 and ggplot2 4.0.3; and pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023) for the PDFs. The data were fetched again that day: every raw and processed file matched the SHA-256 pinned in `data/manifest.csv`, except the raw GHCN and USGS downloads, which had grown at the source; their processed extracts, which are the pinned authority (cut at 2025-12-31 and 2025-09-30), matched.
+
 ## Installation
 
 ```text
@@ -39,8 +41,8 @@ The package needs no network access at run time.
 | `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README and the 12 documents in one file, with the 5 figures embedded and the links between documents working offline | about 10 s |
 | `python scripts/calibrate.py` | the six files in `results/calibration/` | about 40 s (33 s of computation in the latest run) |
 | `python scripts/dev_measurements.py` | `results/dev_measurements.csv`: 64 development measurements, each with the document that quotes it | about 15 s |
-| `pytest -q` | 442 fast tests (278 under `tests/`, 164 under `tests/apps/`) | 72 s on an idle machine before the second review round (431 tests); 212 s in the latest run, concurrent with the slow tests (2026-12-02) |
-| `pytest -q -m slow` | 20 slow tests (7 library, including a full suite run against the review table; 13 toolkit) | 677 s on an idle machine, together with the 7 data tests (`-m "(slow or data) and not network"`); 1310 s in the latest run, concurrent with other work |
+| `pytest -q` | 449 fast tests (278 under `tests/`, 171 under `tests/apps/`) | 27 s on the Linux machine of 3 December 2026 (below); 72 s on the Windows host above before the second review round (431 tests) |
+| `pytest -q -m slow` | 20 slow tests (7 library, including a full suite run against the review table; 13 toolkit) | 217 s on the Linux machine of 3 December 2026, together with the 7 data and 7 network tests (`-m "slow or data or network"`); 677 s on the Windows host above for slow and data together |
 
 The calibration tables in `results/calibration/` are written by `scripts/calibrate.py` (panel review B′-F4, C′-F6; until then they had been written by hand, without a kept script, and this paragraph wrongly attributed them to the calibration tests, which only assert maxima):
 - `calibration_grid.csv`: every point of the calibration grid;
@@ -79,21 +81,22 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 
 **Data.** `python -m krecord_kl.apps data fetch --all` downloads the seven data sets; `data/manifest.csv` pins the SHA-256 of every raw and processed file, and a later fetch or `data verify` reports any difference as drift. The CRAN packages are pinned by version (ismev 1.43, evd 2.3-7.1, extRemes 2.2-1, fitdistrplus 1.2-6, ReIns 1.0.16); the GHCN-Daily extract ends on 2025-12-31 and the USGS extract on 2025-09-30.
 
-**Commands and recorded run times** (commit 7ab5e5e; the four cases ran concurrently on 8 cores, Windows):
+**Commands and recorded run times** (commit 19ac045, 3 December 2026; the four cases ran concurrently on the 2-core Linux machine above; at commit 7ab5e5e on the 8-core Windows host they took 955, 525, 249 and 1109 s):
 
 | Command | Time |
 |---|---|
-| `python -m krecord_kl.apps case run reliability` | 955 s |
-| `python -m krecord_kl.apps case run climate` | 525 s |
-| `python -m krecord_kl.apps case run insurance` | 249 s |
-| `python -m krecord_kl.apps case run design` | 1109 s |
+| `python -m krecord_kl.apps case run reliability` | 532 s |
+| `python -m krecord_kl.apps case run climate` | 308 s |
+| `python -m krecord_kl.apps case run insurance` | 221 s |
+| `python -m krecord_kl.apps case run design` | 602 s |
 | `python -m krecord_kl.apps case run <case> --quick` | 13–75 s per case |
-| `pytest -q tests/apps` (fast) | about 30 s (164 tests) |
+| `python scripts/build_reports_html.py` | `docs_html/krecord-kl-case-studies.html`: the four reports in one file with the figures embedded (optional item O1) | a few seconds |
+| `pytest -q tests/apps` (fast) | about 15 s (171 tests) |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
 
 **Seeds.** Case study 1 uses 20261201, case study 2 20261202, case study 3 20261203 and case study 4 20261204 (`--seed` overrides). Each section draws from `numpy.random.default_rng(SeedSequence(seed, spawn_key=(stable_hash(section),)))`, with `stable_hash` a SHA-256 of the section name, so a section's numbers do not depend on which other sections ran.
 
-**Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs). After the second review round the four cases were run from 30cb12f, 07c6ed2 and 7ab5e5e, whose source differs only in the wording rule of the reliability decision text; all three runs gave byte-identical tables, figures, figure-data files and reports.
+**Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs). On 3 December 2026 the four cases were run from 19ac045 on Linux; every table and figure-data file agreed with the run from 7ab5e5e on Windows to within 1.5 × 10⁻⁶ relative (the largest difference is in the bootstrap band of the record-break figure; the column of read-back errors, themselves of order 10⁻¹², is excepted), apart from the new columns and notes of this round, so none of the revision's previously generated numbers changed. After the second review round the four cases were run from 30cb12f, 07c6ed2 and 7ab5e5e, whose source differs only in the wording rule of the reliability decision text; all three runs gave byte-identical tables, figures, figure-data files and reports.
 
 ## Repository history
 

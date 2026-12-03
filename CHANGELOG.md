@@ -6,7 +6,10 @@ Closing the points left open on 2 December 2026 (decisions D75–D84). The libra
 
 - **Toolkit:** the lower-kind tie convention of record counts and the pass-t rule now match the sample coordinate (D75); the heavy-tail rules of the reported premiums switch on the upper 95 % limit of ξ, and both gate tables give a verdict per test (D76); the record-break figure's data are checked by the raw-data guard (D77); the optional items O1 (HTML edition of the case reports), O2 for return levels (profile-likelihood intervals) and O3 (simulated Neyman–Pearson size, replacing an untested version that looped when n = m) are added (D79–D81).
 - **Manuscripts:** every integer of both manuscripts is generated or classified with a reason by the number checker (D78); the attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013, p. 7) is confirmed against the paper and cited (D5); McNeil's thresholds were checked against his text; both bibliography tables cover every reference (D84).
-- **Cross-checks:** the R/MPFR comparison was rerun against the current library, with figure titles and the claim-precision paragraph written from the data (D82); a Maple check is ready to run, with a dry run of its algorithm in mpmath (D83).
+- **Cross-checks:** the R/MPFR comparison was rerun against the current library, with figure titles and the claim-precision paragraph written from the data (D82); a Maple check is ready to run, with a dry run of its algorithm in mpmath that agrees with MPFR at all 324 points tried (D83).
+- **Review:** a closing review round of two passes; all three reviewers approve (`docs/reviews.md`).
+- **Case studies:** all four rerun from commit 19ac045 with the data fetched again (every pinned file matched); the previously generated numbers of the revision are unchanged, and the revision gains the simulated Neyman–Pearson size and the profile-likelihood intervals.
+- **Tests** (2026-12-03): 449 fast tests pass (278 under `tests/`, 171 under `tests/apps/`) in 27 s; the 20 slow, 7 data and 7 network tests pass in 217 s.
 
 ## 2026-12-02
 
