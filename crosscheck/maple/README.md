@@ -24,9 +24,12 @@ Each value is computed at two settings of `Digits` (d and d + 25) until they agr
 The paper-claim quantities of Theorem 2.2 and (4.2)–(4.6) and the two-term asymptotic diagnostic (65
 points) are not covered; the R check covers them.
 
-**What the dry run cannot show.** It uses mpmath's tanh-sinh quadrature, not Maple's `evalf(Int)`. For
-orders below 1 the lower integrand (1 − z)^(a−1) is singular at z = 1; tanh-sinh handles such end-point
-singularities, but whether Maple's default method does at 60–100 digits is untested. A quadrature that
+**What the dry run cannot show.** It uses mpmath's tanh-sinh quadrature, not Maple's `evalf(Int)`.
+`kr_quad` asks Maple for its double-exponential rule (`method = _Dexp`), the same family, on every
+piece, including the semi-infinite pieces [b, ∞) of the upper integrals; how Maple's `_Dexp` treats an
+infinite range, and whether it handles the end-point singularity y^(a−1) of the lower integrand for
+orders below 1 (taken at y = 0, where y is exact) at 75–400 digits, is untested. If Maple refuses a
+method or a range, the points fail visibly with an error row. A quadrature that
 is wrong in the same way at both precisions passes the two-precision control, so a disagreement with
 MPFR in `REPORT_maple.md` is the real test. The dry run also never takes the branch for D′ at s = 0,
 since no point has it.

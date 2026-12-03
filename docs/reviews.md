@@ -430,3 +430,22 @@ All three found the same two defects: the Maple algorithm's lower integrals fail
 | S9 | nit | An HTML entity and two registry author fields in the bibliography tables. | **Applied.** Entities decoded; a `note` column records where the registry's author field differs from the manuscripts. |
 
 Reviewer Q read the two papers through the publishers' PDFs: Ahmadi and Mohtashami Borzadaran (2013) gives (4.8) on p. 6 and K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − log m with Remark 2 on p. 7; McNeil (1997) gives the straightening above 10 "and perhaps again above 20" on p. 128, Table I on p. 133 and "between four and ten" on p. 132.
+
+## Review of the closing round, round 2 (2026-12-03, commit 481182f)
+
+The same reviewers received the dispositions above and the diff from aa64b60, and checked each finding; each ran the fast tests (449 passed) or the affected test files in its own copy, P the four quick synthetic case runs, and Q and P reran parts of the dry run.
+
+| Reviewer | Verdict | Score (of 10) | Round-1 findings open | New findings |
+|---|---|---|---|---|
+| P | APPROVE | 9 | none (P5 (d) withdrawn: the limit argument holds) | P10–P12 (nits) |
+| Q | APPROVE | 9 | none | Q8, Q9 (nits) |
+| S | APPROVE | 8.5 | none | S10 (nit) |
+
+| Id | Severity | Finding (summary) | Disposition |
+|---|---|---|---|
+| P10 | nit | The climate case did not catch the profile function's new refusals (ξ̂ ≤ −1, no feasible start), which would abort the case. | **Applied.** Both are caught; the row gets NaN ends, a note, and a warning in the run log. |
+| P11, Q8 | nit | The matched-tails call passed max(upper Wald limit, ξ̂), which is NaN when the standard error is NaN, and `ecomor_premium` would raise. | **Applied.** It uses `_xi_upper` of the fit, which falls back to ξ̂. |
+| P12, Q9 | nit | The working precision of the Maple check reaches about 400 digits for derivatives at small s; the README still spoke of Maple's default quadrature. | **Applied.** "About 75–100 digits, up to about 400"; the README names the forced `_Dexp` method on the semi-infinite pieces and the singular end as untested in Maple. |
+| S10 | nit | Maple's `ln(1 − z)` and the dry run's `log1p(−z)` differ near the ends; for orders below 1, 1 − z can round to 0 at the singular end. | **Applied.** For orders below 1 the lower integral is taken in y = 1 − z (singular end at y = 0, exact), in both files; the dry run now uses ln(1 − z) as Maple does for orders of 1 or more. The final dry run is recorded in `crosscheck/maple/dryrun.csv`. |
+
+All three approve; no finding is open.

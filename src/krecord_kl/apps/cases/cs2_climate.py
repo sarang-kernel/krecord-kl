@@ -342,7 +342,13 @@ def run(ctx):
         m, fits = r["gev"], r["fits"]
         for T_ in T_VALUES:
             lo, hi = return_level_interval(fits, T_)
-            plo, phi = return_level_profile_interval(r["x"], m, T_)       # optional item O2
+            try:                                                           # optional item O2
+                plo, phi = return_level_profile_interval(r["x"], m, T_)
+                pnote = ""
+            except (ValueError, RuntimeError) as e:                        # xi-hat <= -1, or no feasible start
+                plo = phi = math.nan
+                pnote = f"; no profile interval ({e})"
+                log.warn(f"{sid}: no profile interval at T = {T_}: {e}")
             te = np.asarray(true_exceedance_at_estimate(m, fits, T_), dtype=float)
             q = np.quantile(te, [0.05, 0.5, 0.95], method="inverted_cdf") if te.size else [math.nan] * 3
             for k in ORDERS:
@@ -355,7 +361,7 @@ def run(ctx):
                                  "cond_prob_m": conditioning_probability(mm, s, "upper"), "nominal_exceedance": 1 / T_,
                                  "true_exceedance_q05": q[0], "true_exceedance_q50": q[1], "true_exceedance_q95": q[2],
                                  "bootstrap_B": fits.n_requested, "bootstrap_failed": fits.n_failed,
-                                 "note": "approximate (parametric percentile bootstrap)"})
+                                 "note": "approximate (parametric percentile bootstrap)" + pnote})
     write_table(rows, T / "return_levels.csv", guard=guard,
                 exempt=("T", "k", "n", "m", "nominal_exceedance", "bootstrap_B", "bootstrap_failed"))
     rep.table(T / "return_levels.csv", "GEV T-year levels t-hat_T with approximate (parametric percentile bootstrap) "
