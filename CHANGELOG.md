@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased (2026-12-02)
+## Unreleased (2026-12-03)
+
+Closing the points left open on 2 December 2026 (decisions D75–D84). The library core is unchanged.
+
+- **Toolkit:** the lower-kind tie convention of record counts and the pass-t rule now match the sample coordinate (D75); the heavy-tail rules of the reported premiums switch on the upper 95 % limit of ξ, and both gate tables give a verdict per test (D76); the record-break figure's data are checked by the raw-data guard (D77); the optional items O1 (HTML edition of the case reports), O2 for return levels (profile-likelihood intervals) and O3 (simulated Neyman–Pearson size, replacing an untested version that looped when n = m) are added (D79–D81).
+- **Manuscripts:** every integer of both manuscripts is generated or classified with a reason by the number checker (D78); the attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013, p. 7) is confirmed against the paper and cited (D5); McNeil's thresholds were checked against his text; both bibliography tables cover every reference (D84).
+- **Cross-checks:** the R/MPFR comparison was rerun against the current library, with figure titles and the claim-precision paragraph written from the data (D82); a Maple check is ready to run, with a dry run of its algorithm in mpmath (D83).
+
+## 2026-12-02
 
 The library (`src/krecord_kl/` outside `apps/`) is unchanged; the version number stays 1.0.0.
 

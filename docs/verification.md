@@ -117,7 +117,7 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 
 ## 6. Independent cross-checks
 
-Three implementations outside Python check the library. None of them calls its algorithms; each computes from the definitions in `docs/theory.md`. Each folder holds its scripts, pinned environment, raw outputs and a generated `REPORT.md`.
+Three implementations outside Python check the library, and a fourth, in Maple, is ready to run (below). None of them calls its algorithms; each computes from the definitions in `docs/theory.md`. Each folder holds its scripts, pinned environment, raw outputs and a generated `REPORT.md`.
 
 | Check | Folder | Method | What it compares | Result |
 |---|---|---|---|---|
@@ -125,11 +125,15 @@ Three implementations outside Python check the library. None of them calls its a
 | Lean 4 with Mathlib | `crosscheck/lean/` | machine-checked proofs | the elementary algebra and inequalities behind the corrections; analytic facts about the incomplete gamma functions enter as explicit hypotheses | 66 theorems in 7 modules, no `sorry`, axioms only `propext`, `Classical.choice`, `Quot.sound` (Lean 4.36.0, Mathlib v4.36.0) |
 | Julia with Arb | `crosscheck/julia/` | ball arithmetic (Arblib.jl 1.8.1, FLINT 3.6.0) at 256–2048 bits | 301 library values: D and D′ at 62 points, the past measure at 12, the k-versus-l measure at 10, H_tot, D at s = 0, the residual example, Bound 3 thresholds | mp backend 163 of 163 within 1e-35 relative (at least 40.98 certified digits). Float backend 298 of 299 within 1e-10; the failure is the underflow case of `docs/numerics.md` §1. Certified at all 62 points: D > 0, D′ < 0, Corollary D, corrected Bound 1. Certified at all 12 past points: corrected Bound 2. |
 
+| Maple | `crosscheck/maple/` | Maple's GAMMA, lnGAMMA, Psi and numerical integration at about 65–100 digits, with a two-precision control | 856 of the 926 points of the R check (25 quantity types; the paper-claim quantities and the asymptotic diagnostic are left to R) | **Not run**: no licensed Maple was available. The same algorithm was dry-run in Python with mpmath (`crosscheck/maple/dryrun_mpmath.py`, `dryrun.csv`) against the MPFR values; `crosscheck/maple/README.md` says how to run it and compare. |
+
 **What the cross-checks changed.**
 
 - **R.** The R comparison found that `paper.bound1_claim`, `bound2_claim`, `example_5_1` and `example_5_2` returned values good to about 16 digits when called from mpmath's default context, because the result was rounded after leaving the `workdps` block. They now round inside the block (`paper._r`). `tests/test_paper.py::test_claim_functions_keep_requested_digits` checks at least 41 digits at dps = 40. No claim decision depended on the defect, since every decision is made at 12 digits or fewer.
 - **Lean.** The Lean proofs needed four hypotheses that `docs/theory.md` used without stating them. They are now stated: 0 < F_{n,k}, F_{m,k} < 1 for (4.6); the integrability conditions in Step 4 of Proposition B; that φ(x) − x is increasing on the support (ln s′, ∞) in Step 3; and 0 < F̄(t) < 1 with f(t) > 0 in Corollary D.
 - **Julia.** The Arb check found no disagreement with the mp backend, and the one float result outside 1e-10 is an underflow.
+- **R, rerun on 3 December 2026.** The library values were regenerated with the current code (Linux, Python 3.13.18, mpmath 1.4.1, numpy 2.5.3, scipy 1.18.1); the MPFR values were reproduced unchanged, and every comparison is still within tolerance. The figure titles and the claim-precision paragraph of `crosscheck/r/REPORT.md` are now written from the data (D82).
+- **Maple dry run.** Its first version integrated the lower incomplete-gamma integrals over [0, 1] without break points; at orders near 1000 with s just below the order the quadrature missed a peak of width 0.01 at the end of the interval and agreed with itself at two precisions while differing from MPFR in the fourth digit. The Maple code and the dry run now split each integral at break points around the peak.
 
 **Limits.**
 

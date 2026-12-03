@@ -385,3 +385,40 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 
 **D74. Bounded work for extreme inputs** (O19, O11).
 - **Rule.** `quantile_from_sample` computes the smallest sample size with a distribution-free interval in closed form (rank l ≥ 1 needs (1 − q)ᴺ < α/2, rank u ≤ N needs qᴺ ≤ α/2); `simulate_record_values(until_passing=…)` refuses a threshold whose coordinate exceeds `max_records` (10⁶); `binary_kl` uses the ratio a/c and log1p, so it stays accurate for probabilities far below 10⁻¹⁶. Evidence: `test_quantile_sample_size_closed_form_is_the_smallest_valid_size`, `test_until_passing_is_capped`, `test_binary_kl_and_indicator_bounds_are_accurate_for_tiny_probabilities`.
+
+### Closing the open points (3 December 2026)
+
+**D75. One tie convention at t for samples and records of the lower kind** (M27).
+- **Problem.** `coord_from_sample` counts an observation equal to t towards F(t) = P(X ≤ t), but for lower records `count_before_passing` counted a record value equal to t as not yet beyond t, and `coord_from_stopping_counts` and the pass-t stopping rule treated only values below t as beyond it. With ties at t (rounded data) the two coordinates of the same data disagreed.
+- **Rule.** For the lower kind a value at or below t lies beyond t everywhere (`sequences._passes`, `count_before_passing`, `coord_from_stopping_counts`); the upper kind keeps x > t. Simulations from continuous parents are unchanged, since ties have probability 0. Evidence: `tests/apps/test_sequences.py::test_lower_record_tie_convention_matches_the_sample_coordinate`.
+
+**D76. The heavy-tail rules of the reported premiums use the upper 95 % limit of ξ; gate tables give a verdict per test** (M26).
+- **Problem.** The mean and standard deviation of the payouts were suppressed only when the point estimate ξ̂ reached 1 or 0.5. For the Danish claims ξ̂ = 0.497 with a Wald interval reaching 0.76, so a standard deviation was printed for a law whose variance may well be infinite. The gate tables repeated the family verdict on every row.
+- **Rule.** `ecomor_premium(..., xi_upper=...)` applies each rule when ξ̂ or the upper limit reaches its boundary, with a note that the moment may be infinite; the insurance case passes the upper Wald limit of each fit (column `xi_upper_rule`), and the report says "not reported" rather than "infinite" when only the limit reaches 1. Both gate tables have a column `test_rejects` (Holm-adjusted p ≤ α) beside the family `verdict`.
+
+**D77. The record-break figure's data are checked by the raw-data guard.**
+- **Problem.** `record_break.csv` was exempted from the guard column by column, on the grounds that its probabilities reach 0 beyond the GEV end-point. Exact 0 and 1 are not match targets of the guard (D65), so the exemption hid nothing it needed to hide and would have let a column of observations through.
+- **Rule.** No column of that figure is exempt. The quick synthetic runs pass the guard; the full runs check it on the data.
+
+**D78. Every integer of the manuscripts is generated or classified** (M10, N18).
+- **Problem.** The number checker found hard-coded decimals only, so a count or setting written as an integer could drift from the code unseen.
+- **Rule.** Check 4 of `scripts/check_manuscript_numbers.py` lists every integer of the body outside mathematics and every integer of 10 or more inside it; each must match a row of `integer_literals.csv` (the literal and the text just before it, with a reason), and every row must match. Settings that the code fixes and the paper printed as literals (the Venice year, the size of the simulated series, the sizes of the bootstrap cells that fall short) are now generated keys.
+
+**D79. The simulated Neyman–Pearson size of scheme (a)** (optional item O3).
+- **Rule.** `design.np_test_size` uses the sufficient statistic T = Σ ln G of R residual values (G a Gamma variable truncated at s, drawn by inversion), estimates the α-quantile of T under index n and the power under m from `sims` experiments, and grows R from the data-processing bound of R8. An earlier version, never run, resimulated every R and looped without end when n = m; it was replaced. Table 4.2 has the column `a_np_simulated_R` (20 000 experiments per index in full mode). Evidence: `tests/apps/test_design.py::test_np_test_size_against_the_bound_and_a_normal_approximation` (the result lies above the bound and within 15 % of the normal approximation of T).
+
+**D80. Profile-likelihood intervals of the GEV return level** (optional item O2, return levels only).
+- **Rule.** `extremes.return_level_profile_interval` reparametrises the GEV by (z_T, σ, ξ) and profiles over (ln σ, ξ); Table 2.5 gives the interval beside the bootstrap interval. Evidence: `test_return_level_profile_interval_ends_match_a_constrained_fit` (the deviance at each end equals χ²₁(0.95) to 10⁻⁴ under an independent constrained maximisation).
+- **Not done.** Profile intervals of the premiums: a premium here is a Monte Carlo median of simulated payouts, not a smooth closed-form function of the parameters, so its profile likelihood would be dominated by simulation noise.
+
+**D81. A single-file HTML edition of the case-study reports** (optional item O1). `scripts/build_reports_html.py`, built on the renderer of `build_docs_html.py`; figures embedded, table paths shown.
+
+**D82. The R/MPFR cross-check is rerun against the current library, and its report states what it measured.**
+- **Problem.** The figure titles of `crosscheck/r` asserted a pass in fixed words ("agree to at least 36 digits", although the derived diagnostics agree to 33.4), and the report kept a paragraph about a precision defect of the paper-claim functions that the library had since fixed.
+- **Rule.** `compare.R` writes titles from the data (the range and median of the agreement, the count outside tolerance, the largest float error) and writes the claim-precision paragraph from `claim_precision.csv`. The library values were regenerated with the current code (Python 3.13, mpmath 1.4.1); the MPFR values are unchanged.
+
+**D83. A Maple cross-check, ready to run but not run.**
+- **Problem.** The user asked for a check in Maple; no licensed Maple was available.
+- **Rule.** `crosscheck/maple` evaluates 856 of the 926 points of the R check from Maple's own GAMMA, lnGAMMA, Psi and numerical integration, with a two-precision control, and a Python script compares the result with the library and with MPFR. The algorithm was dry-run in mpmath (`dryrun_mpmath.py`) against the MPFR values; the Maple syntax is untested until the user runs it (`crosscheck/maple/README.md`).
+
+**D84. Every reference is checked against a registry.** Both bibliography tables now cover every entry (Crossref for 36 of 42 in the revision; RePEc, zbMATH, MathSciNet or citing works for the others; the thesis Goel (2019) could not be checked). The attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013) is confirmed and cited (D5), and McNeil's (1997) thresholds were checked against his text.

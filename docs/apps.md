@@ -220,7 +220,7 @@ The design is `docs/designs/applications_design.md` (version 3). The implementat
 6. **Fixed levels without exceedances.** Where F̄(t) = 0 in the sample, or t lies beyond the fitted upper end-point, Table 2.4 prints "no exceedances" or "t beyond the fitted upper end-point" and no measure, as the design asks for claims (Table 3.3).
 7. **Command line.** `data verify` returns 3 (data missing) when the manifest is empty; for `case run` only usage errors return 2, and any other failure keeps its traceback.
 8. **Synthetic Fort Collins series.** The generated daily amounts were scaled up (gamma scale 0.5 instead of 0.25) so that the synthetic annual maxima reach the fixed levels and every code path runs.
-9. **Optional item O3** (the exact Neyman–Pearson sample size by simulation) was not run.
+9. **Optional items.** O1 (a single-file HTML edition of the four reports: `scripts/build_reports_html.py`), O2 for the return levels (profile-likelihood intervals in Table 2.5, D80) and O3 (the simulated Neyman–Pearson size in Table 4.2, D79) were added on 3 December 2026; O4 was part of the first runs. Profile intervals of the premiums (the rest of O2) were not made: a premium is a Monte Carlo median, not a smooth function of the parameters.
 10. **Full runs.** The committed full runs (2026-12-02, code commit 07c6ed2, code tree clean) ran as four concurrent processes on an 8-core machine, so their run-log timings include contention.
 11. **Records-only fits.** The design starts L-BFGS-B once, from the exponential closed form (Weibull shape 1). `fit_from_records` now starts the Weibull fit at shapes 1, 2, 5 and 10 with the scale at the median record value, polishes the best start with Nelder–Mead and ends with Newton steps (D63); the single start stopped far from the optimum in a fifth to a quarter of the T3/ML replicates.
 12. **Failed fits in the design study.** `DesignRun` has fields `n_failed` and `n_too_few`, not in the design: fits that raise or do not converge, and replicates with fewer than 5 record values, are counted separately, excluded from their row and named in the basis column (D64, D73).
@@ -229,6 +229,8 @@ The design is `docs/designs/applications_design.md` (version 3). The implementat
 15. **Second GEV start.** The design does not fix the starts of the GEV fit. `fit_parent` runs a second start from ξ = +0.05 and from ξ = −0.05 and keeps the better fit (D70); a start at ξ = 0 does not move, since the objective is flat in ξ inside its Gumbel branch.
 16. **r-largest start.** The design names `scipy.stats.genextreme.fit` of the annual maxima as the start of the r-largest fit. The toolkit's own GEV fit of the maxima is used instead, with scipy's start as a fallback (D71): scipy's start reached ξ near −4 on some bootstrap samples, and those refits failed.
 17. **Failed bootstrap refits.** The design does not say what a bootstrap does with a refit that does not converge. Every bootstrap excludes it and the tables count it: `return_levels.csv`, `venice_rlargest.csv` (with a note when more than 5 % fail, the rule of `coord_from_fit`) and `premiums.csv` (per scheme) (D72).
+18. **Tie convention of the lower kind.** The design states the convention for samples (upper x > t, lower x ≤ t). Record counts and the pass-t rule of the lower kind now follow it too: a lower record value equal to t lies beyond t (D75).
+19. **Heavy-tail rules.** The design switches the moment rules of the premiums on ξ̂. The insurance case switches them on the upper 95 % Wald limit of ξ as well (D76).
 
 ## Limitations
 

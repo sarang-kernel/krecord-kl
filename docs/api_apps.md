@@ -9,7 +9,7 @@ Record sequences: extraction, simulation, record-count laws (R1, R2).
 - **`CensoredCountError(...)`** (class). A records-only count was requested from a sequence without a declared pass-t rule.
 - **`RecordSequence`** (dataclass). Fields: values, times, survivors, k, kind, n_obs, n_exact, ties, n_tied, stopping.
 - **`coordinate_spacings(seq, parent)`** (function). Spacings of the record values on the coordinate scale, the first measured from 0 (R1).
-- **`count_before_passing(seq, t)`** (function). Number of k-record values at or below t (upper) or at or above t (lower).
+- **`count_before_passing(seq, t)`** (function). Number of k-record values at or below t (upper) or above t (lower): the records not beyond t, with the tie convention of the sample coordinate (a lower record value equal to t lies beyond t).
 - **`expected_record_count(N, k=1)`** (function). E(number of k-record values among N i.i.d. continuous observations) = 1 + sum_{i=k+1}^N k/i.
 - **`extract_k_records(x, k=1, kind='upper', ties='strict')`** (function). k-record values of an observed series (stopping rule ("fixed", None)).
 - **`record_count_pmf(N, k=1)`** (function). Exact Poisson-binomial law of the number of k-record values (R2), by convolution.
@@ -97,15 +97,16 @@ Annual maxima, return levels, record-breaking probabilities.
 - **`record_break_probability(parent, current, t, L)`** (function). 1 - F(max(t, current))^L: some annual maximum within L years exceeds both t and the record.
 - **`return_level(parent, T)`** (function). The T-year level, Fbar(t_T) = 1/T: parent.cumhaz_inv(ln T).
 - **`return_level_interval(fits, T, level=0.95)`** (function). Percentile interval of the replicates' return levels (approximate).
+- **`return_level_profile_interval(x, model, T, level=0.95, *, max_scale=50.0)`** (function). Profile-likelihood interval of the GEV T-year level (optional item O2 of the applications design).
 - **`true_exceedance_at_estimate(model, fits, T)`** (function). For each replicate, the original fit's survival at the replicate's T-year level.
 
 ## `krecord_kl.apps.insurance`
 
 ECOMOR and LCR treaties (R6, R7).
 
-- **`Premium`** (dataclass). Fields: r, treaty, mean, sd, median, q90, mc_se_mean, mc_se_median, p_fewer, xi, note.
+- **`Premium`** (dataclass). Fields: r, treaty, mean, sd, median, q90, mc_se_mean, mc_se_median, p_fewer, xi, note, xi_upper.
 - **`ecomor_payout(top, r)`** (function). sum_{i<=r} (X_(i) - X_(r+1)); with fewer than r + 1 claims the retention is 0.
-- **`ecomor_premium(parent, nu, r_max, n_periods=200000, xi=None, *, rng)`** (function). One simulation of the top r_max + 1 claims gives every order r <= r_max for both treaties.
+- **`ecomor_premium(parent, nu, r_max, n_periods=200000, xi=None, *, rng, xi_upper=None)`** (function). One simulation of the top r_max + 1 claims gives every order r <= r_max for both treaties.
 - **`lcr_payout(top, r)`** (function). sum_{i<=r} X_(i).
 - **`period_order_statistics(sizes, periods, r)`** (function). (labels, top, counts): top is a (Y, r + 1) array of the largest claims of each period in decreasing order, NaN where a period has fewer claims.
 - **`simulate_top_claims(parent, nu, r, n_periods, *, rng, chunk=50000)`** (function). Top r + 1 claims of n_periods periods with Poisson(nu) claims: X_(j) = cumhaz_inv(ln nu - ln G_j) while G_j < nu, NaN otherwise; G_j cumulative sums of Exp(1) draws. Chunked.
@@ -122,7 +123,7 @@ Data-free design calculations (R8-R10).
 - **`efficiency_table(p_values, k=1)`** (function). R9 variance ratios at equal numbers of observations: records-only ln(1/p)/(1 - p), and 1 for the stopping-count design.
 - **`index_offset_table(n_values, j_values, s_values)`** (function). Log-score penalty D_{n+j,n}(s) of assuming index n when the true index is n + j (Q4.7).
 - **`indistinguishability_radius(n, m, eps)`** (function). One-sided radii (0 when that direction's H_tot <= eps; invert_D is then not called), the two-sided radius, the asymptote |n - m|/sqrt(2 eps), and the conditioning probabilities at the two-sided radius.
-- **`np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=100000, chunk=1000000)`** (function). Smallest number of residual values whose Neyman-Pearson test of index n against index m at level alpha has power >= 1 - beta, by simulation of sum ln U (optional item O3).
+- **`np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=100000, chunk=1000000)`** (function). Smallest number R of residual values (scheme (a) of R8) at which the Neyman-Pearson test of index n against index m reaches type I error alpha under n and type II error at most beta under m, by simulation (optional item O3 of the applications design).
 - **`pinsker_tv_bound(h)`** (function). Total-variation bound sqrt(h/2) (Pinsker).
 - **`replicates_lower_bound(n, m, s, alpha=0.05, beta=0.05)`** (function). Necessary numbers of replicate units (R8) for the three observation schemes.
 - **`return_period_table(pairs, k_values, T_values)`** (function). Data-free rows D_{n,m}(k ln T) with H_tot and both conditioning probabilities.
