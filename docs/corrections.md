@@ -101,7 +101,7 @@ two left-truncated gamma laws (Proposition~A). From this we obtain monotonicity 
 past-lifetime measure of \cite{DiCrescenzoLongobardi2004}, and corrected bounds.
 ```
 
-Note on `\cite{AhmadiBorzadaran2013}` here: the expression is right (it is H_tot with n = m + 1), but its attribution to the 2013 paper is unconfirmed (see §1 and D5). If it cannot be confirmed in the paper, cite the 2013 paper only for distribution-freeness and drop the citation after the formula.
+Note on `\cite{AhmadiBorzadaran2013}` here: the expression is right (it is H_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − log m (checked against the paper's text on 3 December 2026; D5).
 
 ## 2. Theorem 2.1, Lemma 2.1 and Theorem 2.2 (lines 155–234)
 
@@ -330,7 +330,7 @@ H(f_{n,k}/f_{m,k})=\ln\Gamma(m)-\ln\Gamma(n)+(n-m)\,\psi(n),
 which for $n=m+1$ reduces to $\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
 ```
 
-Note on `\cite{AhmadiBorzadaran2013}` here: the expression is right (it is H_tot with n = m + 1), but its attribution to the 2013 paper is unconfirmed (see §1 and D5). If it cannot be confirmed in the paper, cite the 2013 paper only for distribution-freeness and drop the citation after the formula.
+Note on `\cite{AhmadiBorzadaran2013}` here: the expression is right (it is H_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − log m (checked against the paper's text on 3 December 2026; D5).
 
 ## 8. Examples 5.1 and 5.2 (lines 508–534)
 

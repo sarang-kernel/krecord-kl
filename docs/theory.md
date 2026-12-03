@@ -92,7 +92,7 @@ The paper's Lemma 4.1 (line 316) is this formula with Γ(m) F̄_{m,k}(t) written
 H_tot = D_{n,m}(0) = ln Γ(m) − ln Γ(n) + (n − m) ψ(n),
 
 using E ln U = ψ(n). This is free of k and of F.
-- For n = m + 1 it equals ψ(m + 1) − ln m, which is K(f_{m+1,k} ‖ f_{m,k}) for two consecutive upper k-records. The same expression is attributed to Ahmadi and Mohtashami Borzadaran (2013); that attribution is not confirmed against the paper's text (decision D5).
+- For n = m + 1 it equals ψ(m + 1) − ln m, which is K(f_{m+1,k} ‖ f_{m,k}) for two consecutive upper k-records. Ahmadi and Mohtashami Borzadaran (2013, p. 7) give the same expression, K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − log m, for consecutive upper k-records (checked against the paper's text on 3 December 2026; decision D5).
 - Values: 1.15242148964 for (3, 1), and 1 − γ_E = 0.4227843351 for (2, 1) (C11, C14).
 - Code: `total_kl`.
 
