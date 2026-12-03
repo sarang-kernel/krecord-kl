@@ -233,10 +233,12 @@ cls_lv <- c("within tolerance (1e-36)", "within tolerance (derived diagnostic, s
             "below tolerance: known library issue", "below tolerance")
 D1$cls <- factor(D1$cls, levels = cls_lv[cls_lv %in% D1$cls])
 ndis <- sum(D1$mp_status == "DISAGREE")
-title1 <- if (ndis == 0) "The library's mp values agree with MPFR to at least 36 digits (derived diagnostics: within their scaled tolerance)" else
-  sprintf("mp values agree with MPFR to >= 36 digits, except %d values returned by %s", ndis,
-          paste(unique(c(bound3_t = "paper.bound3_claim")[D1$quantity[D1$mp_status == "DISAGREE"]] %|%
-                       D1$quantity[D1$mp_status == "DISAGREE"]), collapse = ", "))
+## The title states what was measured (smallest and median agreement, and how many values fall outside the
+## tolerance), not a fixed verdict.
+dig_min <- min(D1$digits_mp, na.rm = TRUE); dig_med <- median(D1$digits_mp, na.rm = TRUE)
+title1 <- sprintf("mp backend against MPFR, %d values:\nagreement %.1f to %.1f digits (median %.1f); %d outside tolerance%s",
+                  nrow(D1), dig_min, max(D1$digits_mp, na.rm = TRUE), dig_med, ndis,
+                  if (ndis == 0) "" else paste0(" (", paste(unique(D1$quantity[D1$mp_status == "DISAGREE"]), collapse = ", "), ")"))
 set.seed(1)
 p1 <- ggplot(D1, aes(x = digits_mp, y = panel)) +
   geom_vline(xintercept = -log10(TOL_MP), linetype = "dashed", colour = "grey40") +
@@ -247,7 +249,7 @@ p1 <- ggplot(D1, aes(x = digits_mp, y = panel)) +
   scale_shape_manual(values = c("within tolerance (1e-36)" = 16, "within tolerance (derived diagnostic, scaled tolerance)" = 2,
                                 "below tolerance: known library issue" = 4, "below tolerance" = 8), name = NULL) +
   scale_x_continuous(limits = c(floor(min(D1$digits_mp, na.rm = TRUE)) - 0.5, 45.5), breaks = seq(10, 45, 5)) +
-  labs(x = "matching significant digits, library mp vs R/MPFR (dashed: 36)", y = NULL, title = title1) +
+  labs(x = "significant digits matched (dashed line: 36)", y = NULL, title = title1) +
   theme_k + theme(legend.position = "bottom", legend.direction = "vertical")
 ggsave(file.path(DIR, "fig_mp_agreement_by_regime.png"), plot = p1, width = 7.2, height = 5.0, dpi = 200)
 
@@ -263,8 +265,8 @@ p2 <- ggplot(D2, aes(x = s_num, y = err, colour = fn, shape = fn)) +
   scale_y_log10(breaks = 10^c(-18, -16, -14, -12, -10), labels = c("<=1e-18", "1e-16", "1e-14", "1e-12", "1e-10")) +
   scale_colour_manual(values = oi[c(1:6, 8)], name = NULL) + scale_shape_manual(values = c(16, 17, 15, 18, 1, 2, 0), name = NULL) +
   labs(x = "s (gamma-scale point)", y = "relative error of the double-precision backend",
-       title = if (all(D2$rd_float <= TOL_FLOAT)) sprintf("Double-precision values stay below the documented 1e-10 target (n = %d sample points)", nrow(D2))
-               else sprintf("%d of %d double-precision values exceed the documented 1e-10 target", sum(D2$rd_float > TOL_FLOAT), nrow(D2))) +
+       title = sprintf("Double-precision backend against MPFR, %d sample points:\nlargest relative error %.2g; %d above the 1e-10 target",
+                       nrow(D2), max(D2$rd_float, na.rm = TRUE), sum(D2$rd_float > TOL_FLOAT, na.rm = TRUE))) +
   theme_k + theme(legend.position = "right")
 ggsave(file.path(DIR, "fig_float_error_vs_s.png"), plot = p2, width = 7.2, height = 3.8, dpi = 200)
 
@@ -298,13 +300,19 @@ sprintf("- **R self-tests** (`selftest.R`, no use of the Python library): %d of 
 sprintf("- Library errors: %d (mp), %d (float). R evaluation errors: %d.", cnt(M$mp_status, "library error"), cnt(M$float_status, "library error"), cnt(M$mp_status, "R error")),
 "",
 if (nrow(fails)) c("Disagreements by check and quantity:", "", md_table(fail_by), "") else character(0),
-"## Library finding: precision of the paper-claim functions",
+"## Precision of the paper-claim functions",
 "",
-"The comparison found one class of disagreement in the library. `krecord_kl.paper.bound3_claim(..., dps=40)` returns values good to about 16 digits when it is called from mpmath's default 15-digit context, as `python_values.py` calls it. The function computes inside `mp.workdps(dps + 10)` but applies the unary plus to the result after leaving that block, which rounds the result to the caller's context. `probe_claim_precision.py` calls the paper functions with dps = 40, once from the default context and once from a 60-digit context. The digits on which the two results agree are:",
+"`probe_claim_precision.py` calls the paper functions of `krecord_kl.paper` with dps = 40, once from mpmath's default 15-digit context (as `python_values.py` calls them) and once from a 60-digit context, and counts the digits on which the two results agree ('all': identical):",
 "",
 if (!is.null(CP)) md_table(CP) else "(claim_precision.csv not found: run python crosscheck/r/probe_claim_precision.py)",
 "",
-"bound1_claim, bound2_claim, example_5_1 and example_5_2 share the pattern. eq_4_6, c_printed and the core functions of `divergence` and `measures` carry the requested digits. No claim decision in `results/verification_results.csv` depends on it: every decision is made at 12 digits or fewer, and the printed values of C9, C10, C12 and C14 agree with MPFR to all printed digits (table below). The fix is to return the rounded values inside the `workdps` block, as `divergence` does (docs/numerics.md section 7). Library code was not changed in this phase; the issue is listed in `known_issues.csv`.",
+if (!is.null(CP)) {
+  td <- CP$true_digits_at_default_context
+  low <- CP[nzchar(td) & td != "all" & suppressWarnings(as.numeric(td)) < 40, "function"]
+  if (length(low) == 0)
+    "Every function keeps at least the requested 40 digits when it is called from the default context. (An earlier version of bound1_claim, bound2_claim, bound3_claim, example_5_1 and example_5_2 applied the unary plus after leaving its `workdps` block and so rounded to the caller's 15 digits; the library now rounds inside the block, as `divergence` does, docs/numerics.md section 7.)"
+  else sprintf("Functions that keep fewer than the requested 40 digits when called from the default context: %s. No claim decision in `results/verification_results.csv` depends on it: every decision is made at 12 digits or fewer.", paste(low, collapse = ", "))
+} else "",
 "",
 "## Reference values named in the task",
 "",

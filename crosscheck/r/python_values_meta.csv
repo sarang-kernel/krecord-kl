@@ -1,11 +1,11 @@
 key,value
 krecord_kl,1.0.0
-python,3.11.16
-mpmath,1.3.0
-numpy,2.4.6
-scipy,1.17.1
+python,3.13.18
+mpmath,1.4.1
+numpy,2.5.3
+scipy,1.18.1
 mp_dps,40
 points,926
 unique_specifications,746
-mp_seconds_total,26.0
-float_seconds_total,3.1
+mp_seconds_total,8.2
+float_seconds_total,0.5

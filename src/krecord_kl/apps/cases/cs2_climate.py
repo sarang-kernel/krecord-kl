@@ -250,8 +250,8 @@ def run(ctx):
             key = "G1" if t_.name.startswith("G1") else ("G2" if t_.name.startswith("G2") else "")
             j = r["jitter"].get(key)
             rows.append({"series": r["spec"]["label"], "test": t_.name, "statistic": t_.statistic, "p_value": t_.p_value,
-                         "holm_adjusted": a, "null": t_.null, "verdict": g.verdict,
-                         "jitter_p_min": j["min"] if j else math.nan, "jitter_p_max": j["max"] if j else math.nan,
+                         "holm_adjusted": a, "null": t_.null, "test_rejects": "yes" if a <= g.alpha else "no",
+                         "verdict": g.verdict, "jitter_p_min": j["min"] if j else math.nan, "jitter_p_max": j["max"] if j else math.nan,
                          "jitterings": j["B"] if j else 0})
     vrows, vmodels, vres = ([], {}, {})
     if venice_top is not None:
@@ -261,12 +261,13 @@ def run(ctx):
             for t_, a in zip(g.tests, g.adjusted):
                 rows.append({"series": f"Venice standardised residuals (J = {J}, trend)", "test": t_.name,
                              "statistic": t_.statistic, "p_value": t_.p_value, "holm_adjusted": a, "null": t_.null,
-                             "verdict": g.verdict, "jitter_p_min": math.nan, "jitter_p_max": math.nan, "jitterings": 0})
+                             "test_rejects": "yes" if a <= g.alpha else "no", "verdict": g.verdict, "jitter_p_min": math.nan, "jitter_p_max": math.nan, "jitterings": 0})
     write_table(rows, T / "gates.csv", guard=guard, exempt=("jitterings",))
     rep.gates_section(gates, intro=("Primary gate per series: G1 (Mann-Kendall) and G2 (lag-1 rank autocorrelation) "
                                     "with Holm at alpha = 0.05. For tied series the p-values are also shown over "
                                     "random jitterings within the resolution (a sensitivity run only)."))
-    rep.table(T / "gates.csv", "G1 and G2 statistics, raw and Holm-adjusted p-values, the verdict, and the range of "
+    rep.table(T / "gates.csv", "G1 and G2 statistics, raw and Holm-adjusted p-values, whether each test rejects at "
+              "the Holm-adjusted level (test_rejects), the verdict of the series' family (verdict), and the range of "
               "p-values over jitterings; the Venice standardised residuals of the trend fits follow.",
               template="none", source="data", measure="no", section="Gates")
 
@@ -537,7 +538,7 @@ def _figures(ctx, rep, res, rejected, power, vrows, vmodels, venice_top, guard, 
             ax.legend(loc="upper right", fontsize=6)
     for ax in list(axs.flat)[len(ids):]:
         ax.axis("off")
-    save_figure(fig, Fd / "record_break.png", dat, guard=guard, exempt=tuple(dat))  # model probabilities (0 beyond the GEV end-point) and grids
+    save_figure(fig, Fd / "record_break.png", dat, guard=guard)  # every column checked (review round 3; 0 and 1 are never match targets)
     plt.close(fig)
     rep.figure(Fd / "record_break.png", "Probability that the current record is broken by an annual maximum above t "
                "within L = 10 and 30 years, 1 - F(max(t, record))^L, from the GEV fit with its approximate (parametric "

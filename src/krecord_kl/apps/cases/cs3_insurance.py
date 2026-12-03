@@ -35,6 +35,7 @@ PORTFOLIOS = {
 TREATY_PAIRS = ((1, 2), (2, 3), (5, 6))
 R_MAX = 10
 MATCH_LEVEL = 20.0
+Z95 = 1.959963984540054         # standard normal 97.5 % point
 FIXED = {"GPD thresholds": "Danish 10 (5, 20); Secura 2.5 (2.0, 3.5)", "retention levels":
          "Danish 10 20 50 million DKK; Secura 2.5 5 7.5 million EUR", "treaties": "r = 1..10; pairs (1,2) (2,3) (5,6)",
          "matched tails": "GPD with the fitted xi against lognormal sigma = 1 at mu(20), Danish",
@@ -61,8 +62,16 @@ def _prepare(did, df):
     return x, time_, years
 
 
-def _premium_table(model, nu, xi, n_periods, rng):
-    return {(p.r, p.treaty): p for p in ecomor_premium(model.parent, nu, R_MAX, n_periods, xi=xi, rng=rng)}
+def _premium_table(model, nu, xi, n_periods, rng, xi_upper=None):
+    return {(p.r, p.treaty): p for p in ecomor_premium(model.parent, nu, R_MAX, n_periods, xi=xi, rng=rng,
+                                                       xi_upper=xi_upper)}
+
+
+def _xi_upper(fit):
+    """Upper 95 % Wald limit of xi; the heavy-tail rules of the reported premiums use it (review finding M26),
+    so that they do not switch on the point estimate alone. NaN standard error: the point estimate."""
+    xi, se = fit.params["xi"], (fit.se or {}).get("xi", math.nan)
+    return xi + Z95 * se if math.isfinite(se) else xi
 
 
 def _portfolio(ctx, did, df, log):
@@ -96,11 +105,11 @@ def _portfolio(ctx, did, df, log):
         out["fits"] = fits
     m = fits[cfg["threshold"]]
     xi, xi_se = m.params["xi"], (m.se or {}).get("xi", math.nan)
-    out["xi"], out["xi_ci"] = xi, (xi - 1.959963984540054 * xi_se, xi + 1.959963984540054 * xi_se)
+    out["xi"], out["xi_ci"] = xi, (xi - Z95 * xi_se, xi + Z95 * xi_se)
     # ---- premiums with both bootstraps
     nP, nB, B = ctx.size(200_000, 20_000), ctx.size(20_000, 2_000), ctx.size(199, 19)
     with log.timed(f"{did}: premiums and bootstraps"):
-        base = _premium_table(m, out["nu"], xi, nP, ctx.rng(f"{did}:premium"))
+        base = _premium_table(m, out["nu"], xi, nP, ctx.rng(f"{did}:premium"), xi_upper=_xi_upper(m))
         par_reps, yb_reps, par_xi = [], [], []
         g = ctx.rng(f"{did}:parametric bootstrap")
         # refits that raise or do not converge are excluded and counted (review findings O19, N27)
@@ -133,13 +142,20 @@ def _portfolio(ctx, did, df, log):
         fails = par_fail + yb_fail
         if fails:
             log.warn(f"{did}: {par_fail} parametric and {yb_fail} year-block bootstrap refits failed or did not converge")
-        sens = {u: _premium_table(fits[u], out["nu"], fits[u].params["xi"], nP, ctx.rng(f"{did}:sensitivity:{u}"))
+        sens = {u: _premium_table(fits[u], out["nu"], fits[u].params["xi"], nP, ctx.rng(f"{did}:sensitivity:{u}"),
+                                  xi_upper=_xi_upper(fits[u]))
                 for u in cfg["sensitivity"]}
     labs, top, cnt = period_order_statistics(x, years, R_MAX)
     emp = {(r, tr): float(np.mean(f(top, r))) for r in range(1, R_MAX + 1) for tr, f in (("ecomor", ecomor_payout), ("lcr", lcr_payout))}
     out.update(base=base, par_reps=par_reps, yb_reps=yb_reps, par_xi=np.array(par_xi), yb_xi=np.array(yb_xi), sens=sens,
                emp=emp, yb_mu=yb_mu, B=B, fails=fails, par_fail=par_fail, yb_fail=yb_fail)
     return out
+
+
+def _mean_text(p):
+    if not math.isnan(p.mean):
+        return f"{p.mean:.4g}"
+    return "infinite" if p.xi is not None and p.xi >= 1 else "not reported (it may be infinite)"
 
 
 def _pct(v):
@@ -197,17 +213,19 @@ def run(ctx):
         gates[r["cfg"]["label"]] = g
         for t_, a in zip(g.tests, g.adjusted):
             rows.append({"portfolio": r["cfg"]["label"], "test": t_.name, "statistic": t_.statistic, "p_value": t_.p_value,
-                         "holm_adjusted": a, "null": t_.null, "verdict": g.verdict, "role": "gate"})
+                         "holm_adjusted": a, "null": t_.null, "test_rejects": "yes" if a <= g.alpha else "no",
+                         "verdict": g.verdict, "role": "gate"})
         for rc in r["records"]:
             rows.append({"portfolio": r["cfg"]["label"], "test": rc.name, "statistic": rc.statistic, "p_value": rc.p_value,
-                         "holm_adjusted": math.nan, "null": rc.null, "verdict": "", "role": "descriptive",
+                         "holm_adjusted": math.nan, "null": rc.null, "test_rejects": "", "verdict": "", "role": "descriptive",
                          "expected": rc.details.get("expected")})
     write_table(rows, T / "gates.csv", guard=guard)
     rep.gates_section(gates, intro=("One Holm family per portfolio at alpha = 0.05: G1 (Kendall's tau between claim size "
                                     "and time), G2 (lag-1 rank autocorrelation; Danish only, the largest p-value over "
                                     "random orders of claims that share a date) and the dispersion test of the yearly "
                                     "counts above each level."))
-    rep.table(T / "gates.csv", "Gate tests with raw and Holm-adjusted p-values and the verdict, followed by the "
+    rep.table(T / "gates.csv", "Gate tests with raw and Holm-adjusted p-values, whether each test rejects at the "
+              "Holm-adjusted level (test_rejects) and the verdict of the portfolio's family (verdict), followed by the "
               "descriptive record counts (k = 1, 2, 5; forward and backward), which do not enter the verdict.",
               template="none", source="data", measure="no", section="Gates")
 
@@ -253,7 +271,7 @@ def run(ctx):
                 row = {"portfolio": c["label"], "threshold": u, "run": "main" if main else "threshold sensitivity",
                        "r": rr, "treaty": tr, "mean": p.mean, "sd": p.sd, "median": p.median, "q90": p.q90,
                        "mc_se_mean": p.mc_se_mean, "mc_se_median": p.mc_se_median, "p_fewer": p.p_fewer, "xi": xi_u,
-                       "note": p.note}
+                       "xi_upper_rule": p.xi_upper, "note": p.note}
                 if main:
                     pm = _pct([rep_[(rr, tr)].median for rep_ in r["par_reps"]])
                     ym = _pct([rep_[(rr, tr)].median for rep_ in r["yb_reps"]])
@@ -269,8 +287,8 @@ def run(ctx):
     prem_sec = sens_sec if rejected else "Domain results"
     write_table(rows, T / "premiums.csv", guard=guard,
                 exempt=("threshold", "r", "bootstrap_B", "bootstrap_failed_param", "bootstrap_failed_yearblock"))
-    rep.table(T / "premiums.csv", "Expected annual payout (or 'infinite' where xi >= 1), standard deviation (none where "
-              "xi >= 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap "
+    rep.table(T / "premiums.csv", "Expected annual payout (none where xi or the upper 95 % Wald limit of xi, column "
+              "xi_upper_rule, reaches 1), standard deviation (none where xi or that limit reaches 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap "
               "intervals of the median, P(N < r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR "
               "treaties of order r = 1-10; then the threshold-sensitivity runs. The main rows give the number B of "
               "bootstrap replicates and how many parametric and year-block refits failed or did not converge; "
@@ -313,7 +331,7 @@ def run(ctx):
         parts.append(f"{c['label']}: xi-hat = {r['xi']:.3g} (95 % Wald interval {r['xi_ci'][0]:.3g} to {r['xi_ci'][1]:.3g}) "
                      f"above {c['threshold']:g} {c['unit']}; gate {r['gate'].verdict}.")
         dom.append(f"- **{c['label']}** ({r['N']} claims in {r['Y']} years, nu-hat = {r['nu']:.4g} per year). ECOMOR "
-                   f"r = 1: median {e1.median:.4g} {c['unit']}, mean {'infinite' if math.isnan(e1.mean) else f'{e1.mean:.4g}'}; "
+                   f"r = 1: median {e1.median:.4g} {c['unit']}, mean {_mean_text(e1)}; "
                    f"r = 5: median {e5.median:.4g}. Empirical mean yearly ECOMOR payout for r = 1: "
                    f"{r['emp'][(1, 'ecomor')]:.4g}." + (f" {e1.note.rstrip('.')}." if e1.note else ""))
     rep.limits_section(

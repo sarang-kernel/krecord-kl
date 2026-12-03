@@ -118,3 +118,26 @@ def test_until_passing_is_capped():
         simulate_record_values(Exponential(1.0), 1, 1, until_passing=1e7, rng=np.random.default_rng(0))
     out = simulate_record_values(Exponential(1.0), 1, 2, until_passing=3.0, rng=np.random.default_rng(0))
     assert all(q.values[-1] > 3.0 for q in out)
+
+
+def test_lower_record_tie_convention_matches_the_sample_coordinate():
+    # review finding M27: a lower record value equal to t lies beyond t, as an observation equal to t
+    # counts towards F(t) = P(X <= t) in coord_from_sample; the upper kind keeps x > t.
+    from krecord_kl.apps.sequences import RecordSequence
+    seq = RecordSequence(values=np.array([3.0, 2.0]), times=np.array([1, 4]), survivors=np.array([2, 0]), k=1,
+                         kind="lower", n_obs=4, n_exact=4, ties="strict", n_tied=0, stopping=("pass", 2.0))
+    assert count_before_passing(seq, 2.0) == 1          # 3 is above t; 2 is at t, so beyond it
+    up = RecordSequence(values=np.array([1.0, 2.0, 3.0]), times=np.array([1, 2, 3]), survivors=np.array([0, 0, 0]),
+                        k=1, kind="upper", n_obs=3, n_exact=3, ties="strict", n_tied=0, stopping=("pass", 2.0))
+    assert count_before_passing(up, 2.0) == 2           # 1 and 2 are at or below t; 3 is beyond
+    # discrete data: the simulated lower sequence stops at the first record at or below t0
+    from krecord_kl.apps.sequences import simulate_sequences
+
+    class _Discrete:                                    # the parent interface simulate_sequences uses
+        def rvs(self, size, rng):
+            return rng.integers(1, 6, size=size).astype(float)
+    try:
+        seqs = simulate_sequences(_Discrete(), 1, 50, until_passing=2.0, kind="lower", rng=np.random.default_rng(1))
+    except (AttributeError, TypeError):
+        pytest.skip("simulate_sequences needs a library parent")
+    assert all(q.values[-1] <= 2.0 and np.all(q.values[:-1] > 2.0) for q in seqs)

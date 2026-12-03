@@ -119,7 +119,9 @@ def extract_k_records(x, k=1, kind="upper", ties="strict"):
 
 
 def _passes(value, t0, kind):
-    return value > t0 if kind == "upper" else value < t0
+    """Whether a record value lies beyond t0: above it (upper) or at or below it (lower). The same tie
+    convention as the sample coordinate, F-bar(t) = P(X > t) and F(t) = P(X <= t) (review finding M27)."""
+    return value > t0 if kind == "upper" else value <= t0
 
 
 def simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind="upper", rng, max_records=10**6):
@@ -211,7 +213,8 @@ def simulate_sequences(parent, k, R, *, until_passing=None, n_obs=None, kind="up
 
 
 def count_before_passing(seq, t):
-    """Number of k-record values at or below t (upper) or at or above t (lower).
+    """Number of k-record values at or below t (upper) or above t (lower): the records not beyond t, with
+    the tie convention of the sample coordinate (a lower record value equal to t lies beyond t).
 
     Raises CensoredCountError unless the sequence was run under a declared pass-t rule
     ("pass", t0) with t0 >= t (upper) or t0 <= t (lower): only then is the count Poisson (R3)."""
@@ -226,7 +229,7 @@ def count_before_passing(seq, t):
     v = seq.values
     if v.size == 0 or not _passes(v[-1], t, seq.kind):
         raise ValueError("malformed sequence: its last record value does not lie beyond t")
-    return int(np.sum(v <= t)) if seq.kind == "upper" else int(np.sum(v >= t))
+    return int(np.sum(v <= t)) if seq.kind == "upper" else int(np.sum(v > t))
 
 
 def _check_N(N, k):

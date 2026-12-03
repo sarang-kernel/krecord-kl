@@ -161,7 +161,7 @@ def coord_from_stopping_counts(seqs, t, level=0.95):
             count_before_passing(q, t)
         except CensoredCountError as e:
             raise CensoredCountError(f"sequence {j}: {e}") from None
-        beyond = q.values > t if q.kind == "upper" else q.values < t
+        beyond = q.values > t if q.kind == "upper" else q.values <= t      # the convention of coord_from_sample
         L.append(int(q.times[int(np.argmax(beyond))]))
     return coord_from_counts(L, t, k=seqs[0].k, kind=seqs[0].kind, level=level)
 

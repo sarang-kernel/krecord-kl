@@ -24,6 +24,7 @@ class Premium:
     p_fewer: float
     xi: float | None
     note: str
+    xi_upper: float | None = None
 
 
 def period_order_statistics(sizes, periods, r):
@@ -89,13 +90,17 @@ def _median_se(v):
     return float((s[hi] - s[lo]) / (2 * z))
 
 
-def ecomor_premium(parent, nu, r_max, n_periods=200_000, xi=None, *, rng):
+def ecomor_premium(parent, nu, r_max, n_periods=200_000, xi=None, *, rng, xi_upper=None):
     """One simulation of the top r_max + 1 claims gives every order r <= r_max for both treaties.
 
     Heavy-tail rules from xi (default: getattr(parent, "xi", None)): xi >= 1, no mean; xi >= 0.5, no
-    standard deviation or Monte Carlo SE of the mean; 0.25 <= xi < 0.5, a note."""
+    standard deviation or Monte Carlo SE of the mean; 0.25 <= xi < 0.5, a note. With xi_upper (the upper
+    limit of an interval for xi), the same rules also apply when xi_upper reaches 1 or 0.5, with a note
+    that the moment may be infinite: the rule then does not switch on the point estimate alone."""
     if xi is None:
         xi = getattr(parent, "xi", None)
+    if xi_upper is not None and xi is not None and not (xi_upper >= xi):
+        raise ValueError("xi_upper must not be below xi")
     top = simulate_top_claims(parent, nu, r_max, n_periods, rng=rng)
     out = []
     for r in range(1, r_max + 1):
@@ -108,16 +113,23 @@ def ecomor_premium(parent, nu, r_max, n_periods=200_000, xi=None, *, rng):
             if xi is None:
                 note = "xi unknown: heavy-tail rules not applied"
             else:
+                up = xi if xi_upper is None else xi_upper
                 if xi >= 1:
                     mean, note = math.nan, "infinite expected payout (xi >= 1)"
+                elif up >= 1:
+                    mean, note = math.nan, "expected payout may be infinite (upper limit of xi >= 1)"
                 if xi >= 0.5:
                     sd, se = None, None
                     note = note or "infinite variance (xi >= 0.5)"
+                elif up >= 0.5:
+                    sd, se = None, None
+                    note = note or "variance may be infinite (upper limit of xi >= 0.5)"
                 elif xi >= 0.25:
                     note = "Monte Carlo error unstable (infinite fourth moment)"
             out.append(Premium(r=r, treaty=treaty, mean=mean, sd=sd, median=float(np.median(v)),
                                q90=float(np.quantile(v, 0.9)), mc_se_mean=se, mc_se_median=_median_se(v),
-                               p_fewer=float(stats.poisson.cdf(r, nu)), xi=None if xi is None else float(xi), note=note))
+                               p_fewer=float(stats.poisson.cdf(r, nu)), xi=None if xi is None else float(xi), note=note,
+                               xi_upper=None if xi_upper is None else float(xi_upper)))
     return out
 
 
