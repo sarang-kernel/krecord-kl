@@ -396,3 +396,37 @@ The documents were checked against the code after the fixes D69–D74 and the re
 - **Counts and timings**: test counts (442 fast; 27 slow and data) and run times updated in `CHANGELOG.md`, `docs/reproducibility.md` and `docs/verification.md`.
 - **Generated manuscript numbers**: `check_manuscript_numbers.py` passes for both manuscripts; the run commit cited by the revision is 7ab5e5e, and `src/` of the working tree equals that commit.
 - **Terms**: no local path, user name or session identifier in any file or commit message of the history (see `docs/reproducibility.md`, Repository history).
+
+## Review of the closing round, round 1 (2026-12-03, commit aa64b60)
+
+Three reviewers, P, Q and S, read the changes since bf039ba (decisions D75–D84) on a frozen copy. All three ran the fast tests or parts of them and probed the new functions in their own copies; none could run Maple, and the case studies on data could not run (no data cache). Q also read the two cited papers' texts.
+
+| Reviewer | Verdict | Score (of 10) | Blockers | Should-fix | Nits |
+|---|---|---|---|---|---|
+| P | CHANGES | 7 | 0 | 3 | 6 |
+| Q | CHANGES | 7 | 0 | 3 | 4 |
+| S | CHANGES | 7.5 | 0 | 3 | 6 |
+
+All three found the same two defects: the Maple algorithm's lower integrals failed at s = 10⁻³⁰⁰ without the two-precision control noticing (P2, Q1), and the integer check skipped integers before a full stop and after a control word such as `\ln100` (P3, Q2, S3). Two found that the profile interval could end too early for fitted ξ below about −0.5 (P1, Q3).
+
+| Id | Severity | Finding (summary) | Disposition |
+|---|---|---|---|
+| P1, Q3 | should | The profile interval's lower end was too high for light tails (an infeasible start left Nelder–Mead on a plateau, read as a large deviance), depended on the unit of the data, and the 50 σ̂ reach returned ±∞ for heavy tails where the profile was not flat. | **Applied.** Nelder–Mead runs from the three best feasible starts (the warm start, the estimate, a start near the Gumbel limit, which is always feasible, and a grid), with a restart; steps grow by 1.5 from σ̂ and the reach is 50 times the larger of σ̂ and \|z_T − μ̂\|; ξ̂ ≤ −1 is refused (S4). Both reviewers' failing cases now end at deviance 3.8415 under an independent constrained fit, and heavy tails give finite ends; `test_return_level_profile_interval_light_tail_and_unit_invariance`, `test_return_level_profile_interval_refuses_an_unbounded_likelihood`. The Table 2.5 caption says what an infinite end means. |
+| P2, Q1 | should | The Maple dry run disagreed with MPFR at the four past-measure points with s = 10⁻³⁰⁰, and the two-precision control reported them as converged; `dryrun.csv` was not committed. | **Applied.** The lower integrals are taken over z ∈ [0, 1] (u = s(1 − z)) with break points, in both the Maple code and the dry run; derivatives at small s get ⌈−log₁₀ s⌉ + 5 extra digits. The full dry run (324 points) agrees with MPFR to at least 62 digits at every point; `dryrun.csv` is committed and the outcome is stated in the README, `docs/verification.md` and D83. |
+| P3, Q2, S3 | should | Check 4 skipped integers before a full stop and after a control word, and a row with a short context could cover new occurrences silently. | **Applied.** Look-ahead `(?!\w\|\.\d)`, control words separated from digits before scanning, and a `count` column that each row must match exactly. Eight newly visible integers were classified (two section numbers, four step numbers, two return periods T = 100). |
+| S2 | should | `kr_adapt` formed the relative difference inside `evalf[10]`, which would round both values to 10 digits first and make the control vacuous. | **Applied.** The difference is formed at the higher working precision; the dry run does the same. |
+| S1, P4, Q4 | should/nit | The Maple coverage is 861 points, not 856. | **Applied** (861 points of 24 quantity types; the 25th, s(t), has no point). |
+| P5 | nit | Maple details the dry run does not test: (a) a value whose precisions never agreed was written as "ok"; (b) the default quadrature is not the dry run's; (c) exact rationals reach GAMMA and the integrands; (d) the D′ branch at s = 0. | **(a)–(c) applied:** status "not converged" (counted as a failure by `compare_maple.py`), `method = _Dexp` (the dry run's tanh-sinh), floats at the top of `kr_ig`. **(d) declined:** in the remaining cases D′(0+) is −∞ (for m < n ≤ 1 the term −h_m ~ −s^{m−1}/Γ(m) dominates; for n < m, h_n(n − m)(−ln s) does); reviewer Q confirmed the branch's limits. |
+| P6 | nit | The matched-tails table still applied the heavy-tail rule to ξ̂ only. | **Applied.** The GPD row passes the upper limit. |
+| P7 | nit | A reliability report sentence said "at or above t". | **Applied** ("above t"). |
+| P8, Q6, S7 | nit | The Monte Carlo spread of `np_test_size` was understated, and "at least the bound" holds by construction. | **Applied.** The docstring gives the spread at 20 000 and 3000 experiments and the low bias of the first crossing; the Table 4.2 caption says the search starts at the bound; a new argument `r_min` lets the test search from R = 1 (`test_np_test_size_searched_from_one_is_not_below_the_bound`). |
+| P9 | nit | Two record wordings (a session reference in the Goel (2019) row; "every function" in the claim-precision paragraph). | **Applied.** |
+| Q5 | nit | A blank line split the cross-check table of `docs/verification.md`. | **Applied.** |
+| Q7 | nit | D5 named the reading tool. | **Applied.** "A text extraction of the publisher's PDF". |
+| S4 | nit | ξ̂ ≤ −1 gave a wrong interval silently. | **Applied** (refused; see P1). |
+| S5 | nit | `dryrun.csv` was missing; the README overstated what the dry run shows. | **Applied.** Committed; the README names the singular-integrand risk of Maple's own quadrature and the untested D′ branch at s = 0. |
+| S6 | nit | `build_reports_html.py` wrote a temporary file into `results/apps/`. | **Applied.** `build_docs_html.render` takes the text directly. |
+| S8 | nit | The fourth-moment note was dropped when the variance note applied. | **Applied.** The notes of every rule that applies are joined; a limit of 0.25 or more adds a fourth-moment note; `test_heavy_tail_rules_use_the_upper_limit_of_xi`. |
+| S9 | nit | An HTML entity and two registry author fields in the bibliography tables. | **Applied.** Entities decoded; a `note` column records where the registry's author field differs from the manuscripts. |
+
+Reviewer Q read the two papers through the publishers' PDFs: Ahmadi and Mohtashami Borzadaran (2013) gives (4.8) on p. 6 and K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − log m with Remark 2 on p. 7; McNeil (1997) gives the straightening above 10 "and perhaps again above 20" on p. 128, Table I on p. 133 and "between four and ten" on p. 132.
