@@ -17,7 +17,7 @@ from scipy import special, stats
 from ... import D, D_past, Exponential, FiniteRange, FromScipy, PowerFunction, Weibull, invert_D, recover_survival, total_kl
 from ..checks import matched_parents
 from ..coords import coord_from_sample
-from ..design import (efficiency_table, index_offset_table, indistinguishability_radius, replicates_lower_bound,
+from ..design import (efficiency_table, index_offset_table, indistinguishability_radius, np_test_size, replicates_lower_bound,
                       return_period_table, tk_isolines)
 from ..report import PALETTE, Report, apply_style, panel_letter, save_figure, write_table
 from ..report.style import SERIES
@@ -182,13 +182,18 @@ def run(ctx):
                                  "a_planning_sequences_n": rb.planning_sequences[0],
                                  "a_planning_sequences_m": rb.planning_sequences[1], "b_K_nm": rb.k_indicator[0],
                                  "b_K_mn": rb.k_indicator[1], "b_sequences_R": rb.sequences_indicator,
-                                 "c_sequences_R": rb.sequences_all_values})
-        write_table(rows, T / "replicates.csv", guard=guard)
+                                 "c_sequences_R": rb.sequences_all_values,
+                                 "a_np_simulated_R": np_test_size(n, m, s, a, b, ctx.size(20000, 2000),
+                                                                  rng=ctx.rng(f"np:{n}:{m}:{s}:{a}:{b}")),
+                                 "np_simulations": ctx.size(20000, 2000)})
+        write_table(rows, T / "replicates.csv", guard=guard, exempt=("a_np_simulated_R", "np_simulations"))
         rep.table(T / "replicates.csv", "Necessary numbers of replicate units to tell index n from index m (R8), "
                   "for (a) residual values only, (b) one sequence per unit with its exceedance indicator, (c) one "
                   "sequence per unit observed in full; s known. Lower bounds from the data-processing inequality; "
-                  "the planning figures of (a) are not bounds. The simulated Neyman-Pearson size (optional item O3) "
-                  "was not run.", template="data-free", source="data-free", measure="yes")
+                  "the planning figures of (a) are not bounds. a_np_simulated_R is the smallest number of residual "
+                  "values at which the Neyman-Pearson test reaches the stated errors, by simulation with "
+                  "np_simulations experiments per index (optional item O3); it is at least the bound a_values_R.",
+                  template="data-free", source="data-free", measure="yes")
 
     # ---- Table 4.3 readback
     with log.timed("readback"):

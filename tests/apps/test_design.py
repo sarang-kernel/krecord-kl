@@ -1,6 +1,7 @@
 import math
 import warnings
 
+import numpy as np
 import pytest
 
 from krecord_kl import ConditioningWarning, D, Weibull
@@ -102,3 +103,29 @@ def test_binary_kl_and_indicator_bounds_are_accurate_for_tiny_probabilities():
         rb = replicates_lower_bound(2, 1, s)
         assert rb.k_indicator[0] > 0 and rb.k_indicator[1] > 0
         assert rb.sequences_indicator == pytest.approx(ref, rel=1e-6)
+
+
+def test_np_test_size_against_the_bound_and_a_normal_approximation():
+    # optional item O3: the simulated Neyman-Pearson size of scheme (a) is at least the R8 bound and close to
+    # the normal approximation of sum ln G (G a gamma variable truncated at s) for a moderate case
+    from scipy import integrate, special as sp, stats as st
+    from krecord_kl.apps.design import np_test_size, replicates_lower_bound
+
+    def moments(a, s):
+        q = sp.gammaincc(a, s) * sp.gamma(a)
+        f = lambda g, j: np.log(g) ** j * g ** (a - 1) * np.exp(-g) / q
+        m1 = integrate.quad(f, s, np.inf, args=(1,))[0]
+        m2 = integrate.quad(f, s, np.inf, args=(2,))[0]
+        return m1, math.sqrt(m2 - m1 * m1)
+
+    for n, m, s, a, b in [(3, 1, 1.0, 0.05, 0.05), (1, 3, 1.0, 0.05, 0.2)]:
+        R = np_test_size(n, m, s, a, b, 8000, rng=np.random.default_rng(11))
+        assert R >= math.ceil(replicates_lower_bound(n, m, s, a, b).values_only)
+        (mn, sn), (mm, sm) = moments(n, s), moments(m, s)
+        z = st.norm.ppf
+        approx = ((z(1 - a) * sn + z(1 - b) * sm) / abs(mn - mm)) ** 2
+        assert abs(R - approx) <= max(2, 0.15 * approx), (R, approx)
+    with pytest.raises(ValueError):
+        np_test_size(2, 2, 1.0, rng=np.random.default_rng(0))
+    with pytest.raises(ValueError):
+        np_test_size(2, 1, 1.0, 0.5, 0.5, rng=np.random.default_rng(0))

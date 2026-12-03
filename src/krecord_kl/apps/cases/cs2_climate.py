@@ -17,6 +17,7 @@ from ..checks import (NullCache, gate, lag1_rank_test, mann_kendall_test, matche
                       record_trend_test, spacing_test, tie_sensitivity, tie_summary)
 from ..coords import coord_from_fit, coord_from_sample
 from ..extremes import (annual_maxima, record_break_interval, record_break_probability, return_level,
+                        return_level_profile_interval,
                         return_level_interval, true_exceedance_at_estimate)
 from ..fitting import bootstrap_fits, fit_from_records, fit_parent, fit_rlargest_gev, rlargest_location
 from ..sequences import expected_record_count, extract_k_records, record_count_pmf
@@ -341,13 +342,14 @@ def run(ctx):
         m, fits = r["gev"], r["fits"]
         for T_ in T_VALUES:
             lo, hi = return_level_interval(fits, T_)
+            plo, phi = return_level_profile_interval(r["x"], m, T_)       # optional item O2
             te = np.asarray(true_exceedance_at_estimate(m, fits, T_), dtype=float)
             q = np.quantile(te, [0.05, 0.5, 0.95], method="inverted_cdf") if te.size else [math.nan] * 3
             for k in ORDERS:
                 for n, mm in PAIRS:
                     s = k * math.log(T_)
                     rows.append({"series": sp["label"], "T": T_, "t_hat": return_level(m.parent, T_), "t_low": lo,
-                                 "t_high": hi, "k": k, "n": n, "m": mm, "s": s,
+                                 "t_high": hi, "t_profile_low": plo, "t_profile_high": phi, "k": k, "n": n, "m": mm, "s": s,
                                  "measure_data_free": return_period_measure(n, mm, k, T_),
                                  "cond_prob_n": conditioning_probability(n, s, "upper"),
                                  "cond_prob_m": conditioning_probability(mm, s, "upper"), "nominal_exceedance": 1 / T_,
@@ -359,6 +361,8 @@ def run(ctx):
     rep.table(T / "return_levels.csv", "GEV T-year levels t-hat_T with approximate (parametric percentile bootstrap) "
               "intervals; the measure at the T-year level, D_{n,m}(k ln T), which is the same for every data set; and "
               "the 5 %, 50 % and 95 % points of the true exceedance probability at the estimated level (nominal 1/T); "
+              "the 95 % profile-likelihood interval of the level (t_profile_low, t_profile_high; Coles 2001, section "
+              "3.3.3), beside the bootstrap interval; "
               "and the number of the B GEV refits that failed or did not converge, which are excluded. "
               "A series whose gate rejects has one row, 'gate rejected'.", template="D", source="data", measure="yes")
 

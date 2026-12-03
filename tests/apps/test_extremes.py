@@ -38,3 +38,37 @@ def test_return_level_and_true_exceedance():
     # for the exponential, Fbar_hat(t_hat_b) = 100^(-rate_hat / rate_b)
     expect = np.array([100.0 ** (-m.params["rate"] / r.params["rate"]) for r in fits.replicates])
     assert np.allclose(te, expect, rtol=1e-12)
+
+
+def test_return_level_profile_interval_ends_match_a_constrained_fit():
+    # optional item O2: at each end of the profile interval, the deviance of the best GEV whose 100-year
+    # level is that end equals chi2_1(0.95); checked by an independent constrained maximisation (SLSQP)
+    import pytest
+    from scipy import optimize, stats
+    from krecord_kl.apps.extremes import return_level_profile_interval
+    from krecord_kl.apps.fitting import _logpdf_sum
+    y = -math.log1p(-1 / 100)
+    for seed, c in ((3, -0.1), (5, 0.2)):
+        x = stats.genextreme.rvs(c, loc=10, scale=2, size=100, random_state=np.random.default_rng(seed))
+        m = fit_parent(x, "gev")
+        lo, hi = return_level_profile_interval(x, m, 100)
+        assert lo < return_level(m.parent, 100) < hi
+        for z in (lo, hi):
+            def zt(th):
+                with np.errstate(all="ignore"):
+                    return float(th[0] + np.exp(th[1]) * np.expm1(-th[2] * math.log(y)) / th[2])
+
+            def nll(th):
+                with np.errstate(all="ignore"):
+                    v = _logpdf_sum("gev", {"loc": th[0], "sigma": float(np.exp(th[1])), "xi": th[2]}, x)
+                return -v if np.isfinite(v) else 1e300
+            best = None
+            for d in (0.0, 0.05, -0.05):
+                xi0, ls0 = m.params["xi"] + d, math.log(m.params["sigma"])
+                th0 = [z - math.exp(ls0) * math.expm1(-xi0 * math.log(y)) / xi0, ls0, xi0]
+                r = optimize.minimize(nll, th0, method="SLSQP", constraints=[{"type": "eq", "fun": lambda th: zt(th) - z}],
+                                      options={"ftol": 1e-13, "maxiter": 1000})
+                best = r if best is None or r.fun < best.fun else best
+            assert abs(2 * (m.loglik + best.fun) - stats.chi2.ppf(0.95, 1)) < 1e-4
+    with pytest.raises(ValueError):
+        return_level_profile_interval(x, fit_parent(x, "gumbel"), 100)

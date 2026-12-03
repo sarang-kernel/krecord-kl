@@ -18,6 +18,14 @@ Checks, each of which must pass (exit status 1 otherwise):
 3. The body of the manuscript (between ``\begin{document}`` and the bibliography,
    comments removed) contains no hard-coded decimal number: every printed value
    goes through ``\val``.
+4. Every integer literal of the body that is not generated is listed, with the reason
+   it is not a computed number, in ``integer_literals.csv`` of the target: every
+   integer outside mathematics and every integer of 10 or more inside it. Integers
+   below 10 inside mathematics (orders, indices, exponents, small constants of a
+   formula) are not listed. Each occurrence must match exactly one row (the literal
+   and the text just before it), and every row must match an occurrence,
+   so a new number in the text fails the check until it is generated or classified.
+   ``--list-integers`` prints the occurrences with their context.
 """
 from __future__ import annotations
 
@@ -84,21 +92,89 @@ def check_keys_and_literals():
     return problems, len(set(used)), len(defined)
 
 
+def _body(tex):
+    body = strip_comments(tex)
+    body = body.split(r"\begin{document}", 1)[1].split(r"\begin{thebibliography}", 1)[0]
+    body = re.sub(r"\\val\{[^}]+\}", "VAL", body)      # a placeholder, so that $\val{x}$ stays inline mathematics
+    body = re.sub(r"\\(label|ref|eqref|citet|citep|cite)(\[[^\]]*\])*\{[^}]*\}", "", body)
+    body = re.sub(r"\\(vspace|hspace)\{[^}]*\}", "", body)
+    body = re.sub(r"\\includegraphics(\[[^\]]*\])?\{[^}]*\}", "", body)
+    body = re.sub(r"\\(cmidrule|cline)(\([^)]*\))?\{[^}]*\}", "", body)            # table rules such as {3-5}
+    body = re.sub(r"\\setcounter\{[^}]*\}\{[^}]*\}", "", body)
+    body = re.sub(r"\\(multicolumn|multirow)\{[^}]*\}", "", body)                # spans such as {3}
+    body = re.sub(r"\\begin\{(tabular|tabularx|array)\}(\{[^}]*\})+", "", body)    # column specifications
+    return re.sub(r"\s+", " ", body)
+
+
+def _math_spans(body):
+    spans = [m.span() for m in re.finditer(r"\\\[.*?\\\]", body)]
+    spans += [m.span() for m in re.finditer(r"\\begin\{(equation|align|gather|multline)\*?\}.*?\\end\{\1\*?\}", body)]
+    spans += [m.span() for m in re.finditer(r"(?<!\\)\$\$.*?\$\$", body)]
+    rest = re.sub(r"(?<!\\)\$\$.*?\$\$", lambda m: " " * len(m.group()), body)
+    spans += [m.span() for m in re.finditer(r"(?<!\\)\$[^$]*\$", rest)]
+    return spans
+
+
+def integer_occurrences(tex):
+    """(literal, context) of every integer the rule of check 4 covers; context is the 40 characters
+    before the literal."""
+    body = _body(tex)
+    spans = _math_spans(body)
+    out = []
+    for m in re.finditer(r"(?<![\w.\\])\d+(?![\w.])", body):
+        in_math = any(a <= m.start() < b for a, b in spans)
+        if in_math and int(m.group()) < 10 and len(m.group()) == 1:
+            continue
+        out.append((m.group(), body[max(0, m.start() - 40):m.start()]))
+    return out
+
+
+def check_integers():
+    path = MS / "integer_literals.csv"
+    occ = integer_occurrences((MS / TEX).read_text(encoding="utf-8"))
+    if not path.exists():
+        return [f"{path.name} is missing ({len(occ)} integer literals to classify; run --list-integers)"], len(occ)
+    import csv
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    problems, hits = [], [0] * len(rows)
+    for lit, ctx in occ:
+        match = [i for i, r in enumerate(rows) if r["literal"] == lit and ctx.endswith(r["context"])]
+        if len(match) != 1:
+            problems.append(f"integer {lit!r} after '...{ctx[-30:]}' matches {len(match)} rows of {path.name}")
+        for i in match:
+            hits[i] += 1
+    for r, h in zip(rows, hits):
+        if not h:
+            problems.append(f"row of {path.name} matches no occurrence: {r['literal']!r} after {r['context']!r}")
+        if not r.get("reason", "").strip():
+            problems.append(f"row of {path.name} has no reason: {r['literal']!r} after {r['context']!r}")
+    return problems, len(occ)
+
+
 def main(argv=None):
     global MS, TEX, GENERATOR
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--target", choices=sorted(TARGETS), default="corrected")
-    MS, TEX, GENERATOR = TARGETS[ap.parse_args(argv).target]
+    ap.add_argument("--list-integers", action="store_true", help="print the integer literals check 4 covers")
+    args = ap.parse_args(argv)
+    MS, TEX, GENERATOR = TARGETS[args.target]
+    if args.list_integers:
+        for lit, ctx in integer_occurrences((MS / TEX).read_text(encoding="utf-8")):
+            print(f"{lit}\t{ctx}")
+        return 0
     problems = check_reproducible()
     p2, n_used, n_defined = check_keys_and_literals()
     problems += p2
+    p3, n_int = check_integers()
+    problems += p3
     if problems:
         print("FAIL")
         for p in problems:
             print("-", p)
         return 1
     print(f"OK ({TEX}): numbers.tex and numbers_full.csv reproduce byte for byte; "
-          f"{n_used} keys used, {n_defined} defined; no hard-coded decimals in the body")
+          f"{n_used} keys used, {n_defined} defined; no hard-coded decimals in the body; "
+          f"{n_int} integer literals, each classified in integer_literals.csv")
     return 0
 
 

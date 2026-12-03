@@ -288,6 +288,8 @@ def design(c):
     c.fix("des.covGF2", f(gf_ok[0], "coverage"), 3, "coverage.csv garwood-fixed coverage (other cell)")
     c.fix("des.covNP50", f(npb[0], "coverage"), 3, "coverage.csv np-bootstrap N = 50")
     c.fix("des.covNP200", f(npb[1], "coverage"), 3, "coverage.csv np-bootstrap N = 200")
+    c.count("des.npN50", int(float(npb[0]["N"])), "coverage.csv np-bootstrap N (smaller short cell)")
+    c.count("des.npN200", int(float(npb[1]["N"])), "coverage.csv np-bootstrap N (larger short cell)")
     rb = rows(APPS / "design/tables/readback.csv")
     c.sci("des.readback", max(f(r, "rel_error") for r in rb), 2, "readback.csv max rel_error")
     # retention measure of ECOMOR treaties (Proposition E), Table 4
@@ -450,6 +452,9 @@ def climate(c):
     assert abs(min(f(r, "p_value") for r in rej) - 2 / (nperm + 1)) < 1e-12
     c.count("cs2.nperm", nperm, "cs2_climate.NPERM (full mode): permutations of the gate")
     c.count("cs2.ven.B", bven, "cs2_climate.VENICE_B (full mode): Venice r-largest bootstrap size")
+    assert any(k == f"t100_{_cs2.VENICE_YEAR}" for k in v3)
+    c.count("cs2.ven.year", _cs2.VENICE_YEAR, "cs2_climate.VENICE_YEAR: year of the Venice 100-year level")
+    c.count("cs2.powN", _cs2.POWER["N"], "cs2_climate.POWER['N']: annual maxima per simulated series")
     # the text says that no refit failed (review findings M28, O6); every Venice row must agree
     assert all(int(x["bootstrap_failed"]) == 0 for x in vr), [x["bootstrap_failed"] for x in vr]
     from krecord_kl.apps import checks as _checks

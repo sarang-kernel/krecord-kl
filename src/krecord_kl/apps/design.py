@@ -137,6 +137,60 @@ def replicates_lower_bound(n, m, s, alpha=0.05, beta=0.05):
                           k_indicator=(knm, kmn), sequences_indicator=seqi, sequences_all_values=seqa)
 
 
+def np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=10**5, chunk=10**6):
+    """Smallest number R of residual values (scheme (a) of R8) at which the Neyman-Pearson test of index n
+    against index m reaches type I error alpha under n and type II error at most beta under m, by simulation
+    (optional item O3 of the applications design).
+
+    On the gamma scale a residual value of the record of index a is G ~ Gamma(a, 1) conditioned on G > s,
+    drawn by inversion, G = Q^{-1}(a, U Q(a, s)) with Q the regularized upper incomplete gamma function.
+    The likelihood ratio of R values is monotone in T = sum ln G_i (it is a power of prod G_i times a
+    constant), so the most powerful test rejects index n when T is on the side of index m. For each R the
+    critical value is the alpha-quantile of T under n (the (1 - alpha)-quantile when n < m), estimated from
+    `sims` simulated experiments, and the power is the fraction of experiments under m beyond it; R grows
+    from the data-processing lower bound of R8 (no test can do with fewer) until the power reaches
+    1 - beta. The answer is a Monte Carlo estimate: near the boundary, R can move by one or two between
+    seeds. Columns are drawn in blocks of chunk // sims, so memory stays near 16 * chunk bytes."""
+    if not (0 < alpha < 1 and 0 < beta < 1 and alpha + beta < 1):
+        raise ValueError("need alpha, beta in (0, 1) with alpha + beta < 1")
+    if not (n > 0 and m > 0 and s >= 0) or n == m:
+        raise ValueError("need n != m, both positive, and s >= 0")
+    sims, n_max, chunk = int(sims), int(n_max), int(chunk)
+    if sims < 100:
+        raise ValueError("sims must be at least 100")
+    lower = replicates_lower_bound(n, m, s, alpha, beta).values_only
+    if not math.isfinite(lower):
+        raise ValueError("the residual values carry no information at this s (D = 0)")
+    r0 = max(1, math.ceil(lower))
+    if r0 > n_max:
+        raise ValueError(f"the lower bound {lower:.4g} exceeds n_max = {n_max}")
+    qn, qm = float(special.gammaincc(n, s)), float(special.gammaincc(m, s))
+    if qn <= 0 or qm <= 0:
+        raise ValueError("the probability of a residual value underflows at this s")
+    sign = 1.0 if n > m else -1.0           # larger T favours the larger index
+
+    def draw(a, q, size):
+        u = rng.random(size)
+        return sign * np.log(special.gammainccinv(a, u * q))
+
+    tn, tm = np.zeros(sims), np.zeros(sims)
+    block = max(1, chunk // sims)
+    R = 0
+    while R < n_max:
+        b = min(block, n_max - R)
+        cn = np.cumsum(draw(n, qn, (sims, b)), axis=1) + tn[:, None]
+        cm = np.cumsum(draw(m, qm, (sims, b)), axis=1) + tm[:, None]
+        for j in range(b):
+            if R + j + 1 < r0:
+                continue
+            c = np.quantile(cn[:, j], alpha, method="inverted_cdf")
+            if np.mean(cm[:, j] < c) >= 1.0 - beta:
+                return R + j + 1
+        tn, tm = cn[:, -1], cm[:, -1]
+        R += b
+    raise ValueError(f"no R <= n_max = {n_max} reaches power {1 - beta}")
+
+
 def threshold_for_information(h, n, m, k=1, parent=None):
     """s* = invert_D(n, m, h), p* = exp(-s*/k), kappa = condition_number(n, m, k, s*, h); with a
     parent, t* = parent.cumhaz_inv(s*/k) and dt*/d ln h. Upper residual measure only. Issues
@@ -202,44 +256,3 @@ def tk_isolines(parent, s_levels, k_values):
         for k in k_values:
             rows.append({"s": float(s), "k": float(k), "t": float(parent.cumhaz_inv(s / k))})
     return rows
-
-
-def np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=10**5, chunk=10**6):
-    """Smallest number of residual values whose Neyman-Pearson test of index n against index m at
-    level alpha has power >= 1 - beta, by simulation of sum ln U (optional item O3)."""
-    pn, pm = special.gammaincc(n, s), special.gammaincc(m, s)
-
-    def draw(a, pa, size):
-        u = rng.random(size)
-        return np.log(stats.gamma.isf(u * pa, a))
-
-    def power(N):
-        # the log-likelihood ratio is (n - m) sum ln U plus a constant: simulate sum ln U
-        def sums(a, pa):
-            out = np.empty(sims)
-            per = max(1, chunk // N)
-            i = 0
-            while i < sims:
-                b = min(per, sims - i)
-                out[i:i + b] = draw(a, pa, (b, N)).sum(axis=1)
-                i += b
-            return out
-        s_n, s_m = sums(n, pn), sums(m, pm)
-        if n > m:
-            crit = np.quantile(s_n, alpha)      # reject index n for small sums
-            return float(np.mean(s_m <= crit))
-        crit = np.quantile(s_n, 1 - alpha)
-        return float(np.mean(s_m >= crit))
-    N = 1
-    while power(N) < 1 - beta:
-        N *= 2
-        if N > n_max:
-            raise ValueError("n_max reached")
-    lo, hi = N // 2, N
-    while hi - lo > 1:
-        mid = (lo + hi) // 2
-        if power(mid) >= 1 - beta:
-            hi = mid
-        else:
-            lo = mid
-    return int(hi)
