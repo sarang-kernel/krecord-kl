@@ -95,8 +95,9 @@ def ecomor_premium(parent, nu, r_max, n_periods=200_000, xi=None, *, rng, xi_upp
 
     Heavy-tail rules from xi (default: getattr(parent, "xi", None)): xi >= 1, no mean; xi >= 0.5, no
     standard deviation or Monte Carlo SE of the mean; 0.25 <= xi < 0.5, a note. With xi_upper (the upper
-    limit of an interval for xi), the same rules also apply when xi_upper reaches 1 or 0.5, with a note
-    that the moment may be infinite: the rule then does not switch on the point estimate alone."""
+    limit of an interval for xi), the same rules also apply when xi_upper reaches 1, 0.5 or 0.25, with a
+    note that the moment may be infinite: the rule then does not switch on the point estimate alone. The
+    notes of every rule that applies are joined with "; "."""
     if xi is None:
         xi = getattr(parent, "xi", None)
     if xi_upper is not None and xi is not None and not (xi_upper >= xi):
@@ -114,18 +115,26 @@ def ecomor_premium(parent, nu, r_max, n_periods=200_000, xi=None, *, rng, xi_upp
                 note = "xi unknown: heavy-tail rules not applied"
             else:
                 up = xi if xi_upper is None else xi_upper
+                notes = []
                 if xi >= 1:
-                    mean, note = math.nan, "infinite expected payout (xi >= 1)"
+                    mean = math.nan
+                    notes.append("infinite expected payout (xi >= 1)")
                 elif up >= 1:
-                    mean, note = math.nan, "expected payout may be infinite (upper limit of xi >= 1)"
+                    mean = math.nan
+                    notes.append("expected payout may be infinite (upper limit of xi >= 1)")
                 if xi >= 0.5:
                     sd, se = None, None
-                    note = note or "infinite variance (xi >= 0.5)"
+                    if xi < 1:
+                        notes.append("infinite variance (xi >= 0.5)")
                 elif up >= 0.5:
                     sd, se = None, None
-                    note = note or "variance may be infinite (upper limit of xi >= 0.5)"
-                elif xi >= 0.25:
-                    note = "Monte Carlo error unstable (infinite fourth moment)"
+                    if up < 1:
+                        notes.append("variance may be infinite (upper limit of xi >= 0.5)")
+                if 0.25 <= xi < 0.5:
+                    notes.append("Monte Carlo error unstable (infinite fourth moment)")
+                elif xi < 0.25 <= up:
+                    notes.append("fourth moment may be infinite (upper limit of xi >= 0.25)")
+                note = "; ".join(notes)
             out.append(Premium(r=r, treaty=treaty, mean=mean, sd=sd, median=float(np.median(v)),
                                q90=float(np.quantile(v, 0.9)), mc_se_mean=se, mc_se_median=_median_se(v),
                                p_fewer=float(stats.poisson.cdf(r, nu)), xi=None if xi is None else float(xi), note=note,

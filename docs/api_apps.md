@@ -123,7 +123,7 @@ Data-free design calculations (R8-R10).
 - **`efficiency_table(p_values, k=1)`** (function). R9 variance ratios at equal numbers of observations: records-only ln(1/p)/(1 - p), and 1 for the stopping-count design.
 - **`index_offset_table(n_values, j_values, s_values)`** (function). Log-score penalty D_{n+j,n}(s) of assuming index n when the true index is n + j (Q4.7).
 - **`indistinguishability_radius(n, m, eps)`** (function). One-sided radii (0 when that direction's H_tot <= eps; invert_D is then not called), the two-sided radius, the asymptote |n - m|/sqrt(2 eps), and the conditioning probabilities at the two-sided radius.
-- **`np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=100000, chunk=1000000)`** (function). Smallest number R of residual values (scheme (a) of R8) at which the Neyman-Pearson test of index n against index m reaches type I error alpha under n and type II error at most beta under m, by simulation (optional item O3 of the applications design).
+- **`np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=100000, chunk=1000000, r_min=None)`** (function). Smallest number R of residual values (scheme (a) of R8) at which the Neyman-Pearson test of index n against index m reaches type I error alpha under n and type II error at most beta under m, by simulation (optional item O3 of the applications design).
 - **`pinsker_tv_bound(h)`** (function). Total-variation bound sqrt(h/2) (Pinsker).
 - **`replicates_lower_bound(n, m, s, alpha=0.05, beta=0.05)`** (function). Necessary numbers of replicate units (R8) for the three observation schemes.
 - **`return_period_table(pairs, k_values, T_values)`** (function). Data-free rows D_{n,m}(k ln T) with H_tot and both conditioning probabilities.

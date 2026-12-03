@@ -302,9 +302,9 @@ def run(ctx):
         mu20 = float(np.sum(r["x"] > MATCH_LEVEL)) / r["Y"]
         mp_ = matched_parents(MATCH_LEVEL, mu20, [("genpareto", {"xi": r["xi"]}), ("lognormal", {"sigma": 1.0})],
                               kind="poisson", nu=r["nu"])
-        for (fam, par), xi_use in zip(mp_, (r["xi"], 0.0)):
+        for (fam, par), xi_use, xi_up in zip(mp_, (r["xi"], 0.0), (r["xi_ci"][1], 0.0)):
             prem = {(p.r, p.treaty): p for p in ecomor_premium(par, r["nu"], R_MAX, ctx.size(200_000, 20_000), xi=xi_use,
-                                                                 rng=ctx.rng(f"matched:{fam}"))}
+                                                                 rng=ctx.rng(f"matched:{fam}"), xi_upper=max(xi_up, xi_use))}
             for rr in range(1, R_MAX + 1):
                 row = {"family": fam, "xi_rule": xi_use, "mu_at_20": r["nu"] * float(par.sf(MATCH_LEVEL)), "r": rr,
                        "ecomor_median": prem[(rr, "ecomor")].median, "ecomor_mean": prem[(rr, "ecomor")].mean,

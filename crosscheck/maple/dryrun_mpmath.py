@@ -38,18 +38,19 @@ def _breaks_upper(a, s):
 
 
 def _breaks_lower(a, s):
-    """Break points of the lower integral over w in [0, s], u = s - w: the integrand (1-w/s)^(a-1) e^w
-    falls from w = 0 on the scale L = 1/((a-1)/s - 1) when a - 1 > s, and peaks inside at w = s - (a-1)
-    otherwise."""
-    pts = {mp.mpf(0), s}
+    """Break points of the lower integral over z in [0, 1], u = s (1 - z): the integrand
+    (1-z)^(a-1) e^(s z) falls from z = 0 on the scale L = 1/(a-1-s) when a - 1 > s, and peaks inside at
+    z = 1 - (a-1)/s otherwise. The variable is normalised to [0, 1] so that the integral is of order 1
+    whatever s is (a quadrature with an absolute tolerance misjudges an interval of length 1e-300)."""
+    pts = {mp.mpf(0), mp.mpf(1)}
     if a - 1 > s:
-        L = 1 / ((a - 1) / s - 1)
-        pts |= {x for x in (L, 4 * L, 16 * L, 64 * L, 256 * L) if x < s}
+        L = 1 / (a - 1 - s)
+        pts |= {x for x in (L, 4 * L, 16 * L, 64 * L, 256 * L) if x < 1}
     elif a > 1:
-        ws, w = s - (a - 1), mp.sqrt(a) + 1
-        pts |= {x for x in (ws - 4 * w, ws, ws + 4 * w) if 0 < x < s}
+        zs, w = 1 - (a - 1) / s, (mp.sqrt(a) + 1) / s
+        pts |= {x for x in (zs - 4 * w, zs, zs + 4 * w) if 0 < x < 1}
     else:
-        pts.add(s / 2)
+        pts.add(mp.mpf(1) / 2)
     return sorted(pts)
 
 
@@ -64,11 +65,12 @@ def ig(a, s):
     I1 = _quad(lambda v: (s + v) ** (a - 1) * mp.exp(-v) * mp.log(s + v), bu)
     mu = I1 / I0
     if s <= a + 1:
+        # u = s (1 - z): gamma(a, s) = s^a e^-s int_0^1 (1 - z)^(a-1) e^(s z) dz
         bl = _breaks_lower(a, s)
-        K0 = _quad(lambda w: (1 - w / s) ** (a - 1) * mp.exp(w), bl)
-        K1 = _quad(lambda w: (1 - w / s) ** (a - 1) * mp.exp(w) * mp.log(s - w), bl)
-        lng = (a - 1) * mp.log(s) - s + mp.log(K0)
-        lam = K1 / K0
+        K0 = _quad(lambda z: (1 - z) ** (a - 1) * mp.exp(s * z), bl)
+        K1 = _quad(lambda z: (1 - z) ** (a - 1) * mp.exp(s * z) * mp.log1p(-z), bl)
+        lng = a * mp.log(s) - s + mp.log(K0)
+        lam = mp.log(s) + K1 / K0
     else:
         Gs = mp.gammainc(a, s, mp.inf)
         g = mp.gamma(a) - Gs
@@ -167,11 +169,18 @@ def adapt(f, guard):
             return v2, 0.0, d + 25
         if mp.isinf(v2):
             return v2, 0.0, d + 25
-        rel = float(abs(v1 - v2) / abs(v2))
+        with mp.workdps(d + 25):
+            rel = float(abs(v1 - v2) / abs(v2))      # at the working precision, as kr_adapt
         if rel <= 10.0 ** (-TARGET):
             return v2, rel, d + 25
-        d = 2 * d
-    return v2, rel, d + 25
+        if _ < 3:
+            d = 2 * d
+    raise ArithmeticError(f"not converged: two precisions differ by {rel:.2g} at {d + 25} digits")
+
+
+def dguard(s):
+    """Extra digits for a derivative at small s, whose terms are of order 1/s and cancel (kr_dguard)."""
+    return int(mp.ceil(-mp.log10(s))) + 5 if s is not None and 0 < s < 1 else 0
 
 
 def guard(s, dd, mo):
@@ -226,13 +235,13 @@ def evaluate(p):
     if q == "D":
         return adapt(lambda: D(n, m, s), guard(s, dd, mo))
     if q == "Dprime":
-        return adapt(lambda: Dprime(n, m, s), guard(s, dd, mo) + 10)
+        return adapt(lambda: Dprime(n, m, s), guard(s, dd, mo) + 10 + dguard(s))
     if q == "Dpast":
         if s == 0:
             return adapt(lambda: Dpast0(n, m), guard(None, dd, mo))
         return adapt(lambda: Dpast(n, m, s), guard(s, dd, mo))
     if q == "Dpast_prime":
-        return adapt(lambda: Dpast_prime(n, m, s), guard(s, dd, mo) + 10)
+        return adapt(lambda: Dpast_prime(n, m, s), guard(s, dd, mo) + 10 + dguard(s))
     if q == "Dpast0":
         return adapt(lambda: Dpast0(n, m), guard(None, dd, mo))
     if q == "Dkvl":
@@ -244,7 +253,7 @@ def evaluate(p):
     if q == "rhazard":
         return adapt(lambda: rho(n, s), guard(s, None, n))
     if q == "kappa":
-        return adapt(lambda: D(n, m, s) / (k * abs(Dprime(n, m, s))), guard(s, dd, mo) + 10)
+        return adapt(lambda: D(n, m, s) / (k * abs(Dprime(n, m, s))), guard(s, dd, mo) + 10 + dguard(s))
     if q == "s2D":
         return adapt(lambda: s ** 2 * D(n, m, s), guard(s, dd, mo))
     if q == "exp_psi":
@@ -268,7 +277,7 @@ def evaluate(p):
     if q == "k_vs_l_kl":
         return adapt(lambda: Dkvl(n, k, l, k * Lam(P, tx())), guard(st, l / k - 1, n))
     if q == "dHdt":
-        return adapt(lambda: Dprime(n, m, k * Lam(P, tx())) * k * lamF(P, tx()), guard(st, dd, mo) + 10)
+        return adapt(lambda: Dprime(n, m, k * Lam(P, tx())) * k * lamF(P, tx()), guard(st, dd, mo) + 10 + dguard(st))
     if q == "record_hazard":
         return adapt(lambda: k * lamF(P, tx()) * h(n, k * Lam(P, tx())), 20)
     if q == "record_rhazard":

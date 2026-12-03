@@ -362,7 +362,8 @@ def run(ctx):
               "intervals; the measure at the T-year level, D_{n,m}(k ln T), which is the same for every data set; and "
               "the 5 %, 50 % and 95 % points of the true exceedance probability at the estimated level (nominal 1/T); "
               "the 95 % profile-likelihood interval of the level (t_profile_low, t_profile_high; Coles 2001, section "
-              "3.3.3), beside the bootstrap interval; "
+              "3.3.3), beside the bootstrap interval (an infinite end: the deviance stays below the chi-squared "
+              "point over the whole search range); "
               "and the number of the B GEV refits that failed or did not converge, which are excluded. "
               "A series whose gate rejects has one row, 'gate rejected'.", template="D", source="data", measure="yes")
 

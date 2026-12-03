@@ -75,7 +75,7 @@ def main():
         row = {"id": pid, "quantity": p["quantity"], "set": p["set"], "regime": p["regime"], "maple_status": st,
                "maple_value": m.get("maple_value", ""), "maple_rel_err_est": m.get("maple_rel_err_est", ""),
                "rd_mpfr": "", "rd_mp": "", "rd_float": "", "status_mpfr": "", "status_mp": "", "status_float": ""}
-        if st == "ok":
+        if st in ("ok", "not converged"):
             mv = num(m["maple_value"])
             rv = num(RV.get(pid, {}).get("r_value"))
             pm = num(PY.get(pid, {}).get("py_mp")) if PY.get(pid, {}).get("py_mp_status") == "ok" else None
@@ -97,9 +97,9 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(out[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(out)
-    cov = [r for r in out if r["maple_status"] == "ok"]
+    cov = [r for r in out if r["maple_status"] in ("ok", "not converged")]
     notcov = Counter(r["quantity"] for r in out if r["maple_status"] == "not covered")
-    errs = [r for r in out if r["maple_status"].startswith("error")]
+    errs = [r for r in out if r["maple_status"].startswith("error") or r["maple_status"] == "not converged"]
     dis = {k: [r for r in cov if r[f"status_{k}"] == "DISAGREE"] for k in ("mpfr", "mp", "float")}
     byq = defaultdict(lambda: [0, 0, 0, 0])
     for r in cov:
@@ -113,7 +113,7 @@ def main():
              "`run_maple.mpl`) and the files of `crosscheck/r/`. Do not edit by hand.", "",
              "## Result", "",
              f"- Points: {len(out)}; evaluated in Maple: {len(cov)}; not covered by the Maple check: "
-             f"{sum(notcov.values())}; Maple errors: {len(errs)}.",
+             f"{sum(notcov.values())}; Maple errors or values whose two precisions did not agree: {len(errs)}.",
              f"- Maple against R/MPFR (tolerance 1e-36 relative): {len(dis['mpfr'])} disagreements.",
              f"- Maple against the library's mp backend (40 digits; tolerance 1e-36): {len(dis['mp'])} disagreements.",
              f"- The library's double-precision backend against Maple (tolerance 1e-10): {len(dis['float'])} disagreements.",

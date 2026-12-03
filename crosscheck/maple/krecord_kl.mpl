@@ -7,9 +7,9 @@
 #   Gamma(a, s)            Maple's GAMMA(a, s) (upper incomplete gamma function)
 #   ln Gamma(a), psi(a)    Maple's lnGAMMA and Psi
 #   mu_a(s)  = E[ln U | U > s]  = int_0^inf (s+v)^(a-1) e^-v ln(s+v) dv / int_0^inf (s+v)^(a-1) e^-v dv
-#   lam_a(s) = E[ln U | U < s]  = int_0^s (1-w/s)^(a-1) e^w ln(s-w) dw / int_0^s (1-w/s)^(a-1) e^w dw
+#   lam_a(s) = E[ln U | U < s]  = ln s + int_0^1 (1-z)^(a-1) e^(s z) ln(1-z) dz / int_0^1 (1-z)^(a-1) e^(s z) dz
 #                                 (s <= a + 1), or (Gamma(a) psi(a) - mu Gamma(a, s)) / gamma(a, s) beyond
-#   gamma(a, s) = s^(a-1) e^-s int_0^s (1-w/s)^(a-1) e^w dw (s <= a + 1), or Gamma(a) - Gamma(a, s) beyond
+#   gamma(a, s) = s^a e^-s int_0^1 (1-z)^(a-1) e^(s z) dz (s <= a + 1), or Gamma(a) - Gamma(a, s) beyond
 #
 # with U ~ Gamma(a, 1). The integrals are evaluated by evalf(Int(...)) at the current Digits, split at break
 # points around the peak of each integrand (kr_breaks_upper, kr_breaks_lower): without them a quadrature can
@@ -41,43 +41,46 @@ kr_breaks_upper := proc(a, s)
 end proc:
 
 kr_breaks_lower := proc(a, s)
-    # break points of the lower integral over w in [0, s] (u = s - w): the integrand (1-w/s)^(a-1) e^w
-    # falls from w = 0 on the scale L = 1/((a-1)/s - 1) when a - 1 > s, and peaks inside at w = s-(a-1)
-    # otherwise
-    local L, ws, w, P;
+    # break points of the lower integral over z in [0, 1] (u = s (1 - z)): the integrand
+    # (1-z)^(a-1) e^(s z) falls from z = 0 on the scale L = 1/(a-1-s) when a - 1 > s, and peaks inside at
+    # z = 1 - (a-1)/s otherwise; the variable is normalised to [0, 1] so that the integral is of order 1
+    # whatever s is
+    local L, zs, w, P;
     if a - 1 > s then
-        L := evalf(1/((a - 1)/s - 1));
-        P := select(x -> evalb(x < s), {L, 4*L, 16*L, 64*L, 256*L});
+        L := evalf(1/(a - 1 - s));
+        P := select(x -> evalb(x < 1), {L, 4*L, 16*L, 64*L, 256*L});
     elif a > 1 then
-        ws := evalf(s - (a - 1)); w := evalf(sqrt(a)) + 1;
-        P := select(x -> evalb(0 < x and x < s), {ws - 4*w, ws, ws + 4*w});
+        zs := evalf(1 - (a - 1)/s); w := evalf((sqrt(a) + 1)/s);
+        P := select(x -> evalb(0 < x and x < 1), {zs - 4*w, zs, zs + 4*w});
     else
-        P := {s/2};
+        P := {1/2};
     end if;
-    [0, op(sort(convert(P, list))), s]
+    [0, op(sort(convert(P, list))), 1]
 end proc:
 
 kr_quad := proc(f, B)
     # sum of evalf(Int(f(x), x = B[i] .. B[i+1])) over consecutive break points
     local i, x;
-    add(evalf(Int(f(x), x = B[i] .. B[i + 1])), i = 1 .. nops(B) - 1)
+    # method = _Dexp: the double-exponential (tanh-sinh) rule, the method of the Python dry run
+    add(evalf(Int(f(x), x = B[i] .. B[i + 1], method = _Dexp)), i = 1 .. nops(B) - 1)
 end proc:
 
-kr_ig := proc(a, s)
+kr_ig := proc(a0, s0)
     # [ln Gamma(a, s), ln gamma(a, s), mu_a(s), lam_a(s)] at the current Digits; s > 0
-    local I0, I1, K0, K1, lnG, lng, mu, lam, Gs, g, bu, bl;
+    local I0, I1, K0, K1, lnG, lng, mu, lam, Gs, g, bu, bl, a, s;
+    a := evalf(a0); s := evalf(s0);          # floats at the working precision (exact to about 10^-Digits)
     lnG := evalf(ln(GAMMA(a, s)));
     bu := kr_breaks_upper(a, s);
     I0 := kr_quad(v -> (s + v)^(a - 1)*exp(-v), bu);
     I1 := kr_quad(v -> (s + v)^(a - 1)*exp(-v)*ln(s + v), bu);
     mu := I1/I0;
     if s <= a + 1 then
-        # u = s - w: gamma(a, s) = s^(a-1) e^-s int_0^s (1 - w/s)^(a-1) e^w dw
+        # u = s (1 - z): gamma(a, s) = s^a e^-s int_0^1 (1 - z)^(a-1) e^(s z) dz
         bl := kr_breaks_lower(a, s);
-        K0 := kr_quad(w -> (1 - w/s)^(a - 1)*exp(w), bl);
-        K1 := kr_quad(w -> (1 - w/s)^(a - 1)*exp(w)*ln(s - w), bl);
-        lng := evalf((a - 1)*ln(s) - s + ln(K0));
-        lam := evalf(K1/K0);
+        K0 := kr_quad(z -> (1 - z)^(a - 1)*exp(s*z), bl);
+        K1 := kr_quad(z -> (1 - z)^(a - 1)*exp(s*z)*ln(1 - z), bl);
+        lng := evalf(a*ln(s) - s + ln(K0));
+        lam := evalf(ln(s) + K1/K0);
     else
         Gs := evalf(GAMMA(a, s));
         g := evalf(GAMMA(a) - Gs);
@@ -178,11 +181,18 @@ kr_adapt := proc(f, guard)
         v2 := kr_at(f, d + 25);
         if v2 = 0 and v1 = 0 then return [0, 0, d + 25] end if;
         if type(v2, infinity) then return [v2, 0, d + 25] end if;
-        rel := evalf[10](abs(v1 - v2)/abs(v2));
+        # the relative difference is formed at the higher working precision: inside evalf[10] the two
+        # floats would first be rounded to 10 digits, and the difference would vanish
+        rel := kr_at(proc() abs(v1 - v2)/abs(v2) end proc, d + 25);
         if rel <= 10^(-KR_TARGET) then return [v2, rel, d + 25] end if;
-        d := 2*d;
+        if tries < 4 then d := 2*d end if;
     end do;
-    [v2, rel, d + 25]
+    [v2, rel, d + 25, "not converged"]
+end proc:
+
+kr_dguard := proc(s)
+    # extra digits for a derivative at small s, whose terms are of order 1/s and cancel
+    if s <> FAIL and s > 0 and s < 1 then ceil(-log10(evalf(s))) + 5 else 0 end if
 end proc:
 
 kr_guard := proc(s, d, maxorder)

@@ -310,7 +310,7 @@ if (!is.null(CP)) {
   td <- CP$true_digits_at_default_context
   low <- CP[nzchar(td) & td != "all" & suppressWarnings(as.numeric(td)) < 40, "function"]
   if (length(low) == 0)
-    "Every function keeps at least the requested 40 digits when it is called from the default context. (An earlier version of bound1_claim, bound2_claim, bound3_claim, example_5_1 and example_5_2 applied the unary plus after leaving its `workdps` block and so rounded to the caller's 15 digits; the library now rounds inside the block, as `divergence` does, docs/numerics.md section 7.)"
+    "Every function whose digits could be measured keeps at least the requested 40 digits when it is called from the default context (a blank cell: the function returns one value, which is in the first column). (An earlier version of bound1_claim, bound2_claim, bound3_claim, example_5_1 and example_5_2 applied the unary plus after leaving its `workdps` block and so rounded to the caller's 15 digits; the library now rounds inside the block, as `divergence` does, docs/numerics.md section 7.)"
   else sprintf("Functions that keep fewer than the requested 40 digits when called from the default context: %s. No claim decision in `results/verification_results.csv` depends on it: every decision is made at 12 digits or fewer.", paste(low, collapse = ", "))
 } else "",
 "",

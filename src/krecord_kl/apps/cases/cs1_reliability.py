@@ -381,7 +381,7 @@ def run(ctx):
                   f"precise than T5, as R9 predicts."),
         adds=("At a fixed load, the measure D-bar_{n,m}(u) is a function of F(t) alone and adds no statistical "
               "information. The coordinate u = -ln F(t) has a reading of its own: it is the expected number of lower "
-              "records at or above t in one sequence, that is, the extra fibres a record-breaking sequence destroys "
+              "records above t in one sequence, that is, the extra fibres a record-breaking sequence destroys "
               "compared with T5."),
         cannot=("Parents with the same F(1.0) have the same measure but different B1 and B10 lives (Table 1.4, "
                 "Figure 1.3), so the measure cannot replace a lifetime model. The design comparison assumes that "

@@ -17,7 +17,6 @@ import html
 import os
 import re
 import sys
-import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_docs_html as B  # noqa: E402
@@ -44,19 +43,9 @@ def build(out, commit=None):
     for p in order:
         with open(os.path.join(ROOT, p), encoding="utf-8") as f:
             meta, text = _front_matter(f.read())
-        # render() reads from the repository; give it the report without its front matter, in the same
-        # folder so that relative figure paths resolve
-        folder = os.path.join(ROOT, os.path.dirname(p))
-        with tempfile.NamedTemporaryFile("w", suffix=".md", dir=folder, delete=False, encoding="utf-8") as tmp:
-            tmp.write(text)
-        try:
-            rel = os.path.relpath(tmp.name, ROOT).replace(os.sep, "/")
-            body, heads = B.render(rel, known | {rel})
-        finally:
-            os.unlink(tmp.name)
-        did_tmp, did = B.doc_id(rel), B.doc_id(p)
-        body = body.replace(did_tmp, did)
-        heads = [(i.replace(did_tmp, did), n, lv) for i, n, lv in heads]
+        # the report without its front matter; figure paths resolve from the report's own folder
+        body, heads = B.render(p, known, text=text)
+        did = B.doc_id(p)
         title = next((h[1] for h in heads if h[2] == 1), p)
         sub = "".join(f'<li><a href="#{i}">{html.escape(n)}</a></li>' for i, n, lv in heads if lv == 2)
         nav.append(f'<li><a href="#{did}">{html.escape(title)}</a>' + (f"<ol>{sub}</ol>" if sub else "") + "</li>")

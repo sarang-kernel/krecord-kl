@@ -192,7 +192,8 @@ def run(ctx):
                   "sequence per unit observed in full; s known. Lower bounds from the data-processing inequality; "
                   "the planning figures of (a) are not bounds. a_np_simulated_R is the smallest number of residual "
                   "values at which the Neyman-Pearson test reaches the stated errors, by simulation with "
-                  "np_simulations experiments per index (optional item O3); it is at least the bound a_values_R.",
+                  "np_simulations experiments per index (optional item O3); the search starts at the bound "
+                  "a_values_R, so it cannot fall below it.",
                   template="data-free", source="data-free", measure="yes")
 
     # ---- Table 4.3 readback

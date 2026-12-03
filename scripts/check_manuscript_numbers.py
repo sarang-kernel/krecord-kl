@@ -23,7 +23,8 @@ Checks, each of which must pass (exit status 1 otherwise):
    integer outside mathematics and every integer of 10 or more inside it. Integers
    below 10 inside mathematics (orders, indices, exponents, small constants of a
    formula) are not listed. Each occurrence must match exactly one row (the literal
-   and the text just before it), and every row must match an occurrence,
+   and the text just before it), and every row must match exactly as many occurrences
+   as its ``count`` column says (1 if empty),
    so a new number in the text fails the check until it is generated or classified.
    ``--list-integers`` prints the occurrences with their context.
 """
@@ -100,6 +101,7 @@ def _body(tex):
     body = re.sub(r"\\(vspace|hspace)\{[^}]*\}", "", body)
     body = re.sub(r"\\includegraphics(\[[^\]]*\])?\{[^}]*\}", "", body)
     body = re.sub(r"\\(cmidrule|cline)(\([^)]*\))?\{[^}]*\}", "", body)            # table rules such as {3-5}
+    body = re.sub(r"(\\[A-Za-z]+)(\d)", r"\1 \2", body)                         # \ln100 -> \ln 100
     body = re.sub(r"\\setcounter\{[^}]*\}\{[^}]*\}", "", body)
     body = re.sub(r"\\(multicolumn|multirow)\{[^}]*\}", "", body)                # spans such as {3}
     body = re.sub(r"\\begin\{(tabular|tabularx|array)\}(\{[^}]*\})+", "", body)    # column specifications
@@ -121,7 +123,7 @@ def integer_occurrences(tex):
     body = _body(tex)
     spans = _math_spans(body)
     out = []
-    for m in re.finditer(r"(?<![\w.\\])\d+(?![\w.])", body):
+    for m in re.finditer(r"(?<![\w.\\])\d+(?!\w|\.\d)", body):      # an integer before a full stop counts too
         in_math = any(a <= m.start() < b for a, b in spans)
         if in_math and int(m.group()) < 10 and len(m.group()) == 1:
             continue
@@ -144,8 +146,10 @@ def check_integers():
         for i in match:
             hits[i] += 1
     for r, h in zip(rows, hits):
-        if not h:
-            problems.append(f"row of {path.name} matches no occurrence: {r['literal']!r} after {r['context']!r}")
+        want = int(r.get("count") or 1)
+        if h != want:
+            problems.append(f"row of {path.name} for {r['literal']!r} after {r['context']!r} matches {h} occurrences, "
+                            f"not the {want} it lists")
         if not r.get("reason", "").strip():
             problems.append(f"row of {path.name} has no reason: {r['literal']!r} after {r['context']!r}")
     return problems, len(occ)

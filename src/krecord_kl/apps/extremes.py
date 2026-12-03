@@ -80,9 +80,12 @@ def return_level_profile_interval(x, model, T, level=0.95, *, max_scale=50.0):
     The GEV is reparametrised by (z_T, sigma, xi), with mu = z_T - sigma (y^-xi - 1)/xi and
     y = -ln(1 - 1/T); the profile log-likelihood l_p(z) maximises over (ln sigma, xi) by Nelder-Mead,
     warm-started from the neighbouring point, and the interval is {z : 2 (l_hat - l_p(z)) <= chi2_1(level)}
-    (Coles 2001, section 3.3.3). Each end is found by bracketing outward from the estimate in steps of
-    sigma-hat and then by Brent's method; an end not reached within max_scale * sigma-hat is returned as
-    +inf or -inf (a flat profile, as for heavy upper tails). `model` is the GEV FittedModel of x."""
+    (Coles 2001, section 3.3.3). Each end is found by bracketing outward from the estimate in steps from
+    sigma-hat, growing by 1.5 each step, and then by Brent's method. An end not reached within max_scale
+    times the larger of sigma-hat and |z_T - mu-hat| is returned as +inf or -inf: the deviance stays below
+    chi2_1(level) over that whole range (as for heavy upper tails); it does not mean that the level is
+    unbounded. `model` is the GEV FittedModel of x. A fit with xi-hat <= -1 is
+    refused, since the GEV likelihood is unbounded there and l-hat is not a maximum."""
     from scipy import optimize, stats
 
     from .fitting import _logpdf_sum
@@ -94,6 +97,8 @@ def return_level_profile_interval(x, model, T, level=0.95, *, max_scale=50.0):
         raise ValueError("T must exceed 1")
     y = -np.log1p(-1.0 / T)
     sg0, xi0 = float(model.params["sigma"]), float(model.params["xi"])
+    if not xi0 > -1:
+        raise ValueError(f"xi-hat = {xi0:.4g} <= -1: the GEV likelihood is unbounded, so no profile interval")
     z0 = float(return_level(model.parent, T))
     crit = float(stats.chi2.ppf(level, 1))
 
@@ -101,30 +106,52 @@ def return_level_profile_interval(x, model, T, level=0.95, *, max_scale=50.0):
         sg = float(np.exp(lsg))
         return _logpdf_sum("gev", {"loc": _gev_mu(z, sg, xi, y), "sigma": sg, "xi": xi}, x)
 
+    def nll(z, th):
+        v = ll(z, th[0], th[1])
+        return -v if np.isfinite(v) else np.inf
+
+    grid = [(np.log(sg0) + dl, xi0 + dx) for dl in (0.0, 0.5, 1.0, 2.0, 3.0) for dx in (0.0, 0.25, 0.5, 1.0)]
+
     def prof(z, start):
+        """Profile log-likelihood at z. Nelder-Mead runs from the three best feasible starting points
+        (every observation inside the support) among the warm start, the estimate, a start near the
+        Gumbel limit (unbounded support, so always feasible) and a grid of larger scales and shapes, and
+        restarts once from the best result (review round 3: an infeasible or poor start left the
+        optimiser on a plateau or a lower ridge, which was read as a large deviance)."""
+        cands = [start, (np.log(sg0), xi0), (np.log(sg0), 1e-6)] + grid
+        feas = sorted({(nll(z, st), tuple(st)) for st in cands if np.isfinite(nll(z, st))})
+        if not feas:
+            raise RuntimeError(f"no feasible GEV with T-year level {z:.6g} among the starting points")
+        f = lambda th: nll(z, th) if np.isfinite(nll(z, th)) else 1e300
+        opts = {"xatol": 1e-9, "fatol": 1e-11, "maxiter": 4000}
         best = None
-        for st in (start, (np.log(sg0), xi0)):
-            r = optimize.minimize(lambda th: -ll(z, th[0], th[1]) if np.isfinite(ll(z, th[0], th[1])) else 1e300,
-                                  np.asarray(st, dtype=float), method="Nelder-Mead",
-                                  options={"xatol": 1e-9, "fatol": 1e-11, "maxiter": 4000})
+        for _, st in feas[:3]:
+            r = optimize.minimize(f, np.asarray(st, dtype=float), method="Nelder-Mead", options=opts)
             if best is None or r.fun < best.fun:
                 best = r
+        r = optimize.minimize(f, best.x, method="Nelder-Mead", options=opts)
+        if r.fun < best.fun:
+            best = r
         return -best.fun, tuple(best.x)
 
     l_hat, th_hat = prof(z0, (np.log(sg0), xi0))
     l_hat = max(l_hat, float(model.loglik))
 
+    # steps grow geometrically from sigma-hat; the search covers max_scale times the larger of sigma-hat and
+    # the distance of the level from the location (a heavy tail puts the level many sigma-hat away)
+    reach = max_scale * max(sg0, abs(z0 - float(model.params["loc"])))
+
     def end(direction):
         th, z_in = th_hat, z0
         step = sg0
-        z = z0
-        while abs(z - z0) < max_scale * sg0:
+        while abs(z_in - z0) < reach:
             z = z_in + direction * step
             lp, th_new = prof(z, th)
             if 2 * (l_hat - lp) > crit:
                 g = lambda zz: 2 * (l_hat - prof(zz, th)[0]) - crit
                 return float(optimize.brentq(g, z_in, z, xtol=1e-10 * max(1.0, abs(z0)) + 1e-12))
             th, z_in = th_new, z
+            step *= 1.5
         return direction * np.inf
 
     return end(-1), end(+1)

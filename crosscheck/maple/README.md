@@ -3,8 +3,10 @@
 This directory holds a third independent evaluation of the gamma-scale quantities, in Maple, beside
 the R/MPFR check (`crosscheck/r`) and the Julia/Arb enclosures (`crosscheck/julia`). It was written
 without access to a licensed Maple, so **it has not been run in Maple**. Its algorithm was dry-run in
-Python with mpmath (`dryrun_mpmath.py`, results in `dryrun.csv`); that tests the formulas, branches,
-guard digits and precision control, not the Maple syntax.
+Python with mpmath (`dryrun_mpmath.py`, results in `dryrun.csv`): all 324 points tried, which include
+every point of the hardest regimes of the R check, agree with MPFR to at least 62 significant digits.
+That tests the formulas, branches, break points, guard digits and precision control, not the Maple
+syntax or Maple's own quadrature.
 
 ## What it computes
 
@@ -16,11 +18,18 @@ that neither the library nor the R check takes:
   by `evalf(Int(...))` on rescaled integrands (header of `krecord_kl.mpl`);
 - D, D′, the past measure and its derivative, the k-versus-l measure, H_tot, the gamma hazards, the
   t-scale measures for the four parents of the verification suite, and the derived quantities of the
-  bounds and thresholds (25 quantity types, 856 of the 926 points of `crosscheck/r/points.csv`).
+  bounds and thresholds (861 of the 926 points of `crosscheck/r/points.csv`, of 24 quantity types; a 25th, s(t), has no point).
 
 Each value is computed at two settings of `Digits` (d and d + 25) until they agree to 10⁻⁴⁰ relative.
-The paper-claim quantities of Theorem 2.2 and (4.2)–(4.6) and the two-term asymptotic diagnostic are
-not covered; the R check covers them.
+The paper-claim quantities of Theorem 2.2 and (4.2)–(4.6) and the two-term asymptotic diagnostic (65
+points) are not covered; the R check covers them.
+
+**What the dry run cannot show.** It uses mpmath's tanh-sinh quadrature, not Maple's `evalf(Int)`. For
+orders below 1 the lower integrand (1 − z)^(a−1) is singular at z = 1; tanh-sinh handles such end-point
+singularities, but whether Maple's default method does at 60–100 digits is untested. A quadrature that
+is wrong in the same way at both precisions passes the two-precision control, so a disagreement with
+MPFR in `REPORT_maple.md` is the real test. The dry run also never takes the branch for D′ at s = 0,
+since no point has it.
 
 ## How to run it (Maple 2025 or later; any recent version should do)
 

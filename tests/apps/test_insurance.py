@@ -99,3 +99,22 @@ def test_year_block_bootstrap_keeps_whole_periods():
         for lab in np.unique(p):
             block = s[p == lab]
             assert block.size == 3 and any(np.array_equal(block, sizes[periods == q]) for q in (1, 2, 3, 4))
+
+
+def test_heavy_tail_rules_use_the_upper_limit_of_xi():
+    # review finding M26 and round 3 (S8): each rule applies when xi-hat or the upper limit reaches its
+    # boundary, and the notes of every rule that applies are kept
+    from scipy import stats as st
+    gp = FromScipy(st.genpareto(0.3, scale=1.0))
+    rng = np.random.default_rng(4)
+    up = ecomor_premium(gp, 10.0, 1, 2000, xi=0.3, xi_upper=0.7, rng=rng)
+    assert all(p.sd is None and p.mc_se_mean is None and math.isfinite(p.mean) for p in up)
+    assert all("variance may be infinite" in p.note and "fourth moment" in p.note for p in up)
+    mean_rule = ecomor_premium(gp, 10.0, 1, 2000, xi=0.3, xi_upper=1.2, rng=rng)
+    assert all(math.isnan(p.mean) and "expected payout may be infinite" in p.note for p in mean_rule)
+    low = ecomor_premium(gp, 10.0, 1, 2000, xi=0.1, xi_upper=0.3, rng=rng)
+    assert all(p.sd is not None and "fourth moment may be infinite" in p.note for p in low)
+    same = ecomor_premium(gp, 10.0, 1, 2000, xi=0.1, xi_upper=0.1, rng=rng)
+    assert all(p.note == "" and p.sd is not None for p in same)
+    with pytest.raises(ValueError):
+        ecomor_premium(gp, 10.0, 1, 100, xi=0.3, xi_upper=0.2, rng=rng)

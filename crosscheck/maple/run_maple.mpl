@@ -28,12 +28,12 @@ kr_eval := proc(p)
             if n > 1 and m > 1 then return [0, 0, 0] elif m = 1 and n > 1 then return [-1, 0, 0]
             else return [-infinity, 0, 0] end if;
         end if;
-        return kr_adapt(proc() kr_Dprime(n, m, s) end proc, kr_guard(s, d, mo) + 10);
+        return kr_adapt(proc() kr_Dprime(n, m, s) end proc, kr_guard(s, d, mo) + 10 + kr_dguard(s));
     elif q = "Dpast" then
         if s = 0 then return kr_adapt(proc() kr_Dpast0(n, m) end proc, kr_guard(FAIL, d, mo)) end if;
         return kr_adapt(proc() kr_Dpast(n, m, s) end proc, kr_guard(s, d, mo));
     elif q = "Dpast_prime" then
-        return kr_adapt(proc() kr_Dpast_prime(n, m, s) end proc, kr_guard(s, d, mo) + 10);
+        return kr_adapt(proc() kr_Dpast_prime(n, m, s) end proc, kr_guard(s, d, mo) + 10 + kr_dguard(s));
     elif q = "Dpast0" then
         return kr_adapt(proc() kr_Dpast0(n, m) end proc, kr_guard(FAIL, d, mo));
     elif q = "Dkvl" then
@@ -45,7 +45,7 @@ kr_eval := proc(p)
     elif q = "rhazard" then
         return kr_adapt(proc() kr_rho(n, s) end proc, kr_guard(s, FAIL, n));
     elif q = "kappa" then
-        return kr_adapt(proc() kr_D(n, m, s)/(k*abs(kr_Dprime(n, m, s))) end proc, kr_guard(s, d, mo) + 10);
+        return kr_adapt(proc() kr_D(n, m, s)/(k*abs(kr_Dprime(n, m, s))) end proc, kr_guard(s, d, mo) + 10 + kr_dguard(s));
     elif q = "s2D" then
         return kr_adapt(proc() s^2*kr_D(n, m, s) end proc, kr_guard(s, d, mo));
     elif q = "exp_psi" then
@@ -70,7 +70,7 @@ kr_eval := proc(p)
         return kr_adapt(proc() kr_Dkvl(n, k, l, k*kr_Lambda(P, t)) end proc, kr_guard(evalf[20](st), l/k - 1, n));
     elif q = "dHdt" then
         return kr_adapt(proc() kr_Dprime(n, m, k*kr_Lambda(P, t))*k*kr_lamF(P, t) end proc,
-                        kr_guard(evalf[20](st), d, mo) + 10);
+                        kr_guard(evalf[20](st), d, mo) + 10 + kr_dguard(evalf[20](st)));
     elif q = "record_hazard" then
         return kr_adapt(proc() k*kr_lamF(P, t)*kr_h(n, k*kr_Lambda(P, t)) end proc, 20);
     elif q = "record_rhazard" then
@@ -95,8 +95,8 @@ for p in KR_POINTS do
         if res = FAIL then
             fprintf(fd, "%s,,,,not covered,0\n", p[1]);
         else
-            fprintf(fd, "%s,%s,%s,%d,ok,%.3f\n", p[1], convert(evalf[KR_TARGET + 10](res[1]), string),
-                    convert(evalf[4](res[2]), string), res[3], time() - t0);
+            fprintf(fd, "%s,%s,%s,%d,%s,%.3f\n", p[1], convert(evalf[KR_TARGET + 10](res[1]), string),
+                    convert(evalf[4](res[2]), string), res[3], `if`(nops(res) > 3, res[4], "ok"), time() - t0);
         end if;
     catch:
         fprintf(fd, "%s,,,,error: %s,%.3f\n", p[1], StringTools:-SubstituteAll(StringTools:-FormatMessage(lastexception[2 .. -1]), ",", ";"), time() - t0);

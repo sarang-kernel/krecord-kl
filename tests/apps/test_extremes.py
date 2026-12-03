@@ -72,3 +72,27 @@ def test_return_level_profile_interval_ends_match_a_constrained_fit():
             assert abs(2 * (m.loglik + best.fun) - stats.chi2.ppf(0.95, 1)) < 1e-4
     with pytest.raises(ValueError):
         return_level_profile_interval(x, fit_parent(x, "gumbel"), 100)
+
+
+def test_return_level_profile_interval_refuses_an_unbounded_likelihood():
+    # round 3 (S4): with xi-hat <= -1 the GEV likelihood is unbounded and l-hat is no maximum
+    import pytest
+    from krecord_kl.apps.extremes import return_level_profile_interval
+    m = fit_parent(np.linspace(1.0, 2.0, 30), "gev")
+    m2 = type(m)(**{**m.__dict__, "params": {**m.params, "xi": -1.2}})
+    with pytest.raises(ValueError, match="unbounded"):
+        return_level_profile_interval(np.linspace(1.0, 2.0, 30), m2, 50)
+
+
+def test_return_level_profile_interval_light_tail_and_unit_invariance():
+    # round 3 (P1): for a fitted xi near -0.8 the starts could leave every observation outside the support;
+    # the interval must not depend on the unit, and its ends must sit at the chi2 deviance
+    from scipy import stats
+    from krecord_kl.apps.extremes import return_level_profile_interval
+    x = stats.genextreme.rvs(0.6, loc=1, scale=0.2, size=25, random_state=np.random.default_rng(100))
+    m1, m100 = fit_parent(x, "gev"), fit_parent(100 * x, "gev")
+    assert m1.params["xi"] < -0.5
+    a = return_level_profile_interval(x, m1, 10)
+    b = return_level_profile_interval(100 * x, m100, 10)
+    assert abs(a[0] - b[0] / 100) < 1e-6 * abs(a[0]) and abs(a[1] - b[1] / 100) < 1e-6 * abs(a[1])
+    assert abs(a[0] - 1.2569985) < 1e-6           # the end at deviance chi2_1(0.95), checked by a constrained fit

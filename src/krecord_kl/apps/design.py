@@ -137,7 +137,7 @@ def replicates_lower_bound(n, m, s, alpha=0.05, beta=0.05):
                           k_indicator=(knm, kmn), sequences_indicator=seqi, sequences_all_values=seqa)
 
 
-def np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=10**5, chunk=10**6):
+def np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=10**5, chunk=10**6, r_min=None):
     """Smallest number R of residual values (scheme (a) of R8) at which the Neyman-Pearson test of index n
     against index m reaches type I error alpha under n and type II error at most beta under m, by simulation
     (optional item O3 of the applications design).
@@ -149,8 +149,11 @@ def np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=10**5
     critical value is the alpha-quantile of T under n (the (1 - alpha)-quantile when n < m), estimated from
     `sims` simulated experiments, and the power is the fraction of experiments under m beyond it; R grows
     from the data-processing lower bound of R8 (no test can do with fewer) until the power reaches
-    1 - beta. The answer is a Monte Carlo estimate: near the boundary, R can move by one or two between
-    seeds. Columns are drawn in blocks of chunk // sims, so memory stays near 16 * chunk bytes."""
+    1 - beta, so the result is at least that bound by construction. The answer is a Monte Carlo estimate:
+    with 20000 experiments it moved by about 1 between seeds at R near 50, and with 3000 by about 4; all
+    R share the same simulated paths, so the first crossing is biased slightly low. Columns are drawn in
+    blocks of chunk // sims, so memory stays near 16 * chunk bytes. r_min (default: the bound, rounded
+    up) is the smallest R tried; r_min=1 checks the bound instead of assuming it."""
     if not (0 < alpha < 1 and 0 < beta < 1 and alpha + beta < 1):
         raise ValueError("need alpha, beta in (0, 1) with alpha + beta < 1")
     if not (n > 0 and m > 0 and s >= 0) or n == m:
@@ -161,7 +164,7 @@ def np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=10**5
     lower = replicates_lower_bound(n, m, s, alpha, beta).values_only
     if not math.isfinite(lower):
         raise ValueError("the residual values carry no information at this s (D = 0)")
-    r0 = max(1, math.ceil(lower))
+    r0 = max(1, math.ceil(lower)) if r_min is None else max(1, int(r_min))
     if r0 > n_max:
         raise ValueError(f"the lower bound {lower:.4g} exceeds n_max = {n_max}")
     qn, qm = float(special.gammaincc(n, s)), float(special.gammaincc(m, s))

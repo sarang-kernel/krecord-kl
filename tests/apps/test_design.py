@@ -129,3 +129,12 @@ def test_np_test_size_against_the_bound_and_a_normal_approximation():
         np_test_size(2, 2, 1.0, rng=np.random.default_rng(0))
     with pytest.raises(ValueError):
         np_test_size(2, 1, 1.0, 0.5, 0.5, rng=np.random.default_rng(0))
+
+
+
+def test_np_test_size_searched_from_one_is_not_below_the_bound():
+    # round 3 (P8, S7): started at R = 1, the search must still end at or above the R8 bound
+    from krecord_kl.apps.design import np_test_size, replicates_lower_bound
+    for n, m, s, a, b in [(3, 1, 1.0, 0.05, 0.05), (2, 1, 1.0, 0.05, 0.2), (1, 2, 0.5, 0.1, 0.1)]:
+        R = np_test_size(n, m, s, a, b, 6000, rng=np.random.default_rng(7), r_min=1)
+        assert R >= replicates_lower_bound(n, m, s, a, b).values_only

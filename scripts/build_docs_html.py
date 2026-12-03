@@ -95,8 +95,9 @@ def _data_uri(path):
         return f"data:{mime};base64," + base64.b64encode(f.read()).decode("ascii")
 
 
-def render(path, known):
-    """Render one document; return (html, headings) with ids prefixed by the document id."""
+def render(path, known, text=None):
+    """Render one document; return (html, headings) with ids prefixed by the document id. With `text`,
+    that text is rendered in place of the file's (links and images still resolve from `path`)."""
     did = doc_id(path)
 
     def slug(value, sep):
@@ -104,8 +105,9 @@ def render(path, known):
 
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
                            extension_configs={"toc": {"slugify": slug, "toc_depth": "2-3"}})
-    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
-        text = f.read()
+    if text is None:
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            text = f.read()
     body = md.convert(_literal_underscores(text))
     # GitHub-style tables allow an escaped pipe inside a cell, including inside code
     body = re.sub(r"<(td|th)([^>]*)>(.*?)</\1>", lambda m: f"<{m.group(1)}{m.group(2)}>{m.group(3).replace(chr(92) + '|', '|')}</{m.group(1)}>",
