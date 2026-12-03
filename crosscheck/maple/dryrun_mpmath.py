@@ -67,8 +67,13 @@ def ig(a, s):
     if s <= a + 1:
         # u = s (1 - z): gamma(a, s) = s^a e^-s int_0^1 (1 - z)^(a-1) e^(s z) dz
         bl = _breaks_lower(a, s)
-        K0 = _quad(lambda z: (1 - z) ** (a - 1) * mp.exp(s * z), bl)
-        K1 = _quad(lambda z: (1 - z) ** (a - 1) * mp.exp(s * z) * mp.log1p(-z), bl)
+        if a < 1:
+            # singular at z = 1: integrate in y = 1 - z (break points [0, 1/2, 1] are symmetric), as kr_ig does
+            K0 = _quad(lambda y: y ** (a - 1) * mp.exp(s * (1 - y)), bl)
+            K1 = _quad(lambda y: y ** (a - 1) * mp.exp(s * (1 - y)) * mp.log(y), bl)
+        else:
+            K0 = _quad(lambda z: (1 - z) ** (a - 1) * mp.exp(s * z), bl)
+            K1 = _quad(lambda z: (1 - z) ** (a - 1) * mp.exp(s * z) * mp.log(1 - z), bl)   # ln(1 - z), as in Maple
         lng = a * mp.log(s) - s + mp.log(K0)
         lam = mp.log(s) + K1 / K0
     else:

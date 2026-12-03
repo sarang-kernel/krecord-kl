@@ -77,8 +77,15 @@ kr_ig := proc(a0, s0)
     if s <= a + 1 then
         # u = s (1 - z): gamma(a, s) = s^a e^-s int_0^1 (1 - z)^(a-1) e^(s z) dz
         bl := kr_breaks_lower(a, s);
-        K0 := kr_quad(z -> (1 - z)^(a - 1)*exp(s*z), bl);
-        K1 := kr_quad(z -> (1 - z)^(a - 1)*exp(s*z)*ln(1 - z), bl);
+        if a < 1 then
+            # the integrand is singular at z = 1: integrate in y = 1 - z, so that the singular end is y = 0,
+            # where y is exact, and ln(1 - z) = ln y needs no subtraction
+            K0 := kr_quad(y -> y^(a - 1)*exp(s*(1 - y)), bl);
+            K1 := kr_quad(y -> y^(a - 1)*exp(s*(1 - y))*ln(y), bl);
+        else
+            K0 := kr_quad(z -> (1 - z)^(a - 1)*exp(s*z), bl);
+            K1 := kr_quad(z -> (1 - z)^(a - 1)*exp(s*z)*ln(1 - z), bl);
+        end if;
         lng := evalf(a*ln(s) - s + ln(K0));
         lam := evalf(ln(s) + K1/K0);
     else

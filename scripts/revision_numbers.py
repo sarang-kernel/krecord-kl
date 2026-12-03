@@ -264,6 +264,10 @@ def design(c):
     c.sig("des.repB", f(rp, "b_sequences_R"), 4, "replicates.csv b_sequences_R")
     c.sig("des.repC", f(rp, "c_sequences_R"), 4, "replicates.csv c_sequences_R")
     assert f(rp, "c_sequences_R") < f(rp, "b_sequences_R") < f(rp, "a_values_R")
+    c.count("des.npA", int(float(rp["a_np_simulated_R"])), "replicates.csv a_np_simulated_R (optional item O3)")
+    c.count("des.npsims", int(float(rp["np_simulations"])), "replicates.csv np_simulations")
+    assert int(float(rp["a_np_simulated_R"])) >= f(rp, "a_values_R")
+    c.fix("des.npratio", int(float(rp["a_np_simulated_R"])) / f(rp, "a_values_R"), 1, "a_np_simulated_R / a_values_R")
     # coverage study
     cov = rows(APPS / "design/tables/coverage.csv")
     c.count("des.cells", len(cov), "coverage.csv rows")
@@ -431,6 +435,12 @@ def climate(c):
         c.sig(f"cs2.{tag}.ex50", f(r, "true_exceedance_q50"), 2, "true_exceedance_q50")
         c.sig(f"cs2.{tag}.ex05", f(r, "true_exceedance_q05"), 2, "true_exceedance_q05")
         c.sig(f"cs2.{tag}.ex95", f(r, "true_exceedance_q95"), 2, "true_exceedance_q95")
+        for end in ("low", "high"):          # profile-likelihood interval (optional item O2); an end can be infinite
+            v = f(r, f"t_profile_{end}")
+            if math.isinf(v):
+                c.text(f"cs2.{tag}.p100{end[:2]}", r"\infty" if v > 0 else r"-\infty", f"t_profile_{end} (not reached)")
+            else:
+                c.sig(f"cs2.{tag}.p100{end[:2]}", v, dg, f"t_profile_{end}")
     r = one(rl, series="Fort Collins precipitation", T=100, k=1, n=2, m=1)
     c.fix("cs2.D21", f(r, "measure_data_free"), 5, "return_levels.csv measure_data_free, (2, 1), T = 100")
     r3 = one(rl, series="Fort Collins precipitation", T=100, k=1, n=3, m=1)
