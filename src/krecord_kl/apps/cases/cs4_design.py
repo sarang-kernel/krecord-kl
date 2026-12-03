@@ -143,6 +143,7 @@ def run(ctx):
     rep = Report("design", "Case study 4: choosing n, m, k and t; inversion; calibration", ["upper", "lower", "poisson"],
                  ctx.synthetic).bind(ctx.out)
     guard = guard_for({})
+    rep.set_guard(guard)   # the report text is checked too (review finding O13)
     apply_style()
     plt = _plt()
     T, F = ctx.out / "tables", ctx.out / "figures"

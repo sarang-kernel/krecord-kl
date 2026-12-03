@@ -52,6 +52,12 @@ class Report:
         self.missing_rows = []
         self.prov_rows = []
         self.out = None
+        self.guard = None
+
+    def set_guard(self, guard):
+        """Raw-data guard applied to the report's text before it is written (review finding O13)."""
+        self.guard = guard
+        return self
 
     def _add(self, heading, text):
         if heading in self.blocks:
@@ -111,6 +117,13 @@ class Report:
         out = Path(path) if path is not None else self.out
         if out is None:
             raise ValueError("no output directory")
+        if self.guard is not None:
+            for heading, blocks in list(self.blocks.items()) + list(self.extra.items()):
+                for i, b in enumerate(blocks):
+                    self.guard.check_text(f"report text '{heading}' block {i + 1}", b)
+            for kind, items in (("table", self.tables), ("figure", self.figures)):
+                for it in items:
+                    self.guard.check_text(f"{kind} caption {it.get('name')}", it.get("caption"))
         self.out = out
         out.mkdir(parents=True, exist_ok=True)
         write_rows(out / "tables" / "index.csv", ["name", "caption", "template", "measure", "source"], self.tables)

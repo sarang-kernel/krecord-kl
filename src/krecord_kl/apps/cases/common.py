@@ -135,7 +135,8 @@ def load_dataset(ctx, dataset_id, log, report):
 
 
 def guard_for(frames, conversions=()):
-    """RawGuard over the protected columns of every loaded data set, plus unit conversions."""
+    """RawGuard over the protected columns of every loaded data set, plus declared transforms of them
+    (unit conversions, excesses over thresholds), given as (name, array) pairs."""
     from ..report import RawGuard
     arrays = {}
     for did, df in frames.items():

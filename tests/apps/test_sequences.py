@@ -141,3 +141,17 @@ def test_lower_record_tie_convention_matches_the_sample_coordinate():
     except (AttributeError, TypeError):
         pytest.skip("simulate_sequences needs a library parent")
     assert all(q.values[-1] <= 2.0 and np.all(q.values[:-1] > 2.0) for q in seqs)
+
+
+def test_one_tie_convention_at_t_for_lower_records():
+    # review finding M27: a lower record equal to t has passed t, as x <= t counts as broken in the sample
+    from krecord_kl.apps.coords import coord_from_sample
+    from krecord_kl.apps.sequences import RecordSequence, passes
+    t = 1.0
+    assert passes(np.array([1.2, 1.0, 0.9]), t, "lower").tolist() == [False, True, True]
+    assert passes(np.array([0.8, 1.0, 1.1]), t, "upper").tolist() == [False, False, True]
+    seq = RecordSequence(values=np.array([1.5, 1.2, 1.0]), times=np.array([1, 3, 7]), survivors=np.array([1, 3, 0]),
+                         k=1, kind="lower", n_obs=7, n_exact=3, ties="strict", n_tied=0, stopping=("pass", 1.0))
+    assert count_before_passing(seq, t) == 2          # 1.5 and 1.2 lie above t; 1.0 has passed it
+    c = coord_from_sample(np.array([1.0, 1.0, 1.4, 2.0]), t, 1, "lower")
+    assert c.prob == 0.5                              # both values equal to t count as broken

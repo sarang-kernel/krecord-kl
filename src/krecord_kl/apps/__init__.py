@@ -22,7 +22,7 @@ from .fitting import (FAMILIES, BootstrapFits, FittedModel, SplicedGPD, StepSurv
 from .insurance import (Premium, ecomor_payout, ecomor_premium, lcr_payout, period_order_statistics,
                         simulate_top_claims, year_block_bootstrap)
 from .sequences import (STOPPING, CensoredCountError, RecordSequence, coordinate_spacings, count_before_passing,
-                        expected_record_count, extract_k_records, record_count_pmf, record_count_variance,
+                        passes, expected_record_count, extract_k_records, record_count_pmf, record_count_variance,
                         simulate_record_values, simulate_sequences)
 from .studies import (DESIGNS, ESTIMATORS, ROUTES, CoverageRow, DesignRun, coverage_study, power_study,
                       simulate_destructive_designs)

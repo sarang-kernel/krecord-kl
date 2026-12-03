@@ -118,10 +118,15 @@ def extract_k_records(x, k=1, kind="upper", ties="strict"):
                           stopping=("fixed", None))
 
 
-def _passes(value, t0, kind):
-    """Whether a record value lies beyond t0: above it (upper) or at or below it (lower). The same tie
-    convention as the sample coordinate, F-bar(t) = P(X > t) and F(t) = P(X <= t) (review finding M27)."""
-    return value > t0 if kind == "upper" else value <= t0
+def passes(value, t, kind):
+    """Whether a value lies beyond t, the one tie convention of the toolkit (review finding M27).
+
+    Upper: value > t, so that F-bar(t) = P(X > t) counts the values beyond t. Lower: value <= t, so
+    that F(t) = P(X <= t) counts them; a fibre that breaks exactly at the proof load t has broken.
+    coord_from_sample, coord_from_stopping_counts, count_before_passing and the pass-t stopping rule all
+    use this function. Works elementwise on arrays."""
+    v = np.asarray(value)
+    return v > t if kind == "upper" else v <= t
 
 
 def simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind="upper", rng, max_records=10**6):
@@ -201,7 +206,7 @@ def simulate_sequences(parent, k, R, *, until_passing=None, n_obs=None, kind="up
                 raise ValueError(f"max_obs = {max_obs} observations reached before the sequence passed {t0}")
             blk = np.asarray(parent.rvs(_BLOCK, rng), dtype=float)
             for v in blk:
-                if ex.push(v) and _passes(ex.values[-1], t0, kind):
+                if ex.push(v) and passes(ex.values[-1], t0, kind):
                     done = True
                     break
         N = ex.i
@@ -227,9 +232,9 @@ def count_before_passing(seq, t):
             "Use fit_from_records(..., use_times=True) instead, or run the sequences under a declared "
             "('pass', t0) rule that covers t.")
     v = seq.values
-    if v.size == 0 or not _passes(v[-1], t, seq.kind):
+    if v.size == 0 or not passes(v[-1], t, seq.kind):
         raise ValueError("malformed sequence: its last record value does not lie beyond t")
-    return int(np.sum(v <= t)) if seq.kind == "upper" else int(np.sum(v > t))
+    return int(np.sum(~passes(v, t, seq.kind)))
 
 
 def _check_N(N, k):

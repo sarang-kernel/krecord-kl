@@ -189,6 +189,7 @@ def run(ctx):
     dsets = sorted({s["dataset"] for s in SERIES})
     frames = {d: load_dataset(ctx, d, log, rep) for d in dsets}
     guard = guard_for(frames)
+    rep.set_guard(guard)   # the report text is checked too (review finding O13)
     apply_style()
     plt = _plt()
     nc = NullCache()

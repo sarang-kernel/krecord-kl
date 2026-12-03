@@ -93,3 +93,25 @@ def test_guard_refuses_a_short_column_of_record_values():
     with pytest.raises(RawDataError):
         g.check("records", [31.7, 33.9, 35.0, 36.1, 37.2, 38.9])
     g.check("summary", [0.25, 0.5, 0.75, 31.7, 2.0])   # one coincidence: allowed
+
+
+def test_guard_checks_declared_transforms_and_report_text(tmp_path):
+    # review finding O13: declared transforms and the report text
+    from krecord_kl.apps.cases.common import guard_for
+    x = np.array([10.5, 12.25, 13.0, 17.75, 21.5, 30.125, 44.0, 51.5])
+    u = 10.0
+    plain = RawGuard({"claims": x})
+    plain.check("excess", x[x > u] - u)               # not declared: passes
+    g = guard_for({}, [("claims", x), ("claims:excess over 10", x[x > u] - u)])
+    with pytest.raises(RawDataError):
+        g.check("excess", x[x > u] - u)
+    with pytest.raises(RawDataError):
+        g.check_text("prose", "The claims were 10.5, 12.25, 13.00, 17.75 and 21.50 million.")
+    g.check_text("prose", "The median payout is 14.5 (8.43 to 23.4), with 109 exceedances in 11 years.")
+    coarse = RawGuard({"rain": np.array([0.56, 0.15, 0.78, 0.39, 0.94, 0.66, 1931.0, 2011.0])})
+    coarse.check_text("prose", "p = 0.56, 0.15, 0.78, 0.39, 0.94 and 0.66 for 1931, 2011, 1931 and 2011.")
+    rep = Report("t", "T", ["poisson"], False).bind(tmp_path)
+    rep.set_guard(g)
+    rep.section("Domain results", "Claims 10.5, 12.25, 13.00, 17.75, 21.50 and 30.125.")
+    with pytest.raises(RawDataError):
+        rep.write()

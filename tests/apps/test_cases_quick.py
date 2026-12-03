@@ -166,3 +166,17 @@ def test_reliability_decision_text_states_only_what_the_table_shows():
     assert "T4" not in text and "overstate it for T5 (R = 5) by up to 25 %" in text
     assert "falls to" not in text and "is at least 0.93" in text
 
+
+def test_multiload_table_puts_record_counts_and_one_ramped_test_at_a_cost_independent_of_the_loads():
+    # review finding N12
+    from krecord_kl import Weibull
+    from krecord_kl.apps.cases.cs1_reliability import MULTI_K, _multiload, _multiload_text
+    rows = _multiload(Weibull(5.78, 1.628), "Weibull fit", (5.78, 1.628))
+    for eps in (0.1, 0.2):
+        def d(design, scheme):
+            return [r["destroyed_mean"] for r in rows if r["target_rel_rmse"] == eps and r["design"] == design
+                    and r["scheme"].startswith(scheme)]
+        assert len(set(d("T4", "record"))) == 1 and len(set(d("T2", "one test"))) == 1
+        sep = d("T5", "separate")
+        assert sep == sorted(sep) and len(sep) == len(MULTI_K)
+    assert "record-count design T4 destroys" in _multiload_text(rows)

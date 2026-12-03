@@ -28,6 +28,8 @@ ANALYTIC_N = (20, 50, 100, 200, 500)
 ANALYTIC_R = (2, 5, 10, 20, 50)
 SIM_N = (50, 500)
 SIM_R = (5, 50)
+MULTI_EPS = (0.1, 0.2)        # target relative RMSE of F-hat(t) at every load (review finding N12)
+MULTI_K = (2, 5, 10, 20)      # numbers of loads, evenly spaced over [min(LOADS), max(LOADS)]
 FIXED = {"proof loads t": "1.0 1.3 (data units)", "orders k": "1 2", "pairs (n,m)": "(2,1) (3,1)",
          "analytic sizes": "T1,T2 N in 20 50 100 200 500; T3-T5 R in 2 5 10 20 50",
          "simulation sizes": "N in 50 500; R in 5 50", "matched families": "weibull c=2, lognormal sigma=1, gamma a=2",
@@ -66,6 +68,78 @@ def _analytic(parent, pname, t, weib):
             for d, n, lo, de, rr, b in rows]
 
 
+
+
+def _t1_coef(t, weib):
+    """N times the variance of the Weibull MLE of F(t) (SEV inverse Fisher information)."""
+    c, lam = weib
+    w = c * math.log(t / lam)
+    return (math.exp(w - math.exp(w))) ** 2 * (1.10866 - 0.51404 * w + 0.60793 * w * w)
+
+
+def _multiload(parent, pname, weib):
+    """Fibres loaded and destroyed when F is wanted at K loads to a target relative RMSE at each (review
+    finding N12), from the large-sample formulas of _analytic (R1, R9): T1 one full test; T2 either a separate
+    pass/fail proof test at each load or one proof test to the highest load with the breaking loads recorded;
+    T4 record counts from sequences run until the record passes the lowest load (one set of sequences gives
+    every load above it); T5 a separate inverse-sampling test at each load. Sizes are rounded up."""
+    rows = []
+    for K in MULTI_K:
+        loads = np.linspace(min(LOADS), max(LOADS), K)
+        F = np.array([float(parent.cdf(t)) for t in loads])
+        u = -np.log(F)
+        for eps in MULTI_EPS:
+            e2 = eps * eps
+            cand = []
+            if weib is not None:
+                N = math.ceil(max(_t1_coef(t, weib) / (f * f) for t, f in zip(loads, F)) / e2)
+                cand.append(("T1", "one full test", N, N, N, "Weibull Fisher information"))
+            Ns = np.ceil((1 - F) / (F * e2))
+            cand.append(("T2", "separate pass/fail test at each load", int(Ns.sum()), float(Ns.sum()),
+                         float(np.sum(Ns * F)), "binomial (R9)"))
+            N1 = int(Ns.max())
+            cand.append(("T2", "one test to the highest load, breaking loads recorded", N1, float(N1),
+                         float(N1 * F.max()), "binomial (R9)"))
+            R = math.ceil(float(u.max()) / e2)
+            cand.append(("T4", "record counts, sequences run past the lowest load", R, R / float(F.min()),
+                         R * (1 + float(u.max())), "Poisson count (R9)"))
+            Rs = np.ceil((1 - F) / e2)
+            cand.append(("T5", "separate inverse-sampling test at each load", int(Rs.sum()), float(np.sum(Rs / F)),
+                         float(Rs.sum()), "geometric counts (R9)"))
+            for d, scheme, size, lo, de, b in cand:
+                rows.append({"parent": pname, "n_loads": K, "t_low": float(loads.min()), "t_high": float(loads.max()),
+                             "target_rel_rmse": eps, "design": d, "scheme": scheme, "size": size, "loaded_mean": lo,
+                             "destroyed_mean": de, "basis": b})
+    return rows
+
+
+def _multiload_text(rows):
+    """Computed summary of the multi-load table for the fitted Weibull at the looser target."""
+    w = [r for r in rows if r["parent"] == "Weibull fit" and r["target_rel_rmse"] == max(MULTI_EPS)]
+    if not w:
+        return ""
+    def get(K, d, scheme_start):
+        return next(r for r in w if r["n_loads"] == K and r["design"] == d and r["scheme"].startswith(scheme_start))
+    K0, K1 = min(MULTI_K), max(MULTI_K)
+    t4 = [get(K, "T4", "record") for K in MULTI_K]
+    sep = [get(K, "T5", "separate") for K in MULTI_K]
+    one = get(K0, "T2", "one test")
+    beat = [K for K, a, b in zip(MULTI_K, t4, sep) if a["destroyed_mean"] <= b["destroyed_mean"]]
+    text = (f"When F is wanted at several loads between {w[0]['t_low']:g} and {w[0]['t_high']:g} to relative RMSE "
+            f"{max(MULTI_EPS):g} at each (Table multiload.csv, fitted Weibull), the record-count design T4 destroys "
+            f"{t4[0]['destroyed_mean']:.0f} fibres whatever the number of loads, against {sep[0]['destroyed_mean']:.0f} "
+            f"for separate inverse-sampling tests at {K0} loads and {sep[-1]['destroyed_mean']:.0f} at {K1}")
+    ks = ", ".join(str(K) for K in MULTI_K[:-1]) + f" and {K1}"
+    text += (f"; of the numbers of loads examined ({ks}), it destroys no more than they do at "
+             + ", ".join(str(K) for K in beat) if beat
+             else f"; it destroys more than they do at every number of loads examined ({ks})")
+    text += (f". One proof test to the highest load with the breaking loads recorded destroys "
+             f"{one['destroyed_mean']:.0f} fibres for any number of loads, "
+             f"{'fewer' if one['destroyed_mean'] < t4[0]['destroyed_mean'] else 'no fewer'} than T4")
+    t1 = [r for r in w if r["n_loads"] == K0 and r["design"] == "T1"]
+    if t1:
+        text += f", and a full test analysed with the Weibull model destroys {t1[0]['destroyed_mean']:.0f}"
+    return text + "."
 
 
 def _basis(r, reps):
@@ -159,6 +233,7 @@ def run(ctx):
         return CaseResult("reliability", p, [], [], log.warnings, ["glass_fibres"], [], time.perf_counter() - t_start)
     x = np.asarray(df["strength"], dtype=float)
     guard = guard_for({"glass_fibres": df})
+    rep.set_guard(guard)   # the report text is checked too (review finding O13)
     apply_style()
     plt = _plt()
     B = ctx.size(999, 99)
@@ -232,6 +307,15 @@ def run(ctx):
                                         "mean_width": r.mean_width,
                                         "basis": _basis(r, reps_ml if '/ML' in r.design else reps_main)})
     write_table(design_rows, T / "designs.csv", guard=guard, exempt=("t", "size"))
+    multi_rows = []
+    for pname, (par, weib) in models.items():
+        multi_rows += _multiload(par, pname, weib)
+    write_table(multi_rows, T / "multiload.csv", guard=guard, exempt=("n_loads", "t_low", "t_high", "target_rel_rmse",
+                                                                       "size"))
+    rep.table(T / "multiload.csv", "F wanted at several loads (review finding N12): fibres loaded and destroyed for a "
+              "target relative RMSE of F-hat(t) at every one of K loads evenly spaced over the two proof loads, from "
+              "the large-sample formulas of the designs table (R1, R9), for each design and testing scheme and both "
+              "fitted families.", template="none", source="data", measure="no")
     rep.table(T / "designs.csv", "Destructive-test designs T1-T5 at each load and size, for the fitted Weibull and "
               "the fitted lognormal as truth: mean fibres loaded and destroyed, relative RMSE of F-hat(t), and the "
               "coverage (with Monte Carlo SE) and mean width of the design's nominal 95 % interval for F(t). Analytic "
@@ -376,8 +460,9 @@ def run(ctx):
                   f"fibre destroyed they estimate F(t) with the smallest error, and T5 destroys one fibre per "
                   f"sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = "
                   f"{cp10['u']:.3g} at t = 1.0 from the sample, {-math.log(float(fits['weibull'].parent.cdf(1.0))):.3g} "
-                  f"under the fitted Weibull used in the simulated rows); they may pay off when F is wanted at several "
-                  f"loads, which this study does not assess. {_check_text(design_rows)} T4 (records only) is less "
+                  f"under the fitted Weibull used in the simulated rows); the multi-load table below shows "
+                  f"whether that pays off when F is wanted at several loads. {_check_text(design_rows)} "
+                  f"{_multiload_text(multi_rows)} T4 (records only) is less "
                   f"precise than T5, as R9 predicts."),
         adds=("At a fixed load, the measure D-bar_{n,m}(u) is a function of F(t) alone and adds no statistical "
               "information. The coordinate u = -ln F(t) has a reading of its own: it is the expected number of lower "

@@ -174,7 +174,14 @@ def run(ctx):
     T, Fd = ctx.out / "tables", ctx.out / "figures"
     frames = {did: load_dataset(ctx, did, log, rep) for did in PORTFOLIOS}
     conv = [("secura:size_meur", np.asarray(frames["secura"]["size_eur"], dtype=float) / 1e6)] if frames["secura"] is not None else []
+    # declared transforms (review finding O13): the excesses over every GPD threshold are guarded like the claims
+    for did_, df_ in frames.items():
+        if df_ is not None:
+            x_ = _prepare(did_, df_)[0]
+            for u_ in (PORTFOLIOS[did_]["threshold"],) + PORTFOLIOS[did_]["sensitivity"]:
+                conv.append((f"{did_}:excess over {u_:g}", x_[x_ > u_] - u_))
     guard = guard_for(frames, conv)
+    rep.set_guard(guard)   # the report text is checked too (review finding O13)
     apply_style()
     plt = _plt()
     res = {}

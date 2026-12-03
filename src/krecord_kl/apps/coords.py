@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import stats
 
-from .sequences import CensoredCountError, count_before_passing
+from .sequences import CensoredCountError, count_before_passing, passes
 
 KINDS = ("upper", "lower", "poisson")
 
@@ -88,7 +88,7 @@ def coord_from_sample(x, t, k=1, kind="upper", level=0.95):
     if not np.isfinite(t):
         raise ValueError("t must be finite")
     N = int(x.size)
-    n = int(np.sum(x > t)) if kind == "upper" else int(np.sum(x <= t))
+    n = int(np.sum(passes(x, t, kind)))   # the tie convention of sequences.passes (review finding M27)
     lo, hi = _clopper_pearson(n, N, level)
     return _from_prob(kind, n / N, lo, hi, k, level, "binomial-exact", t, n, N)
 
@@ -161,7 +161,7 @@ def coord_from_stopping_counts(seqs, t, level=0.95):
             count_before_passing(q, t)
         except CensoredCountError as e:
             raise CensoredCountError(f"sequence {j}: {e}") from None
-        beyond = q.values > t if q.kind == "upper" else q.values <= t      # the convention of coord_from_sample
+        beyond = passes(q.values, t, q.kind)
         L.append(int(q.times[int(np.argmax(beyond))]))
     return coord_from_counts(L, t, k=seqs[0].k, kind=seqs[0].kind, level=level)
 
