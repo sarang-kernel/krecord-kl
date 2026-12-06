@@ -118,7 +118,9 @@ def _multiload_sim(ctx, parent, pname, weibull_truth, design_rows, reps_main, re
     the product-limit estimator and, under the fitted Weibull, T3/ML. One set of sequences run past the lowest load
     serves every load above it, so the size does not depend on K; the relative error is largest at the lowest load,
     so the size is the smallest R whose simulated relative RMSE there meets the target. The search starts from the
-    simulated R = 50 row of the designs table scaled as 1/sqrt(R) and steps up by half the scaled shortfall."""
+    simulated R = 50 row of the designs table scaled as 1/sqrt(R); it steps up by half the scaled shortfall until
+    the target is met, or down by the scaled margin until it is missed, and then bisects between the largest size
+    that missed it and the smallest that met it."""
     t_low = min(LOADS)
     rows = []
     for design in ("T3", "T3/ML") if weibull_truth else ("T3",):
@@ -130,11 +132,33 @@ def _multiload_sim(ctx, parent, pname, weibull_truth, design_rows, reps_main, re
         for eps in MULTI_EPS:
             g = ctx.rng(f"multiload:{pname}:{design}:{eps}")
             R = max(2, math.ceil((ref[0]["rel_rmse"] * math.sqrt(max(SIM_R)) / eps) ** 2))
-            for _ in range(15):
-                run = simulate_destructive_designs(parent, t_low, [design], {design: (R,)}, reps, rng=g)[0]
-                if run.rel_rmse <= eps:
-                    break
-                R += max(1, math.ceil(R * ((run.rel_rmse / eps) ** 2 - 1) / 2))
+            sim = lambda n: simulate_destructive_designs(parent, t_low, [design], {design: (n,)}, reps, rng=g)[0]
+            lo_R, run = None, sim(R)
+            if run.rel_rmse <= eps:                            # met at once: step down until missed
+                for _ in range(15):
+                    Rn = max(2, min(R - 1, math.floor(R * (run.rel_rmse / eps) ** 2)))
+                    if Rn >= R:
+                        break
+                    rn = sim(Rn)
+                    if rn.rel_rmse <= eps:
+                        R, run = Rn, rn
+                    else:
+                        lo_R = Rn
+                        break
+            else:                                              # missed: step up until met
+                for _ in range(15):
+                    lo_R = R
+                    R += max(1, math.ceil(R * ((run.rel_rmse / eps) ** 2 - 1) / 2))
+                    run = sim(R)
+                    if run.rel_rmse <= eps:
+                        break
+            while lo_R is not None and R - lo_R > 1:          # the step may overshoot: bisect back
+                mid = (lo_R + R) // 2
+                r_mid = sim(mid)
+                if r_mid.rel_rmse <= eps:
+                    R, run = mid, r_mid
+                else:
+                    lo_R = mid
             for K in MULTI_K:
                 rows.append({"parent": pname, "n_loads": K, "t_low": t_low, "t_high": max(LOADS),
                              "target_rel_rmse": eps, "design": design,
@@ -175,14 +199,14 @@ def _multiload_text(rows):
     # the record-breaking designs that use the record values (review finding M33)
     rv = {r["design"]: r for r in w if r["n_loads"] == K0 and r["design"] in ("T3", "T3/ML")}
     if rv:
-        parts = [f"{rv[d]['destroyed_mean']:.0f} with "
+        parts = [f"{rv[d]['destroyed_mean']:.0f}{' fibres' if i == 0 else ''} with "
                  f"{'the product-limit estimator (T3)' if d == 'T3' else 'the Weibull record likelihood (T3/ML)'}"
-                 for d in ("T3", "T3/ML") if d in rv]
+                 for i, d in enumerate(d_ for d_ in ("T3", "T3/ML") if d_ in rv)]
         fewer = all(r["destroyed_mean"] < t4[0]["destroyed_mean"] for r in rv.values())
         text += (" By simulation at the lowest load, record-breaking designs that record the values of the records "
-                 f"destroy {' and '.join(parts)} fibres for any number of loads: "
-                 f"{'fewer than' if fewer else 'not fewer than'} record counts (T4), against "
-                 f"{one['destroyed_mean']:.0f} for the one ramped proof test.")
+                 f"destroy, for any number of loads, {' and '.join(parts)}: "
+                 f"{'fewer than' if fewer else 'not fewer than'} record counts (T4); one ramped proof test destroys "
+                 f"{one['destroyed_mean']:.0f}.")
     return text
 
 
