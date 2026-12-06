@@ -57,7 +57,7 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 | `results/apps/` | the four case studies on the real data: reports, tables, figures with their data, provenance and run logs |
 | `manuscript/corrected/` | the corrected manuscript (`corrected.tex`, `corrected.pdf`), the change list, the difference document and the numbers it quotes |
 | `manuscript/revised/` | the full revision built on the gamma-scale results, with an applications section (`revised.tex`, `revised.pdf`), its generated numbers and figures, and `REVISION_NOTES.md` |
-| `crosscheck/` | independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that is ready to run (`docs/verification.md` §6) |
+| `crosscheck/` | independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that was written and dry-run but never run in Maple (cancelled, D97; `docs/verification.md` §6) |
 
 ## Installation and tests
 

@@ -1,4 +1,8 @@
-# Cross-verification in Maple (ready to run; not yet run)
+# Cross-verification in Maple (cancelled; never run in Maple)
+
+**Status (6 December 2026).** No licensed Maple could be obtained, and the check was cancelled
+(`docs/decisions.md`, D97). The scripts below are kept as written and dry-run; anyone with Maple can
+still run them as described.
 
 This directory holds a third independent evaluation of the gamma-scale quantities, in Maple, beside
 the R/MPFR check (`crosscheck/r`) and the Julia/Arb enclosures (`crosscheck/julia`). It was written
