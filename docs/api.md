@@ -191,4 +191,6 @@ SPEC is one of `exp:RATE`, `weibull:C[,SCALE]`, `finite:A,B`, `uniform:B` or `po
 - `calibrate.py [--out DIR] [--skip-timing]`: writes every file in `results/calibration/`.
 - `dev_measurements.py [--out FILE]`: writes `results/dev_measurements.csv`, the development measurements quoted in the documents.
 - `build_docs_html.py [--out FILE] [--commit ID]`: the single-file HTML edition of the documentation.
+- `build_reports_html.py [--out FILE] [--commit ID]`: the single-file HTML edition of the four case-study reports (D81).
+- `build_docs_latex.py [--pandoc PATH] [--lualatex PATH] [--no-pdf]`: the LaTeX editions, one LaTeX file per Markdown document under `latex/documents/` and the two books `latex/documentation.pdf` and `latex/case-studies.pdf`; `--one FILE.md [--out FILE.tex] [--pdf]` converts a single Markdown file into a self-contained LaTeX document (D95).
 - `review_verify_kl_krecords.py`: the review's verification script, unchanged.

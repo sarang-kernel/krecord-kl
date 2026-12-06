@@ -1,0 +1,100 @@
+% data/README.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Data for the applications toolkit}\label{doc-data-readme--data-for-the-applications-toolkit}
+\label{doc-data-readme}\docpath{data/README.md}
+
+No third-party data are committed to this repository. The toolkit downloads each data set into
+\texttt{data/\allowbreak{}cache/\allowbreak{}} (ignored by git), records one row per raw and processed file in \texttt{manifest.\allowbreak{}csv}, and
+writes a data card per data set in \texttt{cards/\allowbreak{}}. The manifest and the cards are committed; they record
+where every file came from, its SHA-256 and its licence.
+
+\section{Fetching}\label{doc-data-readme--fetching}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+python -m krecord_kl.apps data fetch --all             # all seven data sets
+python -m krecord_kl.apps data fetch --all --required-only
+python -m krecord_kl.apps data verify                  # every cached file against its pinned SH
+↪ A-256
+python -m krecord_kl.apps data show glass_fibres       # the data card and manifest rows
+\end{Verbatim}
+
+Hosts that need network access: \texttt{cran.\allowbreak{}r-\allowbreak{}project.\allowbreak{}org} (the five required data sets),
+\texttt{www.\allowbreak{}ncei.\allowbreak{}noaa.\allowbreak{}gov} (GHCN-Daily, optional) and \texttt{api.\allowbreak{}waterdata.\allowbreak{}usgs.\allowbreak{}gov} (USGS daily values,
+optional). If the USGS service requires an API key, it is read from the environment variable
+\texttt{USGS\_\allowbreak{}API\_\allowbreak{}KEY} and sent in a header that is never forwarded on a redirect.
+
+\section{Rules}\label{doc-data-readme--rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pinning.} CRAN tarballs are checked against the MD5 sum that CRAN publishes in \texttt{PACKAGES} on the
+  first fetch, and pinned by SHA-256 afterwards; a later fetch downloads the pinned version (from
+  \texttt{src/\allowbreak{}contrib/\allowbreak{}} or the CRAN Archive). For GHCN and USGS the processed extract (cut at 2025-12-31 and
+  2025-09-30) is the authority, trusted on first use and then pinned.
+\item
+  \textbf{Drift.} A file whose hash no longer matches raises \texttt{DataDrift}, and the cached files stay
+  untouched unless \texttt{-\allowbreak{}-\allowbreak{}accept-\allowbreak{}drift} is given; the old files are then kept as \texttt{<name>.\allowbreak{}prev}.
+\item
+  \textbf{Security.} Downloads use the default user agent, follow redirects only to HTTPS URLs on the data
+  set\textquotesingle s host, and stop at a byte cap. CRAN tarball members are read in memory from an allowlist
+  (\texttt{DESCRIPTION}, \texttt{data/\allowbreak{}<object>.\allowbreak{}*}, \texttt{man/\allowbreak{}<topic>.\allowbreak{}Rd}) with a size cap.
+\item
+  \textbf{Committed results} in \texttt{results/\allowbreak{}apps/\allowbreak{}} hold derived values only (estimates, summary statistics,
+  model curves), never individual observations; a guard in the report layer refuses columns that
+  match observations.
+\end{itemize}
+
+\section{Current manifest}\label{doc-data-readme--current-manifest}
+
+\begin{landscape}{\footnotesize\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1276}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0756}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2546}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1030}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0569}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1312}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2511}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Data set
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Version or end
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rows
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SHA-256
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Licence field
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{danish\_\allowbreak{}fire} & processed & \texttt{cache/\allowbreak{}processed/\allowbreak{}danish\_\allowbreak{}fire.\allowbreak{}csv} & 1.2-6 & 2167 & \texttt{8e0e90da4f0698a2\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{danish\_\allowbreak{}fire} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}danish\_\allowbreak{}fire/\allowbreak{}fitdistrplus\_\allowbreak{}1.\allowbreak{}2-\allowbreak{}6.\allowbreak{}tar.\allowbreak{}gz} & 1.2-6 & 0 & \texttt{e8b7d96303229f70\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{fort\_\allowbreak{}collins\_\allowbreak{}precip} & processed & \texttt{cache/\allowbreak{}processed/\allowbreak{}fort\_\allowbreak{}collins\_\allowbreak{}precip.\allowbreak{}csv} & 2.2-1 & 36524 & \texttt{968cbb14422284fe\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{fort\_\allowbreak{}collins\_\allowbreak{}precip} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}fort\_\allowbreak{}collins\_\allowbreak{}precip/\allowbreak{}extRemes\_\allowbreak{}2.\allowbreak{}2-\allowbreak{}1.\allowbreak{}tar.\allowbreak{}gz} & 2.2-1 & 0 & \texttt{268f5d2b607437c4\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{ghcn\_\allowbreak{}daily} & processed & \texttt{cache/\allowbreak{}processed/\allowbreak{}ghcn\_\allowbreak{}daily.\allowbreak{}csv} & 2025-12-31 & 162435 & \texttt{76c0ac99f575a4de\allowbreak{}…} & US federal data (17 U.S.C. 105); US stations only \\
+\texttt{ghcn\_\allowbreak{}daily} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}ghcn\_\allowbreak{}daily/\allowbreak{}USC00053005.\allowbreak{}csv.\allowbreak{}gz} & 2025-12-31 & 0 & \texttt{2368c38eb14875c3\allowbreak{}…} & US federal data (17 U.S.C. 105); US stations only \\
+\texttt{ghcn\_\allowbreak{}daily} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}ghcn\_\allowbreak{}daily/\allowbreak{}USW00094728.\allowbreak{}csv.\allowbreak{}gz} & 2025-12-31 & 0 & \texttt{c53693a27f151297\allowbreak{}…} & US federal data (17 U.S.C. 105); US stations only \\
+\texttt{glass\_\allowbreak{}fibres} & processed & \texttt{cache/\allowbreak{}processed/\allowbreak{}glass\_\allowbreak{}fibres.\allowbreak{}csv} & 1.43 & 63 & \texttt{719b37fe25cffd13\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{glass\_\allowbreak{}fibres} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}glass\_\allowbreak{}fibres/\allowbreak{}ismev\_\allowbreak{}1.\allowbreak{}43.\allowbreak{}tar.\allowbreak{}gz} & 1.43 & 0 & \texttt{b2b7ddaed7994a4e\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{secura} & processed & \texttt{cache/\allowbreak{}processed/\allowbreak{}secura.\allowbreak{}csv} & 1.0.16 & 371 & \texttt{50af78f5606f6fff\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{secura} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}secura/\allowbreak{}ReIns\_\allowbreak{}1.\allowbreak{}0.\allowbreak{}16.\allowbreak{}tar.\allowbreak{}gz} & 1.0.16 & 0 & \texttt{b06f7f0784e3c5fd\allowbreak{}…} & GPL (\textgreater= 2) \\
+\texttt{usgs\_\allowbreak{}daily} & processed & \texttt{cache/\allowbreak{}processed/\allowbreak{}usgs\_\allowbreak{}daily.\allowbreak{}csv} & 2025-09-30 & 34913 & \texttt{305484dd6e4400b1\allowbreak{}…} & US federal data; provisional values may be revised \\
+\texttt{usgs\_\allowbreak{}daily} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}usgs\_\allowbreak{}daily/\allowbreak{}page\_\allowbreak{}000.\allowbreak{}csv} & 2025-09-30 & 0 & \texttt{978e01e6174fffec\allowbreak{}…} & US federal data; provisional values may be revised \\
+\texttt{venice} & processed & \texttt{cache/\allowbreak{}processed/\allowbreak{}venice.\allowbreak{}csv} & 2.3-7.1 & 1237 & \texttt{811fc4a42d5d68fa\allowbreak{}…} & GPL-3 \\
+\texttt{venice} & raw & \texttt{cache/\allowbreak{}raw/\allowbreak{}venice/\allowbreak{}evd\_\allowbreak{}2.\allowbreak{}3-\allowbreak{}7.\allowbreak{}1.\allowbreak{}tar.\allowbreak{}gz} & 2.3-7.1 & 0 & \texttt{1ad134cc33b53d12\allowbreak{}…} & GPL-3 \\
+\end{longtable}
+}
+
+}\end{landscape}
+
+The full rows, including source URLs, retrieval times and transforms, are in \texttt{manifest.\allowbreak{}csv}.

@@ -1,0 +1,190 @@
+% CHANGELOG.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Changelog}\label{doc-changelog--changelog}
+\label{doc-changelog}\docpath{CHANGELOG.md}
+
+\section{Unreleased (2026-12-06)}\label{doc-changelog--unreleased-2026-12-06}
+
+Closing the points left open on 2 December 2026 (decisions D75--D95). The library core is unchanged.
+
+\begin{itemize}
+\item
+  \textbf{LaTeX editions and the last open items (2026-12-06):} every Markdown document has a LaTeX file of its own (\texttt{latex/\allowbreak{}documents/\allowbreak{}}), and \texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}latex.\allowbreak{}py} compiles the books \texttt{latex/\allowbreak{}documentation.\allowbreak{}pdf} and \texttt{latex/\allowbreak{}case-\allowbreak{}studies.\allowbreak{}pdf} (D95). The Secura knot of Beirlant et al. (2004) is checked against the book: it is the order statistic X\_\{n−95,n\}, 2.58 million EUR in these data, and the revision prints that value (281 generated numbers; D94). The 2013 formula of Ahmadi and Mohtashami Borzadaran was checked again against the publisher\textquotesingle s PDF (D5); the year of Asha and Chacko (2016) is confirmed by Crossref, and the bibliography tables cite the journal\textquotesingle s contents page for Shakil, Singh and Kibria (2008). A heading of the design-review record that the HTML edition showed as table text, and placeholders such as \texttt{<id>} that it hid, are fixed. The Lean report states which files were hashed and when.
+\item
+  \textbf{Third council round (2026-12-06; commits 861eefd and 6911342):} the three council reviewers approve (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}). Fixes: the multi-load table adds the designs that record the values of the records (T3 108 and T3/ML 73 fibres at relative RMSE 0.2), and the conclusion of §9.1 now concerns record counts only (D86); the report-text guard is calibrated on the density of the observations (D85); \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} decides in log space (D87); number words are classified by the checker (D88); \texttt{provenance.\allowbreak{}csv} records a content hash of the code (D89); the profile interval stays in ξ \textgreater{} −1 and the GEV fit no longer overflows (D90); maxima tied at a fixed level are counted and jittered, and the temperature cards note the Fahrenheit grid (D91); the record-count coordinate flags tied records (D92); \texttt{binary\_\allowbreak{}kl} is accurate for nearly equal arguments (D93). The four cases were rerun from 6911342; the revision has 280 generated numbers, of which only the two new ones and the run commit changed.
+\item
+  \textbf{Follow-up (commit c01a9a6 and after):} the tie convention at t is one public function, \texttt{sequences.\allowbreak{}passes} (D75); the raw-data guard reads the report text and knows the excesses over the GPD thresholds (D85, finding O13); case study 1 computes the cost of estimating F at several loads (\texttt{tables/\allowbreak{}multiload.\allowbreak{}csv}, D86, finding N12), and the revision states the result from generated numbers (278 in all); the four cases were rerun from c01a9a6 on the Windows host and agree with the Linux runs from 19ac045 to within 1.5 × 10⁻⁶ relative; the thesis Goel (2019) is checked through its Shodhganga record; display (2.5) of the corrected manuscript no longer overflows the line.
+\item
+  \textbf{Toolkit:} the lower-kind tie convention of record counts and the pass-t rule now match the sample coordinate (D75); the heavy-tail rules of the reported premiums switch on the upper 95 \% limit of ξ, and both gate tables give a verdict per test (D76); the record-break figure\textquotesingle s data are checked by the raw-data guard (D77); the optional items O1 (HTML edition of the case reports), O2 for return levels (profile-likelihood intervals) and O3 (simulated Neyman--Pearson size, replacing an untested version that looped when n = m) are added (D79--D81).
+\item
+  \textbf{Manuscripts:} every integer of both manuscripts is generated or classified with a reason by the number checker (D78); the attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013, p. 7) is confirmed against the paper and cited (D5); McNeil\textquotesingle s thresholds were checked against his text; both bibliography tables cover every reference (D84).
+\item
+  \textbf{Cross-checks:} the R/MPFR comparison was rerun against the current library, with figure titles and the claim-precision paragraph written from the data (D82); a Maple check is ready to run, with a dry run of its algorithm in mpmath that agrees with MPFR at all 324 points tried (D83).
+\item
+  \textbf{Review:} a closing review round of two passes; all three reviewers approve (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}).
+\item
+  \textbf{Case studies:} all four rerun from commit 19ac045 with the data fetched again (every pinned file matched); the previously generated numbers of the revision are unchanged, and the revision gains the simulated Neyman--Pearson size and the profile-likelihood intervals.
+\item
+  \textbf{Tests} (2026-12-06, at the run commit 6911342 on the Windows host): all 494 tests pass in 768 s: 460 fast (278 under \texttt{tests/\allowbreak{}}, 182 under \texttt{tests/\allowbreak{}apps/\allowbreak{}}; about 115 s alone), 20 slow (7 library, 13 toolkit), 7 data and 7 network. On 3 December, at 055b027 on the Linux machine, 449 fast tests passed in 27 s and the 20 slow, 7 data and 7 network tests in 217 s.
+\end{itemize}
+
+\section{2026-12-02}\label{doc-changelog--2026-12-02}
+
+The library (\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}} outside \texttt{apps/\allowbreak{}}) is unchanged; the version number stays 1.0.0.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Corrected manuscript} (\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}}): the paper\textquotesingle s errors corrected on the gamma scale, with a change list, a difference document and the numbers it quotes, each traced to the library.
+\item
+  \textbf{Full revision} (\texttt{manuscript/\allowbreak{}revised/\allowbreak{}}): the paper restructured around the reduction to the gamma scale (Theorems 3.1, 4.1, 4.4, 5.1, 5.3 and 6.1), with sections on inference and design, numerical evaluation and four applications. Its 255 numbers come from \texttt{scripts/\allowbreak{}revision\_\allowbreak{}numbers.\allowbreak{}py} and its four figures from \texttt{scripts/\allowbreak{}revision\_\allowbreak{}figures.\allowbreak{}py}; \texttt{scripts/\allowbreak{}check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py -\allowbreak{}-\allowbreak{}target revised} checks both. \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md} records where each item of the submitted version went.
+\item
+  \textbf{Diagrams} (\texttt{scripts/\allowbreak{}make\_\allowbreak{}diagrams.\allowbreak{}py}, \texttt{docs/\allowbreak{}diagrams.\allowbreak{}md}, \texttt{results/\allowbreak{}diagrams/\allowbreak{}}): evaluation regimes from the library\textquotesingle s branch rules, accuracy maps from the calibration files, the import graph, the verification registry and the cross-check agreement.
+\item
+  \textbf{Cross-checks} (\texttt{crosscheck/\allowbreak{}}, \texttt{docs/\allowbreak{}verification.\allowbreak{}md} §6): R with MPFR, Lean 4 proofs of the algebraic identities, and Julia with Arb ball arithmetic (301 values certified; the mp backend agrees to at least 41 digits).
+\item
+  \textbf{Applications toolkit} \texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps} (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}, \texttt{docs/\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}md}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    record sequences, coordinates s, u and μ with exact and bootstrap intervals, the measures through their monotone maps, the primary gate (G1, G2, Holm) and record statistics, fits (full-sample, GPD tail, r-largest, records-only), extremes, ECOMOR and LCR treaties, data-free design calculations, simulation studies;
+  \item
+    a data layer for seven public data sets with pinned SHA-256, drift detection, restricted redirects and data cards;
+  \item
+    a report layer with an output guard against writing observations, a report contract and its lint;
+  \item
+    four reproducible case studies (reliability, climate and hydrology, insurance, design) with full runs in \texttt{results/\allowbreak{}apps/\allowbreak{}} (rerun from commit 07c6ed2 after the second review round of 2 December 2026);
+  \item
+    the command line \texttt{krecord-\allowbreak{}kl-\allowbreak{}apps} (\texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps}).
+  \end{itemize}
+\item
+  \textbf{Theory} (\texttt{docs/\allowbreak{}theory.\allowbreak{}md} §11): the mathematical basis R1--R10 of the toolkit, with Propositions B′ (the past measure is increasing) and E (the retention measure of ECOMOR treaties); both proofs were reviewed independently and the review\textquotesingle s findings applied (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}).
+\item
+  \textbf{Defects found and fixed while building the toolkit} (decisions D58--D61): record counts read Secura\textquotesingle s size-sorted rows as a time order; the r-largest fit reported a converged optimum as not converged; the records-only likelihood raised on an overflowing trial step; numpy scalars were written as \texttt{np.\allowbreak{}float64(\allowbreak{}…)} in one table. The return-period axis of \texttt{results/\allowbreak{}apps/\allowbreak{}design/\allowbreak{}figures/\allowbreak{}master\_\allowbreak{}curves.\allowbreak{}png} placed its ticks at the wrong positions and is fixed.
+\item
+  \textbf{Defects fixed after the review round of 2 December 2026} (decisions D62--D68, \texttt{docs/\allowbreak{}reviews.\allowbreak{}md}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    toolkit: the records-only Weibull fit started once, at shape 1, and stopped far below the maximum in a fifth to a quarter of fits, so the T3/ML rows of the reliability designs table measured failed fits; the convergence rule depended on the units of the data; the ξ-gradient of the GEV fit had the wrong sign on its Gumbel branch; the spliced GPD returned a finite cumulative hazard beyond its end point; the binary Kullback--Leibler divergence and the replicate bounds failed at the ends of the scale; the output guard skipped columns of fewer than 20 values, and the ECDF of case study 1 allowed the observations to be read back;
+  \item
+    revised manuscript: the n \textless{} m clause of Proposition 5.4 had the wrong direction; the radius sentence, the Arb counts and the description of the evaluation regimes were corrected; attributions, gates, p-value floors and the matched-parent shapes were reworded (\texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} §5);
+  \item
+    corrected manuscript: hypotheses of the bounds, the strictness step of Proposition 2.2 and monotonicity wording (\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}CHANGES.\allowbreak{}md}, rows 69--76).
+  \end{itemize}
+\item
+  \textbf{Defects fixed after the second review round} (decisions D69--D74, \texttt{docs/\allowbreak{}reviews.\allowbreak{}md}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    toolkit: the finite-difference steps of the convergence rule and the standard errors were proportional to \textbar θᵢ\textbar, so both depended on a shift of origin and failed for tiny raw parameters, and the GEV ξξ-curvature near ξ = 0 was rounding noise; the second GEV start did not leave the Gumbel point; the r-largest fit started from scipy\textquotesingle s GEV fit, which made 12 and 7 of the 199 Venice bootstrap refits fail; the insurance bootstraps kept non-converged refits; the records-only start guard could not detect the likelihood\textquotesingle s finite failure values; \texttt{binary\_\allowbreak{}kl} lost accuracy below 10⁻¹⁶; \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} could loop for hours at extreme q and \texttt{simulate\_\allowbreak{}record\_\allowbreak{}values(\allowbreak{}until\_\allowbreak{}passing=\allowbreak{}…)} had no cap; design replicates excluded for too few records were counted as failed fits; the reliability decision text printed fixed judgements;
+  \item
+    results: refit failures are counted in \texttt{return\_\allowbreak{}levels.\allowbreak{}csv}, \texttt{venice\_\allowbreak{}rlargest.\allowbreak{}csv} and \texttt{premiums.\allowbreak{}csv}, and \texttt{records\_\allowbreak{}only\_\allowbreak{}fit.\allowbreak{}csv} reports convergence; no refit fails in the rerun;
+  \item
+    revised manuscript: the Venice comparison is stated under the r-largest model with a caveat on its adequacy (Belzile and Davison, 2022); the GPD thresholds are traced to McNeil (1997) and Beirlant et al. (2004); the fitted Weibull\textquotesingle s B1 life is given beside the illustrative shapes; \texttt{scripts/\allowbreak{}revision\_\allowbreak{}numbers.\allowbreak{}py} asserts that \texttt{src/\allowbreak{}} equals the source of the case-run commit.
+  \end{itemize}
+\item
+  \textbf{History}: the commits from f7667e9 onward were rebuilt to remove a local file-system path from old versions of \texttt{docs/\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}md}; cited identifiers were mapped (\texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}, Repository history).
+\item
+  \textbf{Tests} (2026-12-02, on the source and tests of the current head): 442 fast tests pass (278 under \texttt{tests/\allowbreak{}}, 164 under \texttt{tests/\allowbreak{}apps/\allowbreak{}}) in 212 s; the 27 slow and data tests (20 slow: 7 library, 13 toolkit; 7 data) pass in 1310 s. The two runs were concurrent with each other and with other work, so their times are longer than the 72 s and 677 s of the run before the second review round. The 7 network tests were not rerun (the data were fetched on 2026-12-01). Before the first review round of 2 December the counts were 422 fast and 26 slow and data tests; before the second, 431 and 27.
+\end{itemize}
+
+\section{1.0.0 (2026-11-27)}\label{doc-changelog--100-2026-11-27}
+
+First release.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Gamma-scale core.} The functions D, D′, D̄, D̄′, the k-versus-l measure, the unconditional divergence and the gamma hazards.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Double-precision backend with regime selection; measured ≤ 1.2 × 10⁻¹¹ relative error on the calibration grid (2.2 × 10⁻¹¹ before the panel review).
+  \item
+    Arbitrary-precision (mpmath) backend.
+  \item
+    Exact per-pair coefficients of the asymptotic series.
+  \end{itemize}
+\item
+  \textbf{Parents.} Exponential, Weibull, finite range, uniform, power function, and an adapter for scipy.stats laws.
+\item
+  \textbf{Records.} Upper and lower k-records: density, survival function, hazard and reverse hazard, and exact sampling.
+\item
+  \textbf{Measures on the t-scale.} Residual, past and k-versus-l measures, the derivative, and the hazard ratios.
+\item
+  \textbf{Corrected bounds,} including Corollary D.
+\item
+  \textbf{Inversion} (Corollary C), with condition numbers.
+\item
+  \textbf{Plug-in estimator} with an exact interval.
+\item
+  \textbf{The paper\textquotesingle s printed formulas} as \texttt{Claim} records, each reproducing its review verdict.
+\item
+  \textbf{Verification suite} C1--C24, ported from the review script. It reproduces the review\textquotesingle s 241-row table, with no mismatch over the deterministic rows.
+\item
+  \textbf{Command line}: \texttt{verify}, \texttt{values}, \texttt{figures} and \texttt{kl}. Five figures.
+\item
+  \textbf{Documentation}: theory with proofs, corrections with LaTeX replacement text, numerics, verification, methodology, decisions, API and reproducibility.
+\item
+  \textbf{Code review.} Two rounds of fixes are recorded in \texttt{docs/\allowbreak{}reviews.\allowbreak{}md}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    mp order arithmetic in mp;
+  \item
+    large-order overflow, and the conditional log-mean for orders above 60;
+  \item
+    past-measure overflow at small s;
+  \item
+    input validation;
+  \item
+    estimator edge cases.
+  \end{itemize}
+\item
+  \textbf{Panel review} (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}, decisions D34--D44):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    centred forms for the past measure near the diagonal and the k-versus-l measure near l/k = 1;
+  \item
+    D′ chooses its form by the estimated rounding error, and uses the asymptotic series from about 0.5 s\_asym;
+  \item
+    adaptive quadrature for the lower conditional log-mean at large orders;
+  \item
+    the unconditional value from the mp backend where its double-precision terms cancel;
+  \item
+    parent hazards without underflow; the bounds and the hazard ratio stable at large s;
+  \item
+    mp guard digits near the diagonal; mp t-scale functions accept sequences and follow the support rule;
+  \item
+    input checks (backend names, NaN samples), the inversion cap, the command-line exit status;
+  \item
+    \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py} and \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}, and \texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}py} for a single-file HTML edition of the documentation.
+  \end{itemize}
+\item
+  \textbf{Panel review, round 2} (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}, decisions D45--D51):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    the t-scale measures accept keyword arguments again (the mp sequence wrapper binds the function\textquotesingle s own signature);
+  \item
+    the upper-tail quadrature works on z = ln v for orders below 1 at s \textless{} 1;
+  \item
+    the small-s closed form of D and the k-versus-l closed form switch to their centred forms by cancellation factor; moderate l/k such as 1.2 stay on the fast closed form;
+  \item
+    the past measure keeps its closed value above \texttt{LARGE\_\allowbreak{}D} (no overflow at extreme order ratios);
+  \item
+    the inversion brackets from s = 10⁻³⁰⁰ (no convergence failure next to s = 0);
+  \item
+    the log hazard ratios of the bounds are formed without cancellation;
+  \item
+    \texttt{pandas} is listed as the \texttt{calibration} extra; the documented costs of the centred forms and the run times are corrected.
+  \end{itemize}
+\end{itemize}

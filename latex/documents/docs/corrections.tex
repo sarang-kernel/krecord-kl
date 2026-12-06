@@ -1,0 +1,693 @@
+% docs/corrections.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Corrections: every item of the paper, its status, and replacement text}\label{doc-docs-corrections--corrections-every-item-of-the-paper-its-status-and-replacement-text}
+\label{doc-docs-corrections}\docpath{docs/corrections.md}
+
+This document goes through the paper in order. Each item gets a status:
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4860}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5140}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{correct} & the item holds as printed \\
+\textbf{correct, with a defect in its proof or statement} & the result holds, but its proof or wording is faulty \\
+\textbf{false} & the item does not hold \\
+\textbf{minor} & language, typesetting or references \\
+\end{longtable}
+}
+
+}
+
+For each item the document gives the reason, the check that settles it, the library function that evaluates the printed form (where there is one), and LaTeX replacement text. Line numbers refer to \texttt{reference/\allowbreak{}paper\_\allowbreak{}source.\allowbreak{}tex}; the line-numbered copy is \texttt{reference/\allowbreak{}paper\_\allowbreak{}source\_\allowbreak{}numbered.\allowbreak{}txt}. Proofs of every replacement are in \texttt{docs/\allowbreak{}theory.\allowbreak{}md}. Checks C1--C24 are catalogued in \texttt{docs/\allowbreak{}verification.\allowbreak{}md}.
+
+\section{0. Printed numbers and source labels}\label{doc-docs-corrections--0-printed-numbers-and-source-labels}
+
+The LaTeX labels do not match the printed numbers. This repository uses the printed numbers throughout.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Source label & Printed as & Line \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{eq:\allowbreak{}1.\allowbreak{}1}--\texttt{eq:\allowbreak{}1.\allowbreak{}5} & (1.1)--(1.5) & 71--99 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}1}, \texttt{eq:\allowbreak{}2.\allowbreak{}2}, \texttt{eq:\allowbreak{}2.\allowbreak{}3} & (2.1), (2.2), (2.3) & 120, 131, 146 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}13} & (2.4) & 157 \\
+\texttt{eq:\allowbreak{}4.\allowbreak{}1} & Theorem 2.1 & 168 \\
+\texttt{eq:\allowbreak{}4.\allowbreak{}2} & Lemma 2.1 & 173 \\
+(no label) & Theorem 2.2 (characterisation) & 176 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}14} & (2.5) & 214 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}4} & (3.1) & 242 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}5} & Lemma 4.1 & 313 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}6} & (4.2), Remark 4.1 & 345 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}7} & Lemma 4.2 & 353 \\
+\texttt{eq:\allowbreak{}3.\allowbreak{}8} & (4.3) & 355 \\
+\texttt{eq:\allowbreak{}3.\allowbreak{}10} & (4.4) & 387 \\
+\texttt{eq:\allowbreak{}3.\allowbreak{}9} & (4.5) & 392 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}8} & (4.6), Remark 4.2 & 412 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}9} & (5.1) & 438 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}11} & (5.2) & 447 \\
+\texttt{eq:\allowbreak{}4.\allowbreak{}3} & (5.3) & 466 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}10} & (5.4) & 475 \\
+\texttt{eq:\allowbreak{}2.\allowbreak{}12} & (5.5) & 483 \\
+\texttt{eq:\allowbreak{}4.\allowbreak{}4} & (5.6) & 502 \\
+\end{longtable}
+}
+
+}
+
+\section{Summary}\label{doc-docs-corrections--summary}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2514}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2925}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1998}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2562}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Library
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(1.4), (1.5) and the k-record definition & correct & C1 & \texttt{KRecord}, \texttt{\_\allowbreak{}direct.\allowbreak{}simulate\_\allowbreak{}*\_\allowbreak{}records} \\
+Theorem 2.1 & correct (standard), attribution wrong & --- & --- \\
+Lemma 2.1 & \textbf{false} as stated & counterexample y² & --- \\
+Theorem 2.2 (characterisation) & statement true; \textbf{proof invalid} & C5, C6 & \texttt{paper.\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks}, \texttt{recover\_\allowbreak{}survival} \\
+first-derivative identity (lines 201--202) & correct & C5 & \texttt{D\_\allowbreak{}prime} \\
+c(t) (line 211) & \textbf{false} (factor Γ(n)/(Γ(m)k\^{}\{n−m\})) & C5 & \texttt{paper.\allowbreak{}c\_\allowbreak{}printed}, \texttt{paper.\allowbreak{}c\_\allowbreak{}claim} \\
+(2.5) & \textbf{bracket missing}; correct when restored & C5 & \texttt{paper.\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks} \\
+f(t, y) (line 231) & \textbf{false} & C5 & \texttt{paper.\allowbreak{}f\_\allowbreak{}ty\_\allowbreak{}printed} \\
+Property 1 & correct; equality condition needs restating & --- & --- \\
+Property 2, (3.1) & correct; one line of the proof is wrong & C7 & \texttt{residual\_\allowbreak{}kl} \\
+Property 3 & \textbf{false} with reverse hazard rates; true with hazard rates & C8, C18, C21 & \texttt{paper.\allowbreak{}property3\_\allowbreak{}claim} \\
+Lemma 4.1 & correct & C2 & \texttt{paper.\allowbreak{}lemma\_\allowbreak{}4\_\allowbreak{}1}, \texttt{D} \\
+Remark 4.1, (4.2) & holds only under one reading of E(ln ν*) & C3 & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}2} \\
+Lemma 4.2, (4.3) & correct (argument of F̄\_\{n+1,k\} missing) & C4, C17 & \texttt{paper.\allowbreak{}lemma\_\allowbreak{}4\_\allowbreak{}2}, \texttt{D\_\allowbreak{}kvl} \\
+Example 4.1, (4.4) & \textbf{inconsistent with (4.2)} & C3 & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}4} \\
+Example 4.1, (4.5) & correct & C4 & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}5} \\
+Example 4.2 & same defect as (4.4) & --- & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}4} with \texttt{Uniform} \\
+Remark 4.2, (4.6) & correct & C11 & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}6} \\
+Bound 1, (5.1)/(5.3) & f-condition superfluous; vacuous for n \textgreater{} m; \textbf{reversal false} & C9 & \texttt{paper.\allowbreak{}bound1\_\allowbreak{}claim}, \texttt{residual\_\allowbreak{}hazard\_\allowbreak{}bound} \\
+Bound 2, (5.4) & needs n \textgreater{} m only; \textbf{reversal false} & C10 & \texttt{paper.\allowbreak{}bound2\_\allowbreak{}claim}, \texttt{past\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}bound} \\
+Bound 3, (5.5)/(5.6) & \textbf{false} (holds iff s ≥ e\^{}\{ψ(n)\}) & C12, C16 & \texttt{paper.\allowbreak{}bound3\_\allowbreak{}claim} \\
+Example 5.1 & \textbf{both displays false} & C12, C14 & \texttt{paper.\allowbreak{}example\_\allowbreak{}5\_\allowbreak{}1} \\
+Example 5.2 & first display vacuous; \textbf{second false} for t \textless{} 0.88467002 & C12, C14 & \texttt{paper.\allowbreak{}example\_\allowbreak{}5\_\allowbreak{}2} \\
+\end{longtable}
+}
+
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1. Introduction, motivation and references}\label{doc-docs-corrections--1-introduction-motivation-and-references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Prior distribution-free results are not cited.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Shakil, Singh and Kibria (2008, J. Statist. Res. 42(2)) show that the KL divergence between record-value distributions is distribution-free.
+  \item
+    Ahmadi and Mohtashami Borzadaran (2013, "Kullback--Leibler information in view of an extended version of k-records", Commun. Stat. Appl. Methods 20(1), 1--13) do the same for k-records. For two consecutive upper k-records the KL is K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − ln m (H\_tot with n = m + 1, \texttt{docs/\allowbreak{}theory.\allowbreak{}md}). The 2013 paper states this expression on p. 7, for two consecutive upper k-records, after the general form (4.8) on p. 6 (checked against the publisher\textquotesingle s PDF; D5).
+  \end{itemize}
+
+  The paper\textquotesingle s own measure reduces to these at t = 0 (theory §2(b)).
+\item
+  \textbf{Credit for the measures.} The residual measure is due to Ebrahimi and Kirmani (1996), and the past-lifetime measure H̄ to Di Crescenzo and Longobardi (2004, Statist. Probab. Lett. 67, 173--182).
+\item
+  \textbf{(4.6) is the chain rule for KL} applied to the partition \{X ≤ t\}, \{X \textgreater{} t\}. Say so, or cite a source that states it.
+\item
+  \textbf{Motivation (lines 56, 68--70).} The claims about ecology, genetics and "registered distributions" are not used later, and the sentence at line 68 cannot be parsed. Either support them or remove them.
+\item
+  \textbf{References.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    "Mosayeb, M. and Borzadaran G.R., M. (2013)" should be Ahmadi, M. and Mohtashami Borzadaran, G. R. (2013).
+  \item
+    Goel, Taneja and Kumar, "(2017), accepted", is published: J. Inf. Optim. Sci. 39(5) (2018), 1149--1161.
+  \item
+    Shannon (1948) is pp. 379--423, not 379--432 (line 558).
+  \item
+    Goel (2019) is never cited.
+  \item
+    The two Ebrahimi and Kirmani (1996) papers need the labels 1996a and 1996b.
+  \item
+    The remaining bibliographic items are listed in §10.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Replacement text for the novelty statement:}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+The Kullback--Leibler divergence between the distributions of two record values is
+distribution-free \cite{ShakilSinghKibria2008}, and the same holds for $k$-record values,
+for which $K(f_{m+1,k}\,\|\,f_{m,k})=\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
+We study the residual measure of \cite{EbrahimiKirmani1996a} for $k$-record values and
+show that it depends on the parent distribution only through $\bar F(t)$:
+$H(f_{n,k}/f_{m,k};t)=D_{n,m}(-k\ln\bar F(t))$, where $D_{n,m}$ is the divergence between
+two left-truncated gamma laws (Proposition~A). From this we obtain monotonicity in $t$
+(Proposition~B), a characterisation by inversion (Corollary~C), closed forms for the
+past-lifetime measure of \cite{DiCrescenzoLongobardi2004}, and corrected bounds.
+\end{Verbatim}
+
+Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here: the expression is right (it is H\_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m (checked against the paper\textquotesingle s text on 3 December 2026; D5).
+
+\section{2. Theorem 2.1, Lemma 2.1 and Theorem 2.2 (lines 155--234)}\label{doc-docs-corrections--2-theorem-21-lemma-21-and-theorem-22-lines-155234}
+
+\textbf{Theorem 2.1 and Lemma 2.1 (lines 166--175).}
+
+\begin{itemize}
+\tightlist
+\item
+  These are standard results of Picard--Lindelöf type, and lines 166--167 attribute them to "Gupta and Kirmani (2008)". Cite an ODE text instead.
+\item
+  \textbf{Lemma 2.1 is false as stated.} On the convex set ℝ², the function f(x, y) = y² has a continuous ∂f/∂y but is not Lipschitz. The lemma needs ∂f/∂y bounded on D, or a conclusion that is only local, which suffices for uniqueness.
+\item
+  The Lipschitz constant is called k, which clashes with the record parameter; rename it L.
+\item
+  The Lipschitz inequality at line 170 has an unclosed parenthesis.
+\end{itemize}
+
+\textbf{Theorem 2.2 (line 176).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Missing hypotheses.} The statement needs n ≠ m (for n = m, H ≡ 0), n, m and k fixed and known, F continuous, and t in the interior of the support. The ODE route also assumes differentiability that is never stated.
+\item
+  At line 223 the superscript (i) is attached only to f\_\{n,k\}, although f\_\{m,k\} also depends on F\_i.
+\end{itemize}
+
+\textbf{The proof is circular (lines 179--234).}
+
+\begin{itemize}
+\tightlist
+\item
+  c(t) = λ\_\{n,k\}(t)/λ\_\{m,k\}(t) is a function of the unknown F, through s(t). The proof treats it as known and common to the candidates F₁ and F₂.
+\item
+  Illustration (C5): at t = 0.7 with n = 3, m = 1, k = 2, c = 0.41564562 for an exponential(1.5) parent and 0.19518738 for a Weibull(2) parent.
+\item
+  To show c₁ = c₂ one needs that H determines s, that is, that D\_\{n,m\} is injective. That is the statement to be proved, and once it is known no ODE is needed.
+\end{itemize}
+
+\textbf{c(t) (line 211) is wrong.}
+
+\begin{itemize}
+\tightlist
+\item
+  The correct expression is c(t) = s\^{}\{n−m\}Γ(m, s)/Γ(n, s). The printed one equals this times Γ(n)/(Γ(m)k\^{}\{n−m\}).
+\item
+  C5 gives a printed/true ratio of exactly 0.5 for n = 3, m = 1, k = 2. \texttt{tests/\allowbreak{}test\_\allowbreak{}paper.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}c\_\allowbreak{}printed\_\allowbreak{}ratio} checks the factor for three (n, m, k).
+\item
+  The paper\textquotesingle s own (5.3) uses the correct ratio.
+\end{itemize}
+
+\textbf{(2.5) (lines 214--220) has a missing bracket.}
+
+\begin{itemize}
+\tightlist
+\item
+  The factor multiplying λ′\_\{m,k\} must be {[}c − 1 − c ln c + cH{]}. As printed, only c(−ln c + H) multiplies λ′\_\{m,k\}.
+\item
+  With the bracket restored and the correct c, (2.5) matches the numerical second derivative (C5). At t = 0.7 (Weibull(2) parent, (n, m, k) = (3, 1, 2), as in C5), both sides equal 1.815336706, while the printed form gives 4.229774557 (\texttt{paper.\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks}; both values in \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}).
+\end{itemize}
+
+\textbf{The printed f(t, y) (line 231) is wrong.}
+
+\begin{itemize}
+\tightlist
+\item
+  The numerator must be κ″ − y(−c′ ln c + c′κ + cκ′); the printed form has c′ in place of cκ′.
+\item
+  With the correct c, for a Weibull(2) parent and n = 3, m = 1, k = 2, the true λ′\_\{m,k\} is 4.0. The printed f(t, λ\_\{m,k\}) gives 4.048357061, 10.34155612 and 87.92670488 at t = 0.2, 0.7 and 1.4. The corrected numerator gives 4.0 (C5).
+\end{itemize}
+
+\textbf{The argument does not reach F.}
+
+\begin{itemize}
+\tightlist
+\item
+  No common initial value λ\^{}\{(1)\}\_\{m,k\}(t₀) = λ\^{}\{(2)\}\_\{m,k\}(t₀) is established.
+\item
+  Line 233 concludes equality of the derivatives λ′, not of λ.
+\item
+  The last step, "hazard rate characterises the distribution", applies to X\_\{m,k\}. To reach F one must add that F̄\_\{m,k\}(t) = Γ(m, kΛ(t))/Γ(m) is strictly monotone in Λ(t).
+\end{itemize}
+
+\textbf{The denominator.} The denominator c − 1 − c ln c + cH of f(t, y) equals H′/λ\_\{m,k\}, which on the gamma scale is D′(s)/h\_m(s).
+
+\begin{itemize}
+\tightlist
+\item
+  By Proposition B it is ≤ 0, and by the strict-derivative remark it is \textless{} 0.
+\item
+  The paper does not address it. Corollary C does not need it.
+\end{itemize}
+
+\textbf{Replacement for lines 155--175 and 179--234.} Replace the ODE preliminaries and the proof with Propositions A and B and Corollary C:
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+\begin{proposition}[Gamma-scale reduction]\label{prop:A}
+Let $F$ be continuous and $s=-k\ln\bar F(t)$. For every $t$ with $\bar F(t)>0$,
+\[
+H(f_{n,k}/f_{m,k};t)=D_{n,m}(s),\qquad
+D_{n,m}(s)=\ln\frac{\Gamma(m,s)}{\Gamma(n,s)}+(n-m)\,\frac{1}{\Gamma(n,s)}\int_s^\infty u^{n-1}e
+↪ ^{-u}\ln u\,du ,
+\]
+where $\Gamma(a,s)=\int_s^\infty u^{a-1}e^{-u}\,du$. $D_{n,m}(s)$ is the Kullback--Leibler
+divergence between $\mathrm{Gamma}(n,1)$ and $\mathrm{Gamma}(m,1)$, both truncated to $(s,\infty
+↪ )$.
+\end{proposition}
+\begin{proof}
+The map $x\mapsto u=-k\ln\bar F(x)$ carries $X_{n,k}$ to $U_n\sim\mathrm{Gamma}(n,1)$ and
+$X_{m,k}$ to $U_m\sim\mathrm{Gamma}(m,1)$, and $\{X>t\}$ to $\{U>s\}$. The divergence is
+invariant under a common bijection of the sample space, and the divergence between the
+truncated gamma laws is the displayed expression.
+\end{proof}
+
+\begin{proposition}[Monotonicity]\label{prop:B}
+For $n\neq m$, $D_{n,m}$ is strictly decreasing on $[0,\infty)$, from
+$D_{n,m}(0)=\ln\Gamma(m)-\ln\Gamma(n)+(n-m)\psi(n)$ to $0$, and
+$D_{n,m}(s)=\frac{(n-m)^2}{2s^2}+\frac{(n-m)^2(n-3)-(n-m)^3/3}{s^3}+O(s^{-4})$.
+\end{proposition}
+\begin{proof}
+With $X_s$ the law of $\ln U$ given $U>s$, $U\sim\mathrm{Gamma}(n,1)$, and $d=n-m$,
+$D_{n,m}(s)=\ln E\exp\{-d(X_s-EX_s)\}$. The density of $\ln U$ is proportional to
+$\exp(nx-e^x)$, which is strictly log-concave, so its hazard rate is strictly increasing.
+Hence for $s<s'$, $X_{s'}$ is smaller than $X_s$ in the dispersive order:
+$X_s\stackrel{d}{=}\varphi(X_{s'})$ with $\varphi(x)-x$ strictly increasing. Writing
+$A=Y-EY$ and $B=\varphi(Y)-Y-E[\varphi(Y)-Y]$ for $Y\sim X_{s'}$, convexity of
+$g(x)=e^{-dx}$ gives $Eg(A+B)\ge Eg(A)+\operatorname{Cov}(g'(A),B)>Eg(A)$, because
+$g'(A)$ and $B$ are non-decreasing functions of $Y$ and $B$ is non-degenerate.
+Hence $D_{n,m}(s)>D_{n,m}(s')$.
+\end{proof}
+
+\begin{corollary}[Characterisation]\label{cor:C}
+Let $F$ be continuous, let $n\neq m$ and $k$ be known, and suppose $H(f_{n,k}/f_{m,k};t)$ is
+known for $t$ in the interior of the support. Then
+$\bar F(t)=\exp\{-D_{n,m}^{-1}(H(f_{n,k}/f_{m,k};t))/k\}$, so $H$ determines $F$.
+\end{corollary}
+\end{Verbatim}
+
+\section{3. Property 1 (line 240)}\label{doc-docs-corrections--3-property-1-line-240}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Status:} correct; the equality condition needs restating.
+\item
+  \textbf{Equality.} For a residual KL, equality holds if and only if the two residual densities coincide on (t, ∞). For k-records, the ratio f\_\{n,k\}/f\_\{m,k\} ∝ Λ\^{}\{n−m\} is not constant there when n ≠ m.
+\item
+  \textbf{Forward reference.} The justification refers to H(f\_\{n,k\}/f\_\{m,k\}), which is written out only in Remark 4.2 (line 418).
+\end{itemize}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+\item For each $t$ with $\bar F(t)>0$, $H(f_{n,k}/f_{m,k};t)\ge 0$, with equality if and only
+if $n=m$. Indeed $H$ is a Kullback--Leibler divergence, and $f_{n,k}/f_{m,k}\propto
+(-\ln\bar F)^{\,n-m}$ is not constant on $(t,\infty)$ when $n\neq m$.
+\end{Verbatim}
+
+\section{4. Property 2, (3.1) (lines 241--270)}\label{doc-docs-corrections--4-property-2-31-lines-241270}
+
+\textbf{Status:} correct, with a defect in its proof (C7).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The proof.} Line 263 has g(y) = f(x)φ′(x). The correct density is g(y) = f(φ⁻¹(y))/φ′(φ⁻¹(y)). The conclusion survives, because the proof uses only g(y)dy = f(x)dx.
+\item
+  \textbf{Simpler proof.} By Proposition A the property is immediate, since Ḡ(y) = F̄(φ⁻¹(y)). A strictly increasing φ suffices; differentiability is not needed.
+\item
+  \textbf{Typesetting.} φ⁻¹t should be φ⁻¹(t) (line 266), and "where letters have the usual meaning" (line 245) should name g\_\{n,k\} and Ḡ\_\{n,k\}.
+\end{itemize}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+\begin{proof}
+Since $\bar G(y)=\bar F(\varphi^{-1}(y))$, we have $-k\ln\bar G(t)=-k\ln\bar F(\varphi^{-1}(t))$
+↪ ,
+and the result follows from Proposition~\ref{prop:A}.
+\end{proof}
+\end{Verbatim}
+
+\section{5. Property 3 (lines 271--308)}\label{doc-docs-corrections--5-property-3-lines-271308}
+
+\textbf{Status:} false as printed (reverse hazard rates); true with hazard rates.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{(2, 1, 1).} Take n₁ = 2 and n₂ = n₃ = 1. (a) holds, and (b) holds because reverse hazard rates of k-records increase with n. C18 shows this for a Weibull(2) parent with k = 2: r\_\{1,k\} \textless{} r\_\{2,k\} \textless{} r\_\{3,k\}, for example 3.08299, 6.72399 and 10.5391 at t = 0.5. But the conclusion H(f\_\{2,k\}/f\_\{1,k\}; t) ≤ 0 contradicts Property 1.
+\item
+  \textbf{(3, 2, 1).} D\_\{3,1\}(1) = 0.4676399774 \textgreater{} D\_\{2,1\}(1) = 0.1050265006 (C21).
+\item
+  \textbf{Where the proof fails.} Line 307 claims that "(b) implies X\^{}\{(t)\}\_\{n₂,k\} is stochastically larger". That holds for hazard rates, not reverse hazard rates.
+\item
+  \textbf{With hazard rates.} The proof is valid, and inside the k-record family the hypotheses reduce to n₃ ≤ n₁ ≤ n₂ (C8; theory §7).
+\item
+  \textbf{Symbols.} The property calls the reverse hazard rates λ\_\{f\_\{n,k\}\}, a symbol used elsewhere for hazard rates (§9).
+\end{itemize}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+\item Let $X_{n_1,k}$, $X_{n_2,k}$, $X_{n_3,k}$ be upper $k$-record values with hazard rates
+$\lambda_{n_i,k}$. If (a) $f_{n_1,k}/f_{n_3,k}$ is increasing and (b)
+$\lambda_{n_2,k}(x)\le\lambda_{n_1,k}(x)$ for all $x$, then
+$H(f_{n_1,k}/f_{n_3,k};t)\le H(f_{n_2,k}/f_{n_3,k};t)$. Within the $k$-record family (a)
+holds if and only if $n_1\ge n_3$, and (b) if and only if $n_2\ge n_1$; the property
+states that $D_{n,n_3}(s)$ is non-decreasing in $n\ge n_3$.
+\end{Verbatim}
+
+\section{6. Section 4: Lemma 4.1, Remark 4.1, Lemma 4.2, Examples 4.1 and 4.2, Remark 4.2}\label{doc-docs-corrections--6-section-4-lemma-41-remark-41-lemma-42-examples-41-and-42-remark-42}
+
+\textbf{Lemma 4.1 (lines 313--317).}
+
+\begin{itemize}
+\tightlist
+\item
+  Correct (C2: 42 cases, maximum difference 2.2 × 10⁻³¹ in this repository\textquotesingle s run, \texttt{results/\allowbreak{}verification\_\allowbreak{}log.\allowbreak{}txt}; 8.7 × 10⁻³¹ in the review\textquotesingle s run).
+\item
+  "Let \ldots{} are" should be "Let \ldots{} be".
+\item
+  The displayed equation has no label.
+\end{itemize}
+
+\textbf{Remark 4.1, (4.2), and Example 4.1, (4.4).} These cannot both hold with one definition of E(ln ν*), and "ν* \textasciitilde{} Γ(n; −k ln F̄(t))" (line 348) does not define a distribution. The test case is a finite-range parent with a = 2 and b = 3, n = 3, m = 1, k = 2 and t = 0.7, where the true H is 0.4442937083 (C3):
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3985}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2718}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3298}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reading of E(ln ν*)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(4.2) gives
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(4.4) gives
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(1/Γ(n)) J\_n(s), a partial expectation & 0.4442937083 (correct) & −0.6074618044 (a negative KL) \\
+E{[}ln V \textbar{} V \textgreater{} s{]}, V \textasciitilde{} Gamma(n, 1) & 0.657961438 & −0.5006279396 \\
+E ln V, V \textasciitilde{} Gamma(shape n, scale s) & 0.5080317187 & −0.5755927992 \\
+E ln V, V \textasciitilde{} Gamma(shape n, rate s) & 0.2396045753 & −0.7098063709 \\
+J\_n(s), unnormalised & 2.547804734 & 0.4442937083 (correct) \\
+\end{longtable}
+}
+
+}
+
+\begin{itemize}
+\tightlist
+\item
+  (4.4) is introduced with "Hence from (4.2)" (line 386).
+\item
+  Example 4.2 (lines 397--401) repeats the form of (4.4) for the uniform parent and has the same defect.
+\end{itemize}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+H(f_{n,k}/f_{m,k};t)=\ln\frac{\Gamma(m,s)}{\Gamma(n,s)}+(n-m)\,E\left[\ln V\mid V>s\right],
+\qquad V\sim\mathrm{Gamma}(n,1),\quad s=-k\ln\bar F(t),
+\end{Verbatim}
+
+followed by: "that is, \(E[\ln V\mid V>s]\) is the mean of \(\ln V\) for a standard gamma variable with shape \(n\) conditioned to exceed \(s\)." Use this form in (4.2), (4.4) and Example 4.2.
+
+\textbf{Lemma 4.2, (4.3) (lines 353--357).}
+
+\begin{itemize}
+\tightlist
+\item
+  Correct (C4: 29 cases; C17: the gamma-scale form, 24 cases).
+\item
+  F̄\_\{n+1,k\} lacks its argument (t).
+\item
+  The proof sits inside the \texttt{lemma} environment (lines 358--382), so it typesets in italics.
+\item
+  l has no stated range.
+\item
+  For n = 1 the measure is the constant ln(k/l) + l/k − 1 (C13); this is worth stating.
+\end{itemize}
+
+\textbf{Example 4.1, (4.5) (lines 392--393).}
+
+\begin{itemize}
+\tightlist
+\item
+  Correct (C4).
+\item
+  The example calls F(x) = 1 − (1 − x/b)\^{}a the survival function, which is F̄(x) = (1 − x/b)\^{}a.
+\item
+  The condition a \textgreater{} 1 conflicts with a = 1 in Example 4.2; the actual requirement is a \textgreater{} 0.
+\item
+  "Γ n" should be Γ(n) (line 385).
+\end{itemize}
+
+\textbf{Remark 4.2, (4.6) (lines 409--414).} Correct (C11: 1.15242148964 on both sides, two parents). It is the chain rule for KL divergence; say so.
+
+\section{7. Section 5: Bounds 1--3}\label{doc-docs-corrections--7-section-5-bounds-13}
+
+\textbf{Bound 1, (5.1) and (5.3) (lines 437--472).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{The hypothesis on f is superfluous.} f\_\{n,k\}/f\_\{m,k\} ∝ Λ\^{}\{n−m\} is increasing for n \textgreater{} m for every F. The proof never uses the monotonicity of f.
+\item
+  \textbf{For n \textgreater{} m the bound is always true and always vacuous.} ln(λ\_\{n,k\}/λ\_\{m,k\}) ≤ 0.
+\item
+  \textbf{The reversal (line 444, lines 469--472) is false.} For an exponential(1.5) parent with n = 3, m = 1, k = 2 (C9):
+\end{enumerate}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+t & H(t) & ln(λ\_\{n,k\}/λ\_\{m,k\}) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.2 & 0.6613224 & −2.2914118 \\
+0.7 & 0.21463041 & −0.87792226 \\
+1.4 & 0.078330977 & −0.46346301 \\
+\end{longtable}
+}
+
+}
+
+The finite-range parent with a = 2 (decreasing f) fails in the same way at all three values of t.
+4. \textbf{The useful form is n \textless{} m.} For an exponential(1.5) parent with n = 2, m = 5, k = 2: at t = 0.2, H = 1.4127573 ≤ 4.8401325; at t = 1.4, H = 0.20507574 ≤ 0.89621566.
+5. \textbf{Typesetting.} λ\_\{F\_\{n,k\}(t)\} should be λ\_\{F\_\{n,k\}\}(t) (lines 440, 444, 461, 476).
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+\item For every continuous $F$ and $n<m$,
+\[
+H(f_{n,k}/f_{m,k};t)\le\ln\frac{\lambda_{F_{n,k}}(t)}{\lambda_{F_{m,k}}(t)}
+=\ln\frac{s^{\,n-m}\,\Gamma(m,s)}{\Gamma(n,s)},\qquad s=-k\ln\bar F(t).
+\]
+For $n>m$ the reverse inequality holds but its right side is non-positive, so it is
+weaker than $H\ge 0$. Moreover, for every $n\neq m$,
+$H(f_{n,k}/f_{m,k};t)\le\rho-1-\ln\rho$ with $\rho=\lambda_{F_{m,k}}(t)/\lambda_{F_{n,k}}(t)$
+(a consequence of Proposition~\ref{prop:B}); for $n<m$ this is sharper than the first bound.
+\end{Verbatim}
+
+\textbf{Bound 2, (5.4) (lines 474--481).}
+
+\begin{itemize}
+\tightlist
+\item
+  The bound needs n \textgreater{} m and nothing about f.
+\item
+  The reversed claim is false: for an exponential(1.5) parent with n = 3, m = 1, k = 2 and t = 0.7, H̄ = 0.71545034, while the claimed lower bound is 1.7088682 (C10).
+\item
+  H̄ needs its own numbered definition, and the past measure needs its closed form.
+\end{itemize}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+\item For every continuous $F$ and $n>m$,
+\[
+\bar H(f_{n,k}/f_{m,k};t)\le\ln\frac{r_{F_{n,k}}(t)}{r_{F_{m,k}}(t)}
+=\ln\frac{s^{\,n-m}\,\gamma(m,s)}{\gamma(n,s)},
+\]
+where $\bar H(f_{n,k}/f_{m,k};t)=\ln\frac{\gamma(m,s)}{\gamma(n,s)}+(n-m)\frac{1}{\gamma(n,s)}
+\int_0^s u^{n-1}e^{-u}\ln u\,du$ and $\gamma(a,s)=\Gamma(a)-\Gamma(a,s)$.
+\end{Verbatim}
+
+\textbf{Bound 3, (5.5) and (5.6) (lines 482--505).}
+
+\begin{itemize}
+\tightlist
+\item
+  The proof combines bounds in the wrong direction: it substitutes the lower bound (5.1) into +F̄\_\{n,k\}H while deriving an upper bound (line 494).
+\item
+  The claim is false for every parent. H\_tot is constant, while ln(\allowbreak{}f\_\allowbreak{}\{n,\allowbreak{}k\}(\allowbreak{}t)/\allowbreak{}f\_\allowbreak{}\{m,\allowbreak{}k\}(\allowbreak{}t)) = ln Γ(m) − ln Γ(n) + (n − m) ln s takes every real value. For n \textgreater{} m, (5.6) holds exactly when s ≥ e\^{}\{ψ(n)\}. The threshold is 1.5262051 for n = 2, 2.5162868 for n = 3 and 4.5091906 for n = 5 (C16).
+\item
+  \textbf{Examples (C12).} For f(x) = 2x with n = 3, m = 1, k = 2, H\_tot = 1.1524215, while the right side is −11.287279 at t = 0.05 and −4.0291745 at t = 0.3. For an exponential(1.5) parent with the reversed form, the right side is 3.701302 at t = 3, which exceeds H\_tot.
+\end{itemize}
+
+Replacement: delete Bound 3 and state the exact value.
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+\item The unconditional divergence does not depend on $F$ or on $k$:
+\[
+H(f_{n,k}/f_{m,k})=\ln\Gamma(m)-\ln\Gamma(n)+(n-m)\,\psi(n),
+\]
+which for $n=m+1$ reduces to $\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
+\end{Verbatim}
+
+Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here: the expression is right (it is H\_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m (checked against the paper\textquotesingle s text on 3 December 2026; D5).
+
+\section{8. Examples 5.1 and 5.2 (lines 508--534)}\label{doc-docs-corrections--8-examples-51-and-52-lines-508534}
+
+\textbf{Example 5.1 (exponential).}
+
+\begin{itemize}
+\tightlist
+\item
+  For n \textgreater{} m the first display bounds a positive quantity by a negative one. For an exponential(1.5) parent with n = 3, m = 1, k = 2 and t = 1.0: H = 0.13156035, against the claimed upper bound −0.63598877 (C12).
+\item
+  For n = 2, m = 1 and k = a = 1 the right side is ln(t/(1 + t)) \textless{} 0 at every t.
+\item
+  For n \textless{} m the same display is the valid bound of §7.
+\item
+  The second display fails for t \textgreater{} e\^{}\{ψ(n)\}/(ka), which is e\^{}\{1−γ\_E\} = 1.5262051 for n = 2 and k = a = 1 (C14).
+\item
+  "a ≥ 0" should be "a \textgreater{} 0", and line 518 has an unbalanced parenthesis.
+\end{itemize}
+
+\textbf{Example 5.2 (f = 2x).}
+
+\begin{itemize}
+\tightlist
+\item
+  The first display is true but vacuous: its right side is −4.2168238 at t = 0.3, where H = 0.97048314 (n = 3, m = 1, k = 2; C12).
+\item
+  The second display fails for t \textless{} 0.88467002 (n = 2, m = 1, k = 1; C14).
+\item
+  "x ε (0, 1{]}" should use ∈.
+\end{itemize}
+
+\textbf{Replacement.} Present the examples as the table of s(t) in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §9, with one figure of H(t) and the corrected bounds (see \texttt{results/\allowbreak{}figures/\allowbreak{}fig\_\allowbreak{}bounds.\allowbreak{}png}).
+
+\section{9. Notation (major for readability)}\label{doc-docs-corrections--9-notation-major-for-readability}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Γ(a; z) is never defined.} Define it at first use (line 211) as the unregularised upper incomplete gamma, together with F̄\_\{n,k\}(t) = Γ(n; −k ln F̄(t))/Γ(n).
+\item
+  \textbf{Hazard and reverse hazard rates have no formulas, and the symbols clash.} λ means the hazard rate at lines 191 and 444 but the reverse hazard rate at line 273, and r is a third symbol (line 476).
+\item
+  \textbf{k has two meanings:} the record parameter and the Lipschitz constant (line 170).
+\item
+  \textbf{f has two meanings:} the parent density and the ODE right side (line 231).
+\item
+  \textbf{H has four meanings:} Shannon entropy (1.2), KL divergence (1.1), residual entropy (line 141) and the record measures.
+\item
+  \textbf{Unused material:} (2.2) and the residual entropy are never used again.
+\item
+  \textbf{The abstract\textquotesingle s "keeping the record times fixed"} should read "keeping the record index n fixed".
+\end{itemize}
+
+\section{10. Minor comments}\label{doc-docs-corrections--10-minor-comments}
+
+\textbf{Language}
+
+\begin{itemize}
+\tightlist
+\item
+  "Let \ldots{} is/are" should be "Let \ldots{} be" (lines 177, 314, 354).
+\item
+  "a increasing" and "a exponentially" (lines 437, 509).
+\item
+  "The above expression give" (line 350).
+\item
+  "not actual a metric" and "phenomenons" (lines 74, 78).
+\item
+  "growth of φ" should be "graph of φ" (line 164), and the interval I is undefined.
+\item
+  "x ε I" should use ∈ (lines 166, 171, 523).
+\item
+  The openers "Keeping in mind", "taking this in to mind" and "Considering the importance" are repeated (lines 56, 119, 536).
+\item
+  "refer to \ldots" is used as a clause (lines 104, 106, 421).
+\item
+  Lines 166--167 announce the theorem and lemma twice.
+\item
+  Use one spelling: "Kullback--Leibler".
+\end{itemize}
+
+\textbf{LaTeX}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{amsmath} is loaded twice (lines 2--3).
+\item
+  \texttt{epsfig}, \texttt{makeidx} and \texttt{\textbackslash{}makeindex} are unused.
+\item
+  There is a \texttt{\textbackslash{}newpage} before the title (line 45).
+\item
+  Labels do not match the printed numbers (§0), and theorems carry \texttt{eq:\allowbreak{}} labels.
+\item
+  Commented-out drafts remain throughout; one cites "Ebrahimi et al. (2004)", which is not in the bibliography (line 114).
+\item
+  No \texttt{\textbackslash{}cite} command is used with the numbered \texttt{thebibliography}.
+\end{itemize}
+
+\textbf{References}
+
+\begin{itemize}
+\tightlist
+\item
+  "chracterization" (line 547).
+\item
+  "Raqab, M. Z. Awad, A. M." lacks "and"; "Tata M." lacks a comma; "SHIMA" is in capitals.
+\item
+  Asha and Chacko, volume 45(16), 4874--4885, appeared in 2016, not 2015 (online 16 June 2016; Crossref, doi:\allowbreak{}10.\allowbreak{}1080/\allowbreak{}03610926.\allowbreak{}2014.\allowbreak{}932806).\allowbreak{}
+\item
+  Dziubdziela and Kopociński appeared in Zastosowania Matematyki (Applicationes Mathematicae) 15, 187--190.
+\item
+  Damaged characters at lines 543, 551 and 559.
+\item
+  Consider citing the authors\textquotesingle{} related k-record papers: R. Goel, H. C. Taneja and V. Kumar, "Measure of entropy for past lifetime and k-record statistics", Physica A 503 (2018), 623--631, doi:\allowbreak{}10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}physa.\allowbreak{}2018.\allowbreak{}02.\allowbreak{}200,\allowbreak{} on past entropy; and R. Goel, H. C. Taneja and V. Kumar, "Measure of inaccuracy and k-record statistics", Bull. Calcutta Math. Soc. 110 (2018), 151--166 (Zbl 1397.62166), on inaccuracy. The Physica A entry was checked against its Crossref record (\allowbreak{}doi:\allowbreak{}10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}physa.\allowbreak{}2018.\allowbreak{}02.\allowbreak{}200:\allowbreak{} title, volume 503, pages 623--631, authors Goel, Taneja and Kumar) on 2 December 2026. The Bull. Calcutta Math. Soc. entry is not in Crossref; it rests on a web search of 28 November 2026 and was not checked against a journal record.
+\item
+  Consider adding MSC 94A17.
+\end{itemize}

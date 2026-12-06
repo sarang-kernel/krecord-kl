@@ -42,8 +42,10 @@ therefore run on a remote Linux build host (CPU only, `nice -n 10`, pinned to 16
 (`$RUN` stands for that run folder; host-specific paths in `logs/` and `remote/` were replaced by
 `$RUN` and `$DATA_ROOT` before the files were added to the repository), which holds `elan/` (ELAN_HOME and toolchains), `cache/` (XDG_CACHE_HOME, MATHLIB_CACHE_DIR),
 `lean/` (this project with its `.lake`), the scripts and the logs. The folder is kept in place.
-The sources in this folder are the single source of truth: the SHA-256 of each source file
-on the host matched its local copy after the last build.
+The sources in this folder are the single source of truth. After the last build (b5) and the
+axiom audit, `sha256sum` on the host was run on each of the 11 source files, and every hash
+matched the SHA-256 of the local copy. Before each build the sources were uploaded as one
+tarball whose SHA-256 was checked on arrival.
 
 ## 3. How to reproduce
 

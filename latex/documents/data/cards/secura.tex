@@ -1,0 +1,37 @@
+% data/cards/secura.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Secura Re automobile claims above 1.2 million EUR, 1988-2001}\label{doc-data-cards-secura--secura-re-automobile-claims-above-12-million-eur-1988-2001}
+\label{doc-data-cards-secura}\docpath{data/cards/secura.md}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Identifier:} \texttt{secura} (required)
+\item
+  \textbf{Source and citation:} Beirlant, J., Goegebeur, Y., Segers, J. and Teugels, J. (2004). Statistics of Extremes. Wiley; R package ReIns, data set secura.
+\item
+  \textbf{Access:} cran-tarball; host \texttt{cran.\allowbreak{}r-\allowbreak{}project.\allowbreak{}org}; URL \texttt{https:\allowbreak{}/\allowbreak{}/\allowbreak{}cran.\allowbreak{}r-\allowbreak{}project.\allowbreak{}org/\allowbreak{}src/\allowbreak{}contrib/\allowbreak{}ReIns\_\allowbreak{}1.\allowbreak{}0.\allowbreak{}16.\allowbreak{}tar.\allowbreak{}gz}
+\item
+  \textbf{Licence and terms:} GPL (\textgreater= 2) (read from DESCRIPTION)
+\item
+  \textbf{Variables:} \texttt{size\_\allowbreak{}eur} (EUR)
+\item
+  \textbf{Size:} 371 rows; columns year size\_eur
+\item
+  \textbf{Known issues:} claim years only, no dates; inflation-corrected by the source
+\item
+  \textbf{Transform:} secura: year, size -\textgreater{} year, size\_eur
+\item
+  \textbf{Version or end date:} 1.0.16
+\item
+  \textbf{Retrieved (UTC):} 2026-12-02T02:42:33Z
+\end{itemize}
+
+\section{Help page (man/secura.Rd)}\label{doc-data-cards-secura--help-page-mansecurard}
+
+\textbf{title.} Secura dataset
+
+\textbf{description.} Automobile claims from 1988 to 2001, gathered from several European insurance companies, exceeding 1 200 000 Euro. Note that the data were, among others, corrected for inflation.
+
+\textbf{format.} A data frame with 371 observations on the following 2 variables: describe\{ item\{year\}\{Year of claim occurence.\} item\{size\}\{Size of automobile insurance claim (in EUR).\} \}
+
+\textbf{references.} Beirlant J., Goegebeur Y., Segers, J. and Teugels, J. (2004). Statistics of Extremes: Theory and Applications, Wiley Series in Probability, Wiley, Chichester.

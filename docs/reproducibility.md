@@ -10,7 +10,9 @@
 | scipy | 1.17.1 |
 | mpmath | 1.3.0 |
 | matplotlib | 3.11.2 (figures only) |
-| markdown | 3.11.4 (HTML edition of the documentation only) |
+| markdown | 3.11.4 (HTML and LaTeX editions of the documentation only) |
+| pandoc | 3.12.1 (LaTeX editions only) |
+| LuaLaTeX | LuaTeX 1.24.0, TeX Live 2026 (TinyTeX), with fontspec, unicode-math, pdflscape; DejaVu Serif, Sans and Sans Mono, Latin Modern Math (LaTeX editions only) |
 | pandas | 2.3.3 (`scripts/calibrate.py` and `scripts/dev_measurements.py` only) |
 | pytest | 9.2.0 |
 | krecord-kl | 1.0.0 |
@@ -40,7 +42,7 @@ The package needs no network access at run time.
 | `python -m krecord_kl verify --out results/` | `results/verification_results.csv` (249 rows) and `results/verification_log.txt` | 260.5 s in the latest run, from `results/verification_log.txt` (258–473 s, depending on machine load) |
 | `python -m krecord_kl verify --quick --out results/quick` | the same at reduced sizes | about 5 minutes; quick mode reduces only the simulations and the dense grid, while the run time is dominated by the 30-digit integrations |
 | `python -m krecord_kl figures --out results/figures` | 5 PNG figures | 25–40 s |
-| `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README and the 12 documents in one file, with the 5 figures embedded and the links between documents working offline | about 10 s |
+| `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README, `docs/index.md` and the 16 documents it lists in one file, with the 10 figures embedded and the links between documents working offline | about 10 s |
 | `python scripts/calibrate.py` | the six files in `results/calibration/` | about 40 s (33 s of computation in the latest run) |
 | `python scripts/dev_measurements.py` | `results/dev_measurements.csv`: 64 development measurements, each with the document that quotes it | about 15 s |
 | `pytest -q` | 460 fast tests (278 under `tests/`, 182 under `tests/apps/`) | about 115 s on the Windows host above (6 December 2026); 27 s for the 449 tests of 3 December on the Linux machine below |
@@ -93,8 +95,11 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 | `python -m krecord_kl.apps case run design` | 1257 s |
 | `python -m krecord_kl.apps case run <case> --quick` | 20–135 s per case |
 | `python scripts/build_reports_html.py` (writes `docs_html/krecord-kl-case-studies.html`, the four reports in one file with the figures embedded; optional item O1) | a few seconds |
+| `python scripts/build_docs_latex.py` (writes `latex/documents/`, one LaTeX file per Markdown document, and compiles `latex/documentation.pdf`, 372 pages, and `latex/case-studies.pdf`, 64 pages, with up to three LuaLaTeX passes each; D95) | about 95 s; about 15 s with `--no-pdf` |
 | `pytest -q tests/apps` (fast) | about 85 s (182 tests) |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
+
+**LaTeX editions.** pandoc and LuaLaTeX are found through `--pandoc` and `--lualatex`, the variables `PANDOC` and `LUALATEX`, or the PATH. LuaLaTeX keeps its font cache in `TEXMFCACHE`. Where that folder lies outside the working directory and TeX may write only below it, LuaTeX's `io.open` returns nothing for the cache file and the font loader stops with "no writeable cache path"; setting `openout_any=a` for the build lifts that restriction (this was needed in the sandbox of the Windows host). The build exits with status 1 if a link points to a missing section, a character is missing from the fonts or a reference is undefined.
 
 **Seeds.** Case study 1 uses 20261201, case study 2 20261202, case study 3 20261203 and case study 4 20261204 (`--seed` overrides). Each section draws from `numpy.random.default_rng(SeedSequence(seed, spawn_key=(stable_hash(section),)))`, with `stable_hash` a SHA-256 of the section name, so a section's numbers do not depend on which other sections ran.
 

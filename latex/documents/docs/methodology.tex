@@ -1,0 +1,370 @@
+% docs/methodology.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Methodology: how the review was done and how the codebase was built}\label{doc-docs-methodology--methodology-how-the-review-was-done-and-how-the-codebase-was-built}
+\label{doc-docs-methodology}\docpath{docs/methodology.md}
+
+This document records the process from the first reading of the paper to the delivered repository: what was done, in what order, by which method, and how each decision was reached. Reviewers are identified by neutral labels.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3625}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6375}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Labels
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Who
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R1--R7 & the seven independent single-pass reviewers of the paper \\
+A, B, C & the three members of the review panel of the paper \\
+Z, C, R & the three design reviewers \\
+code reviewer, rounds 1--2 & the iterative code review \\
+panel A′, B′, C′ & the final multi-reviewer round on code and documentation \\
+\end{longtable}
+}
+
+}
+
+The letter C names both a member of the paper\textquotesingle s review panel and a design reviewer; the text always writes "design reviewer C" for the second. Finding ids of the code panel carry a prime (A′-S1, B′-F1, C′-F1).
+
+The decision log is \texttt{docs/\allowbreak{}decisions.\allowbreak{}md}.
+
+\section{Part I. The referee review}\label{doc-docs-methodology--part-i-the-referee-review}
+
+\subsection{I.1 Input}\label{doc-docs-methodology--i1-input}
+
+The input was the LaTeX source of Goel and Kumar, "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values", supplied by the user. A line-numbered copy (\texttt{reference/\allowbreak{}paper\_\allowbreak{}source\_\allowbreak{}numbered.\allowbreak{}txt}) was made first, so that every comment could cite a line. The printed equation numbers were mapped to the LaTeX labels (\texttt{docs/\allowbreak{}corrections.\allowbreak{}md} §0), because the two disagree throughout.
+
+\subsection{I.2 First reading and the derivation standard}\label{doc-docs-methodology--i2-first-reading-and-the-derivation-standard}
+
+The paper was read in full, and every displayed formula was re-derived by hand before any numerical work. A derivation standard was written down and given to every reviewer:
+
+\begin{itemize}
+\tightlist
+\item
+  re-derive each claimed equation;
+\item
+  test each inequality at the boundary of its stated hypotheses;
+\item
+  report a counterexample with exact parameter values;
+\item
+  distinguish a false statement from a defective proof of a true one.
+\end{itemize}
+
+The central observation came from this first pass: the substitution u = −k ln F̄(x) maps both record laws to gamma laws, so every measure in the paper is a function of s = −k ln F̄(t) alone. This is Proposition A, and the rest of the review was organised around it.
+
+\subsection{I.3 Numerical verification}\label{doc-docs-methodology--i3-numerical-verification}
+
+A verification script (\texttt{scripts/\allowbreak{}review\_\allowbreak{}verify\_\allowbreak{}kl\_\allowbreak{}krecords.\allowbreak{}py}, kept byte-identical) checks every formula and claim against direct numerical integration of the defining integrals in x, using mpmath at 30 digits.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Checks C1--C19} were written in the first pass: simulation of the record definition, every lemma and example, the proof ingredients of Theorem 2.2, the monotonicity of D, and the bounds.
+\item
+  \textbf{Checks C20--C23} were added after the reviews described below: the double-precision stable form, the distinct-index counterexample to Property 3, the limits of the past measure, and D′ near 0.
+\item
+  \textbf{Failure mode found.} A plain quadrature of J\_n(s) on {[}s, s + 1, s + 10, ∞) lost accuracy for s above about 50, and the first draft quoted wrong values of s²D(100). J\_n is now computed as ∂Γ(a, s)/∂a, which agrees with the exact integer recurrence to better than 10⁻²⁰ (C19).
+\end{itemize}
+
+The script produced a 241-row results table, \texttt{tests/\allowbreak{}data/\allowbreak{}review\_\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv}, which is now the regression fixture of this repository.
+
+\subsection{I.4 Independent reviewers (R1--R7)}\label{doc-docs-methodology--i4-independent-reviewers-r1r7}
+
+Seven reviewers, each with a different brief, read the paper and the draft report independently. None saw the others\textquotesingle{} reports or the author\textquotesingle s conclusions. Each received the derivation standard. Their briefs and principal contributions:
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1190}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1942}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6868}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reviewer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Brief
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal contributions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R1 & scope and framing & found independently that Lemma 4.1 reduces every measure to one function of −k ln F̄(t), so that the paper\textquotesingle s structure is "upside down"; c(t) depends on F, so the ODE argument fails; the printed f(t, y) drops cκ′; Bound 3 is false and H\_tot is constant \\
+R2 & inventive alternatives & the gamma-scale reduction (independently); an error in c(t); the f-monotonicity hypothesis of Bound 1 is superfluous \\
+R3 & comprehension & the notation gaps of §9 of the corrections \\
+R4 & soundness & Lemma 2.1 false (the y² counterexample); a Property 3 counterexample; the Example 5.1 thresholds \\
+R5 & structure & the proof of Bound 3 combines bounds in the wrong direction \\
+R6 & style & tone and concision; the language items in §10 of \texttt{docs/\allowbreak{}corrections.\allowbreak{}md} \\
+R7 & implementation readiness & the Bound 3 threshold s ≥ e\^{}\{ψ(n)\}; the proof of Lemma 4.2 sits inside the lemma environment \\
+\end{longtable}
+}
+
+}
+
+Every finding was checked numerically before it entered the report. Findings that could not be confirmed were dropped.
+
+\subsection{I.5 Review panel (A, B, C)}\label{doc-docs-methodology--i5-review-panel-a-b-c}
+
+A panel of three independent reviewers scored the report out of 10 and gave a verdict, in two rounds.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0859}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4605}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2268}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2268}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Round
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+B
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+C
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 7, changes requested & 7, changes requested & 8, changes requested \\
+2 & 9, changes requested (approve once two items are fixed) & 9, approve & 9, approve \\
+\end{longtable}
+}
+
+}
+
+\textbf{Round 1 blockers:}
+
+\begin{itemize}
+\tightlist
+\item
+  the s²D(100) values, which A and B both flagged; the cause was the J\_n quadrature (§I.3);
+\item
+  A asked for the Theorem 2.2 issue to be stated as circularity, not incompleteness.
+\end{itemize}
+
+Both were fixed. The values were recomputed with the derivative form of J\_n and confirmed by the recurrence.
+
+\textbf{Round 2.} Of A\textquotesingle s two remaining items, one was fixed. The other, the attribution of ψ(m + 1) − ln m, was kept with the direction of the divergence stated explicitly, on the evidence of a search excerpt of the cited paper (decision D5). The panel was capped at two rounds by the user\textquotesingle s cost instruction (D8).
+
+\subsection{I.6 Output of the review}\label{doc-docs-methodology--i6-output-of-the-review}
+
+\textbf{Files.}
+
+\begin{itemize}
+\tightlist
+\item
+  The referee report (major revision), with a self-contained HTML version for forwarding.
+\item
+  The figure.
+\item
+  The verification script, its results table and its log.
+\item
+  The consolidated review record and the panel ledger.
+\end{itemize}
+
+\textbf{Principal findings.} Proposition A; Proposition B (new, with proof); Corollary C, which replaces the invalid proof of Theorem 2.2; Property 3 false as printed; (4.2) and (4.4) inconsistent; Bounds 1 and 2 needing correction; Bound 3 and both examples false.
+
+\section{Part II. The codebase}\label{doc-docs-methodology--part-ii-the-codebase}
+
+\subsection{II.1 Requirements}\label{doc-docs-methodology--ii1-requirements}
+
+The user asked for three things:
+
+\begin{itemize}
+\tightlist
+\item
+  documentation of everything, in full detail, including the corrected parts and how decisions were made;
+\item
+  a codebase for the paper, with free choice of design and tools;
+\item
+  a report back when done.
+\end{itemize}
+
+They granted all approvals, and offered a GPU, which was not needed (D29).
+
+\subsection{II.2 Design, version 1}\label{doc-docs-methodology--ii2-design-version-1}
+
+A design document was drafted to a feature-specification template. It covers:
+
+\begin{itemize}
+\tightlist
+\item
+  the overview and the problem;
+\item
+  goals and non-goals;
+\item
+  critical user journeys;
+\item
+  the architecture, with key design choices;
+\item
+  alternatives considered;
+\item
+  non-functional requirements;
+\item
+  a file-by-file implementation plan and a verification plan.
+\end{itemize}
+
+Its central choice is the gamma-scale core with two backends (D11, D12).
+
+\subsection{II.3 Design review (Z, C, R)}\label{doc-docs-methodology--ii3-design-review-z-c-r}
+
+Three reviewers received design version 1, the referee report, the review script and the results table. They worked independently:
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1408}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3876}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4716}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reviewer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Brief
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Findings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Z & scope and architecture & 10 major, 7 nits \\
+C & numerical soundness, API and tests & 6 major, 6 nits; ran its own numerical checks \\
+R & implementation readiness & 3 blockers, 13 major, 3 nits \\
+\end{longtable}
+}
+
+}
+
+Z and R could not run numerical checks, so they labelled their accuracy figures as estimates.
+
+Every finding was resolved by acceptance, partial acceptance or a reasoned rebuttal. The resolutions are recorded in \texttt{docs/\allowbreak{}designs/\allowbreak{}design\_\allowbreak{}review\_\allowbreak{}resolution.\allowbreak{}md}, and design version 2 incorporates them. The most consequential:
+
+\begin{itemize}
+\tightlist
+\item
+  the regime plan was extended to D′, D̄, D̄′ and the k-versus-l measure;
+\item
+  the asymptotic coefficients are computed at run time, not generated with sympy;
+\item
+  test-only knobs were moved into a private module;
+\item
+  the verification suite became a port, with a defined status vocabulary and comparison rules;
+\item
+  the estimator interval became the exact binomial interval mapped through D;
+\item
+  a Risks and Mitigations section and a phase plan were added.
+\end{itemize}
+
+\subsection{II.4 Implementation, phase by phase}\label{doc-docs-methodology--ii4-implementation-phase-by-phase}
+
+\textbf{Phase P1: numerical core} (\texttt{special.\allowbreak{}py}, \texttt{divergence.\allowbreak{}py}). The regimes were fixed by measurement against the mp backend, not chosen in advance. The measurements and the problems they exposed:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Small s.} The closed form was compared with Gauss--Laguerre on s ∈ {[}0.25, 2{]} for 42 pairs. They cross near s = 1, hence S\_SMALL = 1 (D13).
+\item
+  \textbf{Mid-range.} Gauss--Laguerre on the centred form, at N = 80, 160 and 300, for s ∈ {[}2, s\_asym{]} and 18 pairs including (50, 1) and (1, 50). N = 80 gave ≤ 7 × 10⁻¹⁴; larger N was worse, because the weights underflow.
+\item
+  \textbf{Asymptotic series.} The symbolic derivation did not finish (development observation, not rerun). Exact per-pair arithmetic reproduced c₂ and c₃ and reached about 10⁻¹⁴ at s = 100 (D15).
+\item
+  \textbf{D′.} The cancellation predicted by reviewers C and R was confirmed, and D′ was given its own regime split (D16).
+\item
+  \textbf{D̄′.} At small s the direct form had an error of 1.4 × 10⁻⁴ for (20, 10) (2.5 × 10⁻⁶ with the conditional log-mean of code review fix S3; \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}); fixed by a covariance form (D18).
+\item
+  \textbf{Near the diagonal.} The closed form lost accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴; fixed by Gauss--Legendre on X = ln U (D17).
+\item
+  \textbf{Overflow.} Z\_a(s) overflowed for large a at small s; fixed with log-scaled forms.
+\end{enumerate}
+
+\textbf{Phase P2: parents, records, measures, direct integration.} Every Appendix A value of the referee report was reproduced to its printed 12 digits, in both backends. The gamma-representation sampler was confirmed by KS tests over eight seeds (development observation, not rerun; the kept test compares the sampler with the integrated record density, \texttt{docs/\allowbreak{}verification.\allowbreak{}md} §5).
+
+\textbf{Phase P3: printed formulas, bounds, inversion, estimator.}
+
+\begin{itemize}
+\tightlist
+\item
+  Every printed claim reproduced its review verdict. Examples: c(t) ratio 0.5; the ten (4.2)/(4.4) values; f(t, y) giving 4.048357061, 10.34155612 and 87.92670488; the thresholds 1.5262051 and 0.88467002; the (3, 2, 1) counterexample.
+\item
+  One defect was found in this phase: numerical differentiation through the mp core returned 0 or about 10⁴², because the mp functions worked at a fixed precision below that of \texttt{mpmath.\allowbreak{}diff}. Fixed by D20.
+\end{itemize}
+
+\textbf{Phase P4: verification suite, command line, figures.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Construction.} The suite was generated by a textual transformation of the review script\textquotesingle s check bodies, with 16 recorded edits (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §3).
+\item
+  \textbf{Quick run} (reduced sizes): 249 rows in 325 s. One chance KS failure occurred at the smallest simulation size; quick sizes were raised to one tenth of the full sizes (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §2).
+\item
+  \textbf{Full run:} 249 rows in 270 s (260.5 s after the round-2 panel-review fixes, from \texttt{results/\allowbreak{}verification\_\allowbreak{}log.\allowbreak{}txt}; 473 s once on a loaded machine), with 0 mismatches against the review table over the deterministic rows and identical statuses.
+\item
+  \textbf{Figures.} The five figures were checked for text overlaps and inspected visually. The layout was revised once.
+\end{itemize}
+
+\textbf{Phase P5: tests and documentation.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Fast tests:} 277 in 107 s; slow tests: 7 in 429 s (latest run, after the round-2 panel-review fixes). The counts are recorded in \texttt{docs/\allowbreak{}reviews.\allowbreak{}md}.
+\item
+  \textbf{Slow tests:} the calibration grids, the definition simulation, the estimator coverage (2000 replications) and the full suite against the review table.
+\item
+  \textbf{Defects found by the tests and fixed:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    a NaN for orders (1, 100), from overflow in the large-order quadrature (D19);
+  \item
+    loss of ln F in the far tail (D21);
+  \item
+    three test-design errors: the seam test compared different s, the strict-decrease test ignored the double-precision resolution near s = 0, and a coefficient test was more precise than its reference.
+  \end{itemize}
+\end{itemize}
+
+\subsection{II.5 Code review and final checks}\label{doc-docs-methodology--ii5-code-review-and-final-checks}
+
+These steps follow the implementation. Their outcome is recorded in \texttt{docs/\allowbreak{}reviews.\allowbreak{}md}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An iterative code review by one reviewer, planned for up to three rounds; two were run. Each finding is fixed or rebutted, and the full test suite is re-run after each round. The fixes of round 2 were reviewed by the panel instead of a third round.
+\item
+  A final round by a panel of three independent reviewers, on the code and the documentation together.
+\item
+  A drift check of every document against the code: function names, signatures, constants and quoted numbers.
+\end{enumerate}
+
+\subsection{II.6 Principles applied throughout}\label{doc-docs-methodology--ii6-principles-applied-throughout}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{No number without a run.} Every number in the documentation was produced by code in this repository (the library, the tests, the verification suite, \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py} or \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}), or copied from the review\textquotesingle s results table. The exceptions are a few development observations that were not rerun, which are labelled so (\texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}), and figures measured by a reviewer, which are attributed. Numbers from the design reviewers that were estimates are not used.
+\item
+  \textbf{Independent checks.} Each gamma-scale result is checked against integration in x. Each double-precision regime is checked against the mp backend, and each regime seam against its neighbour.
+\item
+  \textbf{Faithful transcription.} Printed formulas are transcribed with their source lines and evaluated, not paraphrased.
+\item
+  \textbf{Corrections carry their evidence.} Every correction names the check that settles it.
+\end{itemize}

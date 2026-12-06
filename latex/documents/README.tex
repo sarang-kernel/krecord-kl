@@ -1,0 +1,122 @@
+% README.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{krecord-kl}\label{doc-readme--krecord-kl}
+\label{doc-readme}\docpath{README.md}
+
+This is a reference implementation of the residual Kullback--Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the referee review of that paper and its full verification.
+
+\section{The idea in one line}\label{doc-readme--the-idea-in-one-line}
+
+With s = −k ln F̄(t), the paper\textquotesingle s residual measure is
+
+H(f\_\{n,k\}/f\_\{m,k\}; t) = D\_\{n,m\}(s) = ln{[}Γ(m, s)/Γ(n, s){]} + (n − m) J\_n(s)/Γ(n, s),
+
+the KL divergence between Gamma(n, 1) and Gamma(m, 1), both truncated below at s. This holds whatever the parent distribution F is (Proposition A). Everything else follows from this:
+
+\begin{itemize}
+\tightlist
+\item
+  D is strictly decreasing in s (Proposition B).
+\item
+  H determines F (Corollary C).
+\item
+  The past and k-versus-l measures, and the unconditional divergence, have closed forms.
+\item
+  Several printed results of the paper are false; the corrected forms are in \texttt{docs/\allowbreak{}corrections.\allowbreak{}md}.
+\end{itemize}
+
+\section{Quick start}\label{doc-readme--quick-start}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+import mpmath as mp
+from krecord_kl import Exponential, power2x, residual_kl, total_kl, paper
+
+residual_kl(Exponential(1.5), n=3, m=1, k=2, t=0.7)                  # 0.21463040543632...
+mp.nstr(residual_kl(Exponential(1.5), 3, 1, 2, "0.7", backend="mp", dps=55), 55)  # 55 digits; t
+↪  as a string is exact
+total_kl(3, 1)                                                        # 1.15242148963699...
+paper.bound3_claim(power2x(), 3, 1, 2, "0.3").holds                   # False: Bound 3 is refute
+↪ d
+\end{Verbatim}
+
+From the command line:
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+python -m krecord_kl kl --parent exp:1.5 --n 3 --m 1 --k 2 --t 0.7
+python -m krecord_kl values            # Appendix A of the referee report, recomputed
+python -m krecord_kl verify --out results/
+python -m krecord_kl figures --out results/figures
+python scripts/build_docs_html.py    # single-file HTML edition of the documentation (needs mark
+↪ down)
+python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document and two PDF book
+↪ s (needs pandoc, LuaLaTeX)
+\end{Verbatim}
+
+\section{What is in the repository}\label{doc-readme--what-is-in-the-repository}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2324}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7676}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Path
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contents
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}} & the library: gamma-scale core with double-precision and arbitrary-precision backends, parents, records, measures, corrected bounds, inversion, estimator, the paper\textquotesingle s printed formulas, the verification suite, figures, command line \\
+\texttt{tests/\allowbreak{}} & the fast and slow test sets and the regression fixtures; the test counts and the latest result are recorded in \texttt{docs/\allowbreak{}reviews.\allowbreak{}md} \\
+\texttt{docs/\allowbreak{}} & theory with proofs, corrections, numerics, verification, methodology, decisions, API, reproducibility; start at \texttt{docs/\allowbreak{}index.\allowbreak{}md} \\
+\texttt{results/\allowbreak{}} & the latest verification run, calibration tables, development measurements (\texttt{dev\_\allowbreak{}measurements.\allowbreak{}csv}) and figures \\
+\texttt{scripts/\allowbreak{}review\_\allowbreak{}verify\_\allowbreak{}kl\_\allowbreak{}krecords.\allowbreak{}py} & the review\textquotesingle s original verification script, kept unchanged \\
+\texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}, \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py} & regenerate every file in \texttt{results/\allowbreak{}calibration/\allowbreak{}} and \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv} \\
+\texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}py} & builds \texttt{docs\_\allowbreak{}html/\allowbreak{}krecord-\allowbreak{}kl-\allowbreak{}documentation.\allowbreak{}html}, a single-file edition of the README and every document, with the figures embedded \\
+\texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}latex.\allowbreak{}py}, \texttt{latex/\allowbreak{}} & the LaTeX editions: one LaTeX file per Markdown document in \texttt{latex/\allowbreak{}documents/\allowbreak{}}, and the books \texttt{latex/\allowbreak{}documentation.\allowbreak{}pdf} (every document except the case-study reports) and \texttt{latex/\allowbreak{}case-\allowbreak{}studies.\allowbreak{}pdf} (D95) \\
+\texttt{reference/\allowbreak{}} & the paper\textquotesingle s LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) \\
+\texttt{examples/\allowbreak{}} & \texttt{quickstart.\allowbreak{}py}, \texttt{reproduce\_\allowbreak{}paper.\allowbreak{}py}, \texttt{estimation\_\allowbreak{}demo.\allowbreak{}py} \\
+\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}} & the applications toolkit: record sequences, coordinates and measures, the primary gate and record statistics, fits, extremes, insurance treaties, design calculations, the data layer, the report layer, four case studies and the command line \texttt{krecord-\allowbreak{}kl-\allowbreak{}apps} (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}) \\
+\texttt{data/\allowbreak{}} & \texttt{manifest.\allowbreak{}csv} (SHA-256 of every downloaded and processed file), one card per data set in \texttt{cards/\allowbreak{}}, and the local cache \texttt{data/\allowbreak{}cache/\allowbreak{}} (not committed; \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps data fetch -\allowbreak{}-\allowbreak{}all} fills it) \\
+\texttt{results/\allowbreak{}apps/\allowbreak{}} & the four case studies on the real data: reports, tables, figures with their data, provenance and run logs \\
+\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}} & the corrected manuscript (\texttt{corrected.\allowbreak{}tex}, \texttt{corrected.\allowbreak{}pdf}), the change list, the difference document and the numbers it quotes \\
+\texttt{manuscript/\allowbreak{}revised/\allowbreak{}} & the full revision built on the gamma-scale results, with an applications section (\texttt{revised.\allowbreak{}tex}, \texttt{revised.\allowbreak{}pdf}), its generated numbers and figures, and \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md} \\
+\texttt{crosscheck/\allowbreak{}} & independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that is ready to run (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §6) \\
+\end{longtable}
+}
+
+}
+
+\section{Installation and tests}\label{doc-readme--installation-and-tests}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+pip install -e .[plot,test]
+pytest -q            # fast tests (about 2 minutes)
+pytest -q -m slow    # slow tests (about 7 minutes), including the full suite against the review
+↪  table
+\end{Verbatim}
+
+The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only for figures.
+
+\section{Applications}\label{doc-readme--applications}
+
+\texttt{pip install -\allowbreak{}e ".\allowbreak{}[apps]"} adds the applications toolkit. It fetches seven public data sets (glass-fibre strengths, Venice sea levels, Fort Collins precipitation, Danish fire losses, Secura Re claims, and optionally GHCN-Daily and USGS discharge series), and runs four case studies in reliability, climate and hydrology, reinsurance, and data-free design:
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+python -m krecord_kl.apps data fetch --all
+python -m krecord_kl.apps case run all          # reports in results/apps/<case>/report.md
+python -m krecord_kl.apps report lint
+\end{Verbatim}
+
+Each case study reports the domain quantity first (a breaking fraction, a return level, a premium, a design size), gates every stationary analysis on a trend and dependence test, and shows what the measure adds and what it cannot do. The guide is \texttt{docs/\allowbreak{}apps.\allowbreak{}md}.
+
+\section{Accuracy}\label{doc-readme--accuracy}
+
+The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 6.0 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ \{0.5, \ldots, 20\} and s ∈ {[}10⁻⁶, 10⁸{]} (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders up to 1 paired with orders above 60 at small s are also measured (≤ 4.5 × 10⁻¹³). Orders below about 0.01 are a documented limit. See \texttt{docs/\allowbreak{}numerics.\allowbreak{}md}. Mp results are mpf numbers; print them with \texttt{mp.\allowbreak{}nstr(\allowbreak{}value,\allowbreak{} digits)}, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.
+
+\section{Licence}\label{doc-readme--licence}
+
+MIT (see \texttt{LICENSE}). The paper\textquotesingle s source in \texttt{reference/\allowbreak{}} belongs to its authors and is not covered by this licence. Remove it before publishing this repository unless they agree.

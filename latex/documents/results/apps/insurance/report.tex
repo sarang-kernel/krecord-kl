@@ -1,0 +1,563 @@
+% results/apps/insurance/report.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Case study 3: ECOMOR and largest-claims treaties}\label{doc-results-apps-insurance-report--case-study-3-ecomor-and-largest-claims-treaties}
+\label{doc-results-apps-insurance-report}\docpath{results/apps/insurance/report.md \textperiodcentered{} case\_id = insurance; kinds = poisson; synthetic = false}
+
+\section{Decision}\label{doc-results-apps-insurance-report--decision}
+
+The treaty order r through its expected annual cost and spread, and ECOMOR against LCR (Table 3.4). Danish fire: xi-hat = 0.497 (95 \% Wald interval 0.23 to 0.764) above 10 million DKK; gate rejected. Secura Re: xi-hat = 0.221 (95 \% Wald interval -0.0343 to 0.477) above 2.5 million EUR; gate rejected. Because the gate rejects for Danish fire and Secura Re, the premiums are reported only as a sensitivity analysis.
+
+\section{Domain results}\label{doc-results-apps-insurance-report--domain-results}
+
+\textbf{Table \texttt{tables/\allowbreak{}data\_\allowbreak{}cards.\allowbreak{}csv}.} Data cards of the two portfolios: claims, periods, reporting threshold, inflation basis, ties in time and in size, licence.
+
+\begin{landscape}{\footnotesize\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0773}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0552}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0626}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0673}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1055}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0720}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1651}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1132}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0673}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1520}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+portfolio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+claims
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+periods
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+first\_year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+last\_year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+reporting\_threshold
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+unit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+inflation\_basis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+claims\_sharing\_a\_time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+tied\_sizes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+licence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Danish fire & 2167 & 11 & 1980 & 1990 & 1 & million DKK & 1985 values (adjusted by the source) & 948 & 746 & GPL (\textgreater= 2) (package DESCRIPTION) \\
+Secura Re & 371 & 14 & 1988 & 2001 & 1.2 & million EUR & inflation-corrected by the source & 371 & 2 & GPL (\textgreater= 2) (package DESCRIPTION) \\
+\end{longtable}
+}
+
+}\end{landscape}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Mean excess against threshold on a 50-point grid (a, c) and GPD quantile plots of the excesses above the fixed threshold (b, d; observations drawn in the image only, sources as in the data cards, GPL \textgreater= 2).}]{../results/apps/insurance/figures/tail_fit.png}}
+\caption{Mean excess against threshold on a 50-point grid (a, c) and GPD quantile plots of the excesses above the fixed threshold (b, d; observations drawn in the image only, sources as in the data cards, GPL \textgreater= 2).}
+\end{figure}
+
+\emph{Figure \texttt{figures/\allowbreak{}tail\_\allowbreak{}fit.\allowbreak{}png}.} Mean excess against threshold on a 50-point grid (a, c) and GPD quantile plots of the excesses above the fixed threshold (b, d; observations drawn in the image only, sources as in the data cards, GPL \textgreater= 2).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Danish fire} (2167 claims in 11 years, nu-hat = 197 per year). ECOMOR r = 1: median 14.53 million DKK, mean 38.2; r = 5: median 66.78. Empirical mean yearly ECOMOR payout for r = 1: 49.36. variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment).
+\item
+  \textbf{Secura Re} (371 claims in 14 years, nu-hat = 26.5 per year). ECOMOR r = 1: median 0.7999 million EUR, mean 1.401; r = 5: median 4.549. Empirical mean yearly ECOMOR payout for r = 1: 0.8537. fourth moment may be infinite (upper limit of xi \textgreater= 0.25).
+\end{itemize}
+
+\section{Gates}\label{doc-results-apps-insurance-report--gates}
+
+One Holm family per portfolio at alpha = 0.05: G1 (Kendall\textquotesingle s tau between claim size and time), G2 (lag-1 rank autocorrelation; Danish only, the largest p-value over random orders of claims that share a date) and the dispersion test of the yearly counts above each level.
+Verdict (Danish fire): rejected
+
+\begin{itemize}
+\tightlist
+\item
+  G1 Mann-Kendall: statistic -0.08842, p = 6.969e-10, Holm-adjusted 4.181e-09
+\item
+  G2 lag-1 rank autocorrelation: statistic 0.01292, p = 0.5118, Holm-adjusted 1
+\item
+  dispersion above 1: statistic 48.58, p = 0.0001, Holm-adjusted 0.0005
+\item
+  dispersion above 10: statistic 8.367, p = 0.6012, Holm-adjusted 1
+\item
+  dispersion above 20: statistic 17.17, p = 0.0745, Holm-adjusted 0.298
+\item
+  dispersion above 50: statistic 7.143, p = 0.912, Holm-adjusted 1
+\end{itemize}
+
+Verdict (Secura Re): rejected
+
+\begin{itemize}
+\tightlist
+\item
+  G1 Mann-Kendall: statistic 0.1109, p = 0.0026, Holm-adjusted 0.0104
+\item
+  dispersion above 1.2: statistic 54.7, p = 0.0001, Holm-adjusted 0.0005
+\item
+  dispersion above 2.5: statistic 20.29, p = 0.0884, Holm-adjusted 0.1768
+\item
+  dispersion above 5: statistic 23, p = 0.0469, Holm-adjusted 0.1407
+\item
+  dispersion above 7.5: statistic 13, p = 1, Holm-adjusted 1
+\item
+  note: G2 omitted: no observation has a time of its own
+\end{itemize}
+
+\textbf{Table \texttt{tables/\allowbreak{}gates.\allowbreak{}csv}.} Gate tests with raw and Holm-adjusted p-values, whether each test rejects at the Holm-adjusted level (test\_rejects) and the verdict of the portfolio\textquotesingle s family (verdict), followed by the descriptive record counts (k = 1, 2, 5; forward and backward), which do not enter the verdict.
+
+\begin{landscape}{\footnotesize\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0809}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.2464}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0766}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0766}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1130}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0860}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0693}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0911}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0693}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+portfolio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p\_value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+holm\_adjusted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+null
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+test\_rejects
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verdict
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+expected
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Danish fire & G1 Mann-Kendall & -0.08842 & 6.969e-10 & 4.181e-09 & asymptotic & yes & rejected & gate & \\
+Danish fire & G2 lag-1 rank autocorrelation & 0.01292 & 0.5118 & 1 & asymptotic & no & rejected & gate & \\
+Danish fire & dispersion above 1 & 48.58 & 0.0001 & 0.0005 & conditional-mc & yes & rejected & gate & \\
+Danish fire & dispersion above 10 & 8.367 & 0.6012 & 1 & conditional-mc & no & rejected & gate & \\
+Danish fire & dispersion above 20 & 17.17 & 0.0745 & 0.298 & conditional-mc & no & rejected & gate & \\
+Danish fire & dispersion above 50 & 7.143 & 0.912 & 1 & conditional-mc & no & rejected & gate & \\
+Danish fire & records upper forward k=1 (random within-time orders) & 8 & 1 & & permutation & & & descriptive & 8.259 \\
+Danish fire & records upper backward k=1 (random within-time orders) & 8 & 1 & & permutation & & & descriptive & 8.259 \\
+Danish fire & records upper forward k=2 (random within-time orders) & 15 & 0.992 & & permutation & & & descriptive & 14.52 \\
+Danish fire & records upper backward k=2 (random within-time orders) & 11 & 0.564 & & permutation & & & descriptive & 14.52 \\
+Danish fire & records upper forward k=5 (random within-time orders) & 27 & 0.504 & & permutation & & & descriptive & 30.88 \\
+Danish fire & records upper backward k=5 (random within-time orders) & 31 & 1 & & permutation & & & descriptive & 30.88 \\
+Secura Re & G1 Mann-Kendall & 0.1109 & 0.0026 & 0.0104 & permutation & yes & rejected & gate & \\
+Secura Re & dispersion above 1.2 & 54.7 & 0.0001 & 0.0005 & conditional-mc & yes & rejected & gate & \\
+Secura Re & dispersion above 2.5 & 20.29 & 0.0884 & 0.1768 & conditional-mc & no & rejected & gate & \\
+Secura Re & dispersion above 5 & 23 & 0.0469 & 0.1407 & conditional-mc & no & rejected & gate & \\
+Secura Re & dispersion above 7.5 & 13 & 1 & 1 & conditional-mc & no & rejected & gate & \\
+Secura Re & records upper forward k=1 (random within-time orders) & 4 & 1 & & permutation & & & descriptive & 6.495 \\
+Secura Re & records upper backward k=1 (random within-time orders) & 12 & 0.612 & & permutation & & & descriptive & 6.495 \\
+Secura Re & records upper forward k=2 (random within-time orders) & 7 & 1 & & permutation & & & descriptive & 10.99 \\
+Secura Re & records upper backward k=2 (random within-time orders) & 18 & 0.391 & & permutation & & & descriptive & 10.99 \\
+Secura Re & records upper forward k=5 (random within-time orders) & 16 & 0.926 & & permutation & & & descriptive & 22.06 \\
+Secura Re & records upper backward k=5 (random within-time orders) & 27 & 0.885 & & permutation & & & descriptive & 22.06 \\
+\end{longtable}
+}
+
+}\end{landscape}
+
+\section{Coordinate}\label{doc-results-apps-insurance-report--coordinate}
+
+\textbf{Table \texttt{tables/\allowbreak{}retention.\allowbreak{}csv}.} At each retention level t (fixed in advance): claims above t, the expected number of claims above t per year mu with its Garwood interval (Poisson model) and year-block interval (approximate), F-bar(t) among the claims with its Clopper-Pearson interval, the model mu, and the retention measure D-bar\_\{r+1,r\textquotesingle+1\}(mu) of treaties r and r\textquotesingle{} (Proposition E) with its end-point interval and the conditioning probabilities P(G\_\{r+1\} \textless{} mu) and P(G\_\{r\textquotesingle+1\} \textless{} mu). (Template F: threshold fixed in advance)
+
+\begin{landscape}{\tiny\setlength{\tabcolsep}{2pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0581}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0234}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0618}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0424}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0465}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0424}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0756}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0789}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0465}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0505}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0544}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0465}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0234}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0424}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0424}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0581}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0618}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0581}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0581}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 38\tabcolsep) * \real{0.0286}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+portfolio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+claims\_above
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mu\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mu\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mu\_yearblock\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mu\_yearblock\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F\_bar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F\_bar\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F\_bar\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mu\_model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r\_prime
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+measure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+measure\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+measure\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+cond\_prob\_n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+cond\_prob\_m
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+note
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Danish fire & 10 & 109 & 9.909 & 8.136 & 11.95 & 8.727 & 11.64 & 0.0503 & 0.04148 & 0.06036 & 9.909 & 1 & 2 & 0.269 & 0.2654 & 0.2701 & 0.9995 & 0.997 & \\
+Danish fire & 10 & 109 & 9.909 & 8.136 & 11.95 & 8.727 & 11.64 & 0.0503 & 0.04148 & 0.06036 & 9.909 & 2 & 3 & 0.1721 & 0.1652 & 0.1749 & 0.997 & 0.989 & \\
+Danish fire & 10 & 109 & 9.909 & 8.136 & 11.95 & 8.727 & 11.64 & 0.0503 & 0.04148 & 0.06036 & 9.909 & 5 & 6 & 0.06839 & 0.05691 & 0.07766 & 0.9294 & 0.864 & \\
+Danish fire & 20 & 36 & 3.273 & 2.292 & 4.531 & 2.091 & 4.455 & 0.01661 & 0.01166 & 0.02293 & 3.357 & 1 & 2 & 0.1967 & 0.1666 & 0.2278 & 0.8381 & 0.6351 & \\
+Danish fire & 20 & 36 & 3.273 & 2.292 & 4.531 & 2.091 & 4.455 & 0.01661 & 0.01166 & 0.02293 & 3.357 & 2 & 3 & 0.09986 & 0.08149 & 0.123 & 0.6351 & 0.4136 & \\
+Danish fire & 20 & 36 & 3.273 & 2.292 & 4.531 & 2.091 & 4.455 & 0.01661 & 0.01166 & 0.02293 & 3.357 & 5 & 6 & 0.02465 & 0.02013 & 0.03167 & 0.1139 & 0.04918 & \\
+Danish fire & 50 & 7 & 0.6364 & 0.2559 & 1.311 & 0.2727 & 1 & 0.00323 & 0.0013 & 0.006644 & 0.6577 & 1 & 2 & 0.1132 & 0.1018 & 0.1345 & 0.134 & 0.02686 & \\
+Danish fire & 50 & 7 & 0.6364 & 0.2559 & 1.311 & 0.2727 & 1 & 0.00323 & 0.0013 & 0.006644 & 0.6577 & 2 & 3 & 0.0542 & 0.04895 & 0.06452 & 0.02686 & 0.00413 & \\
+Danish fire & 50 & 7 & 0.6364 & 0.2559 & 1.311 & 0.2727 & 1 & 0.00323 & 0.0013 & 0.006644 & 0.6577 & 5 & 6 & 0.01426 & 0.01319 & 0.01641 & 5.363e-05 & 4.817e-06 & \\
+Secura Re & 2.5 & 101 & 7.214 & 5.876 & 8.766 & 5.5 & 9.071 & 0.2722 & 0.2276 & 0.3206 & 7.214 & 1 & 2 & 0.2612 & 0.2495 & 0.2672 & 0.994 & 0.9748 & \\
+Secura Re & 2.5 & 101 & 7.214 & 5.876 & 8.766 & 5.5 & 9.071 & 0.2722 & 0.2276 & 0.3206 & 7.214 & 2 & 3 & 0.1586 & 0.1439 & 0.1684 & 0.9748 & 0.9287 & \\
+Secura Re & 2.5 & 101 & 7.214 & 5.876 & 8.766 & 5.5 & 9.071 & 0.2722 & 0.2276 & 0.3206 & 7.214 & 5 & 6 & 0.05022 & 0.04054 & 0.06126 & 0.7258 & 0.5817 & \\
+Secura Re & 5 & 12 & 0.8571 & 0.4429 & 1.497 & 0.2143 & 1.571 & 0.03235 & 0.01682 & 0.05582 & 0.6086 & 1 & 2 & 0.12 & 0.1073 & 0.1406 & 0.2119 & 0.05599 & \\
+Secura Re & 5 & 12 & 0.8571 & 0.4429 & 1.497 & 0.2143 & 1.571 & 0.03235 & 0.01682 & 0.05582 & 0.6086 & 2 & 3 & 0.05744 & 0.05147 & 0.06758 & 0.05599 & 0.01145 & \\
+Secura Re & 5 & 12 & 0.8571 & 0.4429 & 1.497 & 0.2143 & 1.571 & 0.03235 & 0.01682 & 0.05582 & 0.6086 & 5 & 6 & 0.01493 & 0.0137 & 0.01705 & 0.0002657 & 3.201e-05 & \\
+Secura Re & 7.5 & 1 & 0.07143 & 0.001808 & 0.398 & 0 & 0.2143 & 0.002695 & 6.824e-05 & 0.01493 & 0.1242 & 1 & 2 & 0.09653 & 0.09459 & 0.106 & 0.002433 & 5.758e-05 & \\
+Secura Re & 7.5 & 1 & 0.07143 & 0.001808 & 0.398 & 0 & 0.2143 & 0.002695 & 6.824e-05 & 0.01493 & 0.1242 & 2 & 3 & 0.04655 & 0.04567 & 0.05086 & 5.758e-05 & 1.024e-06 & \\
+Secura Re & 7.5 & 1 & 0.07143 & 0.001808 & 0.398 & 0 & 0.2143 & 0.002695 & 6.824e-05 & 0.01493 & 0.1242 & 5 & 6 & 0.0127 & 0.01252 & 0.01358 & 1.735e-10 & 1.768e-12 & \\
+\end{longtable}
+}
+
+}\end{landscape}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Data-free retention measure of three treaty pairs against mu (Proposition E), with each portfolio\textquotesingle s estimated mu(t) at the fixed retention levels and its Garwood interval.}]{../results/apps/insurance/figures/retention_kl.png}}
+\caption{Data-free retention measure of three treaty pairs against mu (Proposition E), with each portfolio\textquotesingle s estimated mu(t) at the fixed retention levels and its Garwood interval.}
+\end{figure}
+
+\emph{Figure \texttt{figures/\allowbreak{}retention\_\allowbreak{}kl.\allowbreak{}png}.} Data-free retention measure of three treaty pairs against mu (Proposition E), with each portfolio\textquotesingle s estimated mu(t) at the fixed retention levels and its Garwood interval.
+
+Retention levels with no exceedances print \textquotesingle no exceedances\textquotesingle{} and no measure.
+
+\section{What the measure adds}\label{doc-results-apps-insurance-report--what-the-measure-adds}
+
+At a retention level defined by its expected exceedance count mu, the retention measure of treaties r and r\textquotesingle{} is D-bar\_\{r+1,r\textquotesingle+1\}(mu) for every claim-size law (Proposition E): an exact, distribution-free reading under Poisson claim counts independent of the sizes (Table 3.3, Figure 3.3).
+
+\begin{quote}
+For fixed treaty orders, the retention measure at a fixed level t is a function of μ(t) = νF̄(t) alone, the expected number of claims above t per period; it carries no information about the claim-size law beyond μ(t), and it assumes Poisson claim counts independent of the claim sizes.
+\end{quote}
+
+\section{What it cannot do}\label{doc-results-apps-insurance-report--what-it-cannot-do}
+
+Two tails with the same mu(20) have identical retention measures but different ECOMOR premiums (Table 3.5, Figure 3.4): the measure says nothing about the size of the payouts. Claims from one fire may be dependent, which the Poisson model ignores; the year-block intervals are printed beside the Poisson-model ones for that reason.
+
+\section{sensitivity: stationarity or Poisson counts rejected}\label{doc-results-apps-insurance-report--sensitivity-stationarity-or-poisson-counts-rejected}
+
+\textbf{Table \texttt{tables/\allowbreak{}premiums.\allowbreak{}csv}.} Expected annual payout (none where xi or the upper 95 \% Wald limit of xi, column xi\_upper\_rule, reaches 1), standard deviation (none where xi or that limit reaches 0.5), median and 90 \% quantile with standard errors, the parametric and year-block bootstrap intervals of the median, P(N \textless{} r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR treaties of order r = 1-10; then the threshold-sensitivity runs. The main rows give the number B of bootstrap replicates and how many parametric and year-block refits failed or did not converge; those are excluded from the intervals.
+
+\begin{landscape}{\tiny\setlength{\tabcolsep}{2pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0530}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0148}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0275}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0148}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0275}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0233}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0360}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0275}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 54\tabcolsep) * \real{0.0445}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+portfolio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+threshold
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+run
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+treaty
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+q90
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mc\_se\_mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mc\_se\_median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p\_fewer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+xi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+xi\_upper\_rule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+note
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+median\_param\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+median\_param\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+median\_yearblock\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+median\_yearblock\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+empirical\_mean\_payout
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+xi\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+xi\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+frac\_param\_xi\_ge\_0\_5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+frac\_param\_xi\_ge\_1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+frac\_yearblock\_xi\_ge\_0\_5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bootstrap\_B
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bootstrap\_failed\_param
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bootstrap\_\allowbreak{}failed\_\allowbreak{}yearblock
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Danish fire & 10 & main & 1 & ecomor & 38.2 & & 14.53 & 82.95 & & 0.05605 & 5.504e-84 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 8.431 & 23.44 & 8.597 & 21.01 & 49.36 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 1 & lcr & 73.02 & & 48.61 & 130.5 & & 0.08219 & 5.504e-84 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 35.85 & 68.01 & 37.74 & 61.84 & 80.06 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 2 & ecomor & 57.48 & & 30.84 & 119.8 & & 0.08563 & 5.449e-82 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 19.14 & 48.08 & 19.78 & 43.66 & 62.93 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 2 & lcr & 107.8 & & 80.88 & 183.3 & & 0.1263 & 5.449e-82 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 61.7 & 110 & 64.43 & 100.1 & 110.8 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 3 & ecomor & 72.04 & & 44.42 & 143.9 & & 0.1109 & 3.596e-80 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 28.96 & 67.26 & 30.3 & 61.2 & 74.54 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 3 & lcr & 133 & & 105.4 & 218 & & 0.1408 & 3.596e-80 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 82.51 & 140.2 & 85.24 & 128 & 134.7 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 4 & ecomor & 84.15 & & 56.2 & 162.3 & & 0.1208 & 1.78e-78 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 38 & 83.24 & 39.8 & 75.36 & 84.19 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 4 & lcr & 153.3 & & 125.7 & 244.7 & & 0.1502 & 1.78e-78 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 99.76 & 164.5 & 102.6 & 151 & 154.7 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 5 & ecomor & 94.86 & & 66.78 & 177.6 & & 0.127 & 7.051e-77 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 46.6 & 96.66 & 49.33 & 87.66 & 93.76 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 5 & lcr & 170.6 & & 143 & 266.6 & & 0.1591 & 7.051e-77 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 114.4 & 184.9 & 117.9 & 170.4 & 172.4 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 6 & ecomor & 104.7 & & 76.58 & 191.2 & & 0.1402 & 2.327e-75 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 55.09 & 109.7 & 58.1 & 98.74 & 106.2 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 6 & lcr & 185.8 & & 158.4 & 285.1 & & 0.1764 & 2.327e-75 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 127.4 & 202.6 & 131.2 & 186.9 & 188.1 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 7 & ecomor & 113.8 & & 85.6 & 203.5 & & 0.1496 & 6.583e-74 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 63.22 & 121.3 & 66.64 & 108.8 & 116.7 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 7 & lcr & 199.3 & & 172.1 & 301.4 & & 0.179 & 6.583e-74 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 139.5 & 218.1 & 143.5 & 202.4 & 201.8 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 8 & ecomor & 122.6 & & 94.43 & 214.4 & & 0.1531 & 1.63e-72 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 70.55 & 132.7 & 75.03 & 118.6 & 124.5 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 8 & lcr & 211.5 & & 184.4 & 316.1 & & 0.1871 & 1.63e-72 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 149.9 & 231.8 & 154.8 & 216.5 & 213.9 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 9 & ecomor & 130.9 & & 102.9 & 224.8 & & 0.1599 & 3.586e-71 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 77.4 & 142.3 & 83 & 127.2 & 133.3 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 9 & lcr & 222.6 & & 195.7 & 329.4 & & 0.2067 & 3.586e-71 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 159.2 & 244.5 & 164.9 & 229.4 & 225.1 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 10 & ecomor & 139 & & 111.1 & 235.1 & & 0.1732 & 7.102e-70 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 84.13 & 151.5 & 90.69 & 136 & 140.7 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 10 & main & 10 & lcr & 232.8 & & 206.1 & 341.5 & & 0.2 & 7.102e-70 & 0.497 & 0.7641 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 168.7 & 255.9 & 174.3 & 241.2 & 235.3 & 0.2299 & 0.7641 & 0.4372 & 0 & 0.5126 & 199 & 0 & 0 \\
+Danish fire & 5 & threshold sensitivity & 1 & ecomor & 66.4 & & 18.01 & 123.8 & & 0.0706 & 5.504e-84 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 1 & lcr & 104.5 & & 54.3 & 179.8 & & 0.1188 & 5.504e-84 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 2 & ecomor & 91.25 & & 37.65 & 174.7 & & 0.1251 & 5.449e-82 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 2 & lcr & 142.6 & & 88.29 & 242.7 & & 0.1566 & 5.449e-82 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 3 & ecomor & 108.2 & & 53.12 & 204 & & 0.1413 & 3.596e-80 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 3 & lcr & 168.3 & & 113 & 279.6 & & 0.1826 & 3.596e-80 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 4 & ecomor & 121.5 & & 65.71 & 225.9 & & 0.163 & 1.78e-78 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 4 & lcr & 188.3 & & 132.9 & 306.7 & & 0.1999 & 1.78e-78 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 5 & ecomor & 132.7 & & 76.82 & 242.1 & & 0.1775 & 7.051e-77 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 5 & lcr & 205 & & 149.6 & 328.4 & & 0.2151 & 7.051e-77 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 6 & ecomor & 142.5 & & 86.52 & 256.2 & & 0.1815 & 2.327e-75 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 6 & lcr & 219.5 & & 164.1 & 346.6 & & 0.2226 & 2.327e-75 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 7 & ecomor & 151.3 & & 95.31 & 268.2 & & 0.181 & 6.583e-74 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 7 & lcr & 232.3 & & 177.1 & 362 & & 0.2288 & 6.583e-74 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 8 & ecomor & 159.2 & & 103.3 & 278.8 & & 0.1922 & 1.63e-72 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 8 & lcr & 243.9 & & 188.8 & 375.6 & & 0.2347 & 1.63e-72 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 9 & ecomor & 166.5 & & 110.7 & 288.3 & & 0.2067 & 3.586e-71 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 9 & lcr & 254.4 & & 199.6 & 388 & & 0.2166 & 3.586e-71 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 10 & ecomor & 173.3 & & 117.6 & 297.2 & & 0.2123 & 7.102e-70 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 5 & threshold sensitivity & 10 & lcr & 264.2 & & 209.5 & 399.4 & & 0.2252 & 7.102e-70 & 0.6315 & 0.8503 & infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 1 & ecomor & & & 14.25 & 105.2 & & 0.06014 & 5.504e-84 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 1 & lcr & & & 46.77 & 154.5 & & 0.08929 & 5.504e-84 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 2 & ecomor & & & 29.32 & 145.3 & & 0.092 & 5.449e-82 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 2 & lcr & & & 77.67 & 208.2 & & 0.1297 & 5.449e-82 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 3 & ecomor & & & 41.41 & 168.7 & & 0.1099 & 3.596e-80 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 3 & lcr & & & 101.5 & 241.8 & & 0.1424 & 3.596e-80 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 4 & ecomor & & & 52.14 & 186 & & 0.1271 & 1.78e-78 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 4 & lcr & & & 121.6 & 267 & & 0.1591 & 1.78e-78 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 5 & ecomor & & & 62.17 & 199.9 & & 0.1404 & 7.051e-77 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 5 & lcr & & & 139.1 & 288.1 & & 0.1687 & 7.051e-77 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 6 & ecomor & & & 71.84 & 212.3 & & 0.1481 & 2.327e-75 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 6 & lcr & & & 154.7 & 306.3 & & 0.1661 & 2.327e-75 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 7 & ecomor & & & 81.3 & 223.9 & & 0.1513 & 6.583e-74 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 7 & lcr & & & 168.8 & 322.7 & & 0.1679 & 6.583e-74 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 8 & ecomor & & & 90.51 & 235.1 & & 0.1595 & 1.63e-72 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 8 & lcr & & & 181.5 & 337.1 & & 0.1888 & 1.63e-72 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 9 & ecomor & & & 99.38 & 245.9 & & 0.1694 & 3.586e-71 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 9 & lcr & & & 193 & 350.4 & & 0.1968 & 3.586e-71 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 10 & ecomor & & & 107.9 & 255.7 & & 0.1644 & 7.102e-70 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+Danish fire & 20 & threshold sensitivity & 10 & lcr & & & 203.6 & 362.5 & & 0.2015 & 7.102e-70 & 0.6842 & 1.223 & expected payout may be infinite (upper limit of xi \textgreater= 1); infinite variance (xi \textgreater= 0.5) & & & & & & & & & & & & & \\
+\end{longtable}
+}
+
+}\end{landscape}
+
+\emph{60 further rows in the CSV.}
+
+\textbf{Table \texttt{tables/\allowbreak{}matched\_\allowbreak{}tails.\allowbreak{}csv}.} A GPD tail (xi = 0.497) and a lognormal tail (sigma = 1) matched to the Danish mu(20) = 3.273 claims per year: identical retention measures (Proposition E), different ECOMOR premiums. The conditioning probabilities are those of the pair (1, 2). (Template F: threshold fixed in advance)
+
+\begin{landscape}{\footnotesize\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0780}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0483}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0504}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0260}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0708}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0630}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.3035}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0780}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0780}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0780}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0630}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0630}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+family
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+xi\_rule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mu\_at\_20
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ecomor\_median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ecomor\_mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+note
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+retention\_12
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+retention\_23
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+retention\_56
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+cond\_prob\_n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+cond\_prob\_m
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+genpareto & 0.497 & 3.273 & 1 & 13.67 & 36.39 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 2 & 29.23 & 54.72 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 3 & 42.06 & 68.45 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 4 & 53.11 & 79.9 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 5 & 63 & 89.93 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 6 & 72.09 & 98.97 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 7 & 80.37 & 107.2 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 8 & 88.07 & 114.9 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 9 & 95.32 & 122.1 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+genpareto & 0.497 & 3.273 & 10 & 102.2 & 129 & variance may be infinite (upper limit of xi \textgreater= 0.5); Monte Carlo error unstable (infinite fourth moment) & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 1 & 7.25 & 12.68 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 2 & 16.47 & 22.56 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 3 & 24.93 & 31.21 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 4 & 32.83 & 39.15 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 5 & 40.2 & 46.58 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 6 & 47.17 & 53.59 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 7 & 53.94 & 60.33 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 8 & 60.44 & 66.79 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 9 & 66.71 & 73.05 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+lognormal & 0 & 3.273 & 10 & 72.77 & 79.1 & & 0.1967 & 0.09986 & 0.02465 & 0.8381 & 0.6351 \\
+\end{longtable}
+}
+
+}\end{landscape}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Median annual payout of ECOMOR and LCR treaties against the order r (lines), with the parametric bootstrap band (shaded) and the year-block bootstrap band (dotted); means as open squares where they are finite.}]{../results/apps/insurance/figures/premiums.png}}
+\caption{Median annual payout of ECOMOR and LCR treaties against the order r (lines), with the parametric bootstrap band (shaded) and the year-block bootstrap band (dotted); means as open squares where they are finite.}
+\end{figure}
+
+\emph{Figure \texttt{figures/\allowbreak{}premiums.\allowbreak{}png}.} Median annual payout of ECOMOR and LCR treaties against the order r (lines), with the parametric bootstrap band (shaded) and the year-block bootstrap band (dotted); means as open squares where they are finite.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b).}]{../results/apps/insurance/figures/matched_tails.png}}
+\caption{A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b).}
+\end{figure}
+
+\emph{Figure \texttt{figures/\allowbreak{}matched\_\allowbreak{}tails.\allowbreak{}png}.} A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b).
+
+\section{Provenance}\label{doc-results-apps-insurance-report--provenance}
+
+The environment, data hashes, seeds and fixed choices are in \texttt{provenance.\allowbreak{}csv}; warnings and timings are in \texttt{run\_\allowbreak{}log.\allowbreak{}txt}.

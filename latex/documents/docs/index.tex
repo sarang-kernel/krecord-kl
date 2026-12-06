@@ -1,0 +1,54 @@
+% docs/index.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Documentation map}\label{doc-docs-index--documentation-map}
+\label{doc-docs-index}\docpath{docs/index.md}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2376}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7624}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Document
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Read it for
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\hyperref[doc-docs-theory]{theory.md} & the corrected theory with complete proofs: Propositions A, A′ and B, Corollaries C and D, the derivative formula, the large-s expansion, the corrected properties and bounds, the examples on the gamma scale, the estimator, and (§11) the mathematical basis of the applications toolkit with Propositions B′ and E \\
+\hyperref[doc-docs-corrections]{corrections.md} & every item of the paper in order, with its status, the check that settles it, the library function that evaluates the printed form, and LaTeX replacement text; the table of printed numbers against source labels \\
+\hyperref[doc-docs-numerics]{numerics.md} & how each function is evaluated, the regimes and their constants, the measured accuracy and speed, and the failure modes found during development \\
+\hyperref[doc-docs-verification]{verification.md} & the status vocabulary, the comparison rules against the review, the port of the review script, the catalogue of checks C1--C24, and the test inventory \\
+\hyperref[doc-docs-methodology]{methodology.md} & how the review was done and how the codebase was designed, reviewed, built and tested, in order \\
+\hyperref[doc-docs-decisions]{decisions.md} & every decision, with its alternatives, reasons and evidence \\
+\hyperref[doc-docs-reviews]{reviews.md} & the code reviews and the final checks of the documentation against the code \\
+\hyperref[doc-docs-api]{api.md} & every public function, with its signature and behaviour \\
+\hyperref[doc-docs-apps]{apps.md} & the applications toolkit: data, the four case studies and their results, the command line, costs, deviations from the design \\
+\hyperref[doc-docs-api-apps]{api\_apps.md} & every public function of the toolkit (generated from the code) \\
+\hyperref[doc-manuscript-revised-revision-notes]{.\allowbreak{}.\allowbreak{}/\allowbreak{}manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} & the full revision of the paper: where each item of the submitted version went, the new results and the open points for the authors \\
+\hyperref[doc-docs-diagrams]{diagrams.md} & figures generated from the code: evaluation regimes, accuracy maps, the import graph, the verification registry and the cross-checks \\
+\hyperref[doc-docs-reproducibility]{reproducibility.md} & environment, versions, commands, run times and seeds \\
+\hyperref[doc-docs-designs-krecord-kl-design]{designs/\allowbreak{}krecord\_\allowbreak{}kl\_\allowbreak{}design.\allowbreak{}md} & the design (version 2) \\
+\hyperref[doc-docs-designs-design-review-resolution]{designs/\allowbreak{}design\_\allowbreak{}review\_\allowbreak{}resolution.\allowbreak{}md} & the design-review findings and how each was resolved \\
+\hyperref[doc-docs-designs-applications-design]{designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md} & the applications design (version 3), with its review record in \texttt{designs/\allowbreak{}applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md} \\
+\end{longtable}
+}
+
+}
+
+\section{Where to start}\label{doc-docs-index--where-to-start}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{For questions about the paper:} \texttt{corrections.\allowbreak{}md} (summary table first), then \texttt{theory.\allowbreak{}md}.
+\item
+  \textbf{For questions about how a number was computed:} \texttt{numerics.\allowbreak{}md}, then the check in \texttt{verification.\allowbreak{}md}.
+\item
+  \textbf{For questions about why something was done:} \texttt{decisions.\allowbreak{}md}.
+\item
+  \textbf{For using the measure on data:} \texttt{apps.\allowbreak{}md}, then the case-study reports in \texttt{results/\allowbreak{}apps/\allowbreak{}}.
+\end{itemize}

@@ -1,0 +1,319 @@
+% docs/verification.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Verification: the check suite (C1--C24) and the tests}\label{doc-docs-verification--verification-the-check-suite-c1c24-and-the-tests}
+\label{doc-docs-verification}\docpath{docs/verification.md}
+
+\textbf{Running it.}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl verify -\allowbreak{}-\allowbreak{}out results/\allowbreak{}} runs checks C1--C24. It writes \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv}, with one row per comparison, and \texttt{results/\allowbreak{}verification\_\allowbreak{}log.\allowbreak{}txt}, with a narrative log and the package versions.
+\item
+  \texttt{-\allowbreak{}-\allowbreak{}quick} reduces the simulation sizes and the dense grid.
+\end{itemize}
+
+\textbf{Latest full run.} 249 rows in 260.5 s on this host, single process, after the round-2 panel-review fixes (the wall time is the last line of \texttt{results/\allowbreak{}verification\_\allowbreak{}log.\allowbreak{}txt}; other runs took 258.5 s, 270 s, 277 s, 363 s and 473 s, depending on machine load). \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} from this run is byte-identical to the one written before the round-2 fixes. 0 mismatches against the review table. The deterministic rows agree with the review\textquotesingle s table to the printed digits (§4).
+
+\section{1. Status vocabulary}\label{doc-docs-verification--1-status-vocabulary}
+
+The \texttt{status} column reports what a check found about \textbf{the paper\textquotesingle s statement}. It does not report whether the software works.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2413}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7587}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{OK} & the statement, or the library\textquotesingle s value, is confirmed by the independent computation \\
+\texttt{FAIL} & the paper\textquotesingle s statement is refuted; for a false claim this is the expected outcome \\
+\texttt{info} & a value is recorded; the paper makes no claim for these inputs (e.g. Bound 1 for n \textless{} m, or a density shape that is neither increasing nor decreasing) \\
+\texttt{decreasing} / \texttt{NOT monotone} & the monotonicity found for D on the grid (C6) \\
+\texttt{(\allowbreak{}4.\allowbreak{}2) OK} / \texttt{(\allowbreak{}4.\allowbreak{}4) OK} / \texttt{neither} & which of (4.2) and (4.4) reproduces H under one reading of E(ln ν*) (C3) \\
+\end{longtable}
+}
+
+}
+
+\textbf{Expected FAIL rows.} There are 33: C5 has 6, C9 6, C10 6, C12 8, C14 4 and C21 3. \texttt{tests/\allowbreak{}test\_\allowbreak{}regression\_\allowbreak{}and\_\allowbreak{}suite.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}expected\_\allowbreak{}fail\_\allowbreak{}rows\_\allowbreak{}enumerated} reads them from the fixture, so they are never retyped.
+
+\section{2. Comparison rules (regression against the review)}\label{doc-docs-verification--2-comparison-rules-regression-against-the-review}
+
+The fixture \texttt{tests/\allowbreak{}data/\allowbreak{}review\_\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} is the review\textquotesingle s 241-row table, copied unchanged.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Order.} Rows 1--241 of a full run correspond, in order, to the 241 rows of the fixture. Each pair must have the same \texttt{check}, \texttt{paper\_\allowbreak{}item} and \texttt{status}.
+\item
+  \textbf{Deterministic rows} (everything except C1 and C20).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Every number in \texttt{params}, \texttt{paper\_\allowbreak{}value}, \texttt{direct\_\allowbreak{}value} and \texttt{note} must agree with the number in the same position of the fixture to one unit in the last printed digit.
+  \item
+    Numbers below 10⁻²⁰ in magnitude are quadrature noise, such as "max \textbar diff\textbar{} = 8.69e-31". For these, both values must be below 10⁻²⁰.
+  \end{itemize}
+\item
+  \textbf{Simulation rows (C1).} These are compared on status only. The first C1 simulation now uses \texttt{numpy.\allowbreak{}random.\allowbreak{}Generator} with seed 12345, where the review used the stdlib \texttt{random} module with the same seed, so its statistics differ. C1b (seed 20261127) and C1c (seed 777) used numpy in the review, and they reproduce digit for digit.
+\item
+  \textbf{C20} is a double-precision quadrature, compared on status. It also reproduces digit for digit.
+\item
+  \textbf{C24} is new. Its rows follow row 241 and must be \texttt{OK} or \texttt{info}.
+\end{enumerate}
+
+\textbf{Quick mode.} Simulation sizes are one tenth of the full sizes (at least 2000), and the dense grid has 40 points instead of 200. Each C1 row is a Kolmogorov--Smirnov test at level 0.01. With ten such tests in seven rows, about one run in ten shows a chance FAIL at reduced size. This happened once during development, at one twentieth of the size: p = 0.009 for (n, k) = (4, 3) with 1000 replicates. A 20000-replicate rerun of the same configuration gave p = 0.92.
+
+\section{3. The port}\label{doc-docs-verification--3-the-port}
+
+\texttt{verification.\allowbreak{}py} was generated from the check bodies of \texttt{scripts/\allowbreak{}review\_\allowbreak{}verify\_\allowbreak{}kl\_\allowbreak{}krecords.\allowbreak{}py}. The original is kept byte-identical; its SHA-256 is 83561D30A74F2535\allowbreak{}5B9D7453F7078043\allowbreak{}A8532D49451FDF81\allowbreak{}F3C21EA0D8A7E84C\allowbreak{}.\allowbreak{}
+
+\textbf{Helper names.} The helpers the check bodies call resolve to the library through a compatibility layer:
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5602}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4398}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Review helper
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolves to
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{psi}, \texttt{kl\_\allowbreak{}gamma\_\allowbreak{}total}, \texttt{past\_\allowbreak{}closed}, \texttt{J} & the mp backend: \texttt{divergence.\allowbreak{}D}, \texttt{total\_\allowbreak{}kl}, \texttt{D\_\allowbreak{}past}, \texttt{special.\allowbreak{}mp\_\allowbreak{}upper\_\allowbreak{}log\_\allowbreak{}moment} \\
+\texttt{lemma41}, \texttt{lemma42}, \texttt{paper\_\allowbreak{}c} & \texttt{paper.\allowbreak{}lemma\_\allowbreak{}4\_\allowbreak{}1}, \texttt{lemma\_\allowbreak{}4\_\allowbreak{}2}, \texttt{c\_\allowbreak{}printed} \\
+\texttt{f\_\allowbreak{}rec}, \texttt{Sbar\_\allowbreak{}rec}, \texttt{F\_\allowbreak{}rec}, \texttt{hazard\_\allowbreak{}rec}, \texttt{rhazard\_\allowbreak{}rec}, \texttt{H\_\allowbreak{}direct}, \texttt{Hpast\_\allowbreak{}direct}, \texttt{Htotal\_\allowbreak{}direct}, \texttt{psi\_\allowbreak{}direct}, \texttt{true\_\allowbreak{}c} & \texttt{\_\allowbreak{}direct} (integration in x; independent of the gamma-scale core) \\
+\texttt{exp\_\allowbreak{}parent}, \texttt{finite\_\allowbreak{}range}, \texttt{power2x}, \texttt{weibull}, \texttt{PARENTS} & the library parents, wrapped to expose \texttt{name}, \texttt{sf}, \texttt{pdf}, \texttt{lo}, \texttt{hi} and \texttt{f\_\allowbreak{}monotone} \\
+\end{longtable}
+}
+
+}
+
+\textbf{Textual edits (16).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{def main(\allowbreak{}):\allowbreak{}} became \texttt{\_\allowbreak{}review\_\allowbreak{}main(\allowbreak{}quick)}.
+\item
+  \texttt{def supplementary(\allowbreak{}):\allowbreak{}} became \texttt{\_\allowbreak{}review\_\allowbreak{}supplementary(\allowbreak{}quick)}.
+\item
+  \texttt{random.\allowbreak{}seed(\allowbreak{}12345)} became \texttt{\_\allowbreak{}rng =\allowbreak{} np.\allowbreak{}random.\allowbreak{}default\_\allowbreak{}rng(\allowbreak{}12345)}.
+\item
+  \texttt{random.\allowbreak{}expovariate(\allowbreak{}1.\allowbreak{}0)} became \texttt{\_\allowbreak{}rng.\allowbreak{}exponential(\allowbreak{})}.
+\item
+  \texttt{random.\allowbreak{}random(\allowbreak{})} became \texttt{\_\allowbreak{}rng.\allowbreak{}random(\allowbreak{})}.
+\item
+  \texttt{range(\allowbreak{}20000)} became \texttt{range(\allowbreak{}\_\allowbreak{}N(\allowbreak{}20000,\allowbreak{} quick))}, and the C1 parameter text became \texttt{\{\_\allowbreak{}N(\allowbreak{}20000,\allowbreak{} quick)\} reps}.
+\item
+  The C7 parent \texttt{Parent(\allowbreak{}"Y=\allowbreak{}X\textasciicircum{}2,\allowbreak{} X\textasciitilde{}Exp(\allowbreak{}1)",\allowbreak{} …)} became \texttt{\_\allowbreak{}compat(\allowbreak{}Weibull(\allowbreak{}0.\allowbreak{}5),\allowbreak{} "Y=\allowbreak{}X\textasciicircum{}2,\allowbreak{} X\textasciitilde{}Exp(\allowbreak{}1)")}. These are the same law: F̄(y) = exp(−√y).
+\item
+  The C6b grid of 200 points became \texttt{G} points (200 in a full run, 40 in quick mode).
+\item
+  The C6b \texttt{range(\allowbreak{}199)} became \texttt{range(\allowbreak{}G − 1)}.
+\item
+  The C6b parameter text "200 s-points" became \texttt{\{G\} s-\allowbreak{}points}.
+\item
+  The C6b note text "(all 200 pts/pair)" became \texttt{\{G\}}.
+\item
+  The file writes at the end of \texttt{main} were removed; the driver writes the files.
+\item
+  The C1b size became \texttt{R1 =\allowbreak{} \_\allowbreak{}N(\allowbreak{}100000,\allowbreak{} quick)}.
+\item
+  The C1b parameter text became \texttt{\{R1\} reps}.
+\item
+  The C1c size became \texttt{\_\allowbreak{}N(\allowbreak{}1\_\allowbreak{}000\_\allowbreak{}000,\allowbreak{} quick)}, and its pool became \texttt{60 * R}.
+\item
+  The C1c parameter text became \texttt{\{R\} reps}.
+\end{enumerate}
+
+\textbf{Precision policy.}
+
+\begin{itemize}
+\tightlist
+\item
+  Direct integration uses mpmath at 30 digits, as in the review.
+\item
+  The gamma-scale side uses the mp backend at 30 digits.
+\item
+  The double-precision backend is assessed only by C24 and the calibration tests.
+\end{itemize}
+
+\section{4. Catalogue of checks}\label{doc-docs-verification--4-catalogue-of-checks}
+
+Each entry gives what is checked, why, how, and the outcome of the latest full run. "Rows" is the number of rows in the results table. Parents are named as in the review: exponential(a), finite-range(a, b), f(x) = 2x on (0, 1{]}, and weibull(c).
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0745}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2006}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0630}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3410}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1891}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paper item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rows
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statuses
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What and how
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1 & (1.4), (1.5), k-record definition & 7 & OK 7 & Records simulated from their definition: a heap of the k largest (upper) or smallest (lower) values. k·Y for upper records (Exp(1) parent) and −k ln F(Y) for lower records (Uniform(0, 1) parent) are compared with Gamma(n) by KS tests. (n, k) = (1, 2), (3, 2), (4, 3); 2 × 10⁴ replicates; then 10⁵ replicates (seed 20261127); then (3, 2) with 10⁶ replicates (seed 777). & all p \textgreater{} 0.01; the 10⁶ run gives mean 2.99986, variance 2.9991, p = 0.982 \\
+C2 & Lemma 4.1; Proposition A & 42 & OK 42 & H by integration in x, against Lemma 4.1 and against D\_\{n,m\}(s(t)) by quadrature on the u-scale. 5 parents, (n, m, k) ∈ \{(3, 1, 2), (2, 5, 1), (4, 2, 3)\}, t ∈ \{0.2, 0.7, 1.4\} within the support. & maximum difference 2.2 × 10⁻³¹ (review run: 8.7 × 10⁻³¹) \\
+C3 & Remark 4.1 (4.2), Example 4.1 (4.4) & 4 & (4.2) OK 1, neither 3 & (4.2) and (4.4) evaluated under four readings of E(ln ν*); finite-range(2, 3), n = 3, m = 1, k = 2, t = 0.7. The fifth reading of \texttt{docs/\allowbreak{}corrections.\allowbreak{}md} §6 (the unnormalised J\_n, under which (4.2) = 2.547804734) is not a C3 row, because the review script had four; \texttt{tests/\allowbreak{}test\_\allowbreak{}paper.\allowbreak{}py} asserts it. & only the partial expectation satisfies (4.2); (4.4) needs the unnormalised J\_n; no reading satisfies both \\
+C4 & Lemma 4.2, (4.3), (4.5) & 30 & OK 29, info 1 & k versus l by integration in x against (4.3); 5 parents, (n, k, l) ∈ \{(2, 1, 3), (3, 4, 2)\}; (4.5) for finite-range(2, 3) with (3, 2, 5) at t = 0.9; the t = 0 limit. & all agree to 10⁻¹⁵; the limit is n{[}ln(k/l) + l/k − 1{]} \\
+C5 & proof of Theorem 2.2 & 13 & OK 6, FAIL 6, info 1 & At t ∈ \{0.2, 0.7, 1.4\} for weibull(2), n = 3, m = 1, k = 2: the H′ identity against a numerical derivative; the printed c(t) against λ\_n/λ\_m; (2.5) with the bracket restored against H″; the printed f(t, y) against λ′\_m. One info row shows that c(t) depends on F. & H′ identity OK; restored (2.5) OK; printed c FAIL (ratio 0.5); printed f FAIL (4.048357061, 10.34155612, 87.92670488 against 4.0) \\
+C6 & Proposition B, Corollary C (not in the paper) & 10 & decreasing 9, OK 1 & D on 16 points for 8 pairs; the dense grid of 30 pairs × 200 points on {[}10⁻⁴, 10⁴{]}, with the derivative condition D \textless{} r − 1 − ln r; the limits; F̄ recovered from H by inversion. & strictly decreasing; no violations; s²D(100) = 0.48698278 for (2, 1); inversion error 3.0 × 10⁻³¹ \\
+C7 & Property 2, (3.1) & 2 & OK 2 & H for Y = X² at t against H for X at √t, with X \textasciitilde{} Exp(1); t ∈ \{0.5, 2\}. & agree to 12 digits \\
+C8 & Property 3 with hazard rates & 10 & OK 9, info 1 & weibull(2), k = 2, (n₁, n₂, n₃) ∈ \{(3, 5, 1), (2, 4, 1), (4, 6, 2)\}, three t; the hazard order of k-records. & holds; λ\_\{n,k\} decreases in n (2.8, 1.38586, 0.546525, 0.16783 at t = 0.7) \\
+C9 & Bound 1, (5.1)/(5.3) & 28 & FAIL 6, OK 2, info 20 & The claim with the paper\textquotesingle s f-monotonicity rule; 5 parents, (n, m, k) ∈ \{(3, 1, 2), (2, 5, 2)\}, three t. & the reversal fails for the exponential and finite-range(2, 3) parents at all t; the increasing case holds but is vacuous \\
+C10 & Bound 2, (5.4) & 14 & FAIL 6, OK 2, info 6 & The past measure by integration against ln(r\_n/r\_m), with the paper\textquotesingle s rule; n = 3, m = 1, k = 2. & the reversal fails for the decreasing-f parents \\
+C11 & H\_tot; (4.6) & 4 & OK 4 & The total KL by integration against ln Γ(m) − ln Γ(n) + (n − m)ψ(n); the decomposition (4.6) at t = 0.6; exponential(1.5) and 2x parents. & 1.15242148964 on all sides \\
+C12 & Bound 3 (5.5)/(5.6); Examples 5.1 and 5.2 (residual displays) & 13 & FAIL 8, OK 5 & H\_tot against ln(f\_n(t)/f\_m(t)) at five t for the 2x and exponential(1.5) parents; the first displays of Examples 5.1 and 5.2. & Bound 3 fails exactly where s \textless{} e\^{}\{ψ(n)\} (increasing f) or s \textgreater{} e\^{}\{ψ(n)\} (decreasing f); the first display of Example 5.1 fails at every t \\
+C13 & Lemma 4.2 with n = 1 & 3 & OK 3 & k = 2, l = 5, t ∈ \{0.1, 0.5, 0.9\}, three parents. & constant 0.583709268126 \\
+C14 & Examples 5.1 and 5.2 (second displays) & 4 & FAIL 4 & The exact failure thresholds for n = 2, m = 1, k = 1, and the first display of Example 5.1 at two t. & 5.1 fails for t \textgreater{} 1.5262051; 5.2 fails for t \textless{} 0.88467002 \\
+C15 & past measure, closed form (not in the paper) & 12 & OK 12 & D̄ against integration in x; 3 parents, 2 (n, m, k), 2 t. & agree to 12 digits \\
+C16 & Bound 3 threshold & 3 & OK 3 & Bound 3 at 0.99 s* and 1.01 s*, with s* = e\^{}\{ψ(n)\}; n ∈ \{2, 3, 5\}. & fails just below s* and holds just above \\
+C17 & Lemma 4.2 on the gamma scale & 1 & OK 1 & 24 cases, 4 parents. & maximum difference 7.89 × 10⁻³¹ \\
+C18 & reverse hazards of k-records & 4 & OK 4 & r\_\{1,k\} \textless{} r\_\{2,k\} \textless{} r\_\{3,k\}, weibull(2), k = 2, four t. & increasing in n (the premise of the Property 3 counterexample) \\
+C19 & integer recurrence; two-term expansion & 12 & OK 12 & The exact scaled recurrence against the mp D at s ∈ \{0.5, 100, 10⁴\}; error of the two-term expansion. & agree to better than 10⁻²⁰ \\
+C20 & double-precision stable form & 8 & OK 8 & The uncentred form with adaptive quadrature (tolerance 10⁻¹³) against 30 digits; (3, 1) and (2, 5); s ∈ \{0.01, 1, 100, 1000\}. & ≤ 4.2 × 10⁻¹¹ \\
+C21 & Property 3 as printed & 3 & FAIL 3 & (n₁, n₂, n₃) = (3, 2, 1), s ∈ \{0.2, 1, 5\}. & D\_\{3,1\} \textgreater{} D\_\{2,1\}, e.g. 0.4676399774 against 0.1050265006 at s = 1 \\
+C22 & limits of the past measure & 2 & OK 2 & D̄ at s = 10⁻⁸ and s = 80, for (3, 1) and (2, 5). & ln(n/m) + m/n − 1 and H\_tot \\
+C23 & D′ near 0 & 12 & OK 12 & D′ = λ\_n{[}D − (r − 1 − ln r){]} at s ∈ \{10⁻⁶, 0.1, 1\}, for four pairs. & negative; D′(10⁻⁶) = −9.9999113 × 10⁻⁷ for (3, 2) \\
+C24 & double-precision backend (new) & 8 & OK 4, info 4 & The float D, D′, D̄ and D\_kvl against mp on the calibration grid (orders \{0.5, \ldots, 20\}; s from 10⁻⁶ to 10⁸, and to 10⁶ for D̄; D\_kvl for (k, l) ∈ \{(1, 2), (2, 5), (3, 1), (4, 2)\}, 448 points; the calibration file adds l/k = 1.01, 560 points); the plain closed form at s ∈ \{10², 10³, 10⁴, 10⁶\}. & 1.25 × 10⁻¹², 1.20 × 10⁻¹¹, 1.24 × 10⁻¹³, 2.53 × 10⁻¹³; closed form 1.5 × 10⁻¹², 8.4 × 10⁻¹⁰, 2.0 × 10⁻⁷, 1.7 × 10⁻³ \\
+\end{longtable}
+}
+
+}
+
+\section{5. Tests}\label{doc-docs-verification--5-tests}
+
+\texttt{pytest -\allowbreak{}q} runs the fast set: 460 tests on 6 December 2026, 278 under \texttt{tests/\allowbreak{}} (the library, listed below) and 182 under \texttt{tests/\allowbreak{}apps/\allowbreak{}} (the toolkit, \texttt{docs/\allowbreak{}apps.\allowbreak{}md}). \texttt{pytest -\allowbreak{}q -\allowbreak{}m slow} runs the slow set: 20 tests, 7 for the library and 13 for the toolkit. The 7 data tests need the filled cache and the 7 network tests need access to the data hosts; on 6 December 2026, at the run commit 6911342, all 494 tests passed (768 s together on the 8-core Windows host). The latest counts and results are recorded in \texttt{CHANGELOG.\allowbreak{}md}.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1766}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8234}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tests
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{test\_\allowbreak{}special.\allowbreak{}py} & ln Γ(a, x) and ln γ(a, x) against mpmath; Z\_a and Z\_a − 1; the conditional log-means against \texttt{mpmath.\allowbreak{}diff}; the integer recurrence for J\_n; e\^{}y − 1 − y; the quadrature-rule cache \\
+\texttt{test\_\allowbreak{}divergence.\allowbreak{}py} & the calibration grid (fast subset; full grid, slow); k versus l and the hazards (slow); near-diagonal and large orders; the panel-review regimes (H\_tot, the past measure near the diagonal and at large orders, D′ in the bulk and below s\_asym, D\_kvl near l/k = 1, mp guard digits); regime seams; exact c₂, c₃; the series against mp; limits and values; D′(0+); D′ and D̄′ against finite differences; monotonicity and D′ \textless{} 0 on 6000 points; n = m and domain errors; shapes and types \\
+\texttt{test\_\allowbreak{}parents\_\allowbreak{}records.\allowbreak{}py} & Λ and Λ⁻¹ round trips; densities integrate to 1; mp against float; the s(t) closed forms of Appendix A; support ends and density shapes; the scipy adapter; record density, survival function, hazard and reverse hazard against integration (upper and lower); record hazard against the direct formula; the sampler against the record law obtained by integrating the density (1.4)/(1.5) in x, at five quantiles (panel review A′-N9: mapping the draws back to the gamma scale only inverts the sampler); hazards in closed form against mp, in the far tail and at the lower end; the definition simulation against the law (slow) \\
+\texttt{test\_\allowbreak{}measures.\allowbreak{}py} & Proposition A for five parents in both backends; the past and k-versus-l measures against integration; H\_tot independent of parent and k; Proposition A′ (lower records) by integration; Property 2; the derivative and the hazard ratios; t-scale domain errors; vectorised t; mp sequences of t and the support rule; the hazard ratio in the far tail \\
+\texttt{test\_\allowbreak{}paper.\allowbreak{}py} & c(t) ratio Γ(n)/(Γ(m)k\^{}\{n−m\}) for three (n, m, k); the Theorem 2.2 proof ingredients at three t; (4.2) and (4.4) under every reading; the correct statements (Lemmas 4.1 and 4.2, (4.5), (4.6), (5.3) equal to the right side of (5.1)); Bounds 1--3 with the review values; Examples 5.1 and 5.2, and that the thresholds are exact; Property 3 (the counterexample and the corrected version); Example 4.2 \\
+\texttt{test\_\allowbreak{}bounds\_\allowbreak{}inversion\_\allowbreak{}estimation.\allowbreak{}py} & the corrected bounds hold for four parents and five t; Corollary D sharper than Bound 1 for n \textless{} m; review values; inversion round trip within κ·ε; inversion domain and warning; inversion near s\_cap and of the library\textquotesingle s own values near s = 0; the bounds at s up to 10⁹; estimator boundaries, warning and NaN input; backend names; the CLI exit status; exact-interval coverage, 2000 replicates (slow) \\
+\texttt{test\_\allowbreak{}regression\_\allowbreak{}and\_\allowbreak{}suite.\allowbreak{}py} & the 28 Appendix A and Section 5 values from \texttt{tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv}; the full suite against the 241-row table under the rules of §2 (slow); the 33 expected FAIL rows \\
+\end{longtable}
+}
+
+}
+
+\section{6. Independent cross-checks}\label{doc-docs-verification--6-independent-cross-checks}
+
+Three implementations outside Python check the library, and a fourth, in Maple, is ready to run (below). None of them calls its algorithms; each computes from the definitions in \texttt{docs/\allowbreak{}theory.\allowbreak{}md}. Each folder holds its scripts, pinned environment, raw outputs and a generated \texttt{REPORT.\allowbreak{}md}.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1129}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1527}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2191}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1991}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3161}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Folder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it compares
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R with MPFR & \texttt{crosscheck/\allowbreak{}r/\allowbreak{}} & Rmpfr at 256 bits with error control & 926 points: 7 reference values, 563 numeric fields of 235 of the 249 suite rows, 356 points sampled from \texttt{results/\allowbreak{}calibration/\allowbreak{}} & mp backend: smallest agreement 33.4 digits, median 41.5, none beyond 1e-36. Float backend: largest relative error 7.6e-11 over 841 values, one point excluded (reference below 1e-290). 570 of 570 printed numbers agree. R self-tests 98 of 98. \\
+Lean 4 with Mathlib & \texttt{crosscheck/\allowbreak{}lean/\allowbreak{}} & machine-checked proofs & the elementary algebra and inequalities behind the corrections; analytic facts about the incomplete gamma functions enter as explicit hypotheses & 66 theorems in 7 modules, no \texttt{sorry}, axioms only \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, \texttt{Quot.\allowbreak{}sound} (Lean 4.36.0, Mathlib v4.36.0) \\
+Julia with Arb & \texttt{crosscheck/\allowbreak{}julia/\allowbreak{}} & ball arithmetic (Arblib.jl 1.8.1, FLINT 3.6.0) at 256--2048 bits & 301 library values: D and D′ at 62 points, the past measure at 12, the k-versus-l measure at 10, H\_tot, D at s = 0, the residual example, Bound 3 thresholds & mp backend 163 of 163 within 1e-35 relative (at least 40.98 certified digits). Float backend 298 of 299 within 1e-10; the failure is the underflow case of \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §1. Certified at all 62 points: D \textgreater{} 0, D′ \textless{} 0, Corollary D, corrected Bound 1. Certified at all 12 past points: corrected Bound 2. \\
+Maple & \texttt{crosscheck/\allowbreak{}maple/\allowbreak{}} & Maple\textquotesingle s GAMMA, lnGAMMA, Psi and numerical integration at about 75--100 digits (up to about 400 for derivatives at very small s), with a two-precision control & 861 of the 926 points of the R check (24 quantity types; the paper-claim quantities and the asymptotic diagnostic are left to R) & \textbf{Not run}: no licensed Maple was available. The same algorithm was dry-run in Python with mpmath (\texttt{crosscheck/\allowbreak{}maple/\allowbreak{}dryrun\_\allowbreak{}mpmath.\allowbreak{}py}, \texttt{dryrun.\allowbreak{}csv}): 324 of 324 points agree with MPFR to at least 62 digits; \texttt{crosscheck/\allowbreak{}maple/\allowbreak{}README.\allowbreak{}md} says how to run it and compare. \\
+\end{longtable}
+}
+
+}
+
+\textbf{What the cross-checks changed.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{R.} The R comparison found that \texttt{paper.\allowbreak{}bound1\_\allowbreak{}claim}, \texttt{bound2\_\allowbreak{}claim}, \texttt{example\_\allowbreak{}5\_\allowbreak{}1} and \texttt{example\_\allowbreak{}5\_\allowbreak{}2} returned values good to about 16 digits when called from mpmath\textquotesingle s default context, because the result was rounded after leaving the \texttt{workdps} block. They now round inside the block (\texttt{paper.\allowbreak{}\_\allowbreak{}r}). \texttt{tests/\allowbreak{}test\_\allowbreak{}paper.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}claim\_\allowbreak{}functions\_\allowbreak{}keep\_\allowbreak{}requested\_\allowbreak{}digits} checks at least 41 digits at dps = 40. No claim decision depended on the defect, since every decision is made at 12 digits or fewer.
+\item
+  \textbf{Lean.} The Lean proofs needed four hypotheses that \texttt{docs/\allowbreak{}theory.\allowbreak{}md} used without stating them. They are now stated: 0 \textless{} F\_\{n,k\}, F\_\{m,k\} \textless{} 1 for (4.6); the integrability conditions in Step 4 of Proposition B; that φ(x) − x is increasing on the support (ln s′, ∞) in Step 3; and 0 \textless{} F̄(t) \textless{} 1 with f(t) \textgreater{} 0 in Corollary D.
+\item
+  \textbf{Julia.} The Arb check found no disagreement with the mp backend, and the one float result outside 1e-10 is an underflow.
+\item
+  \textbf{R, rerun on 3 December 2026.} The library values were regenerated with the current code (Linux, Python 3.13.18, mpmath 1.4.1, numpy 2.5.3, scipy 1.18.1); the MPFR values were reproduced unchanged, and every comparison is still within tolerance. The figure titles and the claim-precision paragraph of \texttt{crosscheck/\allowbreak{}r/\allowbreak{}REPORT.\allowbreak{}md} are now written from the data (D82).
+\item
+  \textbf{Maple dry run.} It found two defects of the first Maple algorithm that the two-precision control could not see, because the quadrature was wrong in the same way at both precisions. (a) At orders near 1000 with s just below the order, the lower incomplete-gamma integral has a peak of width 0.01 at the end of its interval, which the quadrature missed (agreement with MPFR to 4 digits). (b) At s = 10⁻³⁰⁰ the lower integral over {[}0, s{]} was judged by an absolute error test and stopped at its first level (agreement to 3 digits; D̄′ off by 292 orders of magnitude). Both integrals are now split at break points around the peak and taken over a variable normalised to {[}0, 1{]}, and derivatives at small s get extra digits for the cancellation of their terms (D̄′(10⁻³⁰⁰) for (1, 1000) needs 404). In the final dry run all 324 points (every point of the hardest regimes of the R check and up to 6 of each other quantity) agree with MPFR to at least 62 digits.
+\end{itemize}
+
+\textbf{Limits.}
+
+\begin{itemize}
+\tightlist
+\item
+  The R check samples the calibration grid: 356 of its points, not all of them.
+\item
+  The Lean proofs formalise the chain rule for finite types only. The large-s coefficients are checked as polynomial identities, not as asymptotic statements.
+\item
+  The Arb check does not certify D̄′ or the derivative of the k-versus-l measure, and it uses no orders below 0.01.
+\item
+  The Lean build and the Julia run were made on a remote Linux host, because neither toolchain could install packages inside the local sandbox. \texttt{crosscheck/\allowbreak{}julia/\allowbreak{}run\_\allowbreak{}remote.\allowbreak{}sh} and §2 of \texttt{crosscheck/\allowbreak{}lean/\allowbreak{}REPORT.\allowbreak{}md} record how they were run.
+\end{itemize}

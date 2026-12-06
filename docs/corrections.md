@@ -73,7 +73,7 @@ The LaTeX labels do not match the printed numbers. This repository uses the prin
 
 1. **Prior distribution-free results are not cited.**
    - Shakil, Singh and Kibria (2008, J. Statist. Res. 42(2)) show that the KL divergence between record-value distributions is distribution-free.
-   - Ahmadi and Mohtashami Borzadaran (2013, "Kullback–Leibler information in view of an extended version of k-records", Commun. Stat. Appl. Methods 20(1), 1–13) do the same for k-records. For two consecutive upper k-records the KL is K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − ln m (H_tot with n = m + 1, `docs/theory.md`). That the 2013 paper states this expression rests on a search excerpt seen during the review that was not kept; a later search confirmed the paper's title, journal, pages and abstract, not the formula. Check it against the paper before citing it for the formula (D5).
+   - Ahmadi and Mohtashami Borzadaran (2013, "Kullback–Leibler information in view of an extended version of k-records", Commun. Stat. Appl. Methods 20(1), 1–13) do the same for k-records. For two consecutive upper k-records the KL is K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − ln m (H_tot with n = m + 1, `docs/theory.md`). The 2013 paper states this expression on p. 7, for two consecutive upper k-records, after the general form (4.8) on p. 6 (checked against the publisher's PDF; D5).
 
    The paper's own measure reduces to these at t = 0 (theory §2(b)).
 2. **Credit for the measures.** The residual measure is due to Ebrahimi and Kirmani (1996), and the past-lifetime measure H̄ to Di Crescenzo and Longobardi (2004, Statist. Probab. Lett. 67, 173–182).
@@ -383,7 +383,7 @@ Note on `\cite{AhmadiBorzadaran2013}` here: the expression is right (it is H_tot
 **References**
 - "chracterization" (line 547).
 - "Raqab, M. Z. Awad, A. M." lacks "and"; "Tata M." lacks a comma; "SHIMA" is in capitals.
-- Asha and Chacko, volume 45(16), appears to be the 2016 volume; check it.
+- Asha and Chacko, volume 45(16), 4874–4885, appeared in 2016, not 2015 (online 16 June 2016; Crossref, doi:10.1080/03610926.2014.932806).
 - Dziubdziela and Kopociński appeared in Zastosowania Matematyki (Applicationes Mathematicae) 15, 187–190.
 - Damaged characters at lines 543, 551 and 559.
 - Consider citing the authors' related k-record papers: R. Goel, H. C. Taneja and V. Kumar, "Measure of entropy for past lifetime and k-record statistics", Physica A 503 (2018), 623–631, doi:10.1016/j.physa.2018.02.200, on past entropy; and R. Goel, H. C. Taneja and V. Kumar, "Measure of inaccuracy and k-record statistics", Bull. Calcutta Math. Soc. 110 (2018), 151–166 (Zbl 1397.62166), on inaccuracy. The Physica A entry was checked against its Crossref record (doi:10.1016/j.physa.2018.02.200: title, volume 503, pages 623–631, authors Goel, Taneja and Kumar) on 2 December 2026. The Bull. Calcutta Math. Soc. entry is not in Crossref; it rests on a web search of 28 November 2026 and was not checked against a journal record.

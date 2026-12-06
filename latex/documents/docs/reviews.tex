@@ -1,0 +1,1105 @@
+% docs/reviews.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Reviews of the codebase}\label{doc-docs-reviews--reviews-of-the-codebase}
+\label{doc-docs-reviews}\docpath{docs/reviews.md}
+
+This document records the iterative code review, the drift check of the documentation against the code, and the panel review of code and documentation. Reviewers carry neutral labels. Finding ids are those the reviewers assigned.
+
+\section{Code review}\label{doc-docs-reviews--code-review}
+
+One code reviewer, independent of the development, received the repository as an archive and reviewed it in rounds (up to three were planned; two were run).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Round 1:} full review.
+\item
+  \textbf{Later rounds:} the open findings and the changed code only.
+\end{itemize}
+
+Severity scale:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{blocker:} the intended case is wrong;
+\item
+  \textbf{should:} a real bug that callers will hit within the intent;
+\item
+  \textbf{nit:} everything else.
+\end{itemize}
+
+\subsection{Round 1 (2026-11-27, verdict CHANGES, 0 blockers, 4 should, 8 nits)}\label{doc-docs-reviews--round-1-2026-11-27-verdict-changes-0-blockers-4-should-8-nits}
+
+\textbf{Reviewer\textquotesingle s scope.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Read:} every module and test.
+\item
+  \textbf{Checked:} every transcription in \texttt{paper.\allowbreak{}py} against the numbered source, and found them all correct with the right line numbers. It diffed the ported checks against the review script; the only differences were the documented ones.
+\item
+  \textbf{Ran:} the fast tests, and numerical probes against the mp backend and independent 40-digit references. The probes covered orders from 0.001 to 2000, near-diagonal pairs, s from 10⁻⁶ to 10⁸, and every regime seam.
+\item
+  \textbf{Not run:} the slow tests and the full suite.
+\end{itemize}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0451}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3584}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4740}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S1 & should & The mp backend formed n − m and n + 1 in double precision. For orders whose difference is inexact in binary, the 10⁻¹⁶ error is amplified by the large-s cancellation. For example D(0.2, 5, 10⁵) had relative error 1.7 × 10⁻⁶, and D′(0.02, 0.1, 10⁵) was wrong by a factor of 6. & \textbf{Fixed:} all order arithmetic in mp; test \texttt{test\_\allowbreak{}mp\_\allowbreak{}non\_\allowbreak{}integer\_\allowbreak{}orders}. After the fix: ≤ 10⁻³¹. \\
+S2 & should & For max(n, m) \textgreater{} 60 with D \textgreater{} 709, the adaptive centred form overflowed and returned inf, e.g. D(1, 200, 1.01). & \textbf{Fixed:} the closed form is used where D \textgreater{} 50 (\texttt{LARGE\_\allowbreak{}D}); test cases added to \texttt{test\_\allowbreak{}large\_\allowbreak{}orders}. After the fix: 3 × 10⁻¹⁶. \\
+S3 & should & \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}lower} overflowed for orders of about 50 and above at small s, so D̄(50, 1, 10⁻⁶) raised OverflowError. & \textbf{Fixed:} ratio of the two alternating series; test \texttt{test\_\allowbreak{}past\_\allowbreak{}large\_\allowbreak{}orders\_\allowbreak{}small\_\allowbreak{}s}. After the fix: ≤ 9 × 10⁻¹⁴ at three of the four failing points, but 6.0 × 10⁻¹⁰ at (60, 59, 10⁻⁴), where the closed form cancels (development observation of the fix\textquotesingle s probe; the figure first written here omitted it). Since the centred past form of the panel review (D34) all four are ≤ 3.0 × 10⁻¹⁴ (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). \\
+S4 & should & Process and tooling wording in three documents broke the project\textquotesingle s naming rule. & \textbf{Fixed:} reworded. \\
+N1 & nit & Large orders at s ≤ 1 used the closed form (1.6 × 10⁻¹⁰ for (150, 149.7)) or the near-diagonal rule (1.9 × 10⁻⁷ for (2000, 2000.05)). & \textbf{Fixed:} large orders use the adaptive form at s ≤ 1. \\
+N2 & nit & D′ for orders 45--60 just below s\_asym was 1.1--1.7 × 10⁻¹⁰. & \textbf{Declined as code; documented} in \texttt{numerics.\allowbreak{}md} §1. \\
+N3 & nit & Past-measure accuracy for large near-diagonal orders was not bounded. & \textbf{Declined as code; documented.} \\
+N4 & nit & The mp past derivative lost −log₁₀ s digits at small s. & \textbf{Fixed:} extra working digits; test \texttt{test\_\allowbreak{}mp\_\allowbreak{}past\_\allowbreak{}prime\_\allowbreak{}tiny\_\allowbreak{}s}. \\
+N5 & nit & The mp branches of D̄′ and D\_kvl skipped input validation; s = 0 gave ZeroDivisionError and s \textless{} 0 a complex value. & \textbf{Fixed:} validation added; the same test covers it. \\
+N6 & nit & \texttt{residual\_\allowbreak{}derivative\_\allowbreak{}bound} returned inf when ln ρ \textless{} −700. & \textbf{Fixed:} test added. \\
+N7 & nit & For array input the mp backend returns a flat list. & \textbf{Declined as code; documented} in \texttt{api.\allowbreak{}md}. \\
+N8 & nit & The delta-method SE was 0 or nan without meaning when p̂ = 1. & \textbf{Fixed:} nan for p̂ ∈ \{0, 1\}; assertion added. \\
+\end{longtable}
+}
+
+}
+
+\textbf{After round 1.}
+
+\begin{itemize}
+\tightlist
+\item
+  Fast tests: 145 passed.
+\item
+  The commit also normalised all files to LF line endings. Ignoring end-of-line characters, the behaviour diff is 144 insertions and 43 deletions.
+\end{itemize}
+
+\section{Code review, round 2 (commit 4ec00e5)}\label{doc-docs-reviews--code-review-round-2-commit-4ec00e5}
+
+\begin{itemize}
+\item
+  \textbf{Scope:} the full diff from 9033790 to 4ec00e5, with the changed regime dispatcher reread in context.
+\item
+  \textbf{What was run:} the fast tests (145 passed). The changed paths were probed against independent mp references, with the order arithmetic done in mp and J and L computed by numerical differentiation at 10 to 20 extra digits. The probe points were:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    large orders up to 1000, at s from 10⁻⁶ to 1.01 s\_asym;
+  \item
+    near-diagonal large orders at small s;
+  \item
+    D̄ for 8 pairs at s ≤ 2;
+  \item
+    mp non-integer orders;
+  \item
+    mp D\_kvl.
+  \end{itemize}
+
+  The new mp tests were also run against the round-1 code, to check that they detect the old bug.
+\item
+  \textbf{Not run:} the slow tests, and points at extreme s (10⁻³⁰⁰ and subnormal) on the new large-order small-s path.
+\item
+  \textbf{Verdict:} changes requested. All 12 round-1 findings were resolved (N2, N3 and N7 as documented limits). Two new findings:
+\end{itemize}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0451}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3763}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4561}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S5 & should & \textbf{Regression from the S2 fix.} Wherever D \textgreater{} 50, the large-order path fell back to the closed form, whose conditional log-mean E{[}ln U \textbar{} U \textgreater{} s{]} used a fixed 80-node Gauss--Laguerre rule. The largest node is 296.97. For n ≫ m with n above about 220, the n-weighted mass lies beyond that node, and D was silently wrong: 2.7 × 10⁻² for (300, 1) at s = 2.5, 0.52 for (500, 2), and 1.2 (120 \%) for (1000, 1). The unchanged D′ bulk path had the same root cause: 4.8 × 10⁻⁴ for (300, 299) at s = 20, where D′ is about 10⁻¹²⁶. & \textbf{Fixed at the root:} \texttt{special.\allowbreak{}cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses adaptive quadrature on the same weight for a \textgreater{} 60 (\texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL}). Both fallbacks build the closed form on the adaptive log-mean μ, which \texttt{\_\allowbreak{}quad\_\allowbreak{}moments} has already computed (\texttt{divergence.\allowbreak{}\_\allowbreak{}D\_\allowbreak{}closed\_\allowbreak{}from\_\allowbreak{}mu}). Tests: (300, 1) and (500, 2) added to \texttt{test\_\allowbreak{}large\_\allowbreak{}orders} at s ∈ \{2.5, 10, 30\}; new tests \texttt{test\_\allowbreak{}large\_\allowbreak{}order\_\allowbreak{}closed\_\allowbreak{}form\_\allowbreak{}fallback} and \texttt{test\_\allowbreak{}large\_\allowbreak{}order\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}bulk} (renamed \texttt{test\_\allowbreak{}large\_\allowbreak{}order\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}below\_\allowbreak{}bulk} in a21f001). Nine of the ten new cases fail on 4ec00e5. After the fix, the worst relative error over 15 large-order pairs × 10 values of s (10⁻⁶ to 1.01 s\_asym) is 6.4 × 10⁻¹⁴ for D and 1.3 × 10⁻¹² for D′. \\
+N9 & nit & \texttt{test\_\allowbreak{}mp\_\allowbreak{}non\_\allowbreak{}integer\_\allowbreak{}orders} compared mp D\_kvl only between 30 and 60 digits. That cannot detect the S1 class of bug, because float order arithmetic is wrong by the same amount at every precision. & \textbf{Fixed:} the float D\_kvl is now also compared with the 60-digit mp value (tolerance 10⁻¹²). On the round-1 code the mp value was off by 3.3 × 10⁻⁷, so the assertion would fail there. \\
+\end{longtable}
+}
+
+}
+
+\textbf{Note on the record.} The reviewer wrote that the round-1 code gave ≤ 1.5 × 10⁻¹⁵ "at these same points". For (1000, 1) that is not so: there the centred form returned inf, which the S2 fallback was introduced to handle. The regression claim stands for (230--500, ·). For (1000, 1) the round-1 result was a non-finite value, not an accurate one.
+
+\textbf{After round 2.} Fast tests: 155 passed.
+
+\section{Drift check of the documentation against the code (2026-11-28, on 35b985b)}\label{doc-docs-reviews--drift-check-of-the-documentation-against-the-code-2026-11-28-on-35b985b}
+
+\textbf{Method.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{API.} \texttt{docs/\allowbreak{}api.\allowbreak{}md} was parsed for every function reference written with its arguments (80 references) and every constant. Each name was looked up in its module, or in \texttt{Parent} and \texttt{KRecord} for methods, and its argument names were compared with \texttt{inspect.\allowbreak{}signature}. The public names of every module were checked for an entry in \texttt{api.\allowbreak{}md}.
+\item
+  \textbf{Numbers.} Every document, the README, the changelog and the code comments were searched for the figures that the review fixes and the regenerated results could have changed: test counts, run times, timings, accuracy maxima and the old function name. Each hit was checked against the regenerated files:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} and \texttt{results/\allowbreak{}verification\_\allowbreak{}log.\allowbreak{}txt};
+  \item
+    \texttt{results/\allowbreak{}calibration/\allowbreak{}calibration\_\allowbreak{}grid.\allowbreak{}csv}, \texttt{calibration\_\allowbreak{}by\_\allowbreak{}s.\allowbreak{}csv} and \texttt{near\_\allowbreak{}diagonal\_\allowbreak{}and\_\allowbreak{}large\_\allowbreak{}orders.\allowbreak{}csv}.
+  \end{itemize}
+\item
+  \textbf{Regenerated tables.} The three tables of \texttt{numerics.\allowbreak{}md} §1 were generated from the calibration files, not retyped.
+\item
+  \textbf{Results used:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    slow tests: 7 passed in 352 s;
+  \item
+    suite: 249 rows in 270 s, 0 mismatches against the review table;
+  \item
+    fast tests: 155 passed;
+  \item
+    figures: the five figures regenerated byte-identical.
+  \end{itemize}
+\end{itemize}
+
+Only divergences are listed. Every item was fixed in the same commit.
+
+\subsection{docs/api.md}\label{doc-docs-reviews--docsapimd}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{divergence.\allowbreak{}LARGE\_\allowbreak{}D}, \texttt{special.\allowbreak{}GL\_\allowbreak{}NODES} and the new \texttt{special.\allowbreak{}GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL} were not documented.
+\item
+  \texttt{cli.\allowbreak{}main} and \texttt{cli.\allowbreak{}parse\_\allowbreak{}parent} were not documented.
+\item
+  The description of \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} did not state its method switch for orders above 60.
+\item
+  All 80 signature references matched the code.
+\end{itemize}
+
+\subsection{docs/numerics.md}\label{doc-docs-reviews--docsnumericsmd}
+
+\begin{itemize}
+\tightlist
+\item
+  §1 summary: D̄ was given as 1.41 × 10⁻¹² at (20, 10, 0.1). The regenerated value is 1.2 × 10⁻¹³ at (2, 3, 2.1); the code review fix S3 lowered it. The D̄′ and hazard rows had no "worst at" entry.
+\item
+  §1 by-s table: the D̄ column at s ≤ 0.1 was 10× to 15× too high, for the same reason.
+\item
+  §1 near-diagonal table:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    the list of s values omitted 1.01 and 1.2, which the calibration file contains, and the near-diagonal maxima of D occur at s = 1.01 (1.9 × 10⁻¹³, not 8.6 × 10⁻¹⁴);
+  \item
+    (80, 79) was given as 7.2 × 10⁻¹². Since N1 it is 9.8 × 10⁻¹⁵;
+  \item
+    (0.5, 200) and (150, 149.7) are in the file but were missing from the table.
+  \end{itemize}
+\item
+  §3.4: "≤ 8.6 × 10⁻¹⁴" for the near-diagonal rule. That rule applies at s ≤ 1, where the measured maximum is 4.7 × 10⁻¹⁵.
+\item
+  §5: D̄ "≤ 1.4 × 10⁻¹²" on the grid; it is now 1.2 × 10⁻¹³.
+\item
+  The speed paragraph did not say on which code version the timings were measured.
+\end{itemize}
+
+\subsection{docs/designs/krecord\_kl\_design.md}\label{doc-docs-reviews--docsdesignskrecord_kl_designmd}
+
+\begin{itemize}
+\tightlist
+\item
+  The parent protocol named \texttt{cdf\_\allowbreak{}inv\_\allowbreak{}log}; the code has \texttt{neglogcdf\_\allowbreak{}inv}.
+\item
+  The regime table gave 1.3 × 10⁻¹² and "near-diagonal 7 × 10⁻¹⁵" for s ≤ 1, 2.2 × 10⁻¹⁶ for the series, 1.4 × 10⁻¹² for D̄ and 4.0 × 10⁻¹³ for D̄′. The final values are 1.25 × 10⁻¹², 4.7 × 10⁻¹⁵, 3.7 × 10⁻¹⁶, 1.2 × 10⁻¹³ and 3.3 × 10⁻¹³.
+\item
+  Performance gave the timings of a run under machine load (31--50 µs, 58--142 µs, 2--37 ms) as the measurement, in two places.
+\item
+  The risk table said that orders above 60 were tested to n = 200; they are tested to 1000, and the conditional log-mean is now adaptive there.
+\end{itemize}
+
+\subsection{docs/designs/design\_review\_resolution.md}\label{doc-docs-reviews--docsdesignsdesign_review_resolutionmd}
+
+\begin{itemize}
+\tightlist
+\item
+  The same stale figures, for D (7.2 × 10⁻¹²), D̄, D̄′, the near-diagonal rule, the series and the timings.
+\item
+  The tested order range was also stale (n = 200).
+\end{itemize}
+
+\subsection{docs/decisions.md}\label{doc-docs-reviews--docsdecisionsmd}
+
+\begin{itemize}
+\tightlist
+\item
+  D12 (timings), D17 (near-diagonal accuracy), D18 (D̄′ accuracy) and D19 (large orders) quoted superseded measurements. The first measurement is kept where it explains the decision.
+\end{itemize}
+
+\subsection{docs/verification.md, docs/methodology.md, docs/reproducibility.md, README.md}\label{doc-docs-reviews--docsverificationmd-docsmethodologymd-docsreproducibilitymd-readmemd}
+
+\begin{itemize}
+\tightlist
+\item
+  Test counts were 131 fast and 138 in total; they are 155 and 162.
+\item
+  Run times were 40 s for the fast tests, about 8 minutes for the slow tests and 363 s for the suite; they are about 6 minutes for the slow tests and 270 s for the suite. For the fast tests this record first gave 45 s, a figure that traces to no recorded run; the documents now say "about 1 minute", and the recorded fast runs are 57.9 s (reviewer B′ at 25516a5), 72.8 s (B′ at a21f001) and 38.4 s (C′ at a21f001). The earlier figures came from a run under machine load.
+\item
+  \texttt{verification.\allowbreak{}md} §3 row C24 gave D̄ as 1.41 × 10⁻¹²; the regenerated suite gives 1.24 × 10⁻¹³.
+\item
+  The README quoted 1.4 × 10⁻¹² for the past measure.
+\end{itemize}
+
+\subsection{docs/index.md, docs/theory.md, docs/corrections.md, CHANGELOG.md}\label{doc-docs-reviews--docsindexmd-docstheorymd-docscorrectionsmd-changelogmd}
+
+\begin{itemize}
+\tightlist
+\item
+  No drift detected. The figures that \texttt{theory.\allowbreak{}md} and \texttt{corrections.\allowbreak{}md} quote are asserted by tests (\texttt{tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv}, \texttt{test\_\allowbreak{}paper.\allowbreak{}py}, \texttt{test\_\allowbreak{}bounds\_\allowbreak{}inversion\_\allowbreak{}estimation.\allowbreak{}py}), and the full suite reproduces them.
+\end{itemize}
+
+\section{Panel review, round 1 (commit 25516a5)}\label{doc-docs-reviews--panel-review-round-1-commit-25516a5}
+
+Three independent reviewers, A′, B′ and C′, each received the archive and a git bundle of commit 25516a5, the referee report and the same brief: review the code and the documentation together, hold every figure to its source, and check that the documentation meets the user\textquotesingle s request (the corrected parts, how each decision was made, what was done, the code used, how each result was computed). They worked in parallel and did not see each other\textquotesingle s reports. Reviewer A′ numbered its findings B-S1 \ldots{} B-N9; they are cited here as A′-S1 \ldots{} A′-N9.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Member & Score & Verdict & Findings \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A′ & 8/10 & changes requested & 4 should, 9 nits \\
+B′ & 7/10 & changes requested & 4 should, 7 nits \\
+C′ & 8/10 & changes requested & 7 should, 6 nits \\
+\end{longtable}
+}
+
+}
+
+No blocker was found. All three re-derived the mathematics of \texttt{theory.\allowbreak{}md} and \texttt{corrections.\allowbreak{}md} (Propositions A, A′ and B, the derivative formula and its limits, Corollaries C and D, the corrected properties and bounds, the thresholds) and found it right; C′ recomputed every number of those two documents independently at 40--50 digits, and A′ checked the 93 figures with five or more decimals against \texttt{results/\allowbreak{}}.
+
+\textbf{What the members ran} (each declared its coverage):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A′:} the mp backend against an independent series reference (176 points, 9.3 × 10⁻³²) and the integer recurrence; about 3600 float probes (seams, random orders 0.01--60, s down to 10⁻³⁰⁰, orders to 10⁴); the t-scale measures against integration in x; the inversion on 9570 points; the documentation against \texttt{results/\allowbreak{}}; selected tests against the earlier commits. Not run: the fast tests (they could not be run in the reviewer\textquotesingle s environment, and the reviewer did not try another way), the slow tests, the suite, the command line and the examples. Not read line by line: \texttt{verification.\allowbreak{}py}, \texttt{plotting.\allowbreak{}py}, the design documents outside the regime table.
+\item
+  \textbf{B′:} the fast tests (155 passed, 57.9 s), the two examples, 976 float-against-mp probes, an independent centred-quadrature reference (45 digits, 5 points), the documentation against \texttt{results/\allowbreak{}}. Not run: the slow tests and the suite. Read in part: the design document, \texttt{cli.\allowbreak{}py}, \texttt{verification.\allowbreak{}py}.
+\item
+  \textbf{C′:} every module, test and document; about 1500 probes against the mp backend and against independent quadratures of the defining integrals; the examples, \texttt{kl} and \texttt{values} commands; the test collection (155 fast, 7 slow). Not run: the fast tests, the slow tests and the suite. Read in part: \texttt{verification.\allowbreak{}py} (diffed against the review script), \texttt{plotting.\allowbreak{}py}.
+\end{itemize}
+
+Their probing was sampled, not exhaustive: an absence of findings in an area is not evidence of correctness there.
+
+\textbf{Findings, merged by topic.}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1870}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1096}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3936}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3099}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Topic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ids
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+unconditional value & B′-F1, A′-S1 & H\_tot in double precision cancels near the diagonal and at large orders (1.55 × 10⁻⁵ for (1000, 1000.01)); \texttt{invert\_\allowbreak{}D} then rejected the library\textquotesingle s own D near s = 0 for adjacent orders from about 18 & \textbf{Fixed} (D39): mp value where the terms cancel by more than 100; \texttt{invert\_\allowbreak{}D} tolerance 10⁻¹⁰. Tests \texttt{test\_\allowbreak{}total\_\allowbreak{}kl\_\allowbreak{}near\_\allowbreak{}diagonal\_\allowbreak{}and\_\allowbreak{}large\_\allowbreak{}orders}, \texttt{test\_\allowbreak{}recover\_\allowbreak{}survival\_\allowbreak{}accepts\_\allowbreak{}own\_\allowbreak{}values\_\allowbreak{}near\_\allowbreak{}zero} \\
+past measure, large orders & C′-F1, A′-S2 & the algebraic-weight quadrature of E{[}ln U \textbar{} U \textless{} s{]} fails for large orders near the bulk: 6.7 × 10⁻⁷ for (500, 400, 450), ZeroDivisionError from order 750, nan from 1024 & \textbf{Fixed}: adaptive quadrature in v = ln(s/U) for orders above 60 (\texttt{special.\allowbreak{}lower\_\allowbreak{}v\_\allowbreak{}quadrature}). Now ≤ 1.4 × 10⁻¹⁴ for D̄ and 1.5 × 10⁻¹² for D̄′ (\texttt{extended\_\allowbreak{}cases.\allowbreak{}csv}). Tests \texttt{test\_\allowbreak{}past\_\allowbreak{}large\_\allowbreak{}orders\_\allowbreak{}near\_\allowbreak{}bulk}, \texttt{test\_\allowbreak{}past\_\allowbreak{}very\_\allowbreak{}large\_\allowbreak{}orders} \\
+past measure near the diagonal & B′-F3, C′-F2, A′-N5 & the closed and covariance forms cancel as ε/d² at any order (up to 6.3 × 10⁻⁵ at order 3; 0.80 for (2, 2.000001) at s = 10⁻³⁰⁰) & \textbf{Fixed} (D34, D35): centred forms of D̄ and D̄′, also used wherever the closed form\textquotesingle s cancellation factor exceeds 10³. Now ≤ 4.2 × 10⁻¹⁴ and 2.4 × 10⁻¹³. Test \texttt{test\_\allowbreak{}past\_\allowbreak{}near\_\allowbreak{}diagonal} \\
+D′ in the bulk & C′-F3, A′-N1 & the closed-form derivative lost about four digits in the bulk of large near-diagonal orders (1.1 × 10⁻⁸ for (1000, 999) at s = 990; 1.4 × 10⁻⁵ for (10000, 9999.7)) & \textbf{Fixed} (D36): the form with the smaller estimated rounding error. Now ≤ 6.6 × 10⁻¹⁴. Tests \texttt{test\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}bulk\_\allowbreak{}large\_\allowbreak{}near\_\allowbreak{}diagonal}, \texttt{test\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}bulk\_\allowbreak{}very\_\allowbreak{}large\_\allowbreak{}orders} \\
+D′ just below s\_asym & C′-F3 & the documented limit (1.7 × 10⁻¹⁰ for orders 45--60) peaks at s ≈ order as well; the test named "bulk" sampled far left of the bulk & \textbf{Fixed} (D37): the series from about 0.5 s\_asym; now ≤ 7.6 × 10⁻¹¹. The test was renamed \texttt{test\_\allowbreak{}large\_\allowbreak{}order\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}below\_\allowbreak{}bulk} and a bulk test added. Test \texttt{test\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}mid\_\allowbreak{}range\_\allowbreak{}below\_\allowbreak{}s\_\allowbreak{}asym} \\
+k-versus-l near l/k = 1 & C′-F13, A′-N5, B′-N2 & the closed form cancels as ε/(l/k − 1)² (4.9 × 10⁻⁵ for (1.023, 0.929, 0.929011)) & \textbf{Fixed} (D38): centred form; now ≤ 1.7 × 10⁻¹⁴ at the reviewer\textquotesingle s points (at worst 2.9 × 10⁻¹⁴ over the l/k-near-1 cases of \texttt{extended\_\allowbreak{}cases.\allowbreak{}csv}, \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §1), and the grid maximum fell from 2.15 × 10⁻¹¹ to 2.5 × 10⁻¹³ (6.0 × 10⁻¹³ since D48, round 2). Test \texttt{test\_\allowbreak{}D\_\allowbreak{}kvl\_\allowbreak{}near\_\allowbreak{}one} \\
+very small orders & C′-F13, A′-N4, B′-N2 & below the calibrated range the closed form at s ≤ 1 cancels as about 1/n & \textbf{Documented} (D43): limit "orders below about 0.01", with measured values in \texttt{numerics.\allowbreak{}md} §1 \\
+parent hazards & B′-F2, C′-F4, C′-F10 & pdf/sf is nan once F̄ underflows (s/k \textgreater{} 745), so dH/dt and the record hazards were nan; at the lower end of the support pdf/sf returned 0 instead of the right limit & \textbf{Fixed} (D40): closed-form and log-space hazards. Tests \texttt{test\_\allowbreak{}hazards\_\allowbreak{}against\_\allowbreak{}mp}, \texttt{test\_\allowbreak{}hazards\_\allowbreak{}far\_\allowbreak{}tail\_\allowbreak{}and\_\allowbreak{}lower\_\allowbreak{}end} \\
+bounds at large s & C′-F5, A′-N2 & ln(λ\_n/λ\_m) cancels to about d/s; proved inequalities were reported as violated from s ≈ 10⁷; \texttt{hazard\_\allowbreak{}ratio} likewise & \textbf{Fixed} (D41): scaled form, shared by the bounds and \texttt{hazard\_\allowbreak{}ratio}. Tests \texttt{test\_\allowbreak{}bounds\_\allowbreak{}far\_\allowbreak{}tail}, \texttt{test\_\allowbreak{}hazard\_\allowbreak{}ratio\_\allowbreak{}far\_\allowbreak{}tail} \\
+provenance of figures & B′-F4, C′-F6, A′-S3 & no code wrote \texttt{results/\allowbreak{}calibration/\allowbreak{}}; \texttt{reproducibility.\allowbreak{}md} attributed the tables to the tests; several development figures had no code & \textbf{Fixed} (D42): \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}, \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py} (64 rows, each with the document that quotes it); the remaining development observations are labelled "not rerun"; the provenance rule is restated in \texttt{methodology.\allowbreak{}md} and \texttt{decisions.\allowbreak{}md} \\
+estimator wording & C′-F7 & the design document said that the lower end of the interval for F̄ maps to the upper end for H; the map p ↦ D(−k ln p) is increasing & \textbf{Fixed} in the design document and the resolution record (the code was right) \\
+mp precision near the diagonal & B′-N1, A′-N3 & the mp closed forms lose digits as ε/d² (17 correct digits at dps = 30 for \textbar n − m\textbar{} = 10⁻¹²) & \textbf{Fixed}: 2⌈−log₁₀\textbar d\textbar⌉ guard digits. Tests \texttt{test\_\allowbreak{}mp\_\allowbreak{}precision\_\allowbreak{}near\_\allowbreak{}diagonal}, \texttt{test\_\allowbreak{}mp\_\allowbreak{}digits\_\allowbreak{}very\_\allowbreak{}near\_\allowbreak{}diagonal} \\
+mp t-scale functions & A′-S4 & a sequence of t raised TypeError; t outside the support raised TypeError or a different error than the float backend & \textbf{Fixed}: sequences are mapped; the float backend\textquotesingle s support rule. Test \texttt{test\_\allowbreak{}mp\_\allowbreak{}t\_\allowbreak{}scale\_\allowbreak{}sequences\_\allowbreak{}and\_\allowbreak{}support} \\
+edge cases & A′-N8, C′-F9, C′-F12 & an unknown backend name fell back to float; mp D′(∞) raised; NaN samples counted in N; \texttt{s\_\allowbreak{}cap} refused roots just below it; the CLI printed a traceback for a domain error & \textbf{Fixed}. Tests \texttt{test\_\allowbreak{}unknown\_\allowbreak{}backend\_\allowbreak{}and\_\allowbreak{}mp\_\allowbreak{}infinity}, \texttt{test\_\allowbreak{}estimator\_\allowbreak{}rejects\_\allowbreak{}nan}, \texttt{test\_\allowbreak{}invert\_\allowbreak{}D\_\allowbreak{}near\_\allowbreak{}cap}, \texttt{test\_\allowbreak{}cli\_\allowbreak{}domain\_\allowbreak{}error\_\allowbreak{}exit\_\allowbreak{}status} \\
+tests & B′-N6, A′-N9 & the finite-difference check of D̄′ at s = 60 was vacuous; the sampler test only inverted the sampler\textquotesingle s own map & \textbf{Fixed}: D̄′(60) against mp; the sampler against the integrated record density \\
+orders as doubles & B′-N7, C′-F11 & orders, k, l and parameters are cast to double, so only t is exact in the mp backend; the README\textquotesingle s 55-digit call printed 15 digits & \textbf{Documented} (D44); the README uses \texttt{mp.\allowbreak{}nstr} \\
+stale or unclear statements & B′-N2, B′-N3, B′-N4, B′-N5, A′-N6, A′-N7, C′-F8, C′-F12 & orders "up to 200"; C6 described as a float inversion; the panel round promised before it existed; the past measure\textquotesingle s s range; the series bound 2.2 × 10⁻¹⁶ (3.7 × 10⁻¹⁶ measured); C2\textquotesingle s 8.69 × 10⁻³¹ (2.2 × 10⁻³¹ in this run); "with a fresh context"; the letter C for two roles; "§5" and "four readings" for §6 and five; an unmarked historical figure; \texttt{cdf\_\allowbreak{}inv}; the two D\_kvl maxima not reconciled & \textbf{Fixed} in the documents named \\
+\end{longtable}
+}
+
+}
+
+\section{Panel review, round 2 (commit a21f001)}\label{doc-docs-reviews--panel-review-round-2-commit-a21f001}
+
+The same three members received the archive, a git bundle and the diff 25516a5..a21f001 (the round-1 fixes), with the same rules as in round 1. Each was asked to mark every one of its round-1 findings resolved or open, with evidence, to probe the new code for regressions (in particular the new fallbacks, thresholds and regime switches), and to run the fast tests if it could. Each member continued from its own round-1 review and did not see the others\textquotesingle{} reports. Ids: A′ numbered its findings B2-B1 \ldots{} B2-N5, cited here as A′-R2-B1 \ldots{} A′-R2-N5; B′ and C′ numbered theirs R2-S1 \ldots, cited as B′-R2-\ldots{} and C′-R2-\ldots.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1123}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0988}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4672}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3217}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Member
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Findings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A′ & 6/10 & changes requested & 1 blocker, 4 should, 5 nits \\
+B′ & 8/10 & changes requested ("with them, this approves") & 2 should, 2 nits \\
+C′ & 9/10 & changes requested & 2 should, 3 nits \\
+\end{longtable}
+}
+
+}
+
+\textbf{Round-1 findings.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{B′:} all 11 resolved or documented.
+\item
+  \textbf{C′:} all 13 resolved.
+\item
+  \textbf{A′:} 10 of 13 resolved, plus two that were resolved with a residue.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    A′-S1 was only partly resolved; see A′-R2-S1 below.
+  \item
+    A′-N4 remains documented (D43).
+  \item
+    A′-N5 was resolved for the past measure and for k-versus-l orders ≥ 1, but regressed for orders below 1 (A′-R2-S2).
+  \item
+    A′-N2 was resolved beyond the bulk, with a residue inside it (A′-R2-N2).
+  \item
+    A′-S4 was resolved, but its fix caused A′-R2-B1.
+  \end{itemize}
+\end{itemize}
+
+\textbf{What the members ran} (each declared its coverage):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A′:} about 1700 D and D′ points, 740 past-measure points, 3000 k-versus-l points, the 9570-point inversion grid and 117 bound points, all against mp; the t-scale measures against integration in x; \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py -\allowbreak{}-\allowbreak{}skip-\allowbreak{}timing} and \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py} into scratch folders. The calibration files were reproduced bit for bit; 61 of the 64 development rows agreed to 10⁻⁶, and the other three are timings. In-memory trials of its proposed fixes.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Not run:} the tests, which could not be run in its environment in round 1; it did not try another way. Also the suite, the examples, the figures and the HTML edition.
+  \item
+    \textbf{Not read in full:} the design-document diffs, \texttt{build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}py} and \texttt{plotting.\allowbreak{}py}.
+  \end{itemize}
+\item
+  \textbf{B′:} the fast tests at a21f001 (\textbf{232 passed, 7 deselected, 72.8 s}); the two examples and the \texttt{kl} command; about 1000 float-against-mp points on the changed regimes; mp guard digits; parent hazards at the support ends; the bounds to t = 10¹².
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Not run:} the slow tests, the suite, the two scripts, the figures and the HTML edition.
+  \item
+    \textbf{Read only by grep:} api.md, reproducibility.md, verification.md, methodology.md and the design documents.
+  \end{itemize}
+\item
+  \textbf{C′:} the fast tests at a21f001 (\textbf{232 passed, 7 deselected, 38.4 s}; collection 239 = 232 fast + 7 slow). \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py -\allowbreak{}-\allowbreak{}skip-\allowbreak{}timing} (34--41 s; the four files byte-identical) and \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py} (61 of 64 rows equal; the other three are timings). \texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}py} (13 documents, 110 internal links, 0 dead). The examples and the \texttt{kl} command. About 3500 probes against mp and against independent quadratures, including the round-1 code in a separate process for comparison.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Not run:} the slow tests, the suite and the figures.
+  \end{itemize}
+\end{itemize}
+
+As in round 1, the probing was sampled: an absence of findings in an area is not evidence of correctness there.
+
+\textbf{Findings, merged by topic.}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1612}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1354}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3934}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Topic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ids
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+keyword calls of the t-scale measures & A′-R2-B1, B′-R2-S1 & the wrapper added for mp sequences (A′-S4) took t as the last positional argument, so keyword calls and a positional \texttt{backend} raised TypeError; the first line of the README quick start failed & \textbf{Fixed}: the wrapper binds the function\textquotesingle s own signature. Tests \texttt{test\_\allowbreak{}call\_\allowbreak{}forms\_\allowbreak{}keyword\_\allowbreak{}and\_\allowbreak{}positional\_\allowbreak{}backend}, \texttt{test\_\allowbreak{}all\_\allowbreak{}t\_\allowbreak{}scale\_\allowbreak{}measures\_\allowbreak{}by\_\allowbreak{}keyword}, \texttt{test\_\allowbreak{}k\_\allowbreak{}vs\_\allowbreak{}l\_\allowbreak{}kl\_\allowbreak{}by\_\allowbreak{}keyword} \\
+k-versus-l, orders below 1 at small s & B′-R2-S2, A′-R2-S2 & the centred form\textquotesingle s quadrature missed the scales between v \textasciitilde{} s and v \textasciitilde{} 1 for n \textless{} 1 (1.9 × 10⁻⁶ at n = 0.5, up to 0.3 at n = 0.05, s ≤ 10⁻¹⁰) & \textbf{Fixed} (D45): the z = ln v scale; now ≤ 4.2 × 10⁻¹³ for orders 0.05--0.9 at s from 10⁻³⁰⁰ to 10⁻⁹ (\texttt{extended\_\allowbreak{}cases.\allowbreak{}csv}). Tests \texttt{test\_\allowbreak{}D\_\allowbreak{}kvl\_\allowbreak{}fractional\_\allowbreak{}orders\_\allowbreak{}tiny\_\allowbreak{}s}, \texttt{test\_\allowbreak{}D\_\allowbreak{}kvl\_\allowbreak{}near\_\allowbreak{}one} (now also at s = 10⁻¹⁰⁰, 10⁻¹², 10⁻¹⁰) \\
+small-s closed form of D & B′-R2-N1 & the fixed switch \textbar d\textbar{} \textless{} 0.25 left a closed-form cancellation of about 7 × 10⁵ at orders 55--60 (1.1 × 10⁻¹⁰) & \textbf{Fixed} (D46): switch by cancellation factor. Test \texttt{test\_\allowbreak{}small\_\allowbreak{}s\_\allowbreak{}closed\_\allowbreak{}form\_\allowbreak{}cancellation\_\allowbreak{}switch} \\
+derivative at the lower end of the support & B′-R2-N2, A′-R2-N3 & dH/dt and the record hazards at t = lower are products of right limits, nan where the product is 0 · ∞ & \textbf{Documented} (D47, api.md) \\
+inversion next to s = 0 & A′-R2-S1 & with H\_tot exact and D(0+) rounded, brentq from 0 failed to converge at 21 of 9570 grid points & \textbf{Fixed} (D49): bracket from 10⁻³⁰⁰. Test \texttt{test\_\allowbreak{}invert\_\allowbreak{}D\_\allowbreak{}adjacent\_\allowbreak{}and\_\allowbreak{}nearby\_\allowbreak{}orders\_\allowbreak{}grid} \\
+cost of the centred forms & A′-R2-S4, C′-R2-N3 & the documents said that only near-diagonal and large-order cases pay for them; adjacent integer orders pay too, and the k-versus-l measure used the quadrature at l/k = 1.2 & \textbf{Fixed}: the k-versus-l measure switches by cancellation factor (D48); the past measure\textquotesingle s onsets and costs are documented (D34, numerics §1). A higher threshold for the past measure was measured and not adopted (D34). Test \texttt{test\_\allowbreak{}D\_\allowbreak{}kvl\_\allowbreak{}moderate\_\allowbreak{}ratio\_\allowbreak{}stays\_\allowbreak{}on\_\allowbreak{}closed\_\allowbreak{}form} \\
+past measure at extreme order ratios & A′-R2-N1 & the centred form overflowed where D̄ \textgreater{} 709 (inf and nan for (1, 1000) at s = 10⁻³⁰⁰) & \textbf{Fixed} (D50). Test \texttt{test\_\allowbreak{}D\_\allowbreak{}past\_\allowbreak{}extreme\_\allowbreak{}order\_\allowbreak{}ratio\_\allowbreak{}no\_\allowbreak{}overflow} \\
+log hazard ratios of the bounds & A′-R2-N2 & ln(h\_n/h\_m) lost digits in the bulk of large near-diagonal orders (1.9 × 10⁻¹⁰ in the bound at (1000, 999, 999)) & \textbf{Fixed} (D51). Fixing it also showed the same loss in ln(ρ\_n/ρ\_m) at small s (3.1 × 10⁻¹⁰ at (60, 59, 10⁻³⁰⁰)) and beyond the bulk for very near-diagonal orders; both forms now ≤ 3.3 × 10⁻¹³. Test \texttt{test\_\allowbreak{}log\_\allowbreak{}hazard\_\allowbreak{}ratios\_\allowbreak{}without\_\allowbreak{}cancellation} \\
+large orders paired with an order ≤ 1 at small s & C′-R2-N1 & the large-order quadrature missed the scales between v \textasciitilde{} s and v \textasciitilde{} 1 (D wrong by 0.30 at (0.05, 65, 10⁻¹²)); since D36, D′ inherited the error & \textbf{Fixed} (D52): geometric break points. Test \texttt{test\_\allowbreak{}large\_\allowbreak{}order\_\allowbreak{}partner\_\allowbreak{}of\_\allowbreak{}small\_\allowbreak{}order\_\allowbreak{}tiny\_\allowbreak{}s}; calibration group in \texttt{extended\_\allowbreak{}cases.\allowbreak{}csv} (≤ 4.5 × 10⁻¹³) \\
+test counts & A′-R2-S3, C′-R2-N2 & the README count was stale, and no test result was recorded for a21f001 & \textbf{Fixed}: the README refers to this record; the counts are below \\
+scripts & A′-R2-N4, C′-R2-N4 & pandas was declared nowhere; the \texttt{calibrate.\allowbreak{}py} docstring said 10 minutes; the documents quoted 277 s for the suite while the committed log says 258.5 s & \textbf{Fixed}: the \texttt{calibration} extra and the environment table; the docstring; the suite\textquotesingle s run time is quoted from its log \\
+design document & C′-R2-N5 & the regime table still described the pre-panel rules & \textbf{Fixed}: rows updated; \texttt{numerics.\allowbreak{}md} is named as the authoritative description \\
+wording & A′-R2-N5 & two phrases described the tooling rather than the work & \textbf{Fixed} \\
+\end{longtable}
+}
+
+}
+
+\textbf{Test runs.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{At a21f001:} 239 tests collected (232 fast, 7 slow). B′ and C′ each ran the fast set: 232 passed. The maintainer\textquotesingle s own run at a21f001 could not be run in the maintainer\textquotesingle s environment without the user\textquotesingle s approval.
+\item
+  \textbf{After the round-2 fixes} (maintainer, commit 5877202 plus the test change below): 10 test functions were added for the round-2 findings, most of them parametrised; 284 tests are collected (277 fast, 7 slow).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The first fast run stopped at one failure. \texttt{test\_\allowbreak{}recover\_\allowbreak{}survival\_\allowbreak{}accepts\_\allowbreak{}own\_\allowbreak{}values\_\allowbreak{}near\_\allowbreak{}zero[18-\allowbreak{}17-\allowbreak{}1-\allowbreak{}1.\allowbreak{}0]} asserted s = 0, but the inversion now returns a point of the region where D is flat to rounding (s = 1.0128 for a true s = 1; decision D49, "Consequence for flat D"). The test was restated to its purpose: no error, D(s) = h to 10⁻¹³, and the conditioning warning.
+  \item
+    Fast set: \textbf{277 passed} in 106.7 s. Slow set: \textbf{7 passed} in 428.6 s.
+  \item
+    Verification suite: 249 rows in 260.5 s; 0 mismatches against the review\textquotesingle s 241-row table on the deterministic rows; \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} byte-identical to the file of a21f001.
+  \item
+    Examples run; the five figures regenerate byte-identically.
+  \end{itemize}
+\end{itemize}
+
+\section{Proof review of theory.md §11 (2026-12-02)}\label{doc-docs-reviews--proof-review-of-theorymd-11-2026-12-02}
+
+\textbf{Scope.} Propositions B′ (R5) and E (R6), which the applications design marks "derived here", and the statements R1--R4 and R7--R10, before any case study was scored on them (acceptance item M2 of \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md}).
+
+\textbf{Reviewer.} Reviewer L, independent of the author and of the earlier design reviewers; read-only (the section and the full \texttt{theory.\allowbreak{}md}), no code run.
+
+\textbf{Verdict.} accept with minor revisions. No proof step is wrong; two steps of Proposition E had gaps; references, definitions and status labels were missing in places.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7271}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2729}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Assessment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R5 step 1 (reversed hazard strictly decreasing) & correct \\
+R5 step 2 (centred form and finiteness) & correct with a gap \\
+R5 step 3 (dispersive order) & correct \\
+R5 step 4 (Chebyshev covariance; boundedness of B; integrability) & correct \\
+R5 step 5 (both limits) & correct \\
+Prop. E step 1 (survival function of the jth largest claim) & correct \\
+Prop. E step 2 (V\_j given X\_(j) \textgreater{} t has the law of G\_j given G\_j \textless{} mu(t)) & correct with a gap \\
+Prop. E step 3 (invariance / injectivity) & correct with a gap \\
+Prop. E step 4 (Poisson-process representation and simulation) & correct \\
+Prop. E closing statement (retention measure of treaties r and r\textquotesingle) & correct \\
+Section 11.1 (R1) & correct \\
+Section 11.2 (R2) & correct \\
+Section 11.3 (R3 coverage and counterexample) & correct \\
+Section 11.4 (R4 orientation table) & correct \\
+Section 11.7 (R7 ECOMOR oracle) & correct \\
+Section 11.8 (R8 inequality and the three units) & correct \\
+Section 11.9 (R9 variance ratio) & correct \\
+Section 11.10 (R10 definition and numbers) & correct \\
+\end{longtable}
+}
+
+}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1129}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1527}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1660}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2191}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3492}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Issue (summary)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F1 & should-fix & 11.6, Proposition E, steps 1-2 & the law of V\_j was read off the survival function alone & \textbf{Applied.} Step 1 is now the Poisson-process representation; step 2 derives \{V\_j \textless{} μ\} ⊆ \{X₍ⱼ₎ \textgreater{} t\} ⊆ \{V\_j ≤ μ\} and P(V\_j = μ) = 0; the "interior of the support" restriction is gone. \\
+F2 & should-fix & 11.6, Proposition E, step 3 & injectivity argued from F-mass without absolute continuity of the order-statistic laws & \textbf{Applied.} Step 3 gives the density of X₍ⱼ₎ with respect to dF and the countable F-null intervals of constancy of F̄. \\
+F3 & should-fix & 11.2 (R2) and 11.7 (R7) & R2 and R7 marked classical without a reference & \textbf{Applied.} R2 cites Rényi (1962) and Arnold, Balakrishnan and Nagaraja (1998); R7 cites Thépaut (1950) for the treaty and gives the one-line memorylessness proof (citations confirmed by a literature search on 2026-12-02). \\
+F4 & nit & 11.5, statement and steps 2 and 4 & n, m \textgreater{} 0 not stated; finiteness of E X\_b and E φ(Y) not fully justified & \textbf{Applied.} n, m \textgreater{} 0 stated; E \\
+F5 & nit & 11.6, closing table remark & the limit remark mixed index pairs and treaty labels & \textbf{Applied.} The remark names H\_tot(r + 1, r′ + 1) for each row and the three limits. \\
+F6 & nit & 11.1 (R1), first sentence & joint-law statement attributed to the 1976 paper & \textbf{Applied.} The 1976 paper is cited for the definition and marginal laws, the book for the joint-law statement. \\
+F7 & nit & 11.8 (R8) & p\_n, p\_m undefined; fixed R not stated; "s known" too strong & \textbf{Applied.} p\_a defined; R fixed in advance; the "s known" sentence replaced. \\
+F8 & nit & 11.10 (R10) & radius not defined; one- or two-sided unclear; conditioning probabilities undefined & \textbf{Applied.} r\_ε defined; the (2, 1) example is one- and two-sided (D\_\{1,2\}(5.802) = 0.0094, recomputed); the conditioning probabilities defined; H\_tot(50, 51) = 0.010033 stated (recomputed). \\
+F9 & nit & 11.3 (R3) and section preamble & "exact" for a conservative interval; missing status labels; the preamble anticipated the review & \textbf{Applied.} "Exact (conservative)" with Garwood (1936); status labels on R4, R6 and R10; the preamble states the outcome of this review. \\
+F10 & nit & 11.9 (R9) & efficiency restoration shown for k = 1 only & \textbf{Applied.} The general-k sentence (checked by hand: Var(ŝ) ≈ k(1 − p)/R at N = Rk/p) and "equal expected numbers of observations". \\
+\end{longtable}
+}
+
+}
+
+\textbf{Checks after the revision.} The numbers quoted in the new text were recomputed with the library: D\_\{1,2\}(5.802015) = 0.00938, H\_tot(50, 51) = 0.010033, H\_tot(51, 50) = 0.009967, and H\_tot(2, 3), H\_tot(3, 4), H\_tot(6, 7) = 0.270363, 0.175828, 0.085642, equal to the retention measures at μ = 50 for treaties (1, 2), (2, 3), (5, 6).
+
+\section{Council review of the revision, round 1 (2026-12-02, commit 8a8e351)}\label{doc-docs-reviews--council-review-of-the-revision-round-1-2026-12-02-commit-8a8e351}
+
+Three reviewers, M, N and O, read the corrected and revised manuscripts, the toolkit code and its documentation, with the results of the case studies, independently. Reviewer M also executed the library and toolkit code; reviewers N and O checked numbers with their own independent code.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+Reviewer & Verdict & Score (of 10) & Blockers & Should-fix & Nits \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M & CHANGES & 6 & 2 & 12 & 13 \\
+N & CHANGES & 7 & 2 & 11 & 11 \\
+O & CHANGES & 6 & 1 & 15 & 6 \\
+\end{longtable}
+}
+
+}
+
+The three reviewers agreed on the two blockers: the n \textless{} m clause of Proposition 5.4 was false (M1, N1, O1), and the T3/ML rows of the reliability designs table measured failed optimisations (M2, N2; O8 reported the same rows as undercoverage). Both are fixed. Decisions D62--D68 record the rules adopted; the case studies were rerun from commit 336e052.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0580}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3804}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4391}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M1 & blocker & The clause \textquotesingle for n\textless m the same holds with both inequalities reversed\textquotesingle{} is false. & \textbf{Applied.} Proposition 5.4 corrected: for n \textless{} m, H\_tot ≤ ln{[}f\_n/f\_m{]} iff s ≤ e\^{}\{ψ(n)\}; the generator asserts both directions on either side of e\^{}\{ψ(n)\} for three pairs. \\
+M2 & blocker & The T3/ML rows of the designs table (relative RMSE 0.6873 and 0.5165, coverage 0.778 and 0.74) measure failed optimisations, not the record likelihood with survivor co\ldots{} & \textbf{Applied} (D63, D64). Several starts with a Nelder--Mead polish and a Newton finish; failed fits counted and excluded (none failed in the full runs). Recomputed at 336e052, Weibull truth, t = 1.0: relative RMSE 0.524 and 0.117, coverage 0.938 and 0.948 for 5 and 50 sequences. The report\textquotesingle s decision text is now computed from the table and states that the analytic rows are optimistic at 5 sequences and that the Weibull likelihood undercovers when misspecified (0.53, lognormal truth, 50 sequences). \\
+M3 & should & \textquotesingle It is also the radius in the other direction, since D\_\allowbreak{}\{1,\allowbreak{}2\}(\allowbreak{}5.\allowbreak{}802)=\allowbreak{}0.\allowbreak{}0094<epsilon' contradicts Definition 7.5 and the uniqueness statement in the same paragraph. & \textbf{Applied.} Definition 7.5 adds the two-sided radius; the text gives ρ\_ε(1, 2) and shows that ρ\_ε(2, 1) is the two-sided radius. \\
+M4 & should & \textquotesingle A single series therefore contains few records, and tests built on them have little power (Section 9.2)\textquotesingle{} is stronger than what Section 9.2 reports. & \textbf{Applied.} The sentence now says that tests built on record counts alone have little power and that record trend tests are less powerful than a rank test; the power paragraph gives an intermediate trend. \\
+M5 & should & The protocol says the gate uses permutation p-values. & \textbf{Applied.} Protocol (4) states the permutation size and the normal nulls for series longer than 500. \\
+M6 & should & \textquotesingle the yearly counts are over-dispersed\textquotesingle{} holds only at the reporting thresholds, not at the levels the analysis uses. & \textbf{Applied.} Over-dispersion is reported at the reporting thresholds only, with the Holm-adjusted p-value; not rejected at the retention levels. \\
+M7 & should & The contribution list claims \textquotesingle a new bound in terms of the hazard ratio alone\textquotesingle, and the t-scale derivative identity of Proposition 4.2 carries no attribution; & \textbf{Applied.} "New" removed; the derivative identity attributed to the general setting of Ebrahimi and Kirmani. \\
+M8 & should & \textquotesingle a data-free divergence between the retentions of ECOMOR treaties\textquotesingle{} (abstract and contribution list) is inaccurate. & \textbf{Applied.} The abstract and contribution list say the divergence depends on the portfolio only through the expected number of claims above the threshold. \\
+M9 & should & The matched-parent numbers (B1 lives 0.317, 0.362, 0.288; & \textbf{Applied.} The shapes are stated as illustrative (Weibull c = 2, lognormal σ = 1, gamma a = 2). This disposition first said that the fitted Weibull\textquotesingle s B1 life stood beside them, which the text did not yet contain; it was added in round 2 (O3). \\
+M10 & should & The rule \textquotesingle every number comes from code\textquotesingle{} is not met, and the checker cannot detect it. & \textbf{Partly applied.} Computed counts and analysis settings that the code fixes are generated or asserted; the checker still finds decimals only (REVISION\_NOTES §3). Extending it to all integers is left open. \\
+M11 & should & In the Gumbel branch of \_gev\_nll\_grad (/xi/\textless1e-6) the xi-component of the gradient has the wrong sign, which disables the documented second start of the GEV fit. & \textbf{Applied.} Sign corrected; \texttt{test\_\allowbreak{}gev\_\allowbreak{}gradient\_\allowbreak{}matches\_\allowbreak{}finite\_\allowbreak{}difference\_\allowbreak{}near\_\allowbreak{}gumbel\_\allowbreak{}limit}. \\
+M12 & should & \_converged accepts points far from the maximum: its tolerance max/grad/ \textless{} 1e-3 (1+/loglik/) grows with the sample and depends on the unit of the data. & \textbf{Applied} (D62). Newton decrement below 10⁻⁶ with −H positive definite; \texttt{test\_\allowbreak{}convergence\_\allowbreak{}rule\_\allowbreak{}is\_\allowbreak{}scale\_\allowbreak{}free}. \\
+M13 & should & \textquotesingle Raw observations are never written to a CSV\textquotesingle{} does not hold for figures/ecdf\_fits.csv: its grid and ecdf columns determine all 63 strengths exactly. & \textbf{Applied} (D66). ECDF on a 0.1 grid; the guarantee reworded to "no verbatim copy". \\
+M14 & should & replicates\_lower\_bound fails at both ends of its domain with an error about arguments the caller did not pass. & \textbf{Applied.} \texttt{replicates\_\allowbreak{}lower\_\allowbreak{}bound} and \texttt{binary\_\allowbreak{}kl} handle s = 0 and underflow at large s; \texttt{test\_\allowbreak{}replicates\_\allowbreak{}at\_\allowbreak{}the\_\allowbreak{}ends\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}coordinate\_\allowbreak{}scale}, \texttt{test\_\allowbreak{}binary\_\allowbreak{}kl\_\allowbreak{}boundaries}. \\
+M15 & nit & The description of the regimes omits one branch, and the regime map does not \textquotesingle call the library\textquotesingle s own branch rules\textquotesingle. & \textbf{Applied.} Section 8 and \texttt{docs/\allowbreak{}diagrams.\allowbreak{}md} describe five regimes, including adaptive quadrature for orders above 60 at every s below s\_asym; the map is said to repeat the library\textquotesingle s rules with its constants. \\
+M16 & nit & docs/diagrams.md says 3 of the 301 Arb rows overflow in the float backend; & \textbf{Applied.} \texttt{docs/\allowbreak{}diagrams.\allowbreak{}md}: 273 of 276 rows drawn; 3 Corollary D bounds beyond the double range. \\
+M17 & nit & \textquotesingle Holm-adjusted p=0.0004 for both tests\textquotesingle{} is the floor of the procedure, not an estimate. & \textbf{Applied.} p-values at the permutation floor are written as bounds (p ≤ floor). \\
+M18 & nit & \textquotesingle The gate applied to the standardized residuals does not reject\textquotesingle{} omits that G2 is borderline and that the permutation null ignores the fitted parameters. & \textbf{Applied.} The Venice text gives the raw G2 p-values of the residual gate and says the residual tests are approximate because the parameters are estimated. \\
+M19 & nit & The records-only standard error 0.65 is an observed-information value from 6 records and understates the uncertainty. & \textbf{Applied.} The records-only standard error is marked approximate (observed information). \\
+M20 & nit & Three statements of the expansion are not proved as written. & \textbf{Applied.} Proposition 4.3: coefficients are polynomials; Watson\textquotesingle s lemma named; the series "in general divergent", with the reason. \\
+M21 & nit & \textquotesingle For every continuous F\textquotesingle{} is wider than the definitions support, and the hazard-ratio forms of the corrected manuscript lack the condition that the revision has. & \textbf{Applied.} Revised: the dF reading is stated where H is defined. Corrected: hypotheses added to Bounds 1 and 2 (CHANGES row 71). \\
+M22 & nit & \textquotesingle V\_j=T(X\_(j))=G\_j\textquotesingle{} is written as a pathwise identity, but G\_j is introduced as the partial sums of independent exponentials. & \textbf{Applied.} Theorem 6.1(i) states the construction and an equality in joint law. \\
+M23 & nit & Proposition 7.4 has no proof; & \textbf{Applied.} Proof of Proposition 7.4 added; Proposition 7.6(c) reworded; REVISION\_NOTES numbering corrected. \\
+M24 & nit & Two loose sentences. & \textbf{Applied.} Conditioning sentence; the list of routes checked; the read-back described as a round trip of reference values. \\
+M25 & nit & Citation and formatting details. & \textbf{Applied.} Venice series cited to evd \texttt{venice2}; Thapliyal and Taneja moved to order statistics; both limits of the ξ interval to three decimals. \\
+M26 & nit & The heavy-tail rule switches on the point estimate, and the gate table repeats the family verdict on every row. & \textbf{Declined for now.} The manuscript quotes only medians, so it is unaffected; suppressing the SD when the upper ξ limit reaches 0.5, and a per-test verdict column in \texttt{gates.\allowbreak{}csv}, are left as follow-ups. \\
+M27 & nit & Smaller points in the toolkit and the reports. & \textbf{Partly applied.} Non-finite t rejected; the decision text gives u from the sample and from the fitted Weibull; the repetitions per cell are stated. The two tie conventions at t are documented but not unified. \\
+N1 & blocker & The n\textless m clause of Proposition 5.4 is false. & \textbf{Applied} (as M1). \\
+N2 & blocker & The T3/ML rows of the reliability case study are wrong. & \textbf{Applied} (as M2). \\
+N3 & should & In the Gumbel branch, the analytic gradient of the GEV negative log-likelihood with respect to xi has the wrong sign. & \textbf{Applied} (as M11). \\
+N4 & should & The convergence rule max/dl/dtheta/ \textless{} 1e-3(1+/l/) works on the natural parameter scale, so its strictness depends on the units of the data. & \textbf{Applied} (as M12). Excluded bootstrap refits are reported where they occur (Venice J = 1 and J = 3). \\
+N5 & should & \textquotesingle It is also the radius in the other direction, since D\_\{1,2\}(5.802) = 0.0094 \textless{} epsilon\textquotesingle{} is false under the paper\textquotesingle s own definition of rho\_epsilon. & \textbf{Applied} (as M3). \\
+N6 & should & Attribution: the derivative identity D\textquotesingle{} = h\_n{[}D - (rho-1-ln rho){]} (t-form H\textquotesingle{} = lambda\_\{n,k\}{[}H - (rho-1-ln rho){]}) is the record-case form of the standard identity K\textquotesingle(t)\ldots{} & \textbf{Applied} (as M7). \\
+N7 & should & Citation: \textquotesingle the sea level at Venice, 1887-2011 (Smith 1986; & \textbf{Applied} (as M25). \\
+N8 & should & The protocol overstates what the gate tests and how. & \textbf{Applied.} Protocol (4) says the gate tests a monotone trend and lag-1 rank dependence, and where it does not apply. \\
+N9 & should & \textquotesingle The yearly counts are over-dispersed\textquotesingle{} reads as a rejection of the Poisson model behind Theorem 6.1. & \textbf{Applied} (as M6). \\
+N10 & should & The output guard never checks a column with fewer than 20 finite values (min\_rows=20). & \textbf{Partly applied} (D65). Columns from 5 values are checked; \texttt{test\_\allowbreak{}guard\_\allowbreak{}refuses\_\allowbreak{}a\_\allowbreak{}short\_\allowbreak{}column\_\allowbreak{}of\_\allowbreak{}record\_\allowbreak{}values}. Declared transforms (excesses over thresholds) are not added; the documentation states the limit. \\
+N11 & should & \textquotesingle The Python package krecord-kl (version 1.0.0) computes every quantity in this paper\textquotesingle: version 1.0.0 is the earlier library without krecord\_kl.apps. & \textbf{Applied} (D67). The availability statement names the commit of the case runs. \\
+N12 & should & \textquotesingle Record-breaking designs pay off only when F is wanted at several loads\textquotesingle{} is not supported by any computation: only single loads were compared. & \textbf{Applied.} "May pay off when F is wanted at several loads, which was not assessed"; no multi-load computation was added. \\
+N13 & should & Corrected manuscript: \textquotesingle For every continuous F ... & \textbf{Applied} (as M21, corrected manuscript). \\
+N14 & nit & \textquotesingle V\_j = T(X\_(j)) = G\_j on \{N\textgreater=j\} = \{G\_j\textless nu\}, up to a null event\textquotesingle{} asserts an almost-sure identity between variables on different probability spaces, since G\_j is defined\ldots{} & \textbf{Applied} (as M22). \\
+N15 & nit & Small imprecisions in the theory: (a) the c\_j are polynomials in n and d, not merely rational functions; & \textbf{Applied} (as M20). \\
+N16 & nit & \textquotesingle Holm-adjusted p = 0.0004 for both tests\textquotesingle{} presents the resolution floor of the permutation test (2 x 2/(9999+1)) as an exact p-value. & \textbf{Applied} (as M17). \\
+N17 & nit & Figure 4d draws crosses for cells that are short by more than 3 SE, but the caption says crosses \textquotesingle mark the cells designed to fail\textquotesingle. & \textbf{Applied.} The Figure 4 caption says that crosses mark cells more than three standard errors below 0.95; the text names the designed cells. \\
+N18 & nit & Some numbers in the text are not generated or asserted, because the checker\textquotesingle s regex finds only decimals. & \textbf{Partly applied} (as M10). \\
+N19 & nit & The numerics paragraph says that for s \textless= 1 the closed form or centred Gauss-Legendre is used. & \textbf{Applied} (as M15). \\
+N20 & nit & \textquotesingle Reading the examples of Section 3 back through Theorem 5.1\textquotesingle: the read-back uses tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv (the submitted paper\textquotesingle s examples) plus a coordinate-on\ldots{} & \textbf{Applied} (as M24). \\
+N21 & nit & Citations: Thapliyal and Taneja (2015) is on order statistics but is cited among entropies of records. & \textbf{Applied.} Thapliyal and Taneja moved; Arnold, Balakrishnan and Nagaraja (1998) cited for general k. \\
+N22 & nit & Wording: \textquotesingle u ... & \textbf{Applied.} "Expected number"; the abstract says non-increasing in t. \\
+N23 & nit & Toolkit edge cases: (a) gate() on a series of length 3 raises from G2 (which needs N \textgreater= 4) instead of omitting G2 with a note, as it does for all-tied times. & \textbf{Applied.} \texttt{gate} omits G2 below 4 values; \texttt{coord\_\allowbreak{}from\_\allowbreak{}counts} requires integer k; \texttt{test\_\allowbreak{}gate\_\allowbreak{}omits\_\allowbreak{}g2\_\allowbreak{}for\_\allowbreak{}very\_\allowbreak{}short\_\allowbreak{}series}, \texttt{test\_\allowbreak{}coordinate\_\allowbreak{}inputs\_\allowbreak{}are\_\allowbreak{}checked}. \\
+N24 & nit & Corrected manuscript: the proof sketch of Proposition 2.2 justifies the strict \textquotesingle Cov(g\textquotesingle(A),B) \textgreater{} 0\textquotesingle{} by \textquotesingle non-decreasing ... & \textbf{Applied.} Corrected Proposition 2.2 proof (strict tangent inequality, citations) and Property 3(a) (CHANGES rows 70, 72). \\
+O1 & blocker & For n\textless m the proposition says the equivalence holds \textquotesingle with both inequalities reversed\textquotesingle. & \textbf{Applied} (as M1). \\
+O2 & should & \textquotesingle It is also the radius in the other direction, since D\_\allowbreak{}\{1,\allowbreak{}2\}(\allowbreak{}radius)=\allowbreak{}0.\allowbreak{}0094<eps' is false as written. & \textbf{Applied} (as M3). \\
+O3 & should & Section 6 and Fig. & \textbf{Applied} (as M9). \\
+O4 & should & The text says the gate \textquotesingle rejects for both portfolios\textquotesingle{} and that \textquotesingle the yearly counts are over-dispersed\textquotesingle. & \textbf{Applied} (as M6). \\
+O5 & should & \textquotesingle Holm-adjusted p=0.0004 for both tests\textquotesingle{} (the rejected climate series) is the resolution floor of a 9999-permutation test, not an estimate: the smallest attainable two-\ldots{} & \textbf{Applied} (as M17). \\
+O6 & should & \textquotesingle The gate applied to the standardized residuals does not reject\textquotesingle{} (Venice) is true only after Holm: G2 raw p=0.0428/0.035/0.0346 for J=1/2/3 (adjusted 0.0856/0.070/0.06\ldots{} & \textbf{Applied} (as M18). \\
+O7 & should & \textquotesingle Only 3 of 53 cells fell short ... & \textbf{Applied.} The coverage sentence says no shortfall of more than three standard errors was detectable at the stated repetitions, and names the designed cells. \\
+O8 & should & In a well-specified Weibull simulation the records-only maximum-likelihood interval for F(t) (T3/ML) covers 0.778 at R=5 and 0.74 at R=50 (500 simulated experiments) i\ldots{} & \textbf{Applied through M2.} With the Weibull as truth the recomputed coverage is 0.938 to 0.948; the remaining undercoverage (0.53) is under the misspecified lognormal truth, and the report says so. \\
+O9 & should & The xi component of the analytic gradient in the Gumbel-limit branch has the wrong sign. & \textbf{Applied} (as M11). \\
+O10 & should & The convergence rule max/grad/ \textless{} 1e-3(1+/ll/) uses a numerical gradient in the raw parameters (mu, ln sigma, xi) and is not invariant to the units of the data. & \textbf{Applied} (as M12). \\
+O11 & should & replicates\_\allowbreak{}lower\_\allowbreak{}bound/\allowbreak{}binary\_\allowbreak{}kl raise ValueError at s=0 (p\_n=p\_m=1, and binary\_kl requires 0\textless c\textless1) and whenever gammaincc underflows to 0 for the smaller order (s of a\ldots{} & \textbf{Applied} (as M14). \\
+O12 & should & \textquotesingle A further suite of 249 checks in 24 groups compares the formulas of Sections 3-5 with direct numerical integration at 30 digits and with simulation\textquotesingle{} counts every row\ldots{} & \textbf{Applied} (D68). The sentence is removed from the paper. \\
+O13 & should & The raw-data guard is an exact-equality tripwire with min\_rows=20: tables of fewer than 20 rows are never checked and free-text sections are unguarded. & \textbf{Partly applied} (as M13, N10). Free text is not guarded; the documentation says so. \\
+O14 & should & (a) The abstract/introduction say D is \textquotesingle strictly decreasing in t\textquotesingle, whereas Theorem B gives non-increasing in t (strict only where F-bar is strictly decreasing). & \textbf{Applied.} (a) non-increasing in t; (b) real values limited to Sections 3--5. \\
+O15 & should & docs/diagrams.md says \textquotesingle3 of the 301 rows overflow in the float backend and are not drawn\textquotesingle, while the manuscript reports 2 rows with no float verdict (301-299) plus the\ldots{} & \textbf{Applied} (as M16). \\
+O16 & should & Fig. & \textbf{Applied} (as N17); \texttt{revision\_\allowbreak{}numbers.\allowbreak{}py} asserts which cells fall short. \\
+O17 & nit & \textquotesingle Reading the examples of Section 3 back through Theorem C recovered F-bar(t) with a largest relative error of 1.4e-12\textquotesingle{} is a numerical round trip of the library\textquotesingle s own r\ldots{} & \textbf{Applied} (as M24). \\
+O18 & nit & SplicedGPD.\_cum returns NaN for xi\textless0 beyond the finite end point u-sigma/xi (log1p of a value \textless= -1) instead of +inf; & \textbf{Applied.} The spliced GPD returns +∞ beyond its end point; \texttt{test\_\allowbreak{}spliced\_\allowbreak{}gpd\_\allowbreak{}cumulative\_\allowbreak{}hazard\_\allowbreak{}beyond\_\allowbreak{}end\_\allowbreak{}point\_\allowbreak{}is\_\allowbreak{}infinite}. \\
+O19 & nit & (a) quantile\_from\_sample loops up to 1e8 iterations for extreme q. & \textbf{Declined for now.} (a) and (b) concern inputs the case studies do not reach; (c) failure counts are reported where refits fail (Venice). Left as follow-ups. \\
+O20 & nit & accuracy\_map\textquotesingle s \textquotesingle worst error\textquotesingle{} skips rows with a blank rel\_error (if r{[}\textquotesingle rel\_error\textquotesingle{]}.strip()), so a row with no error value cannot lower the stated bound; & \textbf{Applied.} \texttt{make\_\allowbreak{}diagrams.\allowbreak{}py} raises on an unknown status and on blank calibration cells outside the cases \texttt{calibrate.\allowbreak{}py} leaves blank by design. \\
+O21 & nit & Citation accuracy: (a) Venice 1887-2011 is cited to Smith (1986) and Coles (2001), whose analyses used the 1931-1981 record; & \textbf{Applied.} (a), (b) as M25; (c) the web-search basis of the Shakil et al. entry is stated in CHANGES row 64; (d) the text says the thresholds were fixed before the fits. \\
+O22 & nit & Corrected manuscript: formulas checked and correct (Property 3 with hazard rates, (2.5) with c(\allowbreak{}t)=\allowbreak{}s\textasciicircum{}\{n-\allowbreak{}m\}Gamma(\allowbreak{}m;s)/\allowbreak{}Gamma(\allowbreak{}n;s),\allowbreak{} Bound 1/2 and (5.5), Prop 2.1/2.2/Cor 2\ldots{} & \textbf{Applied} (as N13, N24, plus "non-increasing" in the corrected abstract). The Zahedi and Shakil citation is left as the authors wrote it (CHANGES, items not applied). \\
+\end{longtable}
+}
+
+}
+
+\section{Council review of the revision, round 2 (2026-12-02, commit 6be8d47)}\label{doc-docs-reviews--council-review-of-the-revision-round-2-2026-12-02-commit-6be8d47}
+
+The same three reviewers received the dispositions above, the diff from 8a8e351 and the revised files, and checked each round-1 finding. Reviewer M executed the library and toolkit code (the library core of commit 0109696, with synthetic Venice-like samples); reviewers N and O checked numbers with their own code. All three worked read-only and none rendered the PDF pages.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1312}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1195}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1843}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3906}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1743}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reviewer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score (of 10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Round-1 findings open
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+New findings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M & APPROVE & 8 & M10, M11, M23 partly; M26 by agreement & M28--M32 \\
+N & APPROVE & 9 & N10, N18 partly & N25--N28 \\
+O & CHANGES & 8 & O3, O6, O10, O11, O19, O21 partly & O23, O24 \\
+\end{longtable}
+}
+
+}
+
+Three findings were should-fix: the finite-difference steps of the convergence rule were proportional to \textbar θᵢ\textbar, so the rule and the standard errors depended on a shift of origin and on tiny raw parameters (O10, M29); the second GEV start did not move from the Gumbel point (M11); and the Venice bootstrap "failures" were optimiser failures caused by scipy\textquotesingle s start (M28). All three are fixed (D69--D71), and the four case studies were rerun. No Venice refit fails now; with the failed refits included, the 100-year interval of the J = 1 trend model widens from 26.9 to 27.7 cm, so their exclusion had narrowed it, as N27 expected.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0580}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3599}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4596}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding (summary)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+O10 & should & Finite-difference steps 10⁻⁴·max(\textbar θᵢ\textbar, 10⁻²) in the raw parameters: a Gumbel location near 0 at a large scale gives no covariance, a tiny Weibull scale or exponential rate is flagged as not converged, the GEV ξξ-curvature near ξ = 0 is rounding noise. & \textbf{Applied} (D69). Curvature-scaled steps (\texttt{fitting.\allowbreak{}\_\allowbreak{}steps}) and log1p likelihoods; \texttt{test\_\allowbreak{}convergence\_\allowbreak{}and\_\allowbreak{}standard\_\allowbreak{}errors\_\allowbreak{}do\_\allowbreak{}not\_\allowbreak{}depend\_\allowbreak{}on\_\allowbreak{}location\_\allowbreak{}or\_\allowbreak{}units}, \texttt{test\_\allowbreak{}gev\_\allowbreak{}curvature\_\allowbreak{}is\_\allowbreak{}smooth\_\allowbreak{}through\_\allowbreak{}the\_\allowbreak{}gumbel\_\allowbreak{}limit} (50-digit reference at ξ = 0, 10⁻⁹, 10⁻⁷, 10⁻⁵). \\
+M29 & should & The rule is invariant to a change of unit but not to a shift of origin; data at a high level fail every fit. & \textbf{Applied} (as O10). The test includes shifts up to 10⁶ at scale 2 × 10⁵ and the reviewer\textquotesingle s three cases. \\
+M11 & should & The second GEV start, at ξ = 0, is a no-op, and the rule certifies the Gumbel point. & \textbf{Applied} (D70). Starts at ξ = ±0.05; \texttt{test\_\allowbreak{}gev\_\allowbreak{}second\_\allowbreak{}start\_\allowbreak{}leaves\_\allowbreak{}the\_\allowbreak{}gumbel\_\allowbreak{}point}. \\
+M28 & should & The 12 and 7 failed Venice refits are failures of scipy\textquotesingle s start, not samples without a maximum; excluding them is not neutral. & \textbf{Applied} (D71). Start from the toolkit\textquotesingle s GEV fit of the maxima, scipy as fallback; \texttt{test\_\allowbreak{}rlargest\_\allowbreak{}refits\_\allowbreak{}converge\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}toolkit\_\allowbreak{}start}. No refit fails in the rerun; the 5 \% rule of \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} is applied to the Venice rows. \\
+M10 & nit & Three typed settings unasserted or asserted against prose. & \textbf{Applied.} The generator reads the permutation and bootstrap sizes from \texttt{cs2\_\allowbreak{}climate.\allowbreak{}NPERM} and \texttt{VENICE\_\allowbreak{}B} and the normal-null length from \texttt{checks.\allowbreak{}\_\allowbreak{}LONG}. \\
+M23 & nit & "sequences observed in full" after Proposition 7.6. & \textbf{Applied.} "record values observed without truncation". \\
+M26 & nit & SD rule and per-test gate verdicts in the insurance report. & \textbf{Deferred by agreement} (the manuscript quotes medians only). \\
+M30 & nit & The decision text\textquotesingle s judgements are fixed prose. & \textbf{Applied} (with N25, O23). The clause follows the sign of each design\textquotesingle s deviation and names the designs; designs simulated at one size are left out; "falls to" is printed only below the Weibull-truth minimum; tests for both signs and for both guards. \\
+M31 & nit & Four wording points. & \textbf{Applied.} (a) "about" the worst Δp; (b) Theorem 6.1(i) states the law of (V₁, \ldots, V\_N; N); (c) 2/(B + 1) for G1 and G2, 1/(B + 1) for the dispersion test; (d) "at the reporting thresholds". \\
+M32 & nit & Excluded fits: cause mislabelled, rows conditional on success without a flag, records-only fit without convergence. & \textbf{Applied} (D73). \texttt{n\_\allowbreak{}too\_\allowbreak{}few} and \texttt{n\_\allowbreak{}failed} counted apart; rows with more than 5 \% excluded say so; \texttt{records\_\allowbreak{}only\_\allowbreak{}fit.\allowbreak{}csv} has a \texttt{converged} column. \\
+N10 & nit & Columns of 3 or 4 values are never checked by the output guard. & \textbf{Applied as documented.} \texttt{docs/\allowbreak{}apps.\allowbreak{}md} and D65 state that columns of fewer than 5 values are not checked; small-integer columns are exempted by name. \\
+N18 & nit & A few literals not tied to code; REVISION\_NOTES overstates the Proposition 5.4 assertion. & \textbf{Applied.} \texttt{checks.\allowbreak{}\_\allowbreak{}LONG} asserted; \texttt{\textbackslash{}val\{cs3.\allowbreak{}disp.\allowbreak{}lev20\}} in the dispersion sentence; REVISION\_NOTES says "two points either side of e\^{}\{ψ(n)\} for three pairs". \\
+N25 & nit & "so the analytic rows are optimistic for small designs" does not follow the signs. & \textbf{Applied} (as M30). \\
+N26 & nit & The new start guard tests finiteness, but failures map to finite sentinels. & \textbf{Applied.} Starts and best points are tested with \texttt{\_\allowbreak{}inside} (values ≤ −10⁹ are outside); \texttt{test\_\allowbreak{}penalty\_\allowbreak{}values\_\allowbreak{}count\_\allowbreak{}as\_\allowbreak{}outside\_\allowbreak{}the\_\allowbreak{}parameter\_\allowbreak{}space}. \\
+N27 & nit & Excluded refits reported only for Venice; J = 1 exceeds the 5 \% rule. & \textbf{Applied} (D72). Failure counts in \texttt{return\_\allowbreak{}levels.\allowbreak{}csv} and \texttt{premiums.\allowbreak{}csv}; no refit fails in the rerun (above). \\
+N28 & nit & The permutation floor is 2/(B + 1) for the two-sided G1 and G2. & \textbf{Applied.} \\
+O3 & nit & The fitted Weibull\textquotesingle s B1 life, claimed in the M9 disposition, is not in the paper. & \textbf{Applied.} The paper gives the fitted shape and B1 life (\texttt{cs1.\allowbreak{}fitc}, \texttt{cs1.\allowbreak{}B1fit}, computed from \texttt{coordinates.\allowbreak{}csv}); the M9 disposition is corrected. \\
+O6 & nit & The J = 1 versus J = 3 narrowing is presented without the failure rate and without a fit check of the r-largest model for J = 3. & \textbf{Applied.} No refit fails now; the comparison is stated under the r-largest model, with the caveat that its adequacy for three values per year was checked only through the residual gate, and that Belzile and Davison (2022) found the spacings for r = 3 suggestive of misspecification on the series extended to 2019 and used r = 2 (checked against their text). \\
+O11 & nit & \texttt{binary\_\allowbreak{}kl} loses the (c − a) term below 10⁻¹⁶; K\_mn turns negative from s ≈ 50. & \textbf{Applied} (D74). log1p form; test at s = 40, 50, 100 against 60-digit values. \\
+O19 & nit & (a) \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} loops for extreme q; (b) \texttt{until\_\allowbreak{}passing} has no cap; (c) insurance bootstraps keep non-converged refits. & \textbf{Applied} (D72, D74). Closed-form smallest N, a cap of 10⁶ records, exclusion and counts in \texttt{premiums.\allowbreak{}csv}; tests for each. \\
+O21 & nit & The provenance of the GPD thresholds was dropped. & \textbf{Applied.} The paper and \texttt{docs/\allowbreak{}apps.\allowbreak{}md} give the levels of McNeil (1997) and Beirlant et al. (2004, §6.2.4) and keep "not selected by a formal procedure"; these choices were checked through secondary accounts only. \\
+O23 & nit & The decision text\textquotesingle s conclusion ignores the sign it computes. & \textbf{Applied} (as M30). \\
+O24 & nit & Nothing checks that the released source equals that of the run commit. & \textbf{Applied.} \texttt{revision\_\allowbreak{}numbers.\allowbreak{}py} asserts \texttt{git diff -\allowbreak{}-\allowbreak{}quiet <run commit> -\allowbreak{}-\allowbreak{} src} (working tree against the run commit). \\
+\end{longtable}
+}
+
+}
+
+\section{Drift check after the second review round (2026-12-02, commit 7ab5e5e)}\label{doc-docs-reviews--drift-check-after-the-second-review-round-2026-12-02-commit-7ab5e5e}
+
+The documents were checked against the code after the fixes D69--D74 and the rerun of the case studies.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Behaviour changed in this round} (finite-difference steps, the second GEV start, the r-largest start, failed refits, \texttt{binary\_\allowbreak{}kl}, \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample}, \texttt{simulate\_\allowbreak{}record\_\allowbreak{}values}): no document describes the earlier behaviour except the decision log and the review records, which describe it as superseded. \texttt{docs/\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}md} was regenerated (\texttt{max\_\allowbreak{}records}, \texttt{DesignRun.\allowbreak{}n\_\allowbreak{}too\_\allowbreak{}few}) and \texttt{gen\_\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}py -\allowbreak{}-\allowbreak{}check} passes.
+\item
+  \textbf{Numbers quoted from the runs} (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}, results section): the Venice interval for one value per year (27.7 cm), the over-dispersion results at the reporting thresholds and at the retention levels, and the wording of the design replicates were corrected; every other number agrees with the tables of the run from 7ab5e5e.
+\item
+  \textbf{Counts and timings}: test counts (442 fast; 27 slow and data) and run times updated in \texttt{CHANGELOG.\allowbreak{}md}, \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md} and \texttt{docs/\allowbreak{}verification.\allowbreak{}md}.
+\item
+  \textbf{Generated manuscript numbers}: \texttt{check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py} passes for both manuscripts; the run commit cited by the revision is 7ab5e5e, and \texttt{src/\allowbreak{}} of the working tree equals that commit.
+\item
+  \textbf{Terms}: no local path, user name or session identifier in any file or commit message of the history (see \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}, Repository history).
+\end{itemize}
+
+\section{Review of the closing round, round 1 (2026-12-03, commit aa64b60)}\label{doc-docs-reviews--review-of-the-closing-round-round-1-2026-12-03-commit-aa64b60}
+
+Three reviewers, P, Q and S, read the changes since bf039ba (decisions D75--D84) on a frozen copy. All three ran the fast tests or parts of them and probed the new functions in their own copies; none could run Maple, and the case studies on data could not run (no data cache). Q also read the two cited papers\textquotesingle{} texts.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+Reviewer & Verdict & Score (of 10) & Blockers & Should-fix & Nits \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P & CHANGES & 7 & 0 & 3 & 6 \\
+Q & CHANGES & 7 & 0 & 3 & 4 \\
+S & CHANGES & 7.5 & 0 & 3 & 6 \\
+\end{longtable}
+}
+
+}
+
+All three found the same two defects: the Maple algorithm\textquotesingle s lower integrals failed at s = 10⁻³⁰⁰ without the two-precision control noticing (P2, Q1), and the integer check skipped integers before a full stop and after a control word such as \texttt{\textbackslash{}ln100} (P3, Q2, S3). Two found that the profile interval could end too early for fitted ξ below about −0.5 (P1, Q3).
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0580}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2885}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5310}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding (summary)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P1, Q3 & should & The profile interval\textquotesingle s lower end was too high for light tails (an infeasible start left Nelder--Mead on a plateau, read as a large deviance), depended on the unit of the data, and the 50 σ̂ reach returned ±∞ for heavy tails where the profile was not flat. & \textbf{Applied.} Nelder--Mead runs from the three best feasible starts (the warm start, the estimate, a start near the Gumbel limit, which is always feasible, and a grid), with a restart; steps grow by 1.5 from σ̂ and the reach is 50 times the larger of σ̂ and \textbar z\_T − μ̂\textbar; ξ̂ ≤ −1 is refused (S4). Both reviewers\textquotesingle{} failing cases now end at deviance 3.8415 under an independent constrained fit, and heavy tails give finite ends; \texttt{test\_\allowbreak{}return\_\allowbreak{}level\_\allowbreak{}profile\_\allowbreak{}interval\_\allowbreak{}light\_\allowbreak{}tail\_\allowbreak{}and\_\allowbreak{}unit\_\allowbreak{}invariance}, \texttt{test\_\allowbreak{}return\_\allowbreak{}level\_\allowbreak{}profile\_\allowbreak{}interval\_\allowbreak{}refuses\_\allowbreak{}an\_\allowbreak{}unbounded\_\allowbreak{}likelihood}. The Table 2.5 caption says what an infinite end means. \\
+P2, Q1 & should & The Maple dry run disagreed with MPFR at the four past-measure points with s = 10⁻³⁰⁰, and the two-precision control reported them as converged; \texttt{dryrun.\allowbreak{}csv} was not committed. & \textbf{Applied.} The lower integrals are taken over z ∈ {[}0, 1{]} (u = s(1 − z)) with break points, in both the Maple code and the dry run; derivatives at small s get ⌈−log₁₀ s⌉ + 5 extra digits. The full dry run (324 points) agrees with MPFR to at least 62 digits at every point; \texttt{dryrun.\allowbreak{}csv} is committed and the outcome is stated in the README, \texttt{docs/\allowbreak{}verification.\allowbreak{}md} and D83. \\
+P3, Q2, S3 & should & Check 4 skipped integers before a full stop and after a control word, and a row with a short context could cover new occurrences silently. & \textbf{Applied.} Look-ahead \texttt{(\allowbreak{}?!\textbackslash{}w|\textbackslash{}.\allowbreak{}\textbackslash{}d)}, control words separated from digits before scanning, and a \texttt{count} column that each row must match exactly. Eight newly visible integers were classified (two section numbers, four step numbers, two return periods T = 100). \\
+S2 & should & \texttt{kr\_\allowbreak{}adapt} formed the relative difference inside \texttt{evalf[10]}, which would round both values to 10 digits first and make the control vacuous. & \textbf{Applied.} The difference is formed at the higher working precision; the dry run does the same. \\
+S1, P4, Q4 & should/nit & The Maple coverage is 861 points, not 856. & \textbf{Applied} (861 points of 24 quantity types; the 25th, s(t), has no point). \\
+P5 & nit & Maple details the dry run does not test: (a) a value whose precisions never agreed was written as "ok"; (b) the default quadrature is not the dry run\textquotesingle s; (c) exact rationals reach GAMMA and the integrands; (d) the D′ branch at s = 0. & \textbf{(a)--(c) applied:} status "not converged" (counted as a failure by \texttt{compare\_\allowbreak{}maple.\allowbreak{}py}), \texttt{method =\allowbreak{} \_\allowbreak{}Dexp} (the dry run\textquotesingle s tanh-sinh), floats at the top of \texttt{kr\_\allowbreak{}ig}. \textbf{(d) declined:} in the remaining cases D′(0+) is −∞ (for m \textless{} n ≤ 1 the term −h\_m \textasciitilde{} −s\^{}\{m−1\}/Γ(m) dominates; for n \textless{} m, h\_n(n − m)(−ln s) does); reviewer Q confirmed the branch\textquotesingle s limits. \\
+P6 & nit & The matched-tails table still applied the heavy-tail rule to ξ̂ only. & \textbf{Applied.} The GPD row passes the upper limit. \\
+P7 & nit & A reliability report sentence said "at or above t". & \textbf{Applied} ("above t"). \\
+P8, Q6, S7 & nit & The Monte Carlo spread of \texttt{np\_\allowbreak{}test\_\allowbreak{}size} was understated, and "at least the bound" holds by construction. & \textbf{Applied.} The docstring gives the spread at 20 000 and 3000 experiments and the low bias of the first crossing; the Table 4.2 caption says the search starts at the bound; a new argument \texttt{r\_\allowbreak{}min} lets the test search from R = 1 (\texttt{test\_\allowbreak{}np\_\allowbreak{}test\_\allowbreak{}size\_\allowbreak{}searched\_\allowbreak{}from\_\allowbreak{}one\_\allowbreak{}is\_\allowbreak{}not\_\allowbreak{}below\_\allowbreak{}the\_\allowbreak{}bound}). \\
+P9 & nit & Two record wordings (a session reference in the Goel (2019) row; "every function" in the claim-precision paragraph). & \textbf{Applied.} \\
+Q5 & nit & A blank line split the cross-check table of \texttt{docs/\allowbreak{}verification.\allowbreak{}md}. & \textbf{Applied.} \\
+Q7 & nit & D5 named the reading tool. & \textbf{Applied.} "A text extraction of the publisher\textquotesingle s PDF". \\
+S4 & nit & ξ̂ ≤ −1 gave a wrong interval silently. & \textbf{Applied} (refused; see P1). \\
+S5 & nit & \texttt{dryrun.\allowbreak{}csv} was missing; the README overstated what the dry run shows. & \textbf{Applied.} Committed; the README names the singular-integrand risk of Maple\textquotesingle s own quadrature and the untested D′ branch at s = 0. \\
+S6 & nit & \texttt{build\_\allowbreak{}reports\_\allowbreak{}html.\allowbreak{}py} wrote a temporary file into \texttt{results/\allowbreak{}apps/\allowbreak{}}. & \textbf{Applied.} \texttt{build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}render} takes the text directly. \\
+S8 & nit & The fourth-moment note was dropped when the variance note applied. & \textbf{Applied.} The notes of every rule that applies are joined; a limit of 0.25 or more adds a fourth-moment note; \texttt{test\_\allowbreak{}heavy\_\allowbreak{}tail\_\allowbreak{}rules\_\allowbreak{}use\_\allowbreak{}the\_\allowbreak{}upper\_\allowbreak{}limit\_\allowbreak{}of\_\allowbreak{}xi}. \\
+S9 & nit & An HTML entity and two registry author fields in the bibliography tables. & \textbf{Applied.} Entities decoded; a \texttt{note} column records where the registry\textquotesingle s author field differs from the manuscripts. \\
+\end{longtable}
+}
+
+}
+
+Reviewer Q read the two papers through the publishers\textquotesingle{} PDFs: Ahmadi and Mohtashami Borzadaran (2013) gives (4.8) on p. 6 and K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m with Remark 2 on p. 7; McNeil (1997) gives the straightening above 10 "and perhaps again above 20" on p. 128, Table I on p. 133 and "between four and ten" on p. 132.
+
+\section{Review of the closing round, round 2 (2026-12-03, commit 481182f)}\label{doc-docs-reviews--review-of-the-closing-round-round-2-2026-12-03-commit-481182f}
+
+The same reviewers received the dispositions above and the diff from aa64b60, and checked each finding; each ran the fast tests (449 passed) or the affected test files in its own copy, P the four quick synthetic case runs, and Q and P reran parts of the dry run.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1129}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1660}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4202}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1748}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reviewer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score (of 10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Round-1 findings open
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+New findings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P & APPROVE & 9 & none (P5 (d) withdrawn: the limit argument holds) & P10--P12 (nits) \\
+Q & APPROVE & 9 & none & Q8, Q9 (nits) \\
+S & APPROVE & 8.5 & none & S10 (nit) \\
+\end{longtable}
+}
+
+}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0709}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4758}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding (summary)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P10 & nit & The climate case did not catch the profile function\textquotesingle s new refusals (ξ̂ ≤ −1, no feasible start), which would abort the case. & \textbf{Applied.} Both are caught; the row gets NaN ends, a note, and a warning in the run log. \\
+P11, Q8 & nit & The matched-tails call passed max(upper Wald limit, ξ̂), which is NaN when the standard error is NaN, and \texttt{ecomor\_\allowbreak{}premium} would raise. & \textbf{Applied.} It uses \texttt{\_\allowbreak{}xi\_\allowbreak{}upper} of the fit, which falls back to ξ̂. \\
+P12, Q9 & nit & The working precision of the Maple check reaches about 400 digits for derivatives at small s; the README still spoke of Maple\textquotesingle s default quadrature. & \textbf{Applied.} "About 75--100 digits, up to about 400"; the README names the forced \texttt{\_\allowbreak{}Dexp} method on the semi-infinite pieces and the singular end as untested in Maple. \\
+S10 & nit & Maple\textquotesingle s \texttt{ln(\allowbreak{}1 − z)} and the dry run\textquotesingle s \texttt{log1p(\allowbreak{}−z)} differ near the ends; for orders below 1, 1 − z can round to 0 at the singular end. & \textbf{Applied.} For orders below 1 the lower integral is taken in y = 1 − z (singular end at y = 0, exact), in both files; the dry run now uses ln(1 − z) as Maple does for orders of 1 or more. The final dry run is recorded in \texttt{crosscheck/\allowbreak{}maple/\allowbreak{}dryrun.\allowbreak{}csv}. \\
+\end{longtable}
+}
+
+}
+
+All three approve; no finding is open.
+
+\section{Follow-up after the closing round (2026-12-03, commit c01a9a6)}\label{doc-docs-reviews--follow-up-after-the-closing-round-2026-12-03-commit-c01a9a6}
+
+Two items that the second council round had accepted as stated limits were closed after all, and one record was corrected. No reviewer was involved; the council\textquotesingle s third round (below) reviewed them.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0580}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2924}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5271}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding (summary)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+O13 & should & The raw-data guard did not read free text and did not know transformed values. & \textbf{Applied} (D85). \texttt{Report.\allowbreak{}set\_\allowbreak{}guard} checks every block, extra section and caption; case study 3 declares the excesses over its thresholds. Integers and decimals of one or two significant digits are not matched in text (stated in \texttt{docs/\allowbreak{}apps.\allowbreak{}md}). \\
+N12 & should & \textquotesingle Record-breaking designs pay off when F is wanted at several loads\textquotesingle{} was not supported by a computation. & \textbf{Applied} (D86). \texttt{tables/\allowbreak{}multiload.\allowbreak{}csv} computes the cost for 2 to 20 loads; the report and §9.1 of the revision state the comparison from generated numbers. \\
+M27 & nit & One tie convention at t. & \textbf{Applied further} (D75): the convention is stated once, in \texttt{sequences.\allowbreak{}passes}, and used by every caller. \\
+\end{longtable}
+}
+
+}
+
+\section{Council review of the revision, round 3 (2026-12-06, commit 1749353)}\label{doc-docs-reviews--council-review-of-the-revision-round-3-2026-12-06-commit-1749353}
+
+The three council reviewers of rounds 1 and 2 (M, N and O) read the changes since their round-2 snapshot (57f29d3, renamed 6be8d47 by the history rebuild): the round-2 fixes, the closing round with its own reviewers (P, Q, S) and the follow-up (D69 to D86). For the first time each received the whole repository and the data cache, so each ran the fast tests (452 passed) and case studies on the real data: M four quick runs and the full climate case (all 8 tables and the report identical to the committed ones), N three quick runs, O four quick runs. None ran the slow, data or network tests or Maple (no licence); M and O could not view the PDF pages (text extraction only), and N viewed one page. Every reviewer recomputed numbers independently: the four profile-likelihood intervals of Table 4 against an independent constrained profile (deviance 3.8415 at every end), the simulated Neyman-Pearson size (power 0.949 at 53 and 0.952 at 54 residual values, 100 000 experiments), every number of the multi-load table, and the tie convention on rounded data.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1129}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1432}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3089}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3089}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reviewer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score (of 10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Earlier findings still open
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+New findings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M & APPROVE & 9 & none of M10, M11, M23, M26, M28-M32 & M33, M34 (should); M35, M36 (nits) \\
+N & APPROVE & 8 & none of N10, N18, N25-N28, N12 & N29, N31 (should); N30, N32, N33 (nits) \\
+O & APPROVE & 9 & none; O13 restated as a calibration nit & O25, O26, O27 (nits); O13 (nit) \\
+\end{longtable}
+}
+
+}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0709}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3480}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4586}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding (summary)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M33 & should & \textquotesingle Record-breaking designs pay off only against separate tests at many loads\textquotesingle{} was shown only for the record-count design; the reviewer\textquotesingle s simulations of T3 (about 105 fibres) and T3/ML (about 75) contradicted it. & \textbf{Applied} (D86). The multi-load table adds T3 and T3/ML, sized by simulation at the lowest load: 108 and 73 fibres at relative RMSE 0.2, for any number of loads. The report, D86, the design document and §9.1 of the revision now restrict the conclusion to record counts and give both figures (two generated keys). \\
+M34 & should & The record-count (Poisson) coordinate is biased on rounded data by ties among records, without a note. & \textbf{Applied} (D92). \texttt{coord\_\allowbreak{}from\_\allowbreak{}sequences} labels the interval \textquotesingle poisson (tied records)\textquotesingle, adds a note and warns; the limit is in \texttt{docs/\allowbreak{}apps.\allowbreak{}md}. \\
+M35, N32, O13 & nit & The text-guard rule was misdescribed, and it missed short listings of coarse values (the six weakest fibre strengths) while refusing blocks of unrelated three-digit decimals in up to 22 \% of random blocks. & \textbf{Applied} (D85). New rule on the local density of the observations (Poisson-binomial chance at most 10⁻⁴, at least 4 matches); six weakest strengths refused, no false refusal in 12 000 random blocks; detection rates and limits stated in \texttt{docs/\allowbreak{}apps.\allowbreak{}md}. \\
+M36 & nit & (a) Stale test counts; (b) a generated sentence without antecedent; (c) \texttt{binary\_\allowbreak{}kl} imprecise for nearly equal arguments. & \textbf{Applied} (D93): counts updated in CHANGELOG, \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md} and \texttt{docs/\allowbreak{}verification.\allowbreak{}md}; the first clause names its subject; \texttt{binary\_\allowbreak{}kl} in the form a·g(δ/a) + (1 − a)·g(−δ/(1 − a)), accurate to 10⁻¹⁵ against 50-digit arithmetic. \\
+N29 & should & The profile interval\textquotesingle s inner search could enter ξ \textless{} −1 and narrow the interval (1 of 36 light-tailed samples). & \textbf{Applied} (D90). The inner objective is +∞ for ξ ≤ −1; the reviewer\textquotesingle s sample now gives 1.0528--1.3125 (was 1.0547--1.2874); regression test on that sample. The Table 4 intervals are unchanged. \\
+N30 & nit & \texttt{fit\_\allowbreak{}parent(\allowbreak{}x,\allowbreak{} 'gev')} could raise OverflowError from the second start. & \textbf{Applied} (D90). ln σ ≥ 700 is an infeasible point; a failing start is skipped with a note; regression test on the reviewer\textquotesingle s sample. \\
+N31 & should & 20 of 157 Central Park maxima equal the fixed level 35.0 °C (95 °F), so the empirical coordinate depends on the tie convention; the data card gave the resolution as 0.5. & \textbf{Applied} (D91). \texttt{fixed\_\allowbreak{}levels.\allowbreak{}csv} gains \texttt{ties\_\allowbreak{}at\_\allowbreak{}t} and the jitter range of F̄(t) (0.662--0.726 against 0.637 with x \textgreater{} t and 0.708 from the GEV); the report states it; the data cards note the whole-degree Fahrenheit grid. \\
+N33 & nit & §9.1 said \textquotesingle lower records at or above t\textquotesingle. & \textbf{Applied.} \textquotesingle above t\textquotesingle. \\
+O25 & nit & \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} could run for hours at q = 10⁻¹². & \textbf{Applied} (D87). Log-space conditions; same answers on 306 configurations; regression test. \\
+O26 & nit & Counts written as words were outside the number checker. & \textbf{Applied} (D88). The checker reads three to twelve; 26 occurrences classified; the generator asserts the five that restate computed counts; \textquotesingle The three are cases \ldots\textquotesingle{} reworded. \\
+O27 & nit & Without git history the source could not be tied to the run commit. & \textbf{Applied} (D89). \texttt{src\_\allowbreak{}sha256} in \texttt{provenance.\allowbreak{}csv}, checked by the generator with or without git. \\
+\end{longtable}
+}
+
+}
+
+The code fixes are commits 861eefd and 6911342; the four cases were rerun from 6911342 and the revision regenerated (280 numbers; against the reviewed snapshot only the two new keys and the run commit differ). The dead statement in the data fetcher noted during the follow-up was removed in the same commit. The fixes of this round were verified here (tests, reviewers\textquotesingle{} samples, reruns); they were not sent back to the reviewers.

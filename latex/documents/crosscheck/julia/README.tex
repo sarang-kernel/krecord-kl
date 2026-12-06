@@ -1,0 +1,47 @@
+% crosscheck/julia/README.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Julia/Arb cross-verification of krecord\_kl}\label{doc-crosscheck-julia-readme--juliaarb-cross-verification-of-krecord_kl}
+\label{doc-crosscheck-julia-readme}\docpath{crosscheck/julia/README.md}
+
+Independent certified enclosures (Arb ball arithmetic through Arblib.jl) of the
+gamma-scale quantities of \texttt{docs/\allowbreak{}theory.\allowbreak{}md}, compared with the library\textquotesingle s float and mp
+backends. The results are in \hyperref[doc-crosscheck-julia-report]{REPORT.md}, which is generated.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7750}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{python\_\allowbreak{}values.\allowbreak{}py} & the point list; evaluates the library (float and mp at 40 digits) and writes \texttt{python\_\allowbreak{}values.\allowbreak{}csv} \\
+\texttt{src/\allowbreak{}KrecordArb.\allowbreak{}jl} & the enclosures: incomplete gamma functions, J\_n and L\_n by rigorous integration with certified tail bounds, D, D′, bounds, past and k-versus-l measures, H\_tot \\
+\texttt{certify.\allowbreak{}jl} & encloses every row of \texttt{python\_\allowbreak{}values.\allowbreak{}csv}, compares the library values in ball arithmetic and proves the bound inequalities; writes \texttt{out/\allowbreak{}} \\
+\texttt{run\_\allowbreak{}remote.\allowbreak{}sh} & the commands used for the run (instantiate, smoke run, full run) \\
+\texttt{make\_\allowbreak{}report.\allowbreak{}py} & writes \texttt{REPORT.\allowbreak{}md} and \texttt{fig\_\allowbreak{}radius\_\allowbreak{}error.\allowbreak{}png} from \texttt{out/\allowbreak{}} and \texttt{python\_\allowbreak{}values.\allowbreak{}csv} \\
+\texttt{Project.\allowbreak{}toml}, \texttt{Manifest.\allowbreak{}toml} & the pinned Julia environment (Julia 1.13.4, Arblib 1.8.1) \\
+\texttt{smoke\_\allowbreak{}values.\allowbreak{}csv} & a 14-row subset used to fail fast before the full run \\
+\end{longtable}
+}
+
+}
+
+Run, from the repository root unless stated:
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+PYTHONPATH=src python crosscheck/julia/python_values.py --dps 40
+cd crosscheck/julia && julia --project=. -e 'using Pkg; Pkg.instantiate()'
+julia --project=. certify.jl python_values.csv out          # in crosscheck/julia
+PYTHONPATH=src python crosscheck/julia/make_report.py
+\end{Verbatim}
+
+On Windows inside a sandbox that blocks pipe creation, Pkg cannot unpack or precompile
+packages; REPORT.md records where the published run was made.

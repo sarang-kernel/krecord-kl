@@ -1,0 +1,583 @@
+% docs/designs/krecord_kl_design.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{krecord-kl: a library for the residual Kullback--Leibler measure of k-record values}\label{doc-docs-designs-krecord-kl-design--krecord-kl-a-library-for-the-residual-kullbackleibler-measure-of-k-record-values}
+\label{doc-docs-designs-krecord-kl-design}\docpath{docs/designs/krecord\_kl\_design.md}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Author:} project maintainer. The architecture was decided by the implementer under the user\textquotesingle s delegation of 27 Nov 2026.
+\item
+  \textbf{Status:} Approved after design review. Version 2 incorporates the review of version 1; see \texttt{design\_\allowbreak{}review\_\allowbreak{}resolution.\allowbreak{}md}.
+\item
+  \textbf{Date:} 2026-11-27. Measured figures refreshed on 2026-11-28 to the final run after the code reviews (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}); \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} is the authoritative record.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Overview}\label{doc-docs-designs-krecord-kl-design--overview}
+
+krecord-kl is a Python library for every quantity defined in Goel and Kumar, "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It computes the corrected forms of those quantities. It also reproduces the paper\textquotesingle s printed formulas, so that their errors can be shown, and it contains the verification suite of the referee review.
+
+The library rests on Proposition A of the review: with s = −k ln F̄(t), every measure in the paper is a fixed function of s that does not depend on the parent F.
+
+\begin{itemize}
+\tightlist
+\item
+  The residual measure is H(t) = D\_\{n,m\}(s).
+\item
+  The past measure is H̄(t) = D̄\_\{n,m\}(s).
+\item
+  The k-versus-l measure is D\_kvl(n, k, l; s).
+\item
+  The unconditional divergence is H\_tot = D\_\{n,m\}(0).
+\end{itemize}
+
+There are therefore two layers. The first is a gamma-scale core that evaluates these functions of s accurately. The second maps a parent and a time t to s.
+
+\section{The Problem}\label{doc-docs-designs-krecord-kl-design--the-problem}
+
+The review found the paper\textquotesingle s closed forms mostly correct but scattered, and several of its results false. A reader who wants numbers has to assemble formulas from the paper and the referee report, choose normalisations, and write special-function code.
+
+That code fails in ways that are easy to miss:
+
+\begin{itemize}
+\tightlist
+\item
+  The review\textquotesingle s first verification script lost accuracy for s above about 50.
+\item
+  Straight double-precision code leaves about six to seven correct digits at s = 10⁴, and underflows beyond s ≈ 745.
+\item
+  The derivative D′, which the inversion and the estimator need, cancels even in otherwise stable forms.
+\end{itemize}
+
+The user will be questioned on the paper. They need a reference implementation that does four things:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  computes every quantity of the paper and of the corrected theory;
+\item
+  shows, by executable checks, which printed statements are wrong and by how much;
+\item
+  reproduces the referee report\textquotesingle s numbers from one command;
+\item
+  is documented well enough to explain every method and decision.
+\end{enumerate}
+
+\section{Goals}\label{doc-docs-designs-krecord-kl-design--goals}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute the following for a continuous parent F, real n, m \textgreater{} 0, k, l \textgreater{} 0 and t in the interior of the support:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    H(t), H̄(t), H\_tot and the k-versus-l measure;
+  \item
+    the hazard and reverse-hazard ratios;
+  \item
+    the corrected bounds;
+  \item
+    H′(t).
+  \end{itemize}
+\item
+  Provide two numerical backends:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    an arbitrary-precision reference (mpmath);
+  \item
+    a vectorised double-precision backend (numpy/scipy) with relative error ≤ 10⁻¹⁰ on the calibrated domain, for each of D, D′, D̄, D̄′, D\_kvl and the gamma hazards.
+  \end{itemize}
+\item
+  Upper and lower k-records:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    density, survival function, hazard and reverse hazard;
+  \item
+    exact sampling by the gamma representation.
+  \end{itemize}
+\item
+  Inversion (Corollary C): recover F̄(t) from H(t), with a condition number.
+\item
+  Faithful transcriptions of the paper\textquotesingle s printed formulas, each quoting its source line, so that tests can show how each fails.
+\item
+  A verification suite. It ports checks C1--C23 of the review and adds C24 (double-precision accuracy). It writes a results table and a log from one command.
+\item
+  Documentation:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    corrected theory with complete proofs;
+  \item
+    corrections with replacement text;
+  \item
+    numerics with measured accuracy;
+  \item
+    a check catalogue;
+  \item
+    methodology and a decision log;
+  \item
+    an API reference;
+  \item
+    reproducibility.
+  \end{itemize}
+\item
+  An extension beyond the paper: a plug-in estimator of H(t) from a sample of the parent, with an exact interval.
+\end{enumerate}
+
+\section{Non-Goals}\label{doc-docs-designs-krecord-kl-design--non-goals}
+
+\begin{itemize}
+\tightlist
+\item
+  No GPU code. Every quantity is a one-dimensional special-function evaluation or a cheap Monte Carlo.
+\item
+  No discrete parents.
+\item
+  No general-purpose KL or record-statistics library.
+\item
+  No re-typesetting of the paper; corrections are given as replacement text.
+\item
+  No network access at run time.
+\item
+  No runtime dependencies beyond numpy, scipy and mpmath; matplotlib is optional.
+\end{itemize}
+
+\section{Critical User Journeys}\label{doc-docs-designs-krecord-kl-design--critical-user-journeys}
+
+\textbf{CUJ 1: compute the measure for a named parent.}
+
+\begin{itemize}
+\tightlist
+\item
+  Call: \texttt{residual\_\allowbreak{}kl(\allowbreak{}Exponential(\allowbreak{}1.\allowbreak{}5),\allowbreak{} n=\allowbreak{}3,\allowbreak{} m=\allowbreak{}1,\allowbreak{} k=\allowbreak{}2,\allowbreak{} t=\allowbreak{}0.\allowbreak{}7)}.
+\item
+  Result: 0.214630405436\ldots{} (the review\textquotesingle s test value).
+\item
+  With \texttt{backend=\allowbreak{}"mp",\allowbreak{} dps=\allowbreak{}55}, the same call returns the value correct to at least 50 digits.
+\end{itemize}
+
+\textbf{CUJ 2: reproduce the referee report.}
+
+\begin{itemize}
+\tightlist
+\item
+  Command: \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl verify -\allowbreak{}-\allowbreak{}out results/\allowbreak{}}.
+\item
+  Output: \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} and \texttt{results/\allowbreak{}verification\_\allowbreak{}log.\allowbreak{}txt}.
+\item
+  Every deterministic row agrees with the review table to its printed digits, and every status agrees.
+\end{itemize}
+
+\textbf{CUJ 3: show that a printed result is false.}
+
+\begin{itemize}
+\tightlist
+\item
+  Call: \texttt{paper.\allowbreak{}bound3\_\allowbreak{}claim(\allowbreak{}power2x(\allowbreak{}),\allowbreak{} n=\allowbreak{}3,\allowbreak{} m=\allowbreak{}1,\allowbreak{} k=\allowbreak{}2,\allowbreak{} t=\allowbreak{}0.\allowbreak{}3)}.
+\item
+  Result: a \texttt{Claim} carrying the claimed inequality, the true value and \texttt{holds=\allowbreak{}False}.
+\item
+  The documentation names the threshold s ≥ e\^{}\{ψ(n)\}.
+\end{itemize}
+
+\textbf{CUJ 4: recover a parent from the measure.}
+
+\begin{itemize}
+\tightlist
+\item
+  Call: \texttt{recover\_\allowbreak{}survival(\allowbreak{}h\_\allowbreak{}values,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k)}.
+\item
+  Result: F̄(t\_i) with relative condition numbers.
+\item
+  Behaviour: it warns with \texttt{ConditioningWarn\allowbreak{}ing} where κ = h/(k\textbar D′(s)\textbar) \textgreater{} 10⁶. This happens near s = 0 when min(n, m) ≥ 2.
+\end{itemize}
+
+\textbf{CUJ 5: estimate the measure from data.}
+
+\begin{itemize}
+\tightlist
+\item
+  Call: \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}sample,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)}.
+\item
+  Result: Ĥ(t), the exact Clopper--Pearson interval for F̄(t) mapped through p ↦ D(−k ln p), which is increasing in p, and an auxiliary delta-method SE.
+\end{itemize}
+
+\section{Technical Plan (Architecture)}\label{doc-docs-designs-krecord-kl-design--technical-plan-architecture}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+                   CLI (python -m krecord_kl)          verification.py (checks C1-C24)
+                              |                                 |
+   +-----------+-----------+--+--------+-------------+          +-- _direct.py (integration in x
+↪ ,
+   |           |           |           |             |          |     record-definition simulati
+↪ on)
+measures.py  records.py  bounds.py   paper.py   estimation.py   |
+(t-scale API) (densities, (corrected (printed    (plug-in,      |
+               sampling)   bounds)    formulas)   exact CI)     |
+   |           |           |           |             |          |
+   +-----+-----+-----------+-----------+-------------+----------+
+         |                                    characterization.py (inversion;
+     parents.py  (t -> s = -k ln Fbar(t);          needs only D and D')
+                  lower records: -k ln F(t))              |
+         |                                                |
+   divergence.py (gamma-scale functions of s) <-----------+
+   D, D', Dbar, Dbar', D_kvl, total_kl, hazards, asymptotic series
+         |
+   special.py (log incomplete gammas, scaled forms, conditional log-means,
+               quadrature rules, e^y - 1 - y)
+\end{Verbatim}
+
+\subsection{Key design choices}\label{doc-docs-designs-krecord-kl-design--key-design-choices}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Gamma-scale core.} Every measure is computed as a function of s, and parents only supply s(t). Direct integration in x lives in the private module \texttt{\_\allowbreak{}direct.\allowbreak{}py}, which is used by the verification suite and the tests.
+\item
+  \textbf{Two backends behind one signature.} Each core function takes \texttt{backend=\allowbreak{}"float"} (the default) or \texttt{backend=\allowbreak{}"mp"} with \texttt{dps}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{mp backend.}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      J\_n(s) = ∂Γ(a, s)/∂a and L\_n(s) = ∂γ(a, s)/∂a are computed by \texttt{mpmath.\allowbreak{}diff}.
+    \item
+      The working precision is raised internally by about 2 log₁₀ s + 10 digits, to absorb the cancellation at large s.
+    \end{itemize}
+  \item
+    \textbf{Float backend.} Regimes were fixed by measurement against the mp backend (\texttt{docs/\allowbreak{}numerics.\allowbreak{}md}). In the table, s\_asym(n, m) is the point where the last two kept terms of the 12-term series fall below 10⁻¹⁵ of the leading term. The table records the regimes as revised after the reviews (decisions D34--D52); \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §3--6 is the authoritative description, and the error column comes from \texttt{results/\allowbreak{}calibration/\allowbreak{}}.
+  \end{itemize}
+\end{enumerate}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1659}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5103}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2014}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Regime
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured worst rel. error
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D & s = 0, s = ∞ & exact H\_tot, limit 0 & exact \\
+D & 0 \textless{} s ≤ 1 & closed form; L\_n by convergent series; near the diagonal (\textbar d\textbar{} \textless{} 0.25) or where the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX} (D46), centred Gauss--Legendre (N = 256) on X = ln U & 1.25 × 10⁻¹²; near-diagonal 4.7 × 10⁻¹⁵ \\
+D & 1 \textless{} s \textless{} s\_asym & centred form log1p(E\_w{[}e\^{}Y − 1 − Y{]}), Gauss--Laguerre N = 80, e\^{}Y − 1 − Y by Taylor series for \textbar Y\textbar{} \textless{} 0.1; adaptive quadrature if max(n, m) \textgreater{} 60 (also at s ≤ 1, with geometric break points for orders ≤ 2, D52) & 7 × 10⁻¹⁴ \\
+D & s ≥ s\_asym (102 to 444 on the calibration grid) & asymptotic series, coefficients exact per (n, m) & 3.7 × 10⁻¹⁶ \\
+D′ & below the series switch & the closed-form derivative h\_n − h\_m + d h\_n(μ − ln s) or the centred derivative h\_n{[}D − (eˣ − 1 − x){]}, x = d μ′ − D, chosen by the estimated rounding error (D36) & 1.2 × 10⁻¹¹ (all regimes) \\
+D′ & from about 0.5 s\_asym (D37) & differentiated series & 4 × 10⁻¹⁶ \\
+D̄ & s \textgreater{} 0 & ln γ(m, s) − ln γ(n, s) + d E{[}ln U \textbar{} U \textless{} s{]}, series / complement / scaled quadrature; centred form log1p(A + B) − B near the diagonal and where the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, except where D̄ \textgreater{} \texttt{LARGE\_\allowbreak{}D} (D34, D50) & 1.2 × 10⁻¹³ \\
+D̄′ & s ≤ max(n, m, 1) & covariance form −(E\_m W − E\_n W) − d E\_n W (E\_\{n+1\} ln W − E\_n ln W); centred covariance form where D̄ uses its centred form (D35) & 3.3 × 10⁻¹³ (both regimes) \\
+D̄′ & beyond & reverse-hazard form; centred reverse-hazard form where D̄ uses its centred form (D35) & --- \\
+D\_kvl & s ≤ max(1, n + 1) & closed form with log-gammas; centred form where it would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX} (D38, D48) & 6.0 × 10⁻¹³ (2.1 × 10⁻¹¹ near l/k = 1 before the centred form) \\
+D\_kvl & beyond & scaled form, Z\_n − 1 = (n − 1)/x · Z\_\{n−1\} without cancellation; the same centred-form switch & --- \\
+\end{longtable}
+}
+
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\item
+  \textbf{Parent protocol.} A parent supplies the following:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{log\_\allowbreak{}sf}, \texttt{log\_\allowbreak{}cdf}, \texttt{cumhaz} (= −ln F̄) and its inverse \texttt{cumhaz\_\allowbreak{}inv};
+  \item
+    \texttt{neglogcdf\_\allowbreak{}inv}, the inverse of −ln F, for lower records;
+  \item
+    \texttt{pdf}, \texttt{support} and \texttt{density\_\allowbreak{}shape};
+  \item
+    \texttt{mp\_\allowbreak{}log\_\allowbreak{}sf}, \texttt{mp\_\allowbreak{}log\_\allowbreak{}cdf} and \texttt{mp\_\allowbreak{}pdf} for the mp backend.
+  \end{itemize}
+
+  The built-ins are the paper\textquotesingle s five families:
+\end{enumerate}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2663}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2059}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1527}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2489}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F̄(x)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Λ(x)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Λ⁻¹(y)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+density\_shape
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Exponential(\allowbreak{}rate)} & e\^{}\{−rate·x\} & rate·x & y/rate & decreasing \\
+\texttt{Weibull(\allowbreak{}c,\allowbreak{} scale=\allowbreak{}1)} & exp(−(x/scale)\^{}c) & (x/scale)\^{}c & scale·y\^{}\{1/c\} & decreasing if c ≤ 1, else neither \\
+\texttt{FiniteRange(\allowbreak{}a,\allowbreak{} b)}, 0 ≤ x \textless{} b & (1 − x/b)\^{}a & −a ln(1 − x/b) & b(1 − e\^{}\{−y/a\}) & decreasing if a \textgreater{} 1, constant if a = 1, increasing if a \textless{} 1 \\
+\texttt{Uniform(\allowbreak{}b)} & FiniteRange(1, b) & & & constant \\
+\texttt{PowerFunction(\allowbreak{}c,\allowbreak{} b=\allowbreak{}1)}, 0 ≤ x \textless{} b; \texttt{power2x(\allowbreak{})} = PowerFunction(2, 1) & 1 − (x/b)\^{}c & −ln(1 − (x/b)\^{}c) & b(1 − e\^{}\{−y\})\^{}\{1/c\} & increasing if c \textgreater{} 1, constant if c = 1, decreasing if c \textless{} 1 \\
+\end{longtable}
+}
+
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{FromScipy(\allowbreak{}frozen)} adapts any scipy continuous law, in double precision only; \texttt{backend=\allowbreak{}"mp"} raises \texttt{ValueError} for it.
+\item
+  Other laws are added by subclassing \texttt{Parent}.
+\item
+  Parent draws are Λ⁻¹(E) with E \textasciitilde{} Exp(1).
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\item
+  \textbf{Records.} \texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k,\allowbreak{} kind=\allowbreak{}"upper"|"lower")} provides \texttt{pdf}, \texttt{logpdf}, \texttt{sf}, \texttt{cdf}, \texttt{hazard}, \texttt{reverse\_\allowbreak{}hazard}, \texttt{to\_\allowbreak{}gamma\_\allowbreak{}scale} and \texttt{sample(\allowbreak{}size,\allowbreak{} rng)}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Sampling uses the gamma representation: upper records are Λ⁻¹(G/k) and lower records are F⁻¹(e\^{}\{−G/k\}), with G \textasciitilde{} Gamma(n).
+  \item
+    The simulation of the record definition, used to validate (1.4) and (1.5), lives in \texttt{\_\allowbreak{}direct.\allowbreak{}py}.
+  \end{itemize}
+\item
+  \textbf{Measures are for upper records}, as in the paper. Proposition A′ (lower records) is stated and proved in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} and checked by one test.
+\item
+  \textbf{paper.py.} Each printed formula is transcribed from \texttt{reference/\allowbreak{}paper\_\allowbreak{}source.\allowbreak{}tex}, quoting its source line, and returns \texttt{Claim(\allowbreak{}statement,\allowbreak{} claimed,\allowbreak{} true,\allowbreak{} holds,\allowbreak{} note)}. Property 3 is included here as \texttt{property3\_\allowbreak{}claim}, since inside the k-record family its hypotheses reduce to an index order.
+\item
+  \textbf{Verification suite as a port.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{verification.\allowbreak{}py} ports the check bodies of the review script; the original is kept byte-identical in \texttt{scripts/\allowbreak{}}.
+  \item
+    Direct integration uses mpmath at 30 digits; the gamma-scale side uses the library\textquotesingle s mp backend at 30 digits.
+  \item
+    C24 measures the float backend.
+  \item
+    The status vocabulary is defined in \texttt{docs/\allowbreak{}verification.\allowbreak{}md}. "FAIL" there means that the paper\textquotesingle s claim is refuted.
+  \end{itemize}
+\item
+  \textbf{Estimation (extension).}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Point estimate: Ĥ = D(−k ln F̂̄(t)), with F̂̄ = \#\{x\_i \textgreater{} t\}/N.
+  \item
+    Interval: the Clopper--Pearson interval {[}p\_lo, p\_hi{]} for F̄(t) mapped through p ↦ D(−k ln p). D is decreasing in s and s = −k ln p is decreasing in p, so the map is increasing: {[}p\_lo, p\_hi{]} maps to {[}Ĥ\_lo, Ĥ\_hi{]}. (Version 2 of this document stated the reverse; corrected after the panel review, C′-F7. The code was always right.)
+  \item
+    An auxiliary delta-method SE is also reported.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Measured performance (this host, single process)}\label{doc-docs-designs-krecord-kl-design--measured-performance-this-host-single-process}
+
+\begin{itemize}
+\tightlist
+\item
+  Float D: 12--16 µs per value (30 µs near the diagonal). Float D′: 28--33 µs per value (57 µs near the diagonal). Both are vectorised over 10⁴ values of s (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv}, latest run; timings vary about twofold with machine load).
+\item
+  mp D at dps = 30: 0.9--15 ms per value.
+\item
+  An earlier run under machine load gave 31--50 µs, 58--142 µs and 2--37 ms.
+\item
+  The run time of the verification suite is recorded in \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}.
+\end{itemize}
+
+\section{Risks and Mitigations}\label{doc-docs-designs-krecord-kl-design--risks-and-mitigations}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3964}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6036}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Risk
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mitigation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cancellation in D at large s (D ≈ d²/(2s²) as a difference of O(ln s) terms) & Centred form with stable e\^{}Y − 1 − Y; asymptotic series beyond s\_asym \\
+Cancellation in D′ (difference of two O(s⁻²) terms) & Regime split; differentiated series at large s \\
+Underflow of Γ(a, s) beyond s ≈ 745 & Log and scaled forms (\texttt{log\_\allowbreak{}upper\_\allowbreak{}gamma}, \texttt{log\_\allowbreak{}scaled\_\allowbreak{}upper\_\allowbreak{}gamma}) throughout \\
+Near-diagonal pairs (closed form loses ε/d²) & Centred Gauss--Legendre on X = ln U for s ≤ 1; centred derivative near the diagonal \\
+Integrable singularity of L\_n at 0 for n \textless{} 1 & Convergent series instead of quadrature \\
+Untrusted high-order asymptotic coefficients & Exact c₂, c₃ tests; series against mp above s\_asym for corner pairs; seam tests \\
+Regime seams producing jumps & Seam tests on bands around s₁ and s\_asym, for D and D′ \\
+Ill-conditioned inversion near s = 0 when min(n, m) ≥ 2 & Relative condition number κ with a \texttt{ConditioningWarn\allowbreak{}ing} \\
+Estimator SE degenerate where D′ ≈ 0 & Exact interval through monotone D; warning on the auxiliary SE \\
+Subnormal results (e.g. D′ ≈ 10⁻³¹⁷ for (61, 60) at s = 10⁻⁴) lose relative precision & Documented; absolute error is below 10⁻³⁰⁰ \\
+Orders above 60 & Adaptive quadrature, including the conditional log-mean (code review S5); tested to n = 1000, and to 2000 in \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv}; slower \\
+Parents from scipy are only double precision & \texttt{backend=\allowbreak{}"mp"} raises for them \\
+\end{longtable}
+}
+
+}
+
+\section{Alternatives Considered}\label{doc-docs-designs-krecord-kl-design--alternatives-considered}
+
+\textbf{A. Integrate in x for every parent.}
+
+\begin{itemize}
+\tightlist
+\item
+  Pros: follows the definitions literally.
+\item
+  Cons: slower, endpoint singularities, accuracy dependent on the parent, and it hides the parent-independence.
+\item
+  Outcome: rejected; kept only as an independent check.
+\end{itemize}
+
+\textbf{B. A single mpmath backend.}
+
+\begin{itemize}
+\tightlist
+\item
+  Pros: one code path.
+\item
+  Cons: 0.9--15 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
+\item
+  Outcome: kept as the reference backend.
+\end{itemize}
+
+\textbf{C. A double-precision closed form only.}
+
+\begin{itemize}
+\tightlist
+\item
+  Cons, measured in check C24: with the exact scaled recurrence it has relative error 1.5 × 10⁻¹² at s = 100, 8.4 × 10⁻¹⁰ at 10³, 2.0 × 10⁻⁷ at 10⁴ and 1.7 × 10⁻³ at 10⁶. Without scaling it underflows past s ≈ 745.
+\item
+  Outcome: rejected.
+\end{itemize}
+
+\textbf{D. R or Julia.}
+
+\begin{itemize}
+\tightlist
+\item
+  Cons: the verification, the special-function tools and the user\textquotesingle s environment are Python.
+\item
+  Outcome: rejected.
+\end{itemize}
+
+\textbf{E. GPU Monte Carlo.}
+
+\begin{itemize}
+\tightlist
+\item
+  Cons: the exact gamma representation samples millions of records per second on a CPU, and the checks need about 10⁶.
+\item
+  Outcome: rejected as unnecessary.
+\end{itemize}
+
+\textbf{F. A generated coefficient file (sympy).}
+
+\begin{itemize}
+\tightlist
+\item
+  Cons: symbolic expansion in free n and d to order 12 did not finish in 20 minutes.
+\item
+  Outcome: replaced by exact per-pair power-series arithmetic (under 0.5 s per pair, cached).
+\end{itemize}
+
+\section{Phases}\label{doc-docs-designs-krecord-kl-design--phases}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0814}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4353}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4833}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phase
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pass gate
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P1 & \texttt{special.\allowbreak{}py}, \texttt{divergence.\allowbreak{}py}; calibration and seam tests & float/mp agreement ≤ 10⁻¹⁰ on the grid \\
+P2 & \texttt{parents.\allowbreak{}py}, \texttt{records.\allowbreak{}py}, \texttt{measures.\allowbreak{}py}, \texttt{\_\allowbreak{}direct.\allowbreak{}py}; tests & Proposition A for all parents; Appendix A values \\
+P3 & \texttt{paper.\allowbreak{}py}, \texttt{bounds.\allowbreak{}py}, \texttt{characterization\allowbreak{}.\allowbreak{}py}, \texttt{estimation.\allowbreak{}py}; tests & every printed claim reproduces its review verdict \\
+P4 & \texttt{verification.\allowbreak{}py}, \texttt{cli.\allowbreak{}py}, \texttt{plotting.\allowbreak{}py}; regression tests & suite agrees with the 241-row table under the stated rules \\
+P5 & documentation, examples, packaging; code reviews; drift check & documentation matches code; fresh install runs \texttt{values} and \texttt{verify -\allowbreak{}-\allowbreak{}quick} \\
+\end{longtable}
+}
+
+}
+
+\section{Verification Plan}\label{doc-docs-designs-krecord-kl-design--verification-plan}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Build:} \texttt{pip install -\allowbreak{}e .\allowbreak{}}, then \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl values}.
+\item
+  \textbf{Tests:} \texttt{pytest -\allowbreak{}q} (fast), then \texttt{pytest -\allowbreak{}q -\allowbreak{}m slow}.
+\item
+  \textbf{Suite:} \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl verify -\allowbreak{}-\allowbreak{}out results/\allowbreak{}}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Deterministic rows must match the review values to their printed digits.
+  \item
+    Simulation rows must match on status, with the statistic inside its sampling band.
+  \end{itemize}
+\item
+  \textbf{Static:} \texttt{python -\allowbreak{}m compileall}.
+\item
+  \textbf{Reviews:} an iterative code-review loop by one reviewer; then a multi-reviewer round on code and documentation by three reviewers working independently; then a drift check of the documentation against the code.
+\end{itemize}

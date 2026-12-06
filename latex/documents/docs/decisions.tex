@@ -1,0 +1,1145 @@
+% docs/decisions.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Decision log}\label{doc-docs-decisions--decision-log}
+\label{doc-docs-decisions}\docpath{docs/decisions.md}
+
+The user delegated every decision of this task to the implementer: "you are free to decide how and what to use". Each entry records the decision, the alternatives, the reason and the evidence. "Measured" means that the number was produced by code in this repository; the file that holds it is named (for development figures, \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}). A figure marked "development observation, not rerun" comes from a run whose code was not kept. Entries D1--D9 concern the referee review, and D10 onwards concern the codebase.
+
+\section{Review}\label{doc-docs-decisions--review}
+
+\textbf{D1. Verify every claim by direct integration in x, at 30 digits.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternatives:} symbolic checks only; double precision.
+\item
+  \textbf{Reason:} several claims are decided by small differences, as in Bound 3 near s = e\^{}\{ψ(n)\} and the readings of (4.2)/(4.4). An independent computation that follows the paper\textquotesingle s definitions literally cannot inherit an error from the reduction it is checking.
+\item
+  \textbf{Evidence:} C2 agrees to better than 10⁻³⁰.
+\end{itemize}
+
+\textbf{D2. Compute J\_n(s) as ∂Γ(a, s)/∂a.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternative:} a plain quadrature of ∫ₛ\^{}∞ u\^{}\{n−1\}e\^{}\{−u\} ln u du.
+\item
+  \textbf{Reason:} the quadrature on {[}s, s + 1, s + 10, ∞) lost accuracy for s \textgreater{} 50. The first review draft quoted s²D(100) values that were wrong for this reason, and two panel reviewers flagged them in round 1. The derivative form agrees with the integer recurrence (C19) to better than 10⁻²⁰.
+\end{itemize}
+
+\textbf{D3. Report Property 3 as false with a distinct-index counterexample, (3, 2, 1), in addition to the degenerate (2, 1, 1).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} a reader might discount (2, 1, 1) because n₂ = n₃. (3, 2, 1) leaves no such escape (C21).
+\end{itemize}
+
+\textbf{D4. State Theorem 2.2\textquotesingle s proof as circular, not merely incomplete.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} panel reviewer A asked for this in round 1. The proof assumes c(t) is common to the two candidates, which is equivalent to the injectivity of D. That is the statement to be proved.
+\end{itemize}
+
+\textbf{D5. Keep the attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013), with the direction stated: K(f\_\{m+1,k\} ‖ f\_\{m,k\}).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternative:} drop the attribution, as reviewer A asked in round 2.
+\item
+  \textbf{Reason:} a search excerpt of the 2013 paper, seen during the review, showed the expression for that direction. The direction is now written out, so a reader can check it.
+\item
+  \textbf{Later qualification (28 November 2026).} The excerpt was not kept, and a later literature search confirmed only the paper\textquotesingle s bibliographic data and abstract (KL between k-record distributions, free of the parent distribution), not the formula. The expression itself follows from H\_tot. The documents therefore stated the attribution as unconfirmed and asked for it to be checked against the paper before it was cited for the formula.
+\item
+  \textbf{Resolution (3 December 2026).} The paper\textquotesingle s text (the publisher\textquotesingle s PDF at koreascience.kr) gives, on p. 7, K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m for two consecutive upper k-records, after the general form (4.8), K(f\_\{n,k\} ‖ f\_\{m,k\}) = log{[}k\^{}\{n−m\}Γ(m)/Γ(n){]} + (n − m){[}ψ(n) − log k{]}, and Remark 2 says that it does not depend on k. The direction matches the one written out here. The attribution is confirmed and is now cited at the formula in both manuscripts. The page was read from a text extraction of the publisher\textquotesingle s PDF; the expression agrees with H\_tot at n = m + 1, derived independently here.
+\item
+  \textbf{Re-check (6 December 2026).} The publisher\textquotesingle s PDF (koreascience.kr, open access) was fetched again and its text extracted: p. 7 reads K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m "for two consecutive upper k-records", (4.8) is on p. 6, and Remark 2 follows on p. 7. This confirms the resolution above.
+\end{itemize}
+
+\textbf{D6. Use printed numbers rather than LaTeX labels throughout.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the labels (\texttt{eq:\allowbreak{}2.\allowbreak{}13} and so on) do not match the printed numbers. A reader of the PDF sees only the printed numbers.
+\end{itemize}
+
+\textbf{D7. Neutral labels in all records.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the user\textquotesingle s standing rule. Reviewers are named A/B/C, design reviewers Z/C/R, and code reviewers by round number.
+\end{itemize}
+
+\textbf{D8. Cap the review panel at two rounds.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the user\textquotesingle s instruction to limit the cost of the review.
+\end{itemize}
+
+\textbf{D9. Skip the interactive gates of the review workflow.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the user prefers decisions batched at the start and not asked again. Every gate decision is recorded here instead.
+\end{itemize}
+
+\section{Codebase}\label{doc-docs-decisions--codebase}
+
+\textbf{D10. Python package with a src layout, named \texttt{krecord\_\allowbreak{}kl}, MIT licence.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternatives:} R; Julia; a notebook.
+\item
+  \textbf{Reason:} the review\textquotesingle s verification and the available special-function tools (mpmath, scipy) are Python.
+\item
+  \textbf{Licence:} MIT is permissive and common for academic code. The user can change it (design reviewer Z, F17).
+\end{itemize}
+
+\textbf{D11. Gamma-scale core.} Every measure is a function of s, and parents only supply s(t).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternative:} integrate in x for every parent.
+\item
+  \textbf{Reason:} Proposition A makes the gamma scale the natural coordinate. One accurate implementation then serves all parents, and the parent-independence is visible in the API.
+\item
+  \textbf{Status of the alternative:} kept as the independent check (\texttt{\_\allowbreak{}direct.\allowbreak{}py}).
+\end{itemize}
+
+\textbf{D12. Two backends behind one signature.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the mp backend is the reference, and it reproduces the review\textquotesingle s 30-digit values. The float backend is needed for grids, inversion and simulation.
+\item
+  \textbf{Evidence (measured):} mp takes 0.9--15 ms per value at 30 digits; float takes 12--16 µs per value for D (30 µs near the diagonal), vectorised over 10⁴ values (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}*.\allowbreak{}csv}, latest run on an idle machine, \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §1). Earlier runs gave 21--26 µs and 1.5--33 ms, and under machine load 31--50 µs and 2--37 ms.
+\end{itemize}
+
+\textbf{D13. Float regimes for D.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Regimes:} closed form for s ≤ 1; centred Gauss--Laguerre with N = 80 for 1 \textless{} s \textless{} s\_asym(n, m); the asymptotic series beyond.
+\item
+  \textbf{Alternatives:} the closed form everywhere (rejected); the uncentred stable form (C20); adaptive quadrature.
+\item
+  \textbf{Evidence (measured):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The closed form with the exact scaled recurrence has relative error 1.5 × 10⁻¹² at s = 100, 8.4 × 10⁻¹⁰ at 10³, 2.0 × 10⁻⁷ at 10⁴ and 1.7 × 10⁻³ at 10⁶ (C24).
+  \item
+    At s = 0.25 Gauss--Laguerre has error 2.9 × 10⁻⁷, against 6.1 × 10⁻¹⁵ for the closed form. At s = 1 they are 1.6 × 10⁻¹³ and 1.3 × 10⁻¹². Hence the switch point S\_SMALL = 1.
+  \item
+    N = 160 is worse than N = 80, because numpy\textquotesingle s Laguerre weights underflow.
+  \end{itemize}
+\end{itemize}
+
+\textbf{D14. Evaluate e\^{}Y − 1 − Y by a Taylor series for \textbar Y\textbar{} \textless{} 0.1 (\texttt{special.\allowbreak{}phi2}).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} design reviewer Z (F4) showed that \texttt{expm1(\allowbreak{}Y) − Y} loses digits as s grows. The series removes the loss.
+\end{itemize}
+
+\textbf{D15. Keep the asymptotic series, but compute its coefficients at run time.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternatives:} a sympy-generated coefficient file (the design, version 1); dropping the series (reviewer Z, F4).
+\item
+  \textbf{Reasons:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Symbolic expansion in free n and d to order 12 did not finish in 20 minutes.
+  \item
+    Exact per-pair power-series arithmetic at 60 digits takes under 0.5 s per pair and is cached.
+  \item
+    The series is still needed for D′. The centred derivative h\_n{[}D − (eˣ − 1 − x){]} cancels by a factor of order s: it is good only to 1.2 × 10⁻¹¹ at s = 100, and it degrades further at larger s.
+  \end{itemize}
+\end{itemize}
+
+\textbf{D16. D′ by regime.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Regimes:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    the closed-form derivative inside the bulk, s ≤ max(n, m) + 1, where x = ln(h\_m/h\_n) can be large and eˣ overflows;
+  \item
+    the centred derivative between the bulk and s\_asym;
+  \item
+    the differentiated series beyond s\_asym;
+  \item
+    near the diagonal, the centred derivative throughout, because the closed form cancels as ε/\textbar d\textbar{} there.
+  \end{itemize}
+\item
+  \textbf{Evidence (measured):} worst error 1.2 × 10⁻¹¹ (C24).
+\end{itemize}
+
+\textbf{D17. Near-diagonal pairs (\textbar n − m\textbar{} \textless{} 0.25) at small s use a centred Gauss--Legendre rule (N = 256) on X = ln U.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternative:} adaptive quadrature of the centred form. It was accurate but far too slow. A timing run of 10⁴ values, about 3300 of them in this regime, did not finish within 600 s and was stopped; the Gauss--Legendre rule measured about 140 µs per value in that run (development observations, not rerun; the current near-diagonal timing is 41 µs for D, \texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv}).
+\item
+  \textbf{Reason:} the closed form loses accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴. The density of X is entire and decays doubly exponentially, so Gauss--Legendre converges exponentially.
+\item
+  \textbf{Evidence (measured):} ≤ 4.7 × 10⁻¹⁵ on six near-diagonal pairs at s ≤ 1 (\texttt{results/\allowbreak{}calibration/\allowbreak{}near\_\allowbreak{}diagonal\_\allowbreak{}and\_\allowbreak{}large\_\allowbreak{}orders.\allowbreak{}csv}).
+\end{itemize}
+
+\textbf{D18. D̄′: an exact covariance form for s ≤ max(n, m, 1), and the reverse-hazard form beyond.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the reverse-hazard form has cancelling O(1/s) terms at small s; its error was 1.4 × 10⁻⁴ at s = 10⁻⁶ for (20, 10). The covariance form has cancelling O(1/s) terms at large s, where the true value is exponentially small.
+\item
+  \textbf{Evidence (measured):} 3.3 × 10⁻¹³ on the calibration grid (4.0 × 10⁻¹³ in the first measurement).
+\end{itemize}
+
+\textbf{D19. Orders above 60: adaptive quadrature of the centred form.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Implementation:} the integrand is evaluated in log space, and the range is split around the modes of both weights.
+\item
+  \textbf{Evidence:} the first version returned NaN for (1, 100), because (1 + v/s)\^{}\{99\} overflowed and the m-weighted mass lay beyond the split point. After the fix: D ≤ 7.2 × 10⁻¹² and D′ ≤ 1.8 × 10⁻¹² for orders up to 200. After the code review fixes (N1, S2, S5): D ≤ 1.7 × 10⁻¹⁴ on the large-order calibration pairs and ≤ 6.4 × 10⁻¹⁴ for orders up to 1000.
+\end{itemize}
+
+\textbf{D20. The mp functions never work below the caller\textquotesingle s precision.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} with a fixed working precision, \texttt{mpmath.\allowbreak{}diff} rounded its perturbed s back, and the numerical derivatives in \texttt{paper.\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks} came out as 0 or about 10⁴². With \texttt{max(\allowbreak{}dps,\allowbreak{} mp.\allowbreak{}dps) + extra} they reproduce the review\textquotesingle s values (4.048357061, 10.34155612, 87.92670488).
+\end{itemize}
+
+\textbf{D20a. mp results are rounded to max(dps, current precision) on return, not to the current precision.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the earlier rule silently truncated results to 15 digits in scripts that had not raised mpmath\textquotesingle s global precision. The quick-start example found it; a regression test now guards it.
+\end{itemize}
+
+\textbf{D21. ln F = log1p(−F̄) when F̄ \textless{} 1/2.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} log(−expm1(ln F̄)) rounds to 0 in the far right tail, which made the lower-record direct integrals NaN (found by \texttt{test\_\allowbreak{}lower\_\allowbreak{}record\_\allowbreak{}duality}).
+\end{itemize}
+
+\textbf{D22. Parents: only the paper\textquotesingle s five families as mp-capable classes, plus \texttt{FromScipy}.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternatives:} Lomax and \texttt{Custom} (cut, after reviewer Z, F5).
+\item
+  \textbf{Reason:} verification at 30 digits needs mp implementations, which scipy cannot supply. Property 2 is tested with Weibull(1/2), the law of X² for X \textasciitilde{} Exp(1).
+\item
+  \textbf{Kept:} \texttt{density\_\allowbreak{}shape} stays on the parent, because it is a property of f.
+\end{itemize}
+
+\textbf{D23. Measures are for upper records only. \texttt{KRecord} supports lower records for density, survival and sampling.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the paper\textquotesingle s measures are for upper records, while (1.5) is checked by C1. Proposition A′ is stated and tested, but it is not part of the API (reviewer Z, F6).
+\end{itemize}
+
+\textbf{D24. The verification suite is a textual port of the review script.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Implementation:} the check bodies are unchanged; the helper names resolve to the library through a compatibility layer.
+\item
+  \textbf{Alternative:} reimplementing the checks.
+\item
+  \textbf{Reason:} a port keeps the row texts identical, so the 241-row table compares row by row (reviewer Z, F9). The only edits are seeded numpy draws for the first C1 simulation, sizes in quick mode, the C7 parent (the identical law Weibull(1/2)) and the removal of file writes (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §3).
+\item
+  \textbf{Evidence (measured):} 0 mismatches over the deterministic rows; statuses identical.
+\end{itemize}
+
+\textbf{D25. Status vocabulary unchanged from the review. "FAIL" means that the paper\textquotesingle s claim is refuted.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternative:} renaming the statuses.
+\item
+  \textbf{Reason:} keeping them makes rows comparable with the review. The vocabulary is documented, and the 33 expected FAIL rows are enumerated by reading the fixture.
+\end{itemize}
+
+\textbf{D26. Estimator interval: Clopper--Pearson mapped through the monotone D.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternatives:} the delta method; the bootstrap (design version 1).
+\item
+  \textbf{Reason:} reviewer Z (F2) noted that Ĥ is a monotone function of a binomial proportion, so an exact interval needs no derivative. The delta method degenerates where D′ ≈ 0, so it is reported only as an auxiliary value, with a warning.
+\item
+  \textbf{Evidence:} coverage 0.9575 in a 400-replicate pilot (development observation, not rerun). The kept test, \texttt{test\_\allowbreak{}estimator\_\allowbreak{}coverage}, uses 2000 replicates (seed 20261127).
+\end{itemize}
+
+\textbf{D27. Inversion conditioning by κ = h/(k\textbar D′(s)\textbar), with threshold 10⁶.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Alternative:} an absolute threshold on \textbar D′\textbar, which fires deep in the tail for no reason (reviewers Z, F16, and R, F13).
+\item
+  \textbf{Bracket:} seeded with s₀ = \textbar d\textbar/√(2h) and widened geometrically.
+\end{itemize}
+
+\textbf{D28. Corollary D is added to the corrected bounds.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} it follows directly from Proposition B. For n \textgreater{} m it gives an informative upper bound, where the corrected Bound 1 is vacuous, and for n \textless{} m it is sharper than Bound 1.
+\end{itemize}
+
+\textbf{D29. No GPU.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the gamma representation samples millions of records per second on a CPU, and every quantity is a one-dimensional special-function evaluation.
+\end{itemize}
+
+\textbf{D30. Deliver the repository as an archive and a git bundle, together with the key files.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the user\textquotesingle s existing project folders belong to unrelated projects, so the repository is not written into them.
+\end{itemize}
+
+\textbf{D31. Include the paper\textquotesingle s LaTeX source in \texttt{reference/\allowbreak{}}.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} design reviewer R (F2) noted that \texttt{paper.\allowbreak{}py} must transcribe exactly and cite lines, which needs the source in the repository.
+\item
+  \textbf{Caution:} if the repository is published, the source should be removed unless the authors agree.
+\end{itemize}
+
+\section{Code review fixes}\label{doc-docs-decisions--code-review-fixes}
+
+\textbf{D32. Orders above 60 use adaptive quadrature for the conditional log-mean E{[}ln U \textbar{} U \textgreater{} s{]} at s \textgreater{} 2 (code review round 2, S5).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the fixed 80-node Gauss--Laguerre rule has its largest node at 296.97. The weight (1 + v/s)\^{}\{a−1\}e\^{}\{−v\} peaks at v = a − 1 − s with width about √a, so for a above about 220 the mass lies beyond the rule. The threshold 60 matches \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER} in \texttt{divergence}, which is where the centred rule was calibrated.
+\item
+  \textbf{Alternatives considered:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Fall back to the closed form only when the centred value is non-finite. Rejected: that leaves the D′ bulk path wrong.
+  \item
+    A larger Gauss--Laguerre rule. Rejected: any fixed rule fails for some order.
+  \end{itemize}
+\item
+  \textbf{Cost:} about two adaptive quadratures per evaluation, only for orders above 60, which were already on the adaptive path.
+\end{itemize}
+
+\textbf{D33. The large-order fallback (D \textgreater{} 50) builds the closed form on the adaptive μ that \texttt{\_\allowbreak{}quad\_\allowbreak{}moments} returns.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason:} the value is identical to a second call of \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} and saves two quadratures. If μ is non-finite, the plain closed form is used.
+\end{itemize}
+
+\section{Panel review fixes}\label{doc-docs-decisions--panel-review-fixes}
+
+The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}). The measured figures come from \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}) and from \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}).
+
+\textbf{D34. The past measure has a centred form, used wherever the closed form would cancel (B′-F3, C′-F2).}
+
+\begin{itemize}
+\item
+  \textbf{Form.} With v = ln(s/U) for U \textasciitilde{} Gamma(n, 1) given U \textless{} s, γ(m, s)/γ(n, s) = s\^{}\{−d\} E{[}e\^{}\{dv\}{]}, so D̄ = ln E{[}e\^{}\{dv\}{]} − d E{[}v{]} = log1p(A + B) − B. Here Y = d(v − E v), A = E{[}e\^{}Y − 1 − Y{]} and B = E{[}Y{]}; B cancels the quadrature\textquotesingle s own centring error. The expectations are adaptive quadratures in v (\texttt{special.\allowbreak{}lower\_\allowbreak{}v\_\allowbreak{}quadrature}), with the weight exp(−n v − s e\^{}\{−v\}) in log space and the range split around its mode.
+\item
+  \textbf{When.} For \textbar d\textbar{} \textless{} 0.25, and wherever the closed form\textquotesingle s cancellation factor (\textbar ln γ(m, s)\textbar{} + \textbar ln γ(n, s)\textbar{} + \textbar d μ\textbar)/\textbar D̄\textbar{} exceeds \texttt{CANCEL\_\allowbreak{}MAX} = 10³, about three digits. A fixed threshold on \textbar d\textbar{} is not enough: at order 1000, d = 1 is effectively near the diagonal (the closed form lost 8.2 × 10⁻⁵ for (1000, 999) at s = 10⁻³⁰⁰).
+\item
+  \textbf{Alternatives considered.} Documenting the limit only (B′\textquotesingle s smallest fix): rejected, because the loss reached 6.3 × 10⁻⁵ at order 3. A centred Gauss--Legendre rule on X = ln U, mirroring the residual measure: rejected, because the weight\textquotesingle s left tail decays only like e\^{}\{−n v\} and a fixed window must be tuned per order.
+\item
+  \textbf{Cost.} About 1 to 8 ms per value, against 43 µs for the closed form at (3, 1). Measured over 1000 values of s in {[}10⁻⁴, 10⁶{]}: D̄(5, 4) 1.3 ms, D̄(20, 19) 6.1 ms and D̄′(20, 19) 7.5 ms per value (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, single run).
+\item
+  \textbf{Which inputs pay it.} Near-diagonal pairs, large orders, and also ordinary adjacent integer orders: (n, n − 1) takes the centred form from n = 3 at s = 10⁻⁶, n = 7 at s = 0.5, n = 10 at s = 5 and n = 14 at s = 50 (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). The earlier statement that "only the near-diagonal and large-order cases pay it" was wrong (panel review round 2, A′-R2-S4). The rule is kept, because the closed form at those points cancels by more than 10³; since D50 it is not applied where D̄ exceeds \texttt{LARGE\_\allowbreak{}D}.
+\item
+  \textbf{Alternative considered: a higher threshold for the past measure} (proposed by panel reviewers A′ and C′ in round 2). On integer orders n ≤ 40 with m ∈ \{n − 2, n − 1, n + 1\} and 21 values of s in {[}10⁻⁶, 10⁴{]}, the closed form\textquotesingle s worst error by cancellation factor is (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}):
+
+  {\small\setlength{\tabcolsep}{6pt}
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}lll@{}}
+  \toprule\noalign{}
+  Cancellation factor & Points & Worst error \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  below 10³ & 429 & 4.0 × 10⁻¹³ \\
+  10³ to 10⁴ & 601 & 1.1 × 10⁻¹² \\
+  10⁴ to 10⁵ & 610 & 9.4 × 10⁻¹² \\
+  above 10⁵ & 796 & 4.3 × 10⁻¹⁰ \\
+  \end{longtable}
+  }
+
+  }
+
+  A threshold of 10⁴ would therefore be accurate on this grid and would move about a quarter of these points to the fast path. It was not adopted. The error bound that holds in general is about 50 × (factor) × ε (measured for the k-versus-l forms, D48); at 10⁴ that is 10⁻¹⁰, the target itself, while at 10³ it leaves a factor of ten. The cost is documented instead (\texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §1, "Speed").
+\end{itemize}
+
+\textbf{D35. D̄′ near the diagonal uses a centred covariance form inside the bulk and the centred reverse-hazard form beyond it (C′-F2).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Forms.} Inside the bulk (s ≤ max(n, m, 1)): D̄′ = −{[}E((W − E W)(e\^{}Y − 1 − Y)) + d Cov(W, ln W) E(e\^{}Y − 1 − Y){]}/E{[}e\^{}Y{]}, with W = U/s = e\^{}\{−v\}. Every term is O(d²) by itself. Beyond the bulk: D̄′ = ρ\_n(e\^{}x − 1 − x − D̄) with x = ln(ρ\_m/ρ\_n) = −ln E{[}e\^{}\{dv\}{]}.
+\item
+  \textbf{Reason.} The reverse-hazard form is a difference of two O(1) quantities times ρ\_n ≈ n/s at small s. It was wrong by up to 10²⁸⁵ (relative) at s = 10⁻³⁰⁰ in the first attempt. The old covariance form cancels as ε/d².
+\end{itemize}
+
+\textbf{D36. D′ chooses between its two forms by their estimated rounding error (C′-F3).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Forms.} h\_n{[}D − (eˣ − 1 − x){]} and h\_n − h\_m + d h\_n μ, with x = d μ − D, are the same quantity. Their rounding errors are about ε h\_n {[}D + φ₂(x) + \textbar eˣ − 1\textbar(\textbar d μ\textbar{} + D){]} and ε(h\_n + h\_m + \textbar d h\_n μ\textbar). The smaller one is used at each point.
+\item
+  \textbf{Reason.} The former rule (closed form inside the bulk unless \textbar d\textbar{} \textless{} 0.25) lost about four digits for large near-diagonal orders: 1.1 × 10⁻⁸ for (1000, 999) at s = 990. The rule from first principles replaces two hand-set thresholds.
+\item
+  \textbf{Also.} The closed form now uses the quadrature\textquotesingle s μ = E{[}ln(U/s){]} directly, instead of E{[}ln U{]} − ln s.
+\end{itemize}
+
+\textbf{D37. D′ uses the differentiated asymptotic series from about 0.5 s\_asym (C′-F3; resolves code review N2).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} From the point where the series\textquotesingle{} last kept terms fall below 10⁻¹² of the leading term (\texttt{PRIME\_\allowbreak{}SERIES\_\allowbreak{}TOL}). D keeps the stricter 10⁻¹⁵ threshold.
+\item
+  \textbf{Reason.} Just below s\_asym both forms of D′ cancel by a factor of about s: 1.7 × 10⁻¹⁰ for orders 45--60, above the 10⁻¹⁰ target. The series is accurate to about 10⁻¹² there. With tolerance 10⁻¹³ (switch at about 0.63 s\_asym) the centred form was still 9 × 10⁻¹¹ just below the switch; 10⁻¹² balances the two errors.
+\end{itemize}
+
+\textbf{D38. The k-versus-l measure has a centred form for l/k near 1 (C′-F13; the switch rule was revised in D48).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Form.} Under the k-law U = kΛ(X) \textasciitilde{} Gamma(n, 1) given U \textgreater{} s, and the log density ratio is linear in U. Hence D\_kvl = ln E{[}e\^{}\{c(U − E U)\}{]} with c = 1 − l/k, evaluated as log1p(A + B) − B by adaptive quadrature in V = U − s (\texttt{special.\allowbreak{}upper\_\allowbreak{}v\_\allowbreak{}quadrature}). The limit r − 1 − ln r is computed as e\^{}y − 1 − y with y = log1p(r − 1).
+\item
+  \textbf{Reason.} The closed form cancels as ε/(r − 1)²: 4.9 × 10⁻⁵ for (n, k, l) = (1.023, 0.929, 0.929011).
+\item
+  \textbf{When.} At first for \textbar l/k − 1\textbar{} \textless{} 0.25; since D48, wherever the closed or scaled form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}.
+\end{itemize}
+
+\textbf{D39. Near the diagonal or at large orders, H\_tot is taken from the mp backend (B′-F1).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} If the double-precision terms ln Γ(m), ln Γ(n) and d ψ(n) cancel by more than a factor of 100, the value is computed at 20 digits by the mp backend, in about 1 ms.
+\item
+  \textbf{Reason.} H\_tot is D at s = 0, D̄ at ∞ and the upper end of the inversion. It lost 1.55 × 10⁻⁵ for (1000, 1000.01) and 4.9 × 10⁻¹⁰ for (5, 4.999).
+\item
+  \textbf{Alternative.} The series Σ\_\{j≥2\} (−d)\^{}j ψ\^{}\{(j−1)\}(n)/j!: rejected, because it converges only for \textbar d\textbar{} \textless{} n.
+\end{itemize}
+
+\textbf{D40. Parent hazards are computed without forming F̄ or F (B′-F2, C′-F4, C′-F10).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} Closed forms for the built-in families; exp(ln f − ln F̄) for others (with \texttt{FromScipy} supplying scipy\textquotesingle s \texttt{logpdf}); nan where the parent\textquotesingle s own ln F̄ has underflowed.
+\item
+  \textbf{Reason.} pdf/sf became nan once F̄ underflowed (s/k \textgreater{} 745), although D′(s) is accurate there. The closed forms also give the right limit at the lower end of the support, where pdf/sf returned 0.
+\end{itemize}
+
+\textbf{D41. The hazard ratio in the bounds is formed from the scaled functions beyond the bulk (C′-F5).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} ln(h\_n/h\_m) = log1p(Z\_m − 1) − log1p(Z\_n − 1) for s ≥ max(n, m) + 1.
+\item
+  \textbf{Reason.} The plain form cancels to about d/s and reported Corollary D and Bound 1 as violated from s ≈ 10⁷.
+\end{itemize}
+
+\textbf{D42. Calibration and development figures have generating code (B′-F4, C′-F6).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py} writes every file in \texttt{results/\allowbreak{}calibration/\allowbreak{}}; \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py} writes \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, one row per development figure with the document that quotes it. Figures that describe development history and were not rerun are labelled as such.
+\item
+  \textbf{Reason.} The user asked for the code used and how each result was computed. Before this, the calibration files had been written by hand, without a kept script, and \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md} wrongly attributed them to the tests.
+\end{itemize}
+
+\textbf{D43. Orders far below the calibrated range are documented as a limit, not fixed (C′-F13).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason.} For n ≲ 0.01 at s ≤ 1 the closed form cancels as about 1/n (figures in \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §1).
+\item
+  \textbf{Not covered by this limit.} Orders up to 1 with a partner order above 60 at small s failed for a different reason, in the large-order quadrature; that was fixed (D52). Record orders are integers, the paper\textquotesingle s measures need n ≥ 1, and the calibrated range starts at 0.5. An expansion in n would be new code for a case outside the intent.
+\end{itemize}
+
+\textbf{D44. Orders, k, l and parent parameters are taken as binary doubles in both backends (B′-N7, C′-F11).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason.} Record orders and k are integers and therefore exact. t is the only input that is commonly a decimal fraction, and it is accepted as a decimal string by the mp backend. Accepting strings for every parameter would widen the API for no use in the paper. The documents now say so.
+\end{itemize}
+
+\textbf{D45. For orders below 1 at s \textless{} 1, the upper-tail quadrature works on the scale z = ln v (panel review round 2, B′-R2-S2).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason.} The weight (1 + v/s)\^{}\{a−1\}e\^{}\{−v\} changes on every scale between v \textasciitilde{} s and v \textasciitilde{} 1 when a \textless{} 1. Break points at s and 10s did not resolve it, and the centred k-versus-l form was wrong by 1.9 × 10⁻⁶ at n = 0.5 and 7.5 × 10⁻² at n = 0.1 for s = 10⁻¹² (measured by the reviewer). On the z scale the integrand is smooth (about e\^{}z, then x\^{}\{1−a\}e\^{}\{az\}, then doubly exponentially small). After the change the worst error over n ∈ {[}0.05, 3{]}, four values of l/k and s from 10⁻³⁰⁰ to 2 is 5.4 × 10⁻¹³.
+\end{itemize}
+
+\textbf{D46. The small-s closed form of D switches to the centred rule where it would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX} (panel review round 2, B′-R2-N1).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reason.} The same rule as D34 for the past measure. A fixed \textbar d\textbar{} \textless{} 0.25 was not enough at orders 55--60: (59.5, 59.245) reached 1.1 × 10⁻¹⁰ in the closed form (measured by the reviewer). The centred Gauss--Legendre rule of §3.4 handles these pairs; the worst error over 18 pairs at s ≤ 1 is now 1.6 × 10⁻¹², the grid maximum.
+\end{itemize}
+
+\textbf{D47. At t equal to the lower end of the support, dH/dt and the record hazards are the products of their factors\textquotesingle{} right limits (panel review round 2, B′-R2-N2).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Behaviour.} Where that product is 0 · ∞ (for example a Weibull parent with c \textless{} 1, where λ\_F(0+) = ∞, and n, m \textgreater{} 1, where D′(0+) = 0), the result is nan; the limit depends on the parent and is not computed. Take t slightly inside the support instead.
+\item
+  \textbf{Reason.} The general limit needs the parent\textquotesingle s behaviour at the lower end to all orders; the previous behaviour (returning 0 because pdf/sf was 0 there) was right for some parents and wrong for others, for example the exponential.
+\end{itemize}
+
+\textbf{D48. The k-versus-l measure takes the centred form only where the closed or scaled form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX} (panel review round 2, A′-R2-S4).}
+
+\begin{itemize}
+\item
+  \textbf{Rule.} The closed form (small s) and the scaled form (large s) are evaluated together with their cancellation factor Σ\textbar terms\textbar/\textbar value\textbar{} (\texttt{divergence.\allowbreak{}\_\allowbreak{}kvl\_\allowbreak{}closed}). Above \texttt{CANCEL\_\allowbreak{}MAX} = 10³ the centred form of D38 is used; if the centred value is not finite, the closed value is kept.
+\item
+  \textbf{Reason.} The rule \textbar l/k − 1\textbar{} \textless{} 0.25 of D38 sent pairs such as (k, l) = (5, 6), (10, 11) and (5, 4) to the quadrature, which is about 200 times slower, although the closed form is accurate there. The reviewer measured 5.3 ms against 25 µs per value for (n, k, l) = (3, 5, 6).
+\item
+  \textbf{Evidence} (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). The grid has 2464 points: orders 0.05 to 1000, 14 pairs (k, l) from l/k = 1.0001 to 5, and 16 values of s from 10⁻³⁰⁰ to 10⁸.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The closed or scaled form\textquotesingle s error never exceeded 49 × (cancellation factor) × ε.
+  \item
+    Where the factor is ≤ 10³, the closed form\textquotesingle s worst error is 2.5 × 10⁻¹².
+  \item
+    Where the factor is \textgreater{} 10³ (683 points), the centred form\textquotesingle s worst error is 4.7 × 10⁻¹².
+  \item
+    The switched function\textquotesingle s worst error is 4.7 × 10⁻¹².
+  \end{itemize}
+\item
+  \textbf{Cost now} (over 1000 values of s in {[}10⁻⁴, 10⁸{]}, single run):
+
+  {\small\setlength{\tabcolsep}{6pt}
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}ll@{}}
+  \toprule\noalign{}
+  (n, k, l) & per value \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  (3, 1, 2) & 32 µs \\
+  (3, 5, 6) & 36 µs \\
+  (3, 10, 11) & 34 µs \\
+  (3, 100, 101) & 5.8 ms (still centred) \\
+  \end{longtable}
+  }
+
+  }
+\item
+  \textbf{Accuracy given up.} The calibration grid\textquotesingle s D\_kvl maximum rises from 2.5 × 10⁻¹³ to 6.0 × 10⁻¹³. The new worst case is (n, k, l) = (2, 1, 1.01) at s = 10⁻⁶, with a cancellation factor of about 400; it is a factor 170 below the target.
+\item
+  \textbf{Alternative considered.} A threshold of 10² keeps the closed form\textquotesingle s worst error at 5.0 × 10⁻¹³, but it sends 1297 of the 2464 points to the quadrature. Rejected: the gain is inside the target, and the same constant then serves the past measure and the k-versus-l measure.
+\end{itemize}
+
+\textbf{D49. The inversion brackets from s = 10⁻³⁰⁰, not from 0 (panel review round 2, A′-R2-S1).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} After D39, H\_tot = D(0) is exact, while D at 0+ carries the rounding of its closed form, so D − h could change sign between 0 and 10⁻³⁰⁰. brentq on {[}0, hi{]} then converged towards 0 by bisection, about 1040 steps against \texttt{maxiter} = 500. The reviewer found RuntimeError at 21 of 9570 grid points (orders 19--30 at s = 1.5 and 2), for example \texttt{recover\_\allowbreak{}survival(\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}Exponential(\allowbreak{}1),\allowbreak{} 20,\allowbreak{} 21,\allowbreak{} 1,\allowbreak{} 1.\allowbreak{}5),\allowbreak{} 20,\allowbreak{} 21,\allowbreak{} 1)}.
+\item
+  \textbf{Rule.} If D(10⁻³⁰⁰) ≤ h, the root lies below 10⁻³⁰⁰ and 0 is returned. Otherwise the bracket is {[}10⁻³⁰⁰, hi{]} with \texttt{maxiter} = 1100; at most log₂(hi/10⁻³⁰⁰), about 1000, steps are needed.
+\item
+  \textbf{Evidence} (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    0 failures on the 720 points 15 ≤ n, m ≤ 30 (n ≠ m), s ∈ \{1, 1.5, 2\};
+  \item
+    worst residual \textbar D(root) − h\textbar/h = 7.5 × 10⁻¹⁵;
+  \item
+    \textbar D(59.5, 60, 10⁻³⁰⁰) − H\_tot\textbar/H\_tot = 7.0 × 10⁻¹⁵ after D46 (the reviewer measured 2.2 × 10⁻¹¹ at commit a21f001, before D46).
+  \end{itemize}
+\item
+  \textbf{Test.} \texttt{test\_\allowbreak{}invert\_\allowbreak{}D\_\allowbreak{}adjacent\_\allowbreak{}and\_\allowbreak{}nearby\_\allowbreak{}orders\_\allowbreak{}grid} covers orders 18--30 at s = 1.5 and 2.
+\item
+  \textbf{Consequence for flat D.} For adjacent orders from about 18, D equals H\_tot to rounding for s up to about 2, so every s there is a root to double precision. Once D46 made D(0+) agree with H\_tot, the inversion of such a value returns a point of this flat region rather than s = 0: for (18, 17) at s = 1 it returned 1.0128. The condition number is above 10⁶ and \texttt{recover\_\allowbreak{}survival} warns. The fast-test run after the round-2 fixes caught this in \texttt{test\_\allowbreak{}recover\_\allowbreak{}survival\_\allowbreak{}accepts\_\allowbreak{}own\_\allowbreak{}values\_\allowbreak{}near\_\allowbreak{}zero}, which had asserted s = 0. The test now asserts what A′-S1 asked for: no error, D(s) = h to 10⁻¹³ (or s = 0), and the warning.
+\end{itemize}
+
+\textbf{D50. Where D̄ exceeds \texttt{LARGE\_\allowbreak{}D} the past measure keeps its closed value (panel review round 2, A′-R2-N1).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} Where D̄ exceeds about 709 (m above about 700 n at small s), the centred form overflows: D\_past returned inf and D\_past\_prime nan, for example for (1, 1000) at s = 10⁻³⁰⁰, where the true value is 992.09.
+\item
+  \textbf{Rule.} The centred form is not used where the closed value is finite and above \texttt{LARGE\_\allowbreak{}D} = 50, as for the residual measure (D33); if the centred value is not finite, the closed value is kept. A cancellation factor of 10³ on terms whose sum exceeds 50 still leaves a relative error near 10⁻¹³.
+\item
+  \textbf{Evidence.} At five extreme-ratio points from (1, 1000) at s = 10⁻³⁰⁰ to (50, 40000) at s = 10⁻⁸, the worst error is 1.6 × 10⁻¹³ for D̄ and 1.9 × 10⁻¹⁵ for D̄′ (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}; group "past, extreme order ratios" of \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv}).
+\end{itemize}
+
+\textbf{D51. The log hazard ratios of the corrected bounds are formed without cancellation (panel review round 2, A′-R2-N2).}
+
+\begin{itemize}
+\item
+  \textbf{Problem.} ln(h\_n/h\_m) and ln(ρ\_n/ρ\_m) are the right sides of the corrected Bound 1 and the past bound. The forms in use cancelled in three cases. The errors below are relative errors of the log ratios against mp at 60 digits, from \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}. The reviewer measured 1.9 × 10⁻¹⁰ for the bound itself at (1000, 999) and s = 999.
+
+  {\small\setlength{\tabcolsep}{6pt}
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4186}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1922}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2810}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1082}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  Case
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  Point (n, m, s)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  Former form
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  Error
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  Bulk of large near-diagonal orders: the three plain terms are of size n ln s & (1000, 999, 999), upper & plain & 9.5 × 10⁻¹¹ \\
+  & (1000, 999, 1000), lower & plain & 1.3 × 10⁻¹⁰ \\
+  Small s, reverse hazards at any order: terms of size n \textbar ln s\textbar{} & (60, 59, 10⁻³⁰⁰) & plain & 3.1 × 10⁻¹⁰ \\
+  Very near-diagonal orders beyond the bulk & (342.3414, 342.3423, 620) & scaled form log1p(Z\_m − 1) − log1p(Z\_n − 1) & 4.5 × 10⁻¹¹ \\
+  \end{longtable}
+  }
+
+  }
+\item
+  \textbf{Forms.} Let d = n − m.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Upper tail, with U \textasciitilde{} Gamma(n, 1) given U \textgreater{} s and V = U − s. Since Γ(m, s)/Γ(n, s) = E{[}U\^{}\{−d\}{]}, ln(h\_n/h\_m) = ln E{[}e\^{}Y{]} with Y = −d log1p(V/s).
+  \item
+    Lower tail, with v = ln(s/U) given U \textless{} s. By the identity of D34, ln(ρ\_n/ρ\_m) = ln E{[}e\^{}\{dv\}{]}.
+  \item
+    Both are evaluated as E{[}Y{]} + log1p(A + B) − B (\texttt{special.\allowbreak{}\_\allowbreak{}centred\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}exp}). The normaliser cancels inside the expectation, and the form is accurate both where the result is near 0 and where it is large.
+  \item
+    These forms are used where the former form would cancel by more than 10³.
+  \item
+    For the reverse hazards at s ≤ 1, the series γ(a, s) = (s\^{}a/a) Σ\_j (−s)\^{}j/j! · a/(a + j) is used instead, with the difference of the two series formed term by term (\texttt{special.\allowbreak{}\_\allowbreak{}log\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}ratio\_\allowbreak{}series}).
+  \end{itemize}
+\item
+  \textbf{Evidence.} After the change, the errors at the points above are at most 6.3 × 10⁻¹⁵. Over 21 pairs and s from 10⁻³⁰⁰ to 10³ max(n, m), the worst errors are 3.3 × 10⁻¹³ for ln(h\_n/h\_m) (378 points) and 4.9 × 10⁻¹⁴ for ln(ρ\_n/ρ\_m) (376 points). One evaluation of the quadrature form takes a few ms (6.0 ms in the recorded single run), against microseconds for the former forms; only the bounds and the t-scale ratio functions use it.
+\item
+  \textbf{Alternative considered.} Documenting the limit, which the reviewer offered: rejected, because the quadrature that the past measure already uses removes it.
+\item
+  \textbf{A note on references.} An mp reference must form n − m in mp arithmetic. For non-integer orders with n/m outside {[}½, 2{]}, a double-precision n − m is inexact. A first probe made this error and showed a spurious 1.2 × 10⁻¹¹ at (65.8, 694.1, 9.2 × 10⁻²⁷⁹), where the series agrees with an independent ₁F₁ reference to 10⁻¹⁶.
+\end{itemize}
+
+\textbf{D52. The large-order quadrature has geometric break points at small s (panel review round 2, C′-R2-N1).}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} For max(n, m) \textgreater{} 60 and s ≤ 1, D comes from the centred form integrated by adaptive quadrature (\texttt{divergence.\allowbreak{}\_\allowbreak{}quad\_\allowbreak{}moments}), with break points at the modes of the two weights. For a weight of order n ≤ 1 the weight and ln(1 + v/s) change on every scale between v \textasciitilde{} s and v \textasciitilde{} 1, which those break points do not resolve.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    D was wrong, for example by 0.30 for (n, m, s) = (0.05, 65, 10⁻¹²) and by 1.7 × 10⁻³ for (0.4193, 443.25, 4 × 10⁻⁸). This was so from code review round 1 onwards and was not covered by any test or calibration point.
+  \item
+    Since D36, D′ takes D and μ from the same quadrature, so D′ inherited the error (0.45 at the first point). Before D36 the independent closed-form D′ was accurate there.
+  \item
+    The reviewer found 18 failures in a 448-point scan, all with an order ≤ 1 and a partner above 60.
+  \end{itemize}
+\item
+  \textbf{Rule.} For s \textless{} 1 and n ≤ 2, break points s, 10s, \ldots, 1 are added (at most 60 intervals, spaced geometrically), and the subdivision limit grows with their number.
+\item
+  \textbf{Evidence.} The scan was rerun with orders \{0.05, 0.1, 0.2, 0.4193, 0.5, 0.7, 0.9, 1, 1.1, 1.5, 2, 5\} against partners \{61, 65, 100, 300, 443.25, 1000\}, in both orderings, at 12 values of s from 10⁻³⁰⁰ to 1: 1728 points (development observation; the probe\textquotesingle s code was not kept). No point exceeds 10⁻¹⁰. The worst errors are 9.6 × 10⁻¹² for D, at (5, 61, 10⁻³⁰⁰), outside the changed branch, and 1.5 × 10⁻¹³ for D′. The kept checks are the group "D and D′, order ≤ 1 with a partner above 60, small s" of \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} and \texttt{test\_\allowbreak{}large\_\allowbreak{}order\_\allowbreak{}partner\_\allowbreak{}of\_\allowbreak{}small\_\allowbreak{}order\_\allowbreak{}tiny\_\allowbreak{}s}.
+\item
+  \textbf{Cost.} These points took about 15 ms for D and D′ together in the scan (development observation). Only orders ≤ 2 with a partner above 60 at s \textless{} 1 take this path.
+\item
+  \textbf{Warnings.} QUADPACK reports roundoff at some of these points although the result is accurate (≤ 4.5 × 10⁻¹³ in the calibration group). The reviewer suggested keeping the warning as the only signal of a failure; it is silenced instead, as in \texttt{special.\allowbreak{}py}, because after the fix it fires on correct values, and the calibration files are the check.
+\end{itemize}
+
+\section{Applications toolkit (2026-12-01 to 2026-12-02)}\label{doc-docs-decisions--applications-toolkit-2026-12-01-to-2026-12-02}
+
+The design and its review record are \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md} and \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md}; the user guide is \texttt{docs/\allowbreak{}apps.\allowbreak{}md}.
+
+\textbf{D53. The toolkit is a subpackage, and the library is unchanged.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps} uses the library\textquotesingle s public functions only; no file of \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}} outside \texttt{apps/\allowbreak{}} changes, and \texttt{pyproject.\allowbreak{}toml} changes only by the \texttt{apps} extra, the console script and the test markers (acceptance item M7).
+\item
+  \textbf{Alternative considered.} An interactive dashboard. Rejected: a command line and reproducible reports can be checked and rerun.
+\end{itemize}
+
+\textbf{D54. Every application reports the domain quantity first.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} By Propositions A, A′ and E the measure at a fixed threshold is a known function of one probability, so a case study that led with the measure would present a transformation as a finding.
+\item
+  \textbf{Rule.} Each report leads with the breaking fraction, return level, premium or design size; the measure follows with its conditioning probabilities and the fixed sentence of its kind; a matched-parents figure shows what the measure cannot distinguish.
+\end{itemize}
+
+\textbf{D55. A pre-registered primary gate decides whether a stationary analysis is reported.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} G1 and G2 (and, for claims, the dispersion of yearly counts) in one Holm family at 0.05, permutation nulls with B = 9999. A rejection is a finding; the stationary results then appear only as a sensitivity analysis or not at all.
+\item
+  \textbf{Evidence.} Venice and Fort Collins TMAX are rejected (Holm-adjusted p = 0.0004), and both insurance portfolios are rejected (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}, Results).
+\end{itemize}
+
+\textbf{D56. The output guard refuses columns of observations by a count-and-fraction rule} (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}, deviation 1).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The design\textquotesingle s rule refused any column with a match; coarsely rounded data (two decimals) match unrelated summaries by coincidence, and derived probabilities reach exact 0 and 1.
+\item
+  \textbf{Rule.} At least 20 finite values, of which at least 5 and at least half match; exact 0 and 1 are not match targets. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}report.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}raw\_\allowbreak{}guard}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}raw\_\allowbreak{}guard\_\allowbreak{}ignores\_\allowbreak{}exact\_\allowbreak{}zero\_\allowbreak{}and\_\allowbreak{}one}.
+\end{itemize}
+
+\textbf{D57. The toolkit fits the Weibull, Gumbel and GEV laws itself} (deviation 2).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The generic scipy fits took 15--51 ms per fit, and the bootstraps need about 10⁴ fits per case.
+\item
+  \textbf{Rule.} Profile score for the Weibull shape; L-BFGS-B with the analytic gradient from an L-moment start for the GEV. Evidence: never worse than scipy in log-likelihood (largest difference 7 × 10⁻⁸); 8--9 times faster (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}, Costs).
+\end{itemize}
+
+\textbf{D58. Record counts of claims use random orders within each time} (deviation 4).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The Secura rows are sorted by claim size, so the counts in file order were 1 forward and 370 backward; claims sharing a date or year have no recorded order.
+\item
+  \textbf{Rule.} \texttt{checks.\allowbreak{}record\_\allowbreak{}count\_\allowbreak{}orders}: sort by time, 200 random orders within ties of time, the median count and the largest p-value. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}checks.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}count\_\allowbreak{}orders\_\allowbreak{}ignores\_\allowbreak{}row\_\allowbreak{}order\_\allowbreak{}within\_\allowbreak{}time}.
+\end{itemize}
+
+\textbf{D59. Convergence of the r-largest fit is judged by the gradient} (deviation 3).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} L-BFGS-B reported failure for Venice (J = 3, trend) at an optimum: largest gradient component 1.3 × 10⁻⁴, and a BFGS restart returned the same log-likelihood, −1218.17050336.
+\item
+  \textbf{Rule.} \texttt{converged} is the gradient test used by the other fits.
+\end{itemize}
+
+\textbf{D60. Numbers are written from Python floats, and the lint rejects numpy reprs.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} Under numpy 2 the repr of a numpy scalar is \texttt{np.\allowbreak{}float64(\allowbreak{}…)}, and the fixed formatter used \texttt{repr} on any float subclass; Table 2.5 of the first full climate run held 216 such cells. The quick runs had not been inspected for it.
+\item
+  \textbf{Rule.} \texttt{\_\allowbreak{}io.\allowbreak{}fmt} converts numpy scalars first; \texttt{report lint} reports any numpy repr in a report or CSV. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}report.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}fixed\_\allowbreak{}formatter\_\allowbreak{}writes\_\allowbreak{}numpy\_\allowbreak{}scalars\_\allowbreak{}as\_\allowbreak{}numbers}; the climate case was rerun.
+\end{itemize}
+
+\textbf{D61. The records-only likelihood returns −10³⁰⁰ for trial parameters that overflow.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} In the full reliability run an L-BFGS-B trial step reached a log-shape whose exponential overflowed; \texttt{math.\allowbreak{}exp} raised before the existing guard for non-finite values. The quick runs never reached such a replicate.
+\item
+  \textbf{Rule.} Overflow and domain errors inside the likelihood return −10³⁰⁰, so the optimiser backtracks. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}fitting.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}likelihood\_\allowbreak{}survives\_\allowbreak{}extreme\_\allowbreak{}trial\_\allowbreak{}parameters}.
+\end{itemize}
+
+\section{Review round of 2 December 2026}\label{doc-docs-decisions--review-round-of-2-december-2026}
+
+Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}, "Review round of 2 December 2026").
+
+\textbf{D62. Fits are accepted on the Newton decrement and end with safeguarded Newton steps} (M12, N4, O10; supersedes the rule of D59).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The rule max\textbar∂ℓ/∂θ\textbar{} \textless{} 10⁻³(1 + \textbar ℓ\textbar) depends on the units of the data and loosens as the log-likelihood grows. For a Gumbel sample of the size and scale of the Venice J = 3 fit (n = 375, scale 20) its tolerance is 1.73, and points 0.5 to 2 standard errors from the location estimate passed it (M12).
+\item
+  \textbf{Rule.} A fit is converged when the observed information −H is positive definite and the Newton decrement g′(−H)⁻¹g is below 10⁻⁶. Every fitter (\texttt{fit\_\allowbreak{}parent} including the second GEV start, \texttt{fit\_\allowbreak{}gpd\_\allowbreak{}tail}, \texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev}, \texttt{fit\_\allowbreak{}from\_\allowbreak{}records}) ends with safeguarded Newton steps from the optimiser\textquotesingle s point. The Hessian step floor was raised from 10⁻³ to 10⁻² (superseded by D69, which scales the steps to the curvature). Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}fitting.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}convergence\_\allowbreak{}rule\_\allowbreak{}is\_\allowbreak{}scale\_\allowbreak{}free}.
+\end{itemize}
+
+\textbf{D63. The records-only Weibull fit starts from several shapes} (M2, N2).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} \texttt{fit\_\allowbreak{}from\_\allowbreak{}records} started L-BFGS-B once, at shape 1. For the reliability truth (shape 5.78) a fifth to a quarter of fits stopped far below the maximum, so the T3/ML rows of the designs table measured failed optimisations.
+\item
+  \textbf{Rule.} Starts at shapes 1, 2, 5 and 10 with the scale started at the median record value; the best start is polished by Nelder--Mead and finished by Newton steps (D62). Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}studies.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}fit\_\allowbreak{}with\_\allowbreak{}survivor\_\allowbreak{}counts\_\allowbreak{}reaches\_\allowbreak{}the\_\allowbreak{}optimum} (slow); in the full runs at 336e052 the T3/ML rows with the Weibull as truth have coverage 0.938 to 0.948, and no fit failed.
+\end{itemize}
+
+\textbf{D64. Failed fits in the design simulations are counted and excluded.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} A non-converged ML fit entered the RMSE and coverage of its row as if it were an estimate.
+\item
+  \textbf{Rule.} \texttt{DesignRun.\allowbreak{}n\_\allowbreak{}failed} counts fits that did not converge under D62; they are excluded from the row, and the basis column states the count.
+\end{itemize}
+
+\textbf{D65. The raw-data guard checks columns from 5 values; order and count columns are exempted by name} (M13, N10, O13).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} With a floor of 20 values the guard never checked short columns, which are the ones most likely to hold record values (a series has 3 to 10 records).
+\item
+  \textbf{Rule.} The floor is 5 values, so a column of 3 or 4 values (a series with that few records) is still not checked; with at least 5 matches required, a lower floor would not change that. Integer columns that hold record orders or claim counts (\texttt{r}, \texttt{r\_\allowbreak{}prime}, \texttt{claims\_\allowbreak{}above}) are exempted by name where they are written, since small integers match observed counts by coincidence. The guard remains an exact-equality tripwire: it does not detect transformed data, and its documentation now says so. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}report.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}guard\_\allowbreak{}refuses\_\allowbreak{}a\_\allowbreak{}short\_\allowbreak{}column\_\allowbreak{}of\_\allowbreak{}record\_\allowbreak{}values}.
+\end{itemize}
+
+\textbf{D66. The empirical distribution function of case study 1 is written on a 0.1 grid} (M13, O13).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} On a 200-point grid (step about 0.01, the resolution of the glass fibre strengths) the ECDF column determined every observation.
+\item
+  \textbf{Rule.} The CSV behind the ECDF figure uses a grid of step 0.1; the figure caption says so.
+\end{itemize}
+
+\textbf{D67. The library version stays 1.0.0; the manuscript names the commit of the case runs} (N11).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The fixes of this round changed the toolkit (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps}) but not the library core, so a version bump of the package would misdescribe the core, while 1.0.0 alone does not identify the toolkit code.
+\item
+  \textbf{Rule.} The availability statement of the revision gives the commit from which all four case studies were run; \texttt{scripts/\allowbreak{}revision\_\allowbreak{}numbers.\allowbreak{}py} reads it from each \texttt{provenance.\allowbreak{}csv} and asserts that the four agree and that the code state was clean.
+\end{itemize}
+
+\textbf{D68. The verification-suite sentence moves from the paper to the documentation} (O12).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The sentence called all 249 rows of \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} checks of the revised formulas, but 33 of them have status FAIL (statements of the submitted paper that the checks refute) and some are informational.
+\item
+  \textbf{Rule.} The paper reports the independent checks (R, Arb, Lean); \texttt{docs/\allowbreak{}verification.\allowbreak{}md} describes the suite and its statuses.
+\end{itemize}
+
+\subsection{Second review round (2 December 2026)}\label{doc-docs-decisions--second-review-round-2-december-2026}
+
+\textbf{D69. Finite-difference steps follow each parameter\textquotesingle s curvature; GEV and GPD likelihoods use log1p} (O10, M29).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} With steps 10⁻⁴·max(\textbar θᵢ\textbar, 10⁻²) the Newton decrement of D62 was invariant to a change of unit but not to a shift of origin or to tiny raw parameters: a Gumbel location near 0 at a large scale gave no standard error, a Weibull scale below 3 × 10⁻⁶ or an exponential rate below 10⁻⁷ was flagged as not converged, and data whose level is about 5000 times their spread lost every fit and bootstrap refit. Near ξ = 0 the GEV ξξ-curvature was rounding noise, because ln(1 + ξw) was formed before the logarithm and the likelihood switched to the Gumbel limit at \textbar ξ\textbar{} \textless{} 10⁻⁶.
+\item
+  \textbf{Rule.} \texttt{fitting.\allowbreak{}\_\allowbreak{}steps} grows a trial step while the second difference is rounding noise, shrinks it while it leaves the parameter space (penalty values ≤ −10⁹ count as outside), and then sets it so that the second difference is about max(10⁻⁶, 10⁻⁹\textbar ℓ\textbar): a fixed fraction of the parameter\textquotesingle s standard error. Gradient, Hessian, Newton decrement and standard errors use these steps. The GEV, GPD and r-largest likelihoods use log1p and switch to the limit only at \textbar ξ\textbar{} \textless{} 10⁻¹². Evidence: \texttt{test\_\allowbreak{}convergence\_\allowbreak{}and\_\allowbreak{}standard\_\allowbreak{}errors\_\allowbreak{}do\_\allowbreak{}not\_\allowbreak{}depend\_\allowbreak{}on\_\allowbreak{}location\_\allowbreak{}or\_\allowbreak{}units} (shifts 0 to 10⁶ at scale 2 × 10⁵, units 10⁻⁹ to 10¹²: identical verdicts, standard errors equal to 10⁻⁵), \texttt{test\_\allowbreak{}gev\_\allowbreak{}curvature\_\allowbreak{}is\_\allowbreak{}smooth\_\allowbreak{}through\_\allowbreak{}the\_\allowbreak{}gumbel\_\allowbreak{}limit} (against a 50-digit second difference at ξ = 0, 10⁻⁹, 10⁻⁷, 10⁻⁵).
+\end{itemize}
+
+\textbf{D70. The second GEV start runs from ξ = +0.05 and −0.05} (M11).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} Started at ξ = 0, the second fit did not move, because the objective is flat in ξ inside its Gumbel branch, and the convergence test certified the Gumbel point (its numerical ξ-gradient was 0).
+\item
+  \textbf{Rule.} Both starts are run and the better kept. Evidence: \texttt{test\_\allowbreak{}gev\_\allowbreak{}second\_\allowbreak{}start\_\allowbreak{}leaves\_\allowbreak{}the\_\allowbreak{}gumbel\_\allowbreak{}point}.
+\end{itemize}
+
+\textbf{D71. The r-largest fit starts from the toolkit\textquotesingle s GEV fit of the annual maxima} (M28).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} \texttt{scipy.\allowbreak{}stats.\allowbreak{}genextreme.\allowbreak{}fit}, the earlier start, returned ξ near −4 on some bootstrap samples; the fit then stopped at the edge of the support, so the Venice bootstrap "failures" (12 and 7 of 199) were optimiser failures of atypical samples.
+\item
+  \textbf{Rule.} Start from \texttt{\_\allowbreak{}fit\_\allowbreak{}gev} of the maxima (an L-moment start); scipy\textquotesingle s start is a fallback when that fit does not converge. Venice rows note when more than 5 \% of refits fail, the rule of \texttt{coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}fit}. Evidence: \texttt{test\_\allowbreak{}rlargest\_\allowbreak{}refits\_\allowbreak{}converge\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}toolkit\_\allowbreak{}start} (60 Venice-like refits, 2 failures with the old start, none now).
+\end{itemize}
+
+\textbf{D72. Bootstrap refits that do not converge are excluded and counted everywhere} (O19, N27).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} The insurance parametric and year-block bootstraps now drop refits that do not converge, as the GEV and r-largest bootstraps did; \texttt{premiums.\allowbreak{}csv} gives B and the failures of each scheme, \texttt{return\_\allowbreak{}levels.\allowbreak{}csv} the GEV refit failures, \texttt{records\_\allowbreak{}only\_\allowbreak{}fit.\allowbreak{}csv} the convergence of each fit.
+\end{itemize}
+
+\textbf{D73. Excluded design replicates are counted by cause} (M32).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{DesignRun.\allowbreak{}n\_\allowbreak{}too\_\allowbreak{}few} counts replicates with fewer than 5 record values; \texttt{n\_\allowbreak{}failed} counts fits that raised or did not converge. The basis column names both, and a row with more than 5 \% excluded says that it describes the successful replicates only. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}studies.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}excluded\_\allowbreak{}replicates\_\allowbreak{}are\_\allowbreak{}counted\_\allowbreak{}by\_\allowbreak{}cause}.
+\end{itemize}
+
+\textbf{D74. Bounded work for extreme inputs} (O19, O11).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} computes the smallest sample size with a distribution-free interval in closed form (rank l ≥ 1 needs (1 − q)ᴺ \textless{} α/2, rank u ≤ N needs qᴺ ≤ α/2); \texttt{simulate\_\allowbreak{}record\_\allowbreak{}values(\allowbreak{}until\_\allowbreak{}passing=\allowbreak{}…)} refuses a threshold whose coordinate exceeds \texttt{max\_\allowbreak{}records} (10⁶); \texttt{binary\_\allowbreak{}kl} uses the ratio a/c and log1p, so it stays accurate for probabilities far below 10⁻¹⁶. Evidence: \texttt{test\_\allowbreak{}quantile\_\allowbreak{}sample\_\allowbreak{}size\_\allowbreak{}closed\_\allowbreak{}form\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}smallest\_\allowbreak{}valid\_\allowbreak{}size}, \texttt{test\_\allowbreak{}until\_\allowbreak{}passing\_\allowbreak{}is\_\allowbreak{}capped}, \texttt{test\_\allowbreak{}binary\_\allowbreak{}kl\_\allowbreak{}and\_\allowbreak{}indicator\_\allowbreak{}bounds\_\allowbreak{}are\_\allowbreak{}accurate\_\allowbreak{}for\_\allowbreak{}tiny\_\allowbreak{}probabilities}.
+\end{itemize}
+
+\subsection{Closing the open points (3 December 2026)}\label{doc-docs-decisions--closing-the-open-points-3-december-2026}
+
+\textbf{D75. One tie convention at t for samples and records of the lower kind} (M27).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} \texttt{coord\_\allowbreak{}from\_\allowbreak{}sample} counts an observation equal to t towards F(t) = P(X ≤ t), but for lower records \texttt{count\_\allowbreak{}before\_\allowbreak{}passing} counted a record value equal to t as not yet beyond t, and \texttt{coord\_\allowbreak{}from\_\allowbreak{}stopping\_\allowbreak{}counts} and the pass-t stopping rule treated only values below t as beyond it. With ties at t (rounded data) the two coordinates of the same data disagreed.
+\item
+  \textbf{Rule.} For the lower kind a value at or below t lies beyond t everywhere; the upper kind keeps x \textgreater{} t. Since commit c01a9a6 the convention is stated once, in the public function \texttt{sequences.\allowbreak{}passes}, which \texttt{coord\_\allowbreak{}from\_\allowbreak{}sample}, \texttt{coord\_\allowbreak{}from\_\allowbreak{}stopping\_\allowbreak{}counts}, \texttt{count\_\allowbreak{}before\_\allowbreak{}passing} and the pass-t stopping rule call (\texttt{test\_\allowbreak{}one\_\allowbreak{}tie\_\allowbreak{}convention\_\allowbreak{}at\_\allowbreak{}t\_\allowbreak{}for\_\allowbreak{}lower\_\allowbreak{}records}). Simulations from continuous parents are unchanged, since ties have probability 0. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}sequences.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}lower\_\allowbreak{}record\_\allowbreak{}tie\_\allowbreak{}convention\_\allowbreak{}matches\_\allowbreak{}the\_\allowbreak{}sample\_\allowbreak{}coordinate}.
+\end{itemize}
+
+\textbf{D76. The heavy-tail rules of the reported premiums use the upper 95 \% limit of ξ; gate tables give a verdict per test} (M26).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The mean and standard deviation of the payouts were suppressed only when the point estimate ξ̂ reached 1 or 0.5. For the Danish claims ξ̂ = 0.497 with a Wald interval reaching 0.76, so a standard deviation was printed for a law whose variance may well be infinite. The gate tables repeated the family verdict on every row.
+\item
+  \textbf{Rule.} \texttt{ecomor\_\allowbreak{}premium(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{},\allowbreak{} xi\_\allowbreak{}upper=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})} applies each rule when ξ̂ or the upper limit reaches its boundary, with a note that the moment may be infinite; the insurance case passes the upper Wald limit of each fit (column \texttt{xi\_\allowbreak{}upper\_\allowbreak{}rule}), and the report says "not reported" rather than "infinite" when only the limit reaches 1. Both gate tables have a column \texttt{test\_\allowbreak{}rejects} (Holm-adjusted p ≤ α) beside the family \texttt{verdict}.
+\end{itemize}
+
+\textbf{D77. The record-break figure\textquotesingle s data are checked by the raw-data guard.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} \texttt{record\_\allowbreak{}break.\allowbreak{}csv} was exempted from the guard column by column, on the grounds that its probabilities reach 0 beyond the GEV end-point. Exact 0 and 1 are not match targets of the guard (D65), so the exemption hid nothing it needed to hide and would have let a column of observations through.
+\item
+  \textbf{Rule.} No column of that figure is exempt. The quick synthetic runs pass the guard; the full runs check it on the data.
+\end{itemize}
+
+\textbf{D78. Every integer of the manuscripts is generated or classified} (M10, N18).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The number checker found hard-coded decimals only, so a count or setting written as an integer could drift from the code unseen.
+\item
+  \textbf{Rule.} Check 4 of \texttt{scripts/\allowbreak{}check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py} lists every integer of the body outside mathematics and every integer of 10 or more inside it; each must match a row of \texttt{integer\_\allowbreak{}literals.\allowbreak{}csv} (the literal and the text just before it, with a reason), and every row must match. Settings that the code fixes and the paper printed as literals (the Venice year, the size of the simulated series, the sizes of the bootstrap cells that fall short) are now generated keys.
+\end{itemize}
+
+\textbf{D79. The simulated Neyman--Pearson size of scheme (a)} (optional item O3).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{design.\allowbreak{}np\_\allowbreak{}test\_\allowbreak{}size} uses the sufficient statistic T = Σ ln G of R residual values (G a Gamma variable truncated at s, drawn by inversion), estimates the α-quantile of T under index n and the power under m from \texttt{sims} experiments, and grows R from the data-processing bound of R8. An earlier version, never run, resimulated every R and looped without end when n = m; it was replaced. Table 4.2 has the column \texttt{a\_\allowbreak{}np\_\allowbreak{}simulated\_\allowbreak{}R} (20 000 experiments per index in full mode). Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}design.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}np\_\allowbreak{}test\_\allowbreak{}size\_\allowbreak{}against\_\allowbreak{}the\_\allowbreak{}bound\_\allowbreak{}and\_\allowbreak{}a\_\allowbreak{}normal\_\allowbreak{}approximation} (the result lies above the bound and within 15 \% of the normal approximation of T).
+\end{itemize}
+
+\textbf{D80. Profile-likelihood intervals of the GEV return level} (optional item O2, return levels only).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{extremes.\allowbreak{}return\_\allowbreak{}level\_\allowbreak{}profile\_\allowbreak{}interval} reparametrises the GEV by (z\_T, σ, ξ) and profiles over (ln σ, ξ); Table 2.5 gives the interval beside the bootstrap interval. Evidence: \texttt{test\_\allowbreak{}return\_\allowbreak{}level\_\allowbreak{}profile\_\allowbreak{}interval\_\allowbreak{}ends\_\allowbreak{}match\_\allowbreak{}a\_\allowbreak{}constrained\_\allowbreak{}fit} (the deviance at each end equals χ²₁(0.95) to 10⁻⁴ under an independent constrained maximisation).
+\item
+  \textbf{Not done.} Profile intervals of the premiums: a premium here is a Monte Carlo median of simulated payouts, not a smooth closed-form function of the parameters, so its profile likelihood would be dominated by simulation noise.
+\end{itemize}
+
+\textbf{D81. A single-file HTML edition of the case-study reports} (optional item O1). \texttt{scripts/\allowbreak{}build\_\allowbreak{}reports\_\allowbreak{}html.\allowbreak{}py}, built on the renderer of \texttt{build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}py}; figures embedded, table paths shown.
+
+\textbf{D82. The R/MPFR cross-check is rerun against the current library, and its report states what it measured.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The figure titles of \texttt{crosscheck/\allowbreak{}r} asserted a pass in fixed words ("agree to at least 36 digits", although the derived diagnostics agree to 33.4), and the report kept a paragraph about a precision defect of the paper-claim functions that the library had since fixed.
+\item
+  \textbf{Rule.} \texttt{compare.\allowbreak{}R} writes titles from the data (the range and median of the agreement, the count outside tolerance, the largest float error) and writes the claim-precision paragraph from \texttt{claim\_\allowbreak{}precision.\allowbreak{}csv}. The library values were regenerated with the current code (Python 3.13, mpmath 1.4.1); the MPFR values are unchanged.
+\end{itemize}
+
+\textbf{D83. A Maple cross-check, ready to run but not run.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The user asked for a check in Maple; no licensed Maple was available.
+\item
+  \textbf{Rule.} \texttt{crosscheck/\allowbreak{}maple} evaluates 861 of the 926 points of the R check from Maple\textquotesingle s own GAMMA, lnGAMMA, Psi and numerical integration, with a two-precision control, and a Python script compares the result with the library and with MPFR. The algorithm was dry-run in mpmath (\texttt{dryrun\_\allowbreak{}mpmath.\allowbreak{}py}): 324 of 324 points agree with MPFR to at least 62 digits, after the dry run had exposed two quadrature defects that the two-precision control could not see (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §6). The Maple syntax and Maple\textquotesingle s quadrature are untested until the user runs it (\texttt{crosscheck/\allowbreak{}maple/\allowbreak{}README.\allowbreak{}md}).
+\end{itemize}
+
+\textbf{D84. Every reference is checked against a registry.} Both bibliography tables now cover every entry (Crossref for 36 of 42 in the revision; RePEc, zbMATH, MathSciNet or citing works for the others; the thesis Goel (2019) through its Shodhganga record, checked on 3 December 2026 after the first pass could not open the handle). The attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013) is confirmed and cited (D5), and McNeil\textquotesingle s (1997) thresholds were checked against his text.
+
+\textbf{D85. The report text and declared transforms are checked by the raw-data guard} (O13).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The guard compared table and figure columns with the observations, also after a declared unit conversion, but did not read the report text and did not know the excesses over the GPD thresholds of case study 3, which are a transform of the claims. Reviewer O accepted this in round 2 only because the limit was stated.
+\item
+  \textbf{Rule.} \texttt{Report.\allowbreak{}set\_\allowbreak{}guard(\allowbreak{}guard)} makes \texttt{Report.\allowbreak{}write} check every block, extra section and table or figure caption with \texttt{RawGuard.\allowbreak{}check\_\allowbreak{}text}. All four cases set the guard after \texttt{guard\_\allowbreak{}for}; case study 3 declares the excesses x − u over its main and sensitivity thresholds as transforms.
+\item
+  \textbf{Calibration (third council round, O13, M35, N32).} The first text rule (a decimal of three or more significant digits matching an observation, at least 5 matches and at least half of the block) missed short listings of coarse values, such as the six weakest fibre strengths with two significant digits, and refused blocks of unrelated three-digit decimals by coincidence in 0.5 \% to 22 \% of random blocks. It is replaced by a rule on the local density of the data: each distinct decimal number v with d decimals is compared with the observations on its own lattice (step 10\^{}−d); its chance of matching by coincidence is the fraction of the 51 lattice points around v that are observations; a block is refused when at least 4 numbers match and the probability of that many coincidental matches (a Poisson-binomial tail) is at most 10\^{}−4. On the glass-fibre strengths the six weakest values are now refused (chance 1.8 × 10\^{}−6), no block of random two-decimal numbers in {[}1.00, 2.24{]} was refused in 12 000 trials, and listings of randomly chosen observations are refused with probability 0 at 4 values, 0.28 at 8, 0.71 at 10 and 1 at 15 (they come mostly from the dense middle of the sample, where a match cannot be told from coincidence). Integers and numbers in exponent notation are not read; \texttt{docs/\allowbreak{}apps.\allowbreak{}md} states these limits. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}report.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}text\_\allowbreak{}guard\_\allowbreak{}is\_\allowbreak{}calibrated\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}density\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}data} and \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}guard\_\allowbreak{}checks\_\allowbreak{}declared\_\allowbreak{}transforms\_\allowbreak{}and\_\allowbreak{}report\_\allowbreak{}text}.
+\end{itemize}
+
+\textbf{D86. The cost of estimating F at several loads is computed} (N12).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The revision said that record-breaking designs may pay off when F is wanted at several loads, and that this was not assessed. Reviewer N accepted the wording in round 2; the claim is cheap to settle with the large-sample formulas already in the designs table.
+\item
+  \textbf{Rule.} Case study 1 writes \texttt{tables/\allowbreak{}multiload.\allowbreak{}csv}: for K = 2, 5, 10 and 20 loads evenly spaced over the two proof loads (1 and 1.3), and a target relative RMSE of 0.1 or 0.2 for F̂ at every load, the fibres loaded and destroyed by each design and testing scheme under both fitted families (R1, R9; constants \texttt{MULTI\_\allowbreak{}EPS} and \texttt{MULTI\_\allowbreak{}K}). A record-count sequence (T4) run past the lowest load measures F at every load it passes, so its cost does not depend on K; separate tests at each load (T2, T5) cost K times one test; one proof test to the highest load with the breaking loads recorded (T2) also serves every load at once. Under the fitted Weibull at relative RMSE 0.2, T4 destroys 277 fibres for any K, separate inverse-sampling tests 44 at K = 2, 222 at K = 10 and 443 at K = 20, the ramped T2 test 97 and a full test (T1) 174. Record counts therefore pay off only against separate tests at many loads, and never against one ramped test. Third council round (M33): that conclusion first spoke of record-breaking designs in general, but the table held only the record-count design. The designs that record the values of the records were added, sized by simulation at the lowest load (where the relative error is largest) with a two-sided search and bisection: under the fitted Weibull at relative RMSE 0.2 the product-limit estimator (T3) needs 28 sequences and destroys 108 fibres, the Weibull record likelihood with survivor counts (T3/ML) 19 sequences and 73 fibres, for any K; T3/ML is not used under the fitted lognormal, where its model does not hold. They cost far less than record counts, about as much as the ramped test (T3) or less (T3/ML). The decision text of the report and the revision (§9.1) state this from the table; the generator asserts each comparison. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}cases\_\allowbreak{}quick.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}multiload\_\allowbreak{}table\_\allowbreak{}puts\_\allowbreak{}record\_\allowbreak{}counts\_\allowbreak{}and\_\allowbreak{}one\_\allowbreak{}ramped\_\allowbreak{}test\_\allowbreak{}at\_\allowbreak{}a\_\allowbreak{}cost\_\allowbreak{}independent\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}loads}.
+\end{itemize}
+
+\textbf{D87. The sample size needed for a distribution-free quantile interval is decided in log space} (O25).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} searched for the smallest sample with an interval by stepping n with \texttt{binom.\allowbreak{}ppf}, which is not resolved in double precision for q near 0 or 1; at q = 10\^{}−12 the search ran for hours.
+\item
+  \textbf{Rule.} Rank l ≥ 1 needs (1 − q)\^{}n \textless{} α/2 and rank u ≤ n needs q\^{}n ≤ α/2; both are decided with n·log1p(−q) and n·log q, from the closed-form boundary and at most a few steps. On 306 configurations where the old search finished, the answer is the same. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}coords.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}quantile\_\allowbreak{}without\_\allowbreak{}interval\_\allowbreak{}answers\_\allowbreak{}at\_\allowbreak{}once\_\allowbreak{}for\_\allowbreak{}tiny\_\allowbreak{}q}.
+\end{itemize}
+
+\textbf{D88. Counts written as words are classified like integers} (O26).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py} also reads the number words three to twelve outside mathematics; each occurrence must be listed with a reason in \texttt{integer\_\allowbreak{}literals.\allowbreak{}csv} (25 rows for the revision, 1 for the corrected manuscript). Where a word restates a count taken from the results or the code, the generator asserts it: five evaluation regimes (\texttt{results/\allowbreak{}diagrams/\allowbreak{}regime\_\allowbreak{}map.\allowbreak{}csv}), four standard interval routes (\texttt{coverage.\allowbreak{}csv}), six climate series of which four passed the gate, three values per year (\texttt{VENICE\_\allowbreak{}J}), five destructive designs (\texttt{designs.\allowbreak{}csv}). "The three are cases the study was designed to expose" became "These are the cases \ldots". The words one and two are not read: they are ordinary words of the text.
+\end{itemize}
+
+\textbf{D89. Provenance records a content hash of the code} (O27).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{provenance.\allowbreak{}csv} gains \texttt{src\_\allowbreak{}sha256}, a SHA-256 over the sorted list of (path, SHA-256) of the package\textquotesingle s .py files with line endings normalised; \texttt{revision\_\allowbreak{}numbers.\allowbreak{}py} asserts that all four cases carry the same value and that it equals the hash of the tree it runs in, with or without git history (an unpacked archive can therefore check that its code produced the results). Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}data.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}src\_\allowbreak{}tree\_\allowbreak{}hash\_\allowbreak{}ignores\_\allowbreak{}line\_\allowbreak{}endings\_\allowbreak{}and\_\allowbreak{}sees\_\allowbreak{}every\_\allowbreak{}change}.
+\end{itemize}
+
+\textbf{D90. GEV fitting and profile intervals near xi = −1} (N29, N30).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} The inner maximisation of the profile-likelihood interval returns +∞ for ξ ≤ −1, where the refusal already places the likelihood out of bounds; before, a light-tailed sample could reach ξ = −1.045, raise l̂ above the maximum and narrow the interval (the reviewer\textquotesingle s sample: 1.0547--1.2874 before, 1.0528--1.3125 now, each end at deviance 3.8415). \texttt{\_\allowbreak{}gev\_\allowbreak{}nll\_\allowbreak{}grad} treats ln σ ≥ 700 as an infeasible point instead of raising OverflowError, and each second GEV start is wrapped so that a numerical failure is skipped with a note. None of the intervals or fits of the case studies changed. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}extremes.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}profile\_\allowbreak{}interval\_\allowbreak{}keeps\_\allowbreak{}the\_\allowbreak{}inner\_\allowbreak{}search\_\allowbreak{}inside\_\allowbreak{}xi\_\allowbreak{}above\_\allowbreak{}minus\_\allowbreak{}one}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}gev\_\allowbreak{}fit\_\allowbreak{}returns\_\allowbreak{}instead\_\allowbreak{}of\_\allowbreak{}overflowing} (the reviewer\textquotesingle s samples).
+\end{itemize}
+
+\textbf{D91. Maxima tied at a fixed level are counted and jittered} (N31).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The GHCN temperature series lie on the whole-degree Fahrenheit grid converted to °C (steps of 5/9 °C); 35.0 °C is 95 °F, and 20 of the 157 Central Park maxima equal it, so the empirical F̄(35) depends on the tie convention: 0.637 with x \textgreater{} t, 0.662 to 0.726 over 200 jitterings within the resolution, against 0.708 from the GEV fit (full run from 861eefd).
+\item
+  \textbf{Rule.} \texttt{fixed\_\allowbreak{}levels.\allowbreak{}csv} gains \texttt{ties\_\allowbreak{}at\_\allowbreak{}t} and the range of the empirical F̄(t) over 200 jitterings within the resolution (\texttt{F\_\allowbreak{}bar\_\allowbreak{}jitter\_\allowbreak{}low}, \texttt{F\_\allowbreak{}bar\_\allowbreak{}jitter\_\allowbreak{}high}), as case study 1 does for its proof loads; the report states each tied level; the data cards note the Fahrenheit grid, detected from the maxima. The revision does not quote these rows.
+\end{itemize}
+
+\textbf{D92. The record-count coordinate flags tied records} (M34).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The Poisson law of the record count assumes a continuous parent; on rounded data ties among the record values shorten the count, and \texttt{coord\_\allowbreak{}from\_\allowbreak{}sequences} returned its \textquotesingle exact\textquotesingle{} interval without a note (reviewer\textquotesingle s simulation: at resolution 0.1 the interval excluded the true F).
+\item
+  \textbf{Rule.} When any sequence had tied arrivals, the method is labelled \textquotesingle poisson (tied records)\textquotesingle, the coordinate carries a note and a warning is issued, pointing to \texttt{coord\_\allowbreak{}from\_\allowbreak{}stopping\_\allowbreak{}counts}, which stays valid. The case studies simulate from continuous parents, so no result changed. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}coords.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}count\_\allowbreak{}coordinate\_\allowbreak{}flags\_\allowbreak{}tied\_\allowbreak{}records}.
+\end{itemize}
+
+\textbf{D93. Two numerical and wording details} (M36).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{binary\_\allowbreak{}kl} computes nearly equal arguments as a·g(δ/a) + (1 − a)·g(−δ/(1 − a)) with g(x) = x − log1p(x), so the first-order parts no longer cancel (agreement with 50-digit arithmetic to 10\^{}−15 where the old form lost all digits); the arguments the toolkit uses are far apart, so no reported number changed. The generated sentence on the smallest simulated sizes names its subject when no design is understated.
+\end{itemize}
+
+\textbf{D94. The Secura knot is the order statistic X\_\{n−95,n\} of Beirlant et al. (2004)} (open item of round 3).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Evidence.} The book was read on 6 December 2026. §6.2.2 and Figure 6.12(b) (pp. 192--193) choose k̂ = 95 tail claims by minimum estimated asymptotic mean squared error of the Hill estimator. The exponential--Pareto mixture of §6.2.4 (p. 198) switches to the Pareto tail at X\_\{n−k̂,n\}. The book gives no amount; in the 371 claims of \texttt{secura} this order statistic is 2 580 026 EUR (the next claim is 2 602 479 EUR), and the Hill estimate there is 0.271. The data set matches the book\textquotesingle s description (371 claims from 1988 to 2001, each at least 1.2 million EUR, corrected for inflation; pp. 25 and 188).
+\item
+  \textbf{Rule.} The revised manuscript prints the knot as 2.58 million EUR (key \texttt{cs3.\allowbreak{}sec.\allowbreak{}knot}, before: 2.6 from secondary accounts) with k̂ = 95 (key \texttt{cs3.\allowbreak{}sec.\allowbreak{}kopt}); \texttt{scripts/\allowbreak{}revision\_\allowbreak{}numbers.\allowbreak{}py} checks the order statistic whenever the data cache is present. The toolkit\textquotesingle s threshold of 2.5 million EUR and its sensitivity runs are unchanged.
+\item
+  \textbf{Not reproduced.} The book\textquotesingle s exponential rate λ̂ = 1/955,676.55: its estimator is not stated in these pages, and maximum likelihood truncated at both ends (1/1,490,212) and the mean excess above 1.2 million (1/585,006) both differ.
+\end{itemize}
+
+\textbf{D95. LaTeX editions of every document} (user request, 6 December 2026).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} \texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}latex.\allowbreak{}py} writes one LaTeX file per Markdown document (\texttt{latex/\allowbreak{}documents/\allowbreak{}}) and compiles two books with LuaLaTeX: \texttt{latex/\allowbreak{}documentation.\allowbreak{}pdf} (the HTML edition\textquotesingle s contents, then every other document except the case-study reports, in parts by kind) and \texttt{latex/\allowbreak{}case-\allowbreak{}studies.\allowbreak{}pdf} (the four reports). The build stops if a tracked Markdown document is in neither book. pandoc reads the Markdown as CommonMark with the extensions Python-Markdown lacks turned off; headings keep the HTML edition\textquotesingle s ids, so links between documents and to sections resolve. A link to a missing section, a character missing from the fonts or an undefined reference makes the build exit with status 1.
+\item
+  \textbf{Found on the way.} A heading in \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md} followed a table row without a blank line, so the HTML edition showed it as table text (fixed). Placeholders such as \texttt{<pkg>} and \texttt{<id>} were passed to the browser as HTML tags and hidden; both builders now show them as text.
+\end{itemize}

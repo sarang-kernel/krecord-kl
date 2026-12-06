@@ -1,0 +1,55 @@
+% docs/diagrams.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Diagrams generated from the code}\label{doc-docs-diagrams--diagrams-generated-from-the-code}
+\label{doc-docs-diagrams}\docpath{docs/diagrams.md}
+
+\texttt{python scripts/\allowbreak{}make\_\allowbreak{}diagrams.\allowbreak{}py} writes every figure below into \texttt{results/\allowbreak{}diagrams/\allowbreak{}}, with the CSV of every plotted series beside it. Nothing is drawn by hand: the regime map repeats the library\textquotesingle s branch rules with the library\textquotesingle s constants, the dependency diagram parses the imports of \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl}, and the other figures read committed result files.
+
+\section{1. Evaluation regimes of D}\label{doc-docs-diagrams--1-evaluation-regimes-of-d}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Evaluation regimes of D}]{../results/diagrams/regime_map.png}}
+\caption{Evaluation regimes of D}
+\end{figure}
+
+The branch of \texttt{krecord\_\allowbreak{}kl.\allowbreak{}divergence} that evaluates D\_\{n,m\}(s) in double precision, at 90 × 90 points of (n, s) for m = 1 (a) and for adjacent orders m = n + 1 (b). The classifier \texttt{regime\_\allowbreak{}of} in the script repeats the tests of \texttt{\_\allowbreak{}float\_\allowbreak{}D\_\allowbreak{}and\_\allowbreak{}prime}, with the library\textquotesingle s own constants and functions (\texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER}, \texttt{NEAR\_\allowbreak{}DIAGONAL}, \texttt{CANCEL\_\allowbreak{}MAX}, \texttt{S\_\allowbreak{}SMALL}, \texttt{asymptotic\_\allowbreak{}threshold}, \texttt{\_\allowbreak{}D\_\allowbreak{}small\_\allowbreak{}closed}). When an order exceeds 60 (\texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER}, dotted), adaptive quadrature of the centred form is used at every s below s\_asym, including s ≤ 1; there the library falls back to the closed form when D exceeds 50 (\texttt{LARGE\_\allowbreak{}D}), a case the map does not separate. Otherwise, for s ≤ 1 the closed form is used, unless it would cancel by more than 10³ (\texttt{CANCEL\_\allowbreak{}MAX}) or the orders are within 0.25 of each other (\texttt{NEAR\_\allowbreak{}DIAGONAL}); then a centred Gauss--Legendre rule in ln U is used. For 1 \textless{} s \textless{} s\_asym a centred Gauss--Laguerre rule is used. Above s\_asym (black line, \texttt{asymptotic\_\allowbreak{}threshold}) the asymptotic series is used. \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} describes each branch.
+
+\section{2. Accuracy of the double-precision backend}\label{doc-docs-diagrams--2-accuracy-of-the-double-precision-backend}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Accuracy of the double-precision backend}]{../results/diagrams/accuracy_map.png}}
+\caption{Accuracy of the double-precision backend}
+\end{figure}
+
+Relative errors against the arbitrary-precision backend from \texttt{results/\allowbreak{}calibration/\allowbreak{}}: the largest over the 16 values of s for each pair of orders, for D (a) and D′ (b), printed in each cell as a power of ten (n = m has no measure); and the largest over all pairs at each s, for every calibrated function (c), against the target 10⁻¹⁰ (dotted).
+
+\section{3. Import graph}\label{doc-docs-diagrams--3-import-graph}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Import graph}]{../results/diagrams/dependencies.png}}
+\caption{Import graph}
+\end{figure}
+
+The imports between the modules of \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl}, parsed with \texttt{ast}; the toolkit\textquotesingle s subpackages \texttt{apps.\allowbreak{}data}, \texttt{apps.\allowbreak{}report} and \texttt{apps.\allowbreak{}cases} are drawn as one node each. Columns are dependency levels (a module\textquotesingle s column is one more than the deepest module it imports). Highlighted arrows cross from the toolkit to the library: they reach the package interface, \texttt{parents} (parent laws), \texttt{characterization\allowbreak{}} (inversion and condition numbers) and \texttt{cli} (the parent grammar of \texttt{design threshold -\allowbreak{}-\allowbreak{}parent}).
+
+\section{4. Verification registry}\label{doc-docs-diagrams--4-verification-registry}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Verification registry}]{../results/diagrams/verification.png}}
+\caption{Verification registry}
+\end{figure}
+
+The path from the paper to a status per row (a) and the statuses of the 249 rows of \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} by check (b), grouped as in \texttt{docs/\allowbreak{}verification.\allowbreak{}md}: "confirmed" is \texttt{OK}; "printed statement refuted" is \texttt{FAIL}, the 33 expected rows; "value recorded, no claim" is \texttt{info}; C6 reports the monotonicity found and C3 which reading of (4.2) and (4.4) reproduces H.
+
+\section{5. Cross-checks}\label{doc-docs-diagrams--5-cross-checks}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Cross-checks}]{../results/diagrams/crosscheck.png}}
+\caption{Cross-checks}
+\end{figure}
+
+(a) Agreeing significant digits between the library\textquotesingle s mp backend and the independent R/MPFR implementation, for the nine measures shown: 731 of the 926 points of \texttt{crosscheck/\allowbreak{}r/\allowbreak{}comparison.\allowbreak{}csv} (black ticks: medians). The other 195 points (hazard rates, t-scale bound terms and the checks of the paper\textquotesingle s printed formulas) are within tolerance as well and are counted in the title, but not drawn. (b) Certified upper bound on the relative error of the double-precision value, from the Arb ball enclosures of \texttt{crosscheck/\allowbreak{}julia/\allowbreak{}out/\allowbreak{}arb\_\allowbreak{}results.\allowbreak{}csv}, for seven quantities, D, D′, the log hazard ratio, the Corollary D bound, D̄, D\_kvl and H\_tot (the other 25 of the 301 rows are not drawn: 12 of the log reverse-hazard ratio, 6 of D at s = 0, 3 of the Bound 3 threshold and 2 each of the residual KL and its derivative); the cross is D′(240, 239, 1), where the double-precision value underflows to −0.0 (273 of the 276 rows of these seven quantities are drawn; the other 3 are values of the Corollary D bound beyond the double range, where the float value is +∞ and the Arb enclosure confirms the overflow). (c) Theorems proved in Lean 4 per file of \texttt{crosscheck/\allowbreak{}lean/\allowbreak{}}, from \texttt{audit\_\allowbreak{}axioms.\allowbreak{}csv}; every theorem depends only on \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}.

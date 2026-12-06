@@ -35,6 +35,7 @@ python -m krecord_kl values            # Appendix A of the referee report, recom
 python -m krecord_kl verify --out results/
 python -m krecord_kl figures --out results/figures
 python scripts/build_docs_html.py    # single-file HTML edition of the documentation (needs markdown)
+python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document and two PDF books (needs pandoc, LuaLaTeX)
 ```
 
 ## What is in the repository
@@ -48,6 +49,7 @@ python scripts/build_docs_html.py    # single-file HTML edition of the documenta
 | `scripts/review_verify_kl_krecords.py` | the review's original verification script, kept unchanged |
 | `scripts/calibrate.py`, `scripts/dev_measurements.py` | regenerate every file in `results/calibration/` and `results/dev_measurements.csv` |
 | `scripts/build_docs_html.py` | builds `docs_html/krecord-kl-documentation.html`, a single-file edition of the README and every document, with the figures embedded |
+| `scripts/build_docs_latex.py`, `latex/` | the LaTeX editions: one LaTeX file per Markdown document in `latex/documents/`, and the books `latex/documentation.pdf` (every document except the case-study reports) and `latex/case-studies.pdf` (D95) |
 | `reference/` | the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) |
 | `examples/` | `quickstart.py`, `reproduce_paper.py`, `estimation_demo.py` |
 | `src/krecord_kl/apps/` | the applications toolkit: record sequences, coordinates and measures, the primary gate and record statistics, fits, extremes, insurance treaties, design calculations, the data layer, the report layer, four case studies and the command line `krecord-kl-apps` (`docs/apps.md`) |

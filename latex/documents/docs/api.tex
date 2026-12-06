@@ -1,0 +1,408 @@
+% docs/api.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{API reference}\label{doc-docs-api--api-reference}
+\label{doc-docs-api}\docpath{docs/api.md}
+
+Everything listed here is importable from \texttt{krecord\_\allowbreak{}kl}, unless a module is named.
+
+\section{Conventions}\label{doc-docs-api--conventions}
+
+\textbf{Backends.}
+
+\begin{itemize}
+\tightlist
+\item
+  Functions with a \texttt{backend} argument accept \texttt{"float"} (the default: vectorised double precision) or \texttt{"mp"} (mpmath, at \texttt{dps} significant digits). Any other name raises \texttt{ValueError}.
+\item
+  The mp backend returns \texttt{mpmath.\allowbreak{}mpf} values. For array input it returns a flat Python list of them, in C order; the shape of a multi-dimensional input is not kept. This holds for the gamma-scale functions and for the t-scale measures (a sequence of t).
+\item
+  Print mp results with \texttt{mp.\allowbreak{}nstr(\allowbreak{}value,\allowbreak{} digits)}: the repr of an mpf follows the context precision, not \texttt{dps}.
+\item
+  The mp functions never work below the caller\textquotesingle s current precision, so they can be differentiated with \texttt{mpmath.\allowbreak{}diff}.
+\end{itemize}
+
+\textbf{Exact decimal inputs.} A Python float such as \texttt{0.\allowbreak{}7} is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example \texttt{t=\allowbreak{}"0.\allowbreak{}7"}. Orders n, m, k, l and parent parameters are taken as binary doubles in both backends (record orders and k are integers, hence exact); a decimal order such as 0.2 is the double nearest 0.2.
+
+\textbf{Errors and warnings.}
+
+\begin{itemize}
+\tightlist
+\item
+  Domain errors raise \texttt{ValueError}. Examples: non-positive orders, negative s, F̄(t) = 0 on the t-scale (t at or beyond the upper end of the support, in both backends), F(t) = 0 for the past measure, a NaN in an estimator sample, an unknown backend name. A time below the support gives s = 0 in both backends.
+\item
+  \texttt{ConditioningWarn\allowbreak{}ing} (a \texttt{UserWarning}) flags a poorly conditioned inversion or standard error.
+\end{itemize}
+
+\textbf{Symbols.}
+
+\begin{itemize}
+\tightlist
+\item
+  s = −k ln F̄(t) is the gamma-scale point.
+\item
+  d = n − m.
+\item
+  h\_a and ρ\_a are the hazard and reverse hazard of Gamma(a, 1).
+\end{itemize}
+
+\section{\texorpdfstring{Gamma-scale core (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}divergence})}{Gamma-scale core ()}}\label{doc-docs-api--gamma-scale-core-krecord_kldivergence}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2192}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2645}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5163}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Returns
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Notes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{D(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & D\_\{n,m\}(s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) left-truncated at s & s may be an array or \texttt{inf}; D(n, n, ·) = 0 \\
+\texttt{D\_\allowbreak{}prime(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & dD/ds = h\_n{[}D − (r − 1 − ln r){]}, r = h\_m/h\_n & at s = 0, returns the right limit: 0 if n, m \textgreater{} 1, −1 if m = 1 \textless{} n, −inf otherwise \\
+\texttt{D\_\allowbreak{}past(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & D̄\_\{n,m\}(s) = ln{[}γ(m, s)/γ(n, s){]} + d L\_n(s)/γ(n, s) & s = 0 gives ln(n/m) + m/n − 1; s = inf gives H\_tot; centred form near the diagonal, at large orders and wherever the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, except where D̄ \textgreater{} \texttt{LARGE\_\allowbreak{}D} (1--8 ms per value; D34, D50) \\
+\texttt{D\_\allowbreak{}past\_\allowbreak{}prime(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & dD̄/ds & s \textgreater{} 0 \\
+\texttt{D\_\allowbreak{}kvl(\allowbreak{}n,\allowbreak{} k,\allowbreak{} l,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & k-versus-l measure ln{[}Γ(n, ls/k)/Γ(n, s){]} + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) & s = −k ln F̄(t); centred form only where the closed or scaled form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, which happens near l/k = 1 (2--6 ms per value, against about 30--40 µs otherwise; D48) \\
+\texttt{total\_\allowbreak{}kl(\allowbreak{}n,\allowbreak{} m,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & H\_tot = ln Γ(m) − ln Γ(n) + d ψ(n) & free of k and the parent; the float backend takes the mp value where the terms cancel by more than 100 \\
+\texttt{past\_\allowbreak{}kl\_\allowbreak{}limit\_\allowbreak{}at\_\allowbreak{}zero(\allowbreak{}n,\allowbreak{} m,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & ln(n/m) + m/n − 1 & \\
+\texttt{gamma\_\allowbreak{}hazard(\allowbreak{}a,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & h\_a(s) = 1/Z\_a(s) & \\
+\texttt{gamma\_\allowbreak{}reverse\_\allowbreak{}hazard(\allowbreak{}a,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & ρ\_a(s) & \\
+\texttt{asymptotic\_\allowbreak{}coeffs(\allowbreak{}n,\allowbreak{} m,\allowbreak{} order=\allowbreak{}12)} & tuple of mpf c\_0 \ldots{} c\_order of D \textasciitilde{} Σ c\_j s\^{}\{−j\} & c₂ = d²/2, c₃ = d²(n − 3) − d³/3 \\
+\texttt{asymptotic\_\allowbreak{}threshold(\allowbreak{}n,\allowbreak{} m,\allowbreak{} order=\allowbreak{}12,\allowbreak{} tol=\allowbreak{}1e-\allowbreak{}15)} & s from which the float backend uses the series & \\
+\texttt{asymptotic\_\allowbreak{}D(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} order=\allowbreak{}12)} & the truncated series (float) & \\
+\end{longtable}
+}
+
+}
+
+Module constants:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{S\_\allowbreak{}SMALL =\allowbreak{} 1.\allowbreak{}0}: the upper end of the closed-form regime.
+\item
+  \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER =\allowbreak{} 60}: the largest order handled by Gauss--Laguerre; larger orders use adaptive quadrature.
+\item
+  \texttt{NEAR\_\allowbreak{}DIAGONAL =\allowbreak{} 0.\allowbreak{}25}: below this \textbar n − m\textbar, the small-s regime uses the centred Gauss--Legendre rule.
+\item
+  \texttt{ASYM\_\allowbreak{}ORDER =\allowbreak{} 12}, \texttt{ASYM\_\allowbreak{}TOL =\allowbreak{} 1e-\allowbreak{}15}.
+\item
+  \texttt{LARGE\_\allowbreak{}D =\allowbreak{} 50.\allowbreak{}0}: for orders above \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER}, where D exceeds this value the closed form built on the adaptive conditional log-mean replaces the centred form, which needs e\^{}D and overflows beyond about 709 (code review S2 and S5).
+\item
+  \texttt{PRIME\_\allowbreak{}SERIES\_\allowbreak{}TOL =\allowbreak{} 1e-\allowbreak{}12}: D′ uses the differentiated asymptotic series from the point where its last kept terms fall below this fraction of the leading term (about 0.5 s\_asym).
+\item
+  \texttt{CANCEL\_\allowbreak{}MAX =\allowbreak{} 1e3}: the past measure uses its centred form where the closed form would cancel by more than this factor (and always for \textbar n − m\textbar{} \textless{} \texttt{NEAR\_\allowbreak{}DIAGONAL}), except where the closed value exceeds \texttt{LARGE\_\allowbreak{}D} (D50). The k-versus-l measure (D48) and the small-s closed form of D (D46) use the same factor.
+\end{itemize}
+
+\section{\texorpdfstring{Special functions (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}special})}{Special functions ()}}\label{doc-docs-api--special-functions-krecord_klspecial}
+
+These are scalar double-precision routines plus mpmath helpers.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{log\_\allowbreak{}upper\_\allowbreak{}gamma(\allowbreak{}a,\allowbreak{} x)}, \texttt{log\_\allowbreak{}lower\_\allowbreak{}gamma(\allowbreak{}a,\allowbreak{} x)}: ln Γ(a, x) and ln γ(a, x), without underflow.
+\item
+  \texttt{log\_\allowbreak{}scaled\_\allowbreak{}upper\_\allowbreak{}gamma(\allowbreak{}a,\allowbreak{} x)}, \texttt{scaled\_\allowbreak{}upper\_\allowbreak{}gamma(\allowbreak{}a,\allowbreak{} x)}: ln Z\_a(x) and Z\_a(x), with Z\_a(x) = eˣ x\^{}\{1−a\} Γ(a, x).
+\item
+  \texttt{scaled\_\allowbreak{}upper\_\allowbreak{}gamma\_\allowbreak{}minus\_\allowbreak{}one(\allowbreak{}a,\allowbreak{} x)}: Z\_a(x) − 1, without cancellation.
+\item
+  \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper(\allowbreak{}a,\allowbreak{} x)} = E{[}ln U \textbar{} U \textgreater{} x{]} and \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}lower(\allowbreak{}a,\allowbreak{} x)} = E{[}ln U \textbar{} U \textless{} x{]}, for U \textasciitilde{} Gamma(a, 1). For x \textgreater{} 2, \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses Gauss--Laguerre for a ≤ \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL} and adaptive quadrature above it.
+\item
+  \texttt{phi2(\allowbreak{}y)}: eʸ − 1 − y without cancellation (vectorised).
+\item
+  \texttt{log\_\allowbreak{}gamma\_\allowbreak{}hazard\_\allowbreak{}ratio(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s)}: ln(h\_n(s)/h\_m(s)), from the scaled functions beyond the bulk, and as the centred ln E{[}e\^{}Y{]} under the upper-tail quadrature where the plain or scaled form would cancel by more than 10³ (D51; used by the bounds and \texttt{hazard\_\allowbreak{}ratio}).
+\item
+  \texttt{log\_\allowbreak{}gamma\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}ratio(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s)}: ln(ρ\_n(s)/ρ\_m(s)), by a series at s ≤ 1 and otherwise as for the hazards, with the lower-tail quadrature (D51; used by the past bound and \texttt{reverse\_\allowbreak{}hazard\_\allowbreak{}ratio}).
+\item
+  \texttt{lower\_\allowbreak{}v\_\allowbreak{}quadrature(\allowbreak{}a,\allowbreak{} x)} and \texttt{upper\_\allowbreak{}v\_\allowbreak{}quadrature(\allowbreak{}a,\allowbreak{} x)}: adaptive quadrature for U \textasciitilde{} Gamma(a, 1) given U \textless{} x (in v = ln(x/U)) or U \textgreater{} x (in v = U − x). Each returns a function \texttt{E(\allowbreak{}g)} giving E{[}g(v){]}, with \texttt{E.\allowbreak{}phi2(\allowbreak{}yfun,\allowbreak{} mult=\allowbreak{}None)} for E{[}mult(v)(e\^{}Y − 1 − Y){]} formed in log space and \texttt{E.\allowbreak{}lnZ} for the log normaliser.
+\item
+  \texttt{gauss\_\allowbreak{}laguerre(\allowbreak{}N=\allowbreak{}80)}: Gauss--Laguerre nodes and log-weights (cached, read-only).
+\item
+  \texttt{gauss\_\allowbreak{}legendre(\allowbreak{}N=\allowbreak{}256)}: Gauss--Legendre nodes and weights (cached, read-only).
+\item
+  \texttt{mp\_\allowbreak{}upper\_\allowbreak{}gamma}, \texttt{mp\_\allowbreak{}lower\_\allowbreak{}gamma}, \texttt{mp\_\allowbreak{}upper\_\allowbreak{}log\_\allowbreak{}moment} (J\_a), \texttt{mp\_\allowbreak{}lower\_\allowbreak{}log\_\allowbreak{}moment} (L\_a).
+\end{itemize}
+
+Module constants:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{GL\_\allowbreak{}NODES =\allowbreak{} 80}: the default number of Gauss--Laguerre nodes.
+\item
+  \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL =\allowbreak{} 60.\allowbreak{}0}: the largest order for which \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses the fixed Gauss--Laguerre rule. Above it the weight\textquotesingle s mass can lie beyond the largest node, 296.97 (code review S5).
+\end{itemize}
+
+\section{\texorpdfstring{Parents (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}parents})}{Parents ()}}\label{doc-docs-api--parents-krecord_klparents}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2901}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1998}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2256}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2844}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Parameters
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F̄(x)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{density\_\allowbreak{}shape}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Exponential(\allowbreak{}rate=\allowbreak{}1.\allowbreak{}0)} & rate \textgreater{} 0 & e\^{}\{−rate·x\} & decreasing \\
+\texttt{Weibull(\allowbreak{}c,\allowbreak{} scale=\allowbreak{}1.\allowbreak{}0)} & c, scale \textgreater{} 0 & exp(−(x/scale)\^{}c) & decreasing if c ≤ 1, else neither \\
+\texttt{FiniteRange(\allowbreak{}a,\allowbreak{} b)} & a, b \textgreater{} 0; support {[}0, b) & (1 − x/b)\^{}a & decreasing / constant / increasing for a \textgreater{} 1 / = 1 / \textless{} 1 \\
+\texttt{Uniform(\allowbreak{}b=\allowbreak{}1.\allowbreak{}0)} & = FiniteRange(1, b) & 1 − x/b & constant \\
+\texttt{PowerFunction(\allowbreak{}c,\allowbreak{} b=\allowbreak{}1.\allowbreak{}0)} & support {[}0, b) & 1 − (x/b)\^{}c & increasing / constant / decreasing for c \textgreater{} 1 / = 1 / \textless{} 1 \\
+\texttt{power2x(\allowbreak{})} & --- & PowerFunction(2, 1), i.e. f(x) = 2x & increasing \\
+\texttt{FromScipy(\allowbreak{}frozen,\allowbreak{} density\_\allowbreak{}shape=\allowbreak{}"neither",\allowbreak{} name=\allowbreak{}None)} & a frozen scipy.stats law & its logsf & given; double precision only \\
+\end{longtable}
+}
+
+}
+
+\texttt{PAPER\_\allowbreak{}PARENTS} is the tuple of the review\textquotesingle s five parents.
+
+\textbf{Common methods.} All vectorised over x.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{log\_\allowbreak{}sf}, \texttt{log\_\allowbreak{}cdf}, \texttt{sf}, \texttt{cdf}, \texttt{pdf}, \texttt{cumhaz} (Λ), \texttt{hazard}, \texttt{reverse\_\allowbreak{}hazard}. The hazards are computed without forming F̄ or F (closed forms for the built-in families, exp(ln f − ln F̄) otherwise), so they stay finite where F̄ underflows; \texttt{hazard} at the lower end of the support is the right limit (it may be ∞, for example Weibull with c \textless{} 1; \texttt{residual\_\allowbreak{}kl\_\allowbreak{}derivative} and \texttt{KRecord.\allowbreak{}hazard} are then nan at t = lower when the other factor is 0, D47). In general dH/dt at t = lower is returned only where the product of the two right limits is determinate; where it is 0 · ∞ the result is nan, and the derivative should be taken at a t slightly inside the support (panel review A′-R2-N3: for example Weibull(0.5) with (3, 2, 2), PowerFunction(0.5, 2) with (3, 2, 1), and Weibull(2) with (1, 3, 2)).
+\item
+  \texttt{cumhaz\_\allowbreak{}inv(\allowbreak{}y)} (Λ⁻¹) and \texttt{neglogcdf\_\allowbreak{}inv(\allowbreak{}y)} (the inverse of −ln F).
+\item
+  \texttt{support(\allowbreak{})}.
+\item
+  \texttt{rvs(\allowbreak{}size,\allowbreak{} rng=\allowbreak{}None)}: draws Λ⁻¹(E) with E \textasciitilde{} Exp(1).
+\item
+  \texttt{s\_\allowbreak{}of\_\allowbreak{}t(\allowbreak{}t,\allowbreak{} k,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} = −k ln F̄(t), and \texttt{u\_\allowbreak{}of\_\allowbreak{}t(\allowbreak{}t,\allowbreak{} k,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} = −k ln F(t). Both backends give s = 0 below the support and s = inf at or above its upper end.
+\item
+  mp versions: \texttt{mp\_\allowbreak{}log\_\allowbreak{}sf}, \texttt{mp\_\allowbreak{}log\_\allowbreak{}cdf}, \texttt{mp\_\allowbreak{}pdf}, \texttt{mp\_\allowbreak{}sf} and \texttt{mp\_\allowbreak{}cdf}.
+\end{itemize}
+
+\textbf{Adding a parent.} Subclass \texttt{Parent} and implement:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\_\allowbreak{}log\_\allowbreak{}sf}, \texttt{\_\allowbreak{}log\_\allowbreak{}cdf}, \texttt{\_\allowbreak{}pdf}, \texttt{\_\allowbreak{}cumhaz\_\allowbreak{}inv} and \texttt{\_\allowbreak{}neglogcdf\_\allowbreak{}inv}, each on the interior of the support (numpy arrays);
+\item
+  optionally \texttt{\_\allowbreak{}logpdf}, \texttt{\_\allowbreak{}hazard} and \texttt{\_\allowbreak{}reverse\_\allowbreak{}hazard} (closed forms that avoid underflow);
+\item
+  optionally \texttt{mp\_\allowbreak{}log\_\allowbreak{}sf}, \texttt{mp\_\allowbreak{}log\_\allowbreak{}cdf} and \texttt{mp\_\allowbreak{}pdf};
+\item
+  the attributes \texttt{name}, \texttt{lower}, \texttt{upper} and \texttt{density\_\allowbreak{}shape}.
+\end{itemize}
+
+Set \texttt{mp\_\allowbreak{}capable =\allowbreak{} False} if there is no mp implementation.
+
+\section{\texorpdfstring{Records (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}records})}{Records ()}}\label{doc-docs-api--records-krecord_klrecords}
+
+\texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k=\allowbreak{}1,\allowbreak{} kind=\allowbreak{}"upper"|"lower")}: the nth upper or lower k-record.
+
+\textbf{Methods:}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{pdf}, \texttt{logpdf}, \texttt{sf}, \texttt{cdf};
+\item
+  \texttt{hazard} = k λ\_F(x) h\_n(s) for upper records, and k r\_F(x) ρ\_n(u) for lower records;
+\item
+  \texttt{reverse\_\allowbreak{}hazard};
+\item
+  \texttt{to\_\allowbreak{}gamma\_\allowbreak{}scale(\allowbreak{}x)}: kΛ(x) for upper records, −k ln F(x) for lower records;
+\item
+  \texttt{sample(\allowbreak{}size,\allowbreak{} rng=\allowbreak{}None)}: exact draws by the gamma representation.
+\end{itemize}
+
+\section{\texorpdfstring{Measures on the t-scale (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}measures}, upper records)}{Measures on the t-scale (, upper records)}}\label{doc-docs-api--measures-on-the-t-scale-krecord_klmeasures-upper-records}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4909}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5091}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{residual\_\allowbreak{}kl(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & H(f\_\{n,k\}/f\_\{m,k\}; t) = D\_\{n,m\}(s) \\
+\texttt{past\_\allowbreak{}kl(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & H̄(t) = D̄\_\{n,m\}(s) (needs F(t) \textgreater{} 0) \\
+\texttt{k\_\allowbreak{}vs\_\allowbreak{}l\_\allowbreak{}kl(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k,\allowbreak{} l,\allowbreak{} t,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & H(f\_\{n,k\}/f\_\{n,l\}; t) \\
+\texttt{residual\_\allowbreak{}kl\_\allowbreak{}derivative(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & dH/dt = D′(s) · k λ\_F(t) \\
+\texttt{hazard\_\allowbreak{}ratio(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & λ\_\{n,k\}/λ\_\{m,k\} = s\^{}\{n−m\}Γ(m, s)/Γ(n, s) (the correct c(t)) \\
+\texttt{reverse\_\allowbreak{}hazard\_\allowbreak{}ratio(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & r\_\{n,k\}/r\_\{m,k\} = s\^{}\{n−m\}γ(m, s)/γ(n, s) \\
+\texttt{gamma\_\allowbreak{}scale\_\allowbreak{}point(\allowbreak{}parent,\allowbreak{} k,\allowbreak{} t,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & s; raises \texttt{ValueError} if F̄(t) = 0 \\
+\texttt{total\_\allowbreak{}kl(\allowbreak{}n,\allowbreak{} m)} & as in the core \\
+\end{longtable}
+}
+
+}
+
+\section{\texorpdfstring{Corrected bounds (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}bounds})}{Corrected bounds ()}}\label{doc-docs-api--corrected-bounds-krecord_klbounds}
+
+Each function returns \texttt{Bound(\allowbreak{}statement,\allowbreak{} bound,\allowbreak{} value,\allowbreak{} holds,\allowbreak{} informative)}.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4049}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5951}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{residual\_\allowbreak{}hazard\_\allowbreak{}bound(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & H ≤ ln(λ\_n/λ\_m) for n \textless{} m (informative); H ≥ ln(λ\_n/λ\_m) for n \textgreater{} m (vacuous) \\
+\texttt{past\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}bound(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & H̄ ≤ ln(r\_n/r\_m) for n \textgreater{} m (informative); H̄ ≥ ln(r\_n/r\_m) for n \textless{} m (vacuous) \\
+\texttt{residual\_\allowbreak{}derivative\_\allowbreak{}bound(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & Corollary D: H ≤ ρ − 1 − ln ρ, ρ = λ\_m/λ\_n, for every n ≠ m \\
+\end{longtable}
+}
+
+}
+
+\section{\texorpdfstring{Characterisation (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}characterization\allowbreak{}})}{Characterisation ()}}\label{doc-docs-api--characterisation-krecord_klcharacterization}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{invert\_\allowbreak{}D(\allowbreak{}n,\allowbreak{} m,\allowbreak{} h,\allowbreak{} s\_\allowbreak{}cap=\allowbreak{}1e12)}: the s with D\_\{n,m\}(s) = h, for 0 \textless{} h ≤ H\_tot. h up to H\_tot(1 + 10⁻¹⁰) is accepted, and h ≥ H\_tot gives s = 0. The bracket starts at s = 10⁻³⁰⁰; if D(10⁻³⁰⁰) ≤ h the root lies below it and 0 is returned (D49). \texttt{s\_\allowbreak{}cap} bounds the widening of the bracket (the last bracket tried is \texttt{s\_\allowbreak{}cap} itself); a root found below the seed is returned even above \texttt{s\_\allowbreak{}cap}.
+\item
+  \texttt{recover\_\allowbreak{}survival(\allowbreak{}h\_\allowbreak{}values,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} cond\_\allowbreak{}warn=\allowbreak{}1e6)}: returns \texttt{Recovery(\allowbreak{}sf,\allowbreak{} s,\allowbreak{} cond)}, with cond = κ = h/(k\textbar D′(s)\textbar).
+\item
+  \texttt{condition\_\allowbreak{}number(\allowbreak{}n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} s,\allowbreak{} h)}.
+\item
+  \texttt{ConditioningWarn\allowbreak{}ing}.
+\end{itemize}
+
+\section{\texorpdfstring{Estimation (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}estimation})}{Estimation ()}}\label{doc-docs-api--estimation-krecord_klestimation}
+
+\texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}sample,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} level=\allowbreak{}0.\allowbreak{}95)} returns \texttt{Estimate(\allowbreak{}value,\allowbreak{} ci\_\allowbreak{}low,\allowbreak{} ci\_\allowbreak{}high,\allowbreak{} level,\allowbreak{} se\_\allowbreak{}delta,\allowbreak{} s\_\allowbreak{}hat,\allowbreak{} sf\_\allowbreak{}hat,\allowbreak{} n\_\allowbreak{}exceed,\allowbreak{} n\_\allowbreak{}sample)}. A sample containing NaN raises \texttt{ValueError}.
+
+\begin{itemize}
+\tightlist
+\item
+  The interval is the exact Clopper--Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
+\end{itemize}
+
+\section{\texorpdfstring{Printed formulas (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}paper})}{Printed formulas ()}}\label{doc-docs-api--printed-formulas-krecord_klpaper}
+
+Every function returns \texttt{Claim(\allowbreak{}statement,\allowbreak{} claimed,\allowbreak{} true,\allowbreak{} holds,\allowbreak{} note,\allowbreak{} extra)}.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{holds} is \texttt{True}, \texttt{False}, or \texttt{None} when the statement makes no claim for the given inputs.
+\item
+  All functions evaluate in the mp backend at \texttt{dps=\allowbreak{}30} by default.
+\end{itemize}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3907}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6093}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Printed item
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{c\_\allowbreak{}printed}, \texttt{c\_\allowbreak{}true}, \texttt{c\_\allowbreak{}claim(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & c(t), line 211 \\
+\texttt{f\_\allowbreak{}ty\_\allowbreak{}printed}, \texttt{f\_\allowbreak{}ty\_\allowbreak{}corrected} & f(t, y), line 231 \\
+\texttt{theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & dict of Claims: first-derivative identity, (2.5) printed and with the bracket restored, f(t, y) printed and corrected \\
+\texttt{lemma\_\allowbreak{}4\_\allowbreak{}1(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & Lemma 4.1 \\
+\texttt{lemma\_\allowbreak{}4\_\allowbreak{}2(\allowbreak{}P,\allowbreak{} n,\allowbreak{} k,\allowbreak{} l,\allowbreak{} t)} & Lemma 4.2, (4.3) \\
+\texttt{eq\_\allowbreak{}4\_\allowbreak{}2(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} reading)}, \texttt{eq\_\allowbreak{}4\_\allowbreak{}4(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}, \texttt{E\_\allowbreak{}READINGS} & (4.2) and (4.4) under each reading of E(ln ν*) \\
+\texttt{eq\_\allowbreak{}4\_\allowbreak{}5(\allowbreak{}a,\allowbreak{} b,\allowbreak{} n,\allowbreak{} k,\allowbreak{} l,\allowbreak{} t)} & (4.5) \\
+\texttt{eq\_\allowbreak{}4\_\allowbreak{}6(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & (4.6) \\
+\texttt{eq\_\allowbreak{}5\_\allowbreak{}3\_\allowbreak{}rhs(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & right side of (5.3) \\
+\texttt{bound1\_\allowbreak{}claim}, \texttt{bound2\_\allowbreak{}claim}, \texttt{bound3\_\allowbreak{}claim(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & Bounds 1--3 with the paper\textquotesingle s f-monotonicity rules \\
+\texttt{bound3\_\allowbreak{}threshold(\allowbreak{}n)} & e\^{}\{ψ(n)\} \\
+\texttt{example\_\allowbreak{}5\_\allowbreak{}1(\allowbreak{}n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} a,\allowbreak{} t)}, \texttt{example\_\allowbreak{}5\_\allowbreak{}2(\allowbreak{}n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & the two displays of each example \\
+\texttt{example\_\allowbreak{}thresholds(\allowbreak{}n=\allowbreak{}2,\allowbreak{} k=\allowbreak{}1,\allowbreak{} a=\allowbreak{}1)} & the exact failure thresholds \\
+\texttt{property3\_\allowbreak{}claim(\allowbreak{}P,\allowbreak{} n1,\allowbreak{} n2,\allowbreak{} n3,\allowbreak{} k,\allowbreak{} t,\allowbreak{} rates=\allowbreak{}"reverse"|"hazard")} & Property 3 as printed and corrected \\
+\end{longtable}
+}
+
+}
+
+\section{\texorpdfstring{Verification (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}verification})}{Verification ()}}\label{doc-docs-api--verification-krecord_klverification}
+
+\texttt{run\_\allowbreak{}all(\allowbreak{}out\_\allowbreak{}dir=\allowbreak{}"results",\allowbreak{} quick=\allowbreak{}False,\allowbreak{} verbose=\allowbreak{}False)} runs checks C1--C24, writes \texttt{verification\_\allowbreak{}results.\allowbreak{}csv} and \texttt{verification\_\allowbreak{}log.\allowbreak{}txt}, and returns the rows. \texttt{FIELDS} lists the CSV columns.
+
+\section{\texorpdfstring{Plotting (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}plotting}, needs matplotlib)}{Plotting (, needs matplotlib)}}\label{doc-docs-api--plotting-krecord_klplotting-needs-matplotlib}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{write\_\allowbreak{}all(\allowbreak{}out\_\allowbreak{}dir)} writes \texttt{fig\_\allowbreak{}collapse.\allowbreak{}png}, \texttt{fig\_\allowbreak{}D\_\allowbreak{}curves.\allowbreak{}png}, \texttt{fig\_\allowbreak{}example\_\allowbreak{}5\_\allowbreak{}1.\allowbreak{}png}, \texttt{fig\_\allowbreak{}bounds.\allowbreak{}png} and \texttt{fig\_\allowbreak{}numerics.\allowbreak{}png}.
+\item
+  Each figure function (\texttt{fig\_\allowbreak{}collapse(\allowbreak{})} and so on) returns a matplotlib Figure.
+\end{itemize}
+
+\section{Command line}\label{doc-docs-api--command-line}
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
+python -m krecord_kl verify [--quick] [--out DIR] [--verbose]
+python -m krecord_kl values
+python -m krecord_kl figures [--out DIR]
+python -m krecord_kl kl --parent SPEC --n N --m M [--k K] --t T [--mp DPS]
+\end{Verbatim}
+
+SPEC is one of \texttt{exp:\allowbreak{}RATE}, \texttt{weibull:\allowbreak{}C[,\allowbreak{}SCALE]}, \texttt{finite:\allowbreak{}A,\allowbreak{}B}, \texttt{uniform:\allowbreak{}B} or \texttt{power:\allowbreak{}C[,\allowbreak{}B]}. The same commands are installed as the \texttt{krecord-\allowbreak{}kl} console script. In Python, \texttt{krecord\_\allowbreak{}kl.\allowbreak{}cli.\allowbreak{}main(\allowbreak{}argv=\allowbreak{}None)} runs the same commands (it returns the exit status), and \texttt{krecord\_\allowbreak{}kl.\allowbreak{}cli.\allowbreak{}parse\_\allowbreak{}parent(\allowbreak{}spec)} turns a SPEC string into a parent object. A domain error in \texttt{kl} (for example t outside the support) is printed as one line on stderr, with exit status 2.
+
+\section{\texorpdfstring{Scripts (\texttt{scripts/\allowbreak{}})}{Scripts ()}}\label{doc-docs-api--scripts-scripts}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{calibrate.\allowbreak{}py [-\allowbreak{}-\allowbreak{}out DIR] [-\allowbreak{}-\allowbreak{}skip-\allowbreak{}timing]}: writes every file in \texttt{results/\allowbreak{}calibration/\allowbreak{}}.
+\item
+  \texttt{dev\_\allowbreak{}measurements.\allowbreak{}py [-\allowbreak{}-\allowbreak{}out FILE]}: writes \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, the development measurements quoted in the documents.
+\item
+  \texttt{build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}py [-\allowbreak{}-\allowbreak{}out FILE] [-\allowbreak{}-\allowbreak{}commit ID]}: the single-file HTML edition of the documentation.
+\item
+  \texttt{build\_\allowbreak{}reports\_\allowbreak{}html.\allowbreak{}py [-\allowbreak{}-\allowbreak{}out FILE] [-\allowbreak{}-\allowbreak{}commit ID]}: the single-file HTML edition of the four case-study reports (D81).
+\item
+  \texttt{build\_\allowbreak{}docs\_\allowbreak{}latex.\allowbreak{}py [-\allowbreak{}-\allowbreak{}pandoc PATH] [-\allowbreak{}-\allowbreak{}lualatex PATH] [-\allowbreak{}-\allowbreak{}no-\allowbreak{}pdf]}: the LaTeX editions, one LaTeX file per Markdown document under \texttt{latex/\allowbreak{}documents/\allowbreak{}} and the two books \texttt{latex/\allowbreak{}documentation.\allowbreak{}pdf} and \texttt{latex/\allowbreak{}case-\allowbreak{}studies.\allowbreak{}pdf}; \texttt{-\allowbreak{}-\allowbreak{}one FILE.\allowbreak{}md [-\allowbreak{}-\allowbreak{}out FILE.\allowbreak{}tex] [-\allowbreak{}-\allowbreak{}pdf]} converts a single Markdown file into a self-contained LaTeX document (D95).
+\item
+  \texttt{review\_\allowbreak{}verify\_\allowbreak{}kl\_\allowbreak{}krecords.\allowbreak{}py}: the review\textquotesingle s verification script, unchanged.
+\end{itemize}

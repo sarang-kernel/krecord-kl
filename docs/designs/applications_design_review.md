@@ -21,6 +21,7 @@
 | 9 | 1.1 | Reviewer I | codebase details | the same |
 | 9 | 1.1 | Reviewer J | style | Technical Plan to end |
 | re-audit | 2 | Reviewer K | independent re-audit: resolutions, proofs of R5 and R6, API, acceptance and costs | version 2, this record, the reviewers' reports (first 40 lines), library source and `docs/api.md` |
+
 ## Deviations from the review process
 
 1. **No approval gates.** The section-approval gates and the brainstorm's clarifying questions were skipped. The user asked for decisions to be batched at the start of the task, and the run was uninterrupted. Every choice with more than one defensible answer is recorded in §"Fixed Choices" or §"Alternatives Considered" of the design.

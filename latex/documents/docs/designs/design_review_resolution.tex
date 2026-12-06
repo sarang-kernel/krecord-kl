@@ -1,0 +1,158 @@
+% docs/designs/design_review_resolution.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Design review of krecord-kl: findings and resolutions}\label{doc-docs-designs-design-review-resolution--design-review-of-krecord-kl-findings-and-resolutions}
+\label{doc-docs-designs-design-review-resolution}\docpath{docs/designs/design\_review\_resolution.md}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Document reviewed:} \texttt{docs/\allowbreak{}designs/\allowbreak{}krecord\_\allowbreak{}kl\_\allowbreak{}design.\allowbreak{}md}, version 1 (27 Nov 2026).
+\item
+  \textbf{Result:} version 2 of the same file, which incorporates every resolution below.
+\end{itemize}
+
+\textbf{Reviewers.} Three independent reviewers received version 1 together with the referee report, the review\textquotesingle s verification script and its results table. C reported that it did not open the results table itself and read the other three files; Z and R read all four. None saw the others\textquotesingle{} reports. Neutral labels are used:
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1219}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8781}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Brief
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Z} & Scope and architecture ("zoom out") \\
+\textbf{C} & Numerical soundness, API and tests ("critic") \\
+\textbf{R} & Implementation readiness: could a new implementer execute the plan without guessing? \\
+\end{longtable}
+}
+
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{C} ran its own numerical checks.
+\item
+  \textbf{Z} and \textbf{R} could not run numerical checks, so their accuracy figures are error-propagation estimates. They label these as provisional.
+\end{itemize}
+
+\textbf{Resolutions.} Each finding is listed with the reviewer\textquotesingle s id: Z-F1 is finding 1 of reviewer Z. It is marked:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{accepted}: the design changed;
+\item
+  \textbf{partly accepted}: part changed, and the rest is argued;
+\item
+  \textbf{rebutted}: the design was kept, with the reason.
+\end{itemize}
+
+Every numerical resolution rests on a measurement made while building the numerical core. The measurements are in \texttt{results/\allowbreak{}calibration/\allowbreak{}} and are summarised in \texttt{docs/\allowbreak{}numerics.\allowbreak{}md}.
+
+\section{1. Numerical core}\label{doc-docs-designs-design-review-resolution--1-numerical-core}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2458}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7542}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C-F2, Z-F3, R-F5, C-F3: D′, D̄ and the k-versus-l measure had no regime plan; the Appendix A form of D′ cancels at large s & \textbf{Accepted.} Each function now has its own regime split and accuracy target (design v2, choice 2; \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §3--§6). Measured worst relative errors against the mp backend on the calibration grid (latest run, after the round-2 panel-review fixes): D 1.25 × 10⁻¹², D′ 1.20 × 10⁻¹¹, D̄ 1.2 × 10⁻¹³, D̄′ 3.3 × 10⁻¹³, k-versus-l 6.0 × 10⁻¹³ (2.5 × 10⁻¹³ before D48), gamma hazards 3.7 × 10⁻¹⁴. D′ uses the closed form inside the bulk, the centred derivative h\_n{[}D − (eˣ − 1 − x){]} with x = ln(h\_m/h\_n) between, and the differentiated asymptotic series beyond s\_asym. D̄′ uses an exact covariance form for s ≤ max(n, m, 1). \\
+Z-F4: the asymptotic regime looks unnecessary once e\^{}Y − 1 − Y is evaluated stably & \textbf{Partly accepted.} e\^{}Y − 1 − Y is now evaluated by a Taylor series for \textbar Y\textbar{} \textless{} 0.1 (\texttt{special.\allowbreak{}phi2}). With it, Gauss--Laguerre is accurate for D up to s = 10⁸. The series is kept because D′ = h\_n{[}D − (eˣ − 1 − x){]} still cancels by a factor of order s: at s = 100 the centred derivative is good only to 1.2 × 10⁻¹¹, and by the reviewers\textquotesingle{} own estimate it would be good to about 10⁻⁶ at s = 10⁸. The differentiated series has no cancellation. The sympy-generated coefficient file is dropped: c\_j(n, m) is computed exactly for each (n, m) by truncated power-series arithmetic at 60 digits, and cached (\texttt{divergence.\allowbreak{}asymptotic\_\allowbreak{}coeffs}). \\
+R-F15: sympy breaks the dependency boundary & \textbf{Accepted.} Resolved by the previous item; no sympy anywhere. \\
+C-F4: the 12-term coefficients are unvalidated & \textbf{Accepted.} Tests check c₂ = d²/2 and c₃ = d²(n − 3) − d³/3 exactly. They also check the series against the mp backend just above s\_asym for corner pairs, including (20, 0.5), (0.5, 20), (1, 50) and (50, 1). \\
+R-F4: s₁, s₂ and N are starting values with no procedure & \textbf{Accepted.} The boundaries are fixed by construction and measurement. s₁ = 1, because the closed form and Gauss--Laguerre cross at about 1.6 × 10⁻¹³ there. N = 80, because N = 160 is worse: numpy\textquotesingle s weights underflow. s₂ is computed per (n, m) as the point where the last two kept terms fall below 10⁻¹⁵ of the leading term; it lies between 102 and 444 on the calibration grid, and is 6983 for (200, 150). Measured accuracy: Gauss--Laguerre (N = 80) ≤ 7 × 10⁻¹⁴ on s ∈ {[}2, s₂{]}; the closed form ≤ 1.25 × 10⁻¹² on s ≤ 1; the series ≤ 3.7 × 10⁻¹⁶ beyond s₂. \\
+C-F5: L\_n by quadrature is singular for n \textless{} 1 and slow & \textbf{Accepted.} L\_n(s) uses the convergent series s\^{}n Σ\_j (−s)\^{}j/j! {[}ln s/(n + j) − 1/(n + j)²{]} for s ≤ 2, as suggested. \\
+C-F11: no seam-continuity test & \textbf{Accepted.} \texttt{tests/\allowbreak{}test\_\allowbreak{}divergence.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}regime\_\allowbreak{}seams} evaluates both neighbouring regimes in bands around s₁ and s₂ for D and D′ and asserts that they agree. \\
+Z-F13, R-F19: the stated domain is wider than the tested one, n = m is in the grid, and the behaviour at t ≥ b is unspecified & \textbf{Accepted.} Near-diagonal pairs were found to lose accuracy in the closed form as ε/d², and now use a centred Gauss--Legendre rule on X = ln U for s ≤ 1. Measured: ≤ 4.7 × 10⁻¹⁵ at s ≤ 1, down to \textbar d\textbar{} = 10⁻⁴. Orders above 60 use adaptive quadrature, tested to n = 1000 after the code review (S5). The calibration grid excludes n = m (D = 0 exactly there). D(n, m, ∞) returns the limit 0. On the t-scale, F̄(t) = 0 raises \texttt{ValueError}. \\
+Z-F14: wording of "loses six digits" & \textbf{Accepted.} \\
+\end{longtable}
+}
+
+}
+
+\section{2. Scope and architecture}\label{doc-docs-designs-design-review-resolution--2-scope-and-architecture}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2286}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7714}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Z-F1, R-F1: no phases & \textbf{Accepted.} Design v2 has five phases, each with a pass gate (design v2, section "Phases"). \\
+Z-F2, C-F8, C-F9, R-F19: the estimator is speculative and fragile (delta-method SE degenerates where D′ → 0; the ½/(N+1) adjustment; an under-powered coverage test) & \textbf{Partly accepted.} The extension is kept, because the user asked for the ground to be explored, but redesigned along the lines of Z\textquotesingle s suggestion. The point estimate is Ĥ = D(−k ln F̂̄(t)) with the plain empirical survival F̂̄ = \#\{x\_i \textgreater{} t\}/N; D is defined on {[}0, ∞{]}, so no adjustment is needed. The interval maps the exact Clopper--Pearson interval for F̄(t) through p ↦ D(−k ln p), which is increasing in p (D decreases in s, and s decreases in p), so the interval\textquotesingle s ends map to the ends of the interval for H in the same order. This gives coverage at least nominal without D′. (Corrected after the panel review, C′-F7; this sentence first said "the decreasing function D".) The delta-method SE is reported as auxiliary, with a \texttt{ConditioningWarn\allowbreak{}ing} where D′ ≈ 0. The bootstrap is dropped. The coverage test uses 2000 seeded replications, an Exponential(1) parent, N = 200 and F̄(t) = 0.5, and asserts coverage ≥ 0.95 − 3 Monte Carlo SE. \\
+Z-F5, R-F6, R-F14, C-F6, R-F17: the parent hierarchy duplicates scipy.stats; parametrisations are unpinned; \texttt{Power2x} does not exist; parent draws are unspecified & \textbf{Partly accepted.} The built-in mp-capable parents are only the paper\textquotesingle s five families, each with F̄, Λ and Λ⁻¹ written out: Exponential(rate), Weibull(c, scale = 1), FiniteRange(a, b), Uniform(b) and PowerFunction(c, b = 1). They are needed because the verification runs at 30 digits, which scipy cannot supply. \texttt{power2x(\allowbreak{})} returns PowerFunction(2, 1). Lomax and \texttt{Custom} are cut, and the documentation shows how to subclass \texttt{Parent}. Property 2 is tested with Weibull(1/2), which is the law of X² for X \textasciitilde{} Exp(1). \texttt{FromScipy} covers every other law in double precision, and raises an error if \texttt{backend=\allowbreak{}"mp"} is requested. Parent draws are Λ⁻¹(E) with E \textasciitilde{} Exp(1). \textbf{Rebutted in part:} \texttt{density\_\allowbreak{}shape} stays on the parent, because it is a property of f (increasing, decreasing or neither). The paper\textquotesingle s bound claims use it as data about the parent. \\
+Z-F6, R-F7: lower records are scope creep; the protocol cannot support them & \textbf{Partly accepted.} The measures are upper-record only, as in the paper; \texttt{kind} is removed from them. \texttt{KRecord(\allowbreak{}kind=\allowbreak{}"lower")} stays for density (1.5), survival function and sampling, so that check C1 tests (1.5) as the review did. For this the parent protocol gains \texttt{log\_\allowbreak{}cdf} and the inverse of −ln F (named \texttt{neglogcdf\_\allowbreak{}inv} in the code), with closed forms for the built-ins. Proposition A′ (for lower records, the residual and past measures exchange under u = −k ln F) is stated and proved in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} and checked by direct integration in one test; it is not part of the API. \\
+Z-F7: test-only knobs in the public API & \textbf{Accepted} for direct integration and definition simulation, which move to the private module \texttt{krecord\_\allowbreak{}kl.\allowbreak{}\_\allowbreak{}direct}. The regime selection is private (\texttt{\_\allowbreak{}D\_\allowbreak{}small}, \texttt{\_\allowbreak{}gl\_\allowbreak{}moments}, \ldots). \textbf{Rebutted in part:} the gamma-scale functions (\texttt{D}, \texttt{D\_\allowbreak{}prime}, \ldots) remain public, because by Proposition A they are the primary mathematical objects and the paper\textquotesingle s measures are thin wrappers of them. \\
+Z-F11: duplicate names & \textbf{Accepted.} One name each: \texttt{total\_\allowbreak{}kl} (the \texttt{kl\_\allowbreak{}total\_\allowbreak{}gamma} alias is removed) and \texttt{D\_\allowbreak{}kvl} for the k-versus-l measure. The diagram is corrected. \\
+Z-F12: altitude & \textbf{Partly accepted.} Helper lists and test inventories move to the code and to \texttt{docs/\allowbreak{}verification.\allowbreak{}md}. The measured regime constants stay in the design as one table, because they are decisions with evidence. \\
+Z-F15, R-F8: unmeasured performance numbers; "8 cores" & \textbf{Accepted.} Measured on this host (8 logical CPUs, single process): float D 12--16 µs (30 µs near the diagonal) and D′ 28--33 µs (57 µs near the diagonal) per value, vectorised over 10⁴ values of s; mp D 0.9--15 ms per value at dps = 30 (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}*.\allowbreak{}csv}, latest run, on an idle machine, after the round-2 panel-review fixes). Earlier runs gave 21--26 µs, 44--133 µs and 1.5--33 ms, and under machine load 31--50 µs, 58--142 µs and 2--37 ms. The suite is single-process; its measured run time is reported in \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}. \\
+Z-F16, C-F7, R-F13: the inversion has an inconsistent conditioning rule and no s-bracket & \textbf{Accepted.} \texttt{invert\_\allowbreak{}D} checks that 0 \textless{} h ≤ H\_tot (h = H\_tot gives s = 0, and n = m is an error). It seeds s₀ = \textbar d\textbar/√(2h) from the leading asymptotic term, expands the bracket geometrically up to a cap of 10¹² (the cap bounds the widening only; since the panel review, C′-F9, the last bracket tried is the cap itself), and solves with \texttt{brentq}. The warning uses the relative condition number κ = \textbar d ln F̄/d ln h\textbar{} = h/(k\textbar D′(s)\textbar), with default threshold 10⁶. \\
+Z-F17: the licence was decided by the implementer & \textbf{Rebutted.} The user delegated all decisions for this task and asked not to be asked again. MIT is used and flagged in the delivery note as a choice the user can change. \\
+C-F1: no Risks and Mitigations section & \textbf{Accepted.} Added. \\
+C-F12, Z-F10, R-F16: attribution clauses and a model-family name in a project document & \textbf{Accepted.} The attribution clauses are removed from the alternatives. The review stages are described neutrally, and the drafting footer is removed. \\
+\end{longtable}
+}
+
+}
+
+\section{3. Verification and tests}\label{doc-docs-designs-design-review-resolution--3-verification-and-tests}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2515}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7485}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Finding
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Z-F8, R-F3: the acceptance criterion cannot be met (status vocabulary; simulation rows; C24 cited before it existed) & \textbf{Accepted.} The status vocabulary is defined once (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §1). In it "FAIL" means "the paper\textquotesingle s claim is refuted", which is an expected outcome; it does not mean that the software failed. \textbf{Deterministic rows:} compared value by value with the review table at its printed digits. \textbf{Simulation rows (C1):} compared on status and on the statistic within its sampling band; they use \texttt{numpy.\allowbreak{}random.\allowbreak{}Generator} with documented seeds. \textbf{The 33 expected-FAIL rows} are enumerated by reading the fixture, not retyped. \textbf{C24} is a new check that runs in the suite. \\
+C-F10, R-F9: the C24 numbers for Alternative C & \textbf{Accepted.} They are now produced by check C24 in the suite. The figures quoted in design v2 come from that run: the closed form with the exact scaled recurrence has relative error 1.5 × 10⁻¹² at s = 100, 8.4 × 10⁻¹⁰ at 10³, 2.0 × 10⁻⁷ at 10⁴ and 1.7 × 10⁻³ at 10⁶. \\
+Z-F9: reimplement versus port & \textbf{Accepted.} \texttt{verification.\allowbreak{}py} ports the check bodies of the review script; the direct-integration helpers are ported into \texttt{\_\allowbreak{}direct.\allowbreak{}py}. The gamma-scale side of each check calls the library. The original script is kept byte-identical in \texttt{scripts/\allowbreak{}review\_\allowbreak{}verify\_\allowbreak{}kl\_\allowbreak{}krecords.\allowbreak{}py}. The review CSV is the regression fixture (\texttt{tests/\allowbreak{}data/\allowbreak{}review\_\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv}). \\
+R-F2: \texttt{paper.\allowbreak{}py} has no source document & \textbf{Accepted.} The paper\textquotesingle s LaTeX source, as supplied by the user, is kept in \texttt{reference/\allowbreak{}paper\_\allowbreak{}source.\allowbreak{}tex}, with a line-numbered copy. Every transcription in \texttt{paper.\allowbreak{}py} quotes its source line. \\
+R-F10: the regression fixture is undeclared & \textbf{Accepted.} There are two fixtures: \texttt{tests/\allowbreak{}data/\allowbreak{}review\_\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} (the 241 review rows), and \texttt{tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv} (the referee report\textquotesingle s Appendix A test values and the §5 threshold constants, with tolerances). \\
+R-F11: the CLI grammar & \textbf{Accepted.} \texttt{exp:\allowbreak{}RATE}, \texttt{weibull:\allowbreak{}C[,\allowbreak{}SCALE]}, \texttt{finite:\allowbreak{}A,\allowbreak{}B}, \texttt{uniform:\allowbreak{}B} and \texttt{power:\allowbreak{}C[,\allowbreak{}B]}. \texttt{values} prints the Appendix A test-value table. \\
+R-F12: exception types and signatures & \textbf{Accepted.} Domain errors raise \texttt{ValueError}. \texttt{ConditioningWarn\allowbreak{}ing} (a \texttt{UserWarning}) is defined in \texttt{krecord\_\allowbreak{}kl.\allowbreak{}characterization\allowbreak{}} and re-exported. The full signatures are in \texttt{docs/\allowbreak{}api.\allowbreak{}md}. \\
+R-F18: dps in CUJ 1 & \textbf{Accepted.} CUJ 1 uses dps = 55 to obtain 50 digits. \\
+R-F8: the verification precision policy & \textbf{Accepted.} Direct integration in x uses mpmath at 30 digits, as in the review. The gamma-scale side uses the library\textquotesingle s mp backend at 30 digits. The float backend is assessed separately, by C24 and the calibration tests. \\
+\end{longtable}
+}
+
+}

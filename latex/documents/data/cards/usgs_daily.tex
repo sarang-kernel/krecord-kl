@@ -1,0 +1,27 @@
+% data/cards/usgs_daily.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Daily mean discharge at USGS-01646500, water years to 2025}\label{doc-data-cards-usgs-daily--daily-mean-discharge-at-usgs-01646500-water-years-to-2025}
+\label{doc-data-cards-usgs-daily}\docpath{data/cards/usgs\_daily.md}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Identifier:} \texttt{usgs\_\allowbreak{}daily} (optional)
+\item
+  \textbf{Source and citation:} USGS Water Data APIs, collection daily.
+\item
+  \textbf{Access:} usgs-ogc-daily; host \texttt{api.\allowbreak{}waterdata.\allowbreak{}usgs.\allowbreak{}gov}; URL \texttt{https:\allowbreak{}/\allowbreak{}/\allowbreak{}api.\allowbreak{}waterdata.\allowbreak{}usgs.\allowbreak{}gov/\allowbreak{}ogcapi/\allowbreak{}v0/\allowbreak{}collections/\allowbreak{}daily/\allowbreak{}items?monitoring\_\allowbreak{}location\_\allowbreak{}id=\allowbreak{}USGS-\allowbreak{}01646500\&parameter\_\allowbreak{}code=\allowbreak{}00060\&statistic\_\allowbreak{}id=\allowbreak{}00003\&f=\allowbreak{}csv\&limit=\allowbreak{}50000}
+\item
+  \textbf{Licence and terms:} US federal data; provisional values may be revised (read from 17 U.S.C. 105)
+\item
+  \textbf{Variables:} \texttt{discharge\_\allowbreak{}cfs} (ft3/s)
+\item
+  \textbf{Size:} 34913 rows; columns date discharge\_cfs approval\_status
+\item
+  \textbf{Known issues:} river regulation upstream; provisional values flagged by approval status
+\item
+  \textbf{Transform:} pages concatenated; date, discharge\_cfs, approval\_status; cut at 2025-09-30
+\item
+  \textbf{Version or end date:} 2025-09-30
+\item
+  \textbf{Retrieved (UTC):} 2026-12-02T03:04:31Z
+\end{itemize}

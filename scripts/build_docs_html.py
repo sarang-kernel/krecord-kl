@@ -108,7 +108,7 @@ def render(path, known, text=None):
     if text is None:
         with open(os.path.join(ROOT, path), encoding="utf-8") as f:
             text = f.read()
-    body = md.convert(_literal_underscores(text))
+    body = md.convert(_literal_underscores(_literal_placeholders(text)))
     # GitHub-style tables allow an escaped pipe inside a cell, including inside code
     body = re.sub(r"<(td|th)([^>]*)>(.*?)</\1>", lambda m: f"<{m.group(1)}{m.group(2)}>{m.group(3).replace(chr(92) + '|', '|')}</{m.group(1)}>",
                   body, flags=re.S)
@@ -144,6 +144,33 @@ def render(path, known, text=None):
         raise ValueError(f"{path}: images not embedded (an image must be a paragraph of its own): {left}")
     heads = [(t["id"], t["name"], t["level"]) for t in _flatten(md.toc_tokens)]
     return body, heads
+
+
+HTML_TAGS = frozenset("""a abbr b blockquote br code dd del details div dl dt em h1 h2 h3 h4 h5 h6 hr i img
+    ins kbd li ol p pre q s samp small span strong sub summary sup table tbody td th thead tr u ul""".split())
+
+
+def _literal_placeholders(text):
+    """Show placeholders such as <pkg> or <name> literally, outside code.
+
+    The documents write file-name patterns like data/cards/<id>.md. A Markdown renderer
+    passes <id> through as an HTML tag, which a browser hides; only real tag names stay."""
+    out, fence = [], False
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            out.append(line)
+            continue
+        if fence:
+            out.append(line)
+            continue
+        parts = re.split(r"(`+[^`]*`+)", line)
+        for i in range(0, len(parts), 2):
+            parts[i] = re.sub(r"<(/?)([A-Za-z][\w-]*)>",
+                              lambda m: m.group(0) if m.group(2).lower() in HTML_TAGS
+                              else f"&lt;{m.group(1)}{m.group(2)}&gt;", parts[i])
+        out.append("".join(parts))
+    return "\n".join(out)
 
 
 def _literal_underscores(text):

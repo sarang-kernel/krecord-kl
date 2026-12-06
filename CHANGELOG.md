@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased (2026-12-03)
+## Unreleased (2026-12-06)
 
-Closing the points left open on 2 December 2026 (decisions D75–D93). The library core is unchanged.
+Closing the points left open on 2 December 2026 (decisions D75–D95). The library core is unchanged.
+
+- **LaTeX editions and the last open items (2026-12-06):** every Markdown document has a LaTeX file of its own (`latex/documents/`), and `scripts/build_docs_latex.py` compiles the books `latex/documentation.pdf` and `latex/case-studies.pdf` (D95). The Secura knot of Beirlant et al. (2004) is checked against the book: it is the order statistic X_{n−95,n}, 2.58 million EUR in these data, and the revision prints that value (281 generated numbers; D94). The 2013 formula of Ahmadi and Mohtashami Borzadaran was checked again against the publisher's PDF (D5); the year of Asha and Chacko (2016) is confirmed by Crossref, and the bibliography tables cite the journal's contents page for Shakil, Singh and Kibria (2008). A heading of the design-review record that the HTML edition showed as table text, and placeholders such as `<id>` that it hid, are fixed. The Lean report states which files were hashed and when.
 
 - **Third council round (2026-12-06; commits 861eefd and 6911342):** the three council reviewers approve (`docs/reviews.md`). Fixes: the multi-load table adds the designs that record the values of the records (T3 108 and T3/ML 73 fibres at relative RMSE 0.2), and the conclusion of §9.1 now concerns record counts only (D86); the report-text guard is calibrated on the density of the observations (D85); `quantile_from_sample` decides in log space (D87); number words are classified by the checker (D88); `provenance.csv` records a content hash of the code (D89); the profile interval stays in ξ > −1 and the GEV fit no longer overflows (D90); maxima tied at a fixed level are counted and jittered, and the temperature cards note the Fahrenheit grid (D91); the record-count coordinate flags tied records (D92); `binary_kl` is accurate for nearly equal arguments (D93). The four cases were rerun from 6911342; the revision has 280 generated numbers, of which only the two new ones and the run commit changed.
 

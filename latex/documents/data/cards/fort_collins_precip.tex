@@ -1,0 +1,39 @@
+% data/cards/fort_collins_precip.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Daily precipitation at Fort Collins, Colorado, 1900-1999}\label{doc-data-cards-fort-collins-precip--daily-precipitation-at-fort-collins-colorado-1900-1999}
+\label{doc-data-cards-fort-collins-precip}\docpath{data/cards/fort\_collins\_precip.md}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Identifier:} \texttt{fort\_\allowbreak{}collins\_\allowbreak{}precip} (required)
+\item
+  \textbf{Source and citation:} Katz, R. W., Parlange, M. B. and Naveau, P. (2002). Advances in Water Resources 25, 1287-1304; R package extRemes, data set Fort.
+\item
+  \textbf{Access:} cran-tarball; host \texttt{cran.\allowbreak{}r-\allowbreak{}project.\allowbreak{}org}; URL \texttt{https:\allowbreak{}/\allowbreak{}/\allowbreak{}cran.\allowbreak{}r-\allowbreak{}project.\allowbreak{}org/\allowbreak{}src/\allowbreak{}contrib/\allowbreak{}extRemes\_\allowbreak{}2.\allowbreak{}2-\allowbreak{}1.\allowbreak{}tar.\allowbreak{}gz}
+\item
+  \textbf{Licence and terms:} GPL (\textgreater= 2) (read from DESCRIPTION)
+\item
+  \textbf{Variables:} \texttt{prec\_\allowbreak{}in} (inch)
+\item
+  \textbf{Size:} 36524 rows; columns year month day prec\_in
+\item
+  \textbf{Known issues:} probably the same gauge as GHCN USC00053005; its GHCN precipitation is not used
+\item
+  \textbf{Transform:} Fort: columns year, month, day, Prec -\textgreater{} prec\_in (inches)
+\item
+  \textbf{Version or end date:} 2.2-1
+\item
+  \textbf{Retrieved (UTC):} 2026-12-02T02:42:16Z
+\end{itemize}
+
+\section{Help page (man/Fort.Rd)}\label{doc-data-cards-fort-collins-precip--help-page-manfortrd}
+
+\textbf{title.} Daily precipitation amounts in Fort Collins, Colorado.
+
+\textbf{description.} Daily precipitation amounts (inches) from a single rain gauge in Fort Collins, Colorado. See Katz et al. (2002) Sec. 2.3.1 for more information and analyses.
+
+\textbf{format.} A data frame with dimension 36524 by 5. Columns are: "obs", "tobs", "month", "day", "year" and "Prec"; where "Prec" is the daily precipitation amount (inches).
+
+\textbf{source.} Originally from the Colorado Climate Center at Colorado State University. The Colorado state climatologist office no longer provides this data without charge. The data can be obtained from the NOAA/NCDC web site, but there are slight differences (i.e., some missing values for temperature).
+
+\textbf{references.} Katz, R. W., Parlange, M. B. and Naveau, P. (2002) Statistics of extremes in hydrology. Advances in Water Resources, 25, 1287-\/-1304.

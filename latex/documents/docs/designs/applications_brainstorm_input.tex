@@ -1,0 +1,117 @@
+% docs/designs/applications_brainstorm_input.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\chapter{Brainstorm input: applications of the residual KL measure of k-record values}\label{doc-docs-designs-applications-brainstorm-input--brainstorm-input-applications-of-the-residual-kl-measure-of-k-record-values}
+\label{doc-docs-designs-applications-brainstorm-input}\docpath{docs/designs/applications\_brainstorm\_input.md}
+
+Date: 2026-12-01. Status: input to a brainstorm; nothing here is decided.
+
+\section{1. Anchored hypothesis}\label{doc-docs-designs-applications-brainstorm-input--1-anchored-hypothesis}
+
+Build an applications toolkit, as a subpackage of an existing Python library (\texttt{krecord\_\allowbreak{}kl}), with four reproducible case studies, one per area: (1) reliability and destructive stress testing, (2) climate and hydrology record extremes, (3) insurance large claims (k largest claims, ECOMOR-type treaties), (4) domain-neutral model checking and record design. The toolkit and the case studies must state plainly what the measure can and cannot do. The basis is Proposition A: the measure H(t) depends on the parent distribution only through its survival probability F̄(t), so it cannot tell apart two parents with the same F̄(t). Target: about 90 \% of a complete system (package, command line, tests, generated reports); no dashboard and no service.
+
+\section{2. Facts about the measure (from the existing library and its documents)}\label{doc-docs-designs-applications-brainstorm-input--2-facts-about-the-measure-from-the-existing-library-and-its-documents}
+
+\begin{itemize}
+\tightlist
+\item
+  k-records (Dziubdziela and Kopociński): X\_\{n,k\} is the nth value taken by the running kth largest observation of an i.i.d. sequence from a continuous F. Density f\_\{n,k\}(x) = kⁿ/Γ(n) Λ(x)\^{}\{n−1\} F̄(x)\^{}\{k−1\} f(x), Λ = −ln F̄.
+\item
+  The paper\textquotesingle s measure is the residual Kullback--Leibler divergence H(t) between the laws of X\_\{n,k\} and X\_\{m,k\} given that both exceed t.
+\item
+  \textbf{Proposition A.} With s = −k ln F̄(t), H(t) = D\_\{n,m\}(s) = ln{[}Γ(m, s)/Γ(n, s){]} + (n − m) J\_n(s)/Γ(n, s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) both left-truncated at s. This holds for every continuous F.
+\item
+  \textbf{Proposition A′ (lower records).} With u = −k ln F(t), the residual measure of lower k-records is the past measure D̄\_\{n,m\}(u), and the past measure is D\_\{n,m\}(u).
+\item
+  \textbf{Proposition B.} D\_\{n,m\} is strictly decreasing in s, from H\_tot = ln Γ(m) − ln Γ(n) + (n − m)ψ(n) at s = 0 to 0, with D ≈ (n − m)²/(2s²) for large s. H\_tot does not depend on F or k.
+\item
+  \textbf{Corollary C.} F̄(t) = exp(−D⁻¹(H(t))/k): the measure determines F̄(t) when n ≠ m and k are known. The inversion is poorly conditioned near s = 0 when min(n, m) ≥ 2 (D′(0+) = 0); condition number κ = h/(k\textbar D′(s)\textbar).
+\item
+  \textbf{Corollary D.} H(t) ≤ ρ − 1 − ln ρ with ρ = λ\_\{m,k\}/λ\_\{n,k\} (ratio of the two record hazards), for every n ≠ m.
+\item
+  k-versus-l measure (Lemma 4.2): residual KL between the nth k-record and the nth l-record; for n = 1 it is the constant ln(k/l) + l/k − 1, whatever F and t.
+\item
+  Existing estimator: from an i.i.d. sample of size N, Ĥ = D(−k ln p̂) with p̂ = \#\{x\_i \textgreater{} t\}/N, and an exact interval: the Clopper--Pearson interval for p mapped through the increasing map p ↦ D(−k ln p). Coverage is at least nominal.
+\item
+  Library functions (docs/api.md): \texttt{D}, \texttt{D\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}past}, \texttt{D\_\allowbreak{}past\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}kvl}, \texttt{total\_\allowbreak{}kl}, \texttt{gamma\_\allowbreak{}hazard}; parents \texttt{Exponential}, \texttt{Weibull}, \texttt{FiniteRange}, \texttt{Uniform}, \texttt{PowerFunction}, \texttt{FromScipy}; \texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k,\allowbreak{} kind)} with \texttt{sample}; \texttt{residual\_\allowbreak{}kl}, \texttt{past\_\allowbreak{}kl}, \texttt{k\_\allowbreak{}vs\_\allowbreak{}l\_\allowbreak{}kl}, \texttt{residual\_\allowbreak{}kl\_\allowbreak{}derivative}, \texttt{hazard\_\allowbreak{}ratio}, \texttt{reverse\_\allowbreak{}hazard\_\allowbreak{}ratio}, \texttt{gamma\_\allowbreak{}scale\_\allowbreak{}point}; bounds \texttt{residual\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{past\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{residual\_\allowbreak{}derivative\_\allowbreak{}bound}; \texttt{invert\_\allowbreak{}D}, \texttt{recover\_\allowbreak{}survival}, \texttt{condition\_\allowbreak{}number}; \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}. Double-precision accuracy about 10⁻¹² relative on orders 0.5--20. Runtime deps: numpy, scipy, mpmath.
+\end{itemize}
+
+\section{3. Facts about record processes (classical, to be checked in the design)}\label{doc-docs-designs-applications-brainstorm-input--3-facts-about-record-processes-classical-to-be-checked-in-the-design}
+
+\begin{itemize}
+\tightlist
+\item
+  The k-record values of F have the same joint law as the ordinary record values of the law with survival function F̄\^{}k. Hence the points kΛ(X\_\{1,k\}) \textless{} kΛ(X\_\{2,k\}) \textless{} \ldots{} form a unit-rate Poisson process. Consequences: (a) the spacings kΛ(X\_\{n,k\}) − kΛ(X\_\{n−1,k\}) are i.i.d. Exp(1); (b) the number N(t) of k-record values at or below t is Poisson with mean s(t) = kΛ(t). So s(t) is the expected number of k-records at or below t.
+\item
+  Under i.i.d. sampling, observation i (i \textgreater{} k) produces a new k-record with probability k/i, independently across i. The record count is therefore distribution-free under the i.i.d. hypothesis.
+\item
+  Record-breaking data in destructive stress testing (Samaniego and Whitaker 1986, 1988; Gulati and Padgett): specimens are loaded sequentially to the current minimum breaking load; only specimens that break below it are destroyed and measured. With the counts of survivors, the likelihood is Π f(r\_i){[}1 − F(r\_i){]}\^{}\{k\_i − 1\}. From one record sequence, consistent nonparametric estimation is impossible except in the extreme tail; replicated sequences are required.
+\item
+  ECOMOR (Thépaut 1950): the reinsurer pays the part of the r largest claims that exceeds the (r + 1)th largest claim, a random retention. The running (r + 1)th largest claim is the (r + 1)-record process of the claim sequence.
+\end{itemize}
+
+\section{4. Candidate use cases (to be stress-tested)}\label{doc-docs-designs-applications-brainstorm-input--4-candidate-use-cases-to-be-stress-tested}
+
+\textbf{Area 1, reliability and destructive stress testing.}
+
+\begin{itemize}
+\tightlist
+\item
+  U1.1 Fibre or specimen strength data (full sample): estimate H(t) at a proof load t for lower k-records, parametric (Weibull) and nonparametric, with the exact interval.
+\item
+  U1.2 Record-breaking test design: how many specimens must be tested, and how many replicate record sequences run, to estimate F̄(t), hence H(t), to a given precision, compared with testing every specimen? Records-only testing destroys about ln N specimens out of N.
+\item
+  U1.3 Model check of a Weibull fit using the gamma-scale spacings of the record sequence.
+\end{itemize}
+
+\textbf{Area 2, climate and hydrology.}
+
+\begin{itemize}
+\tightlist
+\item
+  U2.1 Station records (NOAA GHCN-Daily, USGS daily flows, Fort Collins precipitation in a CRAN package): k-records of annual maxima, H(t) at a design threshold t, with intervals from the full annual-maximum series and from the records only.
+\item
+  U2.2 Distribution-free i.i.d. check before any of this: record counts against Σ k/i; gamma spacings.
+\item
+  U2.3 Venice sea levels (r largest values per year): r-largest GEV fit for F̄, and the gain in precision of H(t) from using r \textgreater{} 1.
+\end{itemize}
+
+\textbf{Area 3, insurance large claims.}
+
+\begin{itemize}
+\tightlist
+\item
+  U3.1 Danish fire losses (dated claims): k-records of the claim sequence with k = r + 1 (the ECOMOR retention), GPD tail for F̄, H(t) at a retention t; the k-versus-l measure to compare treaties with r and r′.
+\item
+  U3.2 Information isolines in the (t, k) plane: H depends on t and k only through s = kΛ(t).
+\item
+  U3.3 Pooling rule: beyond the threshold where D\_\{n,m\}(s) \textless{} ε, the residual laws of different record indices differ by less than ε nats, so the indices can be pooled for an excess-of-loss layer above t.
+\end{itemize}
+
+\textbf{Area 4, domain-neutral model checking and record design.}
+
+\begin{itemize}
+\tightlist
+\item
+  U4.1 Choosing n, m and k for a target information level at an operating point.
+\item
+  U4.2 Inversion (Corollary C): from a target information level h to a threshold t* = F̄⁻¹(exp(−D⁻¹(h)/k)), with a distribution-free interval for t* from order statistics; reading a reported H value back as F̄(t).
+\item
+  U4.3 A lower bound on the number of independent observations needed to tell index n from index m with error rates α, β: N ≥ d(α‖1 − β)/D\_\{n,m\}(s), from the data-processing inequality (d is the binary KL).
+\item
+  U4.4 Demonstration of Proposition A: two fitted families matched at F̄(t) give the same H(t).
+\item
+  U4.5 Records-only exact interval: Ĥ = D(N\_t/R) from the count N\_t of k-records at or below t in R replicate sequences, with the exact Poisson interval mapped through D.
+\end{itemize}
+
+\section{5. Constraints}\label{doc-docs-designs-applications-brainstorm-input--5-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Python, numpy/scipy/mpmath; the library under \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl} must not be changed in the design phase.
+\item
+  Public data only, with source, access method, size and licence recorded; CRAN and PyPI reachable; other hosts need a network grant.
+\item
+  Tests run offline. Reports are generated files (Markdown, PNG, CSV). No dashboard, no web service.
+\item
+  The machine has about 1.5 GiB per process and 8 cores, shared.
+\end{itemize}

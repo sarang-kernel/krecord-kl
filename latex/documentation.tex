@@ -1,0 +1,59 @@
+\documentclass[10pt,a4paper,oneside,openany]{book}
+\input{preamble}
+\hypersetup{pdftitle={krecord-kl documentation}}
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}\raggedright\vspace*{40mm}
+{\LARGE\bfseries krecord-kl documentation\par}\medskip
+{\large The repository's documents\par}\vspace{20mm}
+{\small LaTeX edition built from commit \texttt{8b2678e} on 2026-12-06 by \texttt{scripts/build\_docs\_latex.py}. Links to repository files (source code, results, tests) are shown with their path; open them in the repository.\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+\tableofcontents
+\mainmatter
+\part{Documentation}
+\input{documents/README}
+\input{documents/docs/index}
+\input{documents/docs/theory}
+\input{documents/docs/corrections}
+\input{documents/docs/numerics}
+\input{documents/docs/verification}
+\input{documents/docs/methodology}
+\input{documents/docs/decisions}
+\input{documents/docs/reviews}
+\input{documents/docs/api}
+\input{documents/docs/apps}
+\input{documents/docs/api_apps}
+\input{documents/manuscript/revised/REVISION_NOTES}
+\input{documents/docs/diagrams}
+\input{documents/docs/reproducibility}
+\input{documents/docs/designs/krecord_kl_design}
+\input{documents/docs/designs/design_review_resolution}
+\input{documents/docs/designs/applications_design}
+\part{Data}
+\input{documents/data/README}
+\input{documents/data/cards/danish_fire}
+\input{documents/data/cards/fort_collins_precip}
+\input{documents/data/cards/ghcn_daily}
+\input{documents/data/cards/glass_fibres}
+\input{documents/data/cards/secura}
+\input{documents/data/cards/usgs_daily}
+\input{documents/data/cards/venice}
+\part{Cross-checks}
+\input{documents/crosscheck/julia/README}
+\input{documents/crosscheck/julia/REPORT}
+\input{documents/crosscheck/lean/REPORT}
+\input{documents/crosscheck/maple/README}
+\input{documents/crosscheck/r/REPORT}
+\part{Manuscript builds}
+\input{documents/manuscript/corrected/BUILD}
+\input{documents/manuscript/corrected/CHANGES}
+\input{documents/manuscript/revised/BUILD}
+\part{Design records}
+\input{documents/docs/designs/applications_brainstorm_input}
+\input{documents/docs/designs/applications_brainstorm_reports}
+\input{documents/docs/designs/applications_concepts_brief}
+\input{documents/docs/designs/applications_design_review}
+\input{documents/docs/designs/applications_design_review_reports}
+\part{Change log}
+\input{documents/CHANGELOG}
+\end{document}

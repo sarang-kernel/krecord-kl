@@ -587,7 +587,16 @@ def insurance(c):
     c.sig("cs3.sec.u", f(sm, "threshold"), 2, "premiums.csv threshold (Secura)")
     dd = {(r["portfolio"], r["test"]): r for r in g}
     c.count("cs3.disp.lev20", 20, "gates.csv test 'dispersion above 20' (Danish dispersion level)")
-    c.given("cs3.sec.knot", "2.6")   # Beirlant et al. (2004, Section 6.2.4), as reported in secondary sources
+    # Beirlant et al. (2004, Sections 6.2.2 and 6.2.4, pp. 192-198): the exponential-Pareto mixture switches to
+    # the Pareto tail at the order statistic X_{n-k,n} with k = 95, the k of minimum estimated AMSE of the Hill
+    # estimator (Figure 6.12(b)). The book gives the knot only as this order statistic; in the 371 claims it is
+    # 2 580 026 EUR. Checked against the data when the data cache is present.
+    c.given("cs3.sec.kopt", "95")
+    c.given("cs3.sec.knot", "2.58")
+    sec = ROOT / "data" / "cache" / "processed" / "secura.csv"
+    if sec.exists():
+        xs = sorted(float(r["size_eur"]) for r in rows(sec))
+        assert len(xs) == 371 and xs[len(xs) - 95 - 1] == 2580026.0, "Secura X_{n-95,n} changed"
     assert ("Danish fire", "dispersion above 20") in dd
     for key, port, test in (("dan1", "Danish fire", "dispersion above 1"), ("dan20", "Danish fire", "dispersion above 20")):
         hv = f(dd[(port, test)], "holm_adjusted")
