@@ -103,7 +103,7 @@ Each entry gives what is checked, why, how, and the outcome of the latest full r
 
 ## 5. Tests
 
-`pytest -q` runs the fast set: 477 tests on 6 December 2026, 292 under `tests/` (the library and the documentation builders, listed below) and 185 under `tests/apps/` (the toolkit, `docs/apps.md`). `pytest -q -m slow` runs the slow set: 21 tests, 8 under `tests/` and 13 for the toolkit. The 11 data tests (4 of them also slow) need the filled cache, the 7 network tests need access to the data hosts, and four of the documentation-builder tests need pandoc. On 6 December 2026, after the round-4 fixes, the 511 tests other than the LaTeX check passed together in 739 s on the 8-core Windows host, and the LaTeX check passes at the delivered commit. The latest counts and results are recorded in `CHANGELOG.md`.
+`pytest -q` runs the fast set: 477 tests on 6 December 2026, 292 under `tests/` (the library and the documentation builders, listed below) and 185 under `tests/apps/` (the toolkit, `docs/apps.md`). `pytest -q -m slow` runs the slow set: 21 tests, 8 under `tests/` and 13 for the toolkit. The 14 data tests (4 of them also slow) need the filled cache, the 7 network tests need access to the data hosts, and four of the documentation-builder tests need pandoc. On 6 December 2026, after the round-4 fixes, the 514 tests other than the LaTeX check passed together in 629 s on the 8-core Windows host, and the LaTeX check passes at the delivered commit. The latest counts and results are recorded in `CHANGELOG.md`.
 
 | File | Tests |
 |---|---|
