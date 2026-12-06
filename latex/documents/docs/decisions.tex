@@ -1159,3 +1159,13 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \item
   \textbf{Records} (M41, O33, M36(a)). The round-3 record gives M\textquotesingle s three quick runs; text keys of \texttt{numbers\_\allowbreak{}full.\allowbreak{}csv} stay text; test counts are stated for the delivered commit.
 \end{itemize}
+
+\textbf{D97. The Maple cross-check is cancelled} (user decision, 6 December 2026).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} No licensed Maple could be obtained (D83).
+\item
+  \textbf{Rule.} The check is cancelled, not deferred. \texttt{crosscheck/\allowbreak{}maple/\allowbreak{}} stays in the repository as written and dry-run (D83), marked as never run in Maple; the library\textquotesingle s values are cross-checked independently by R with MPFR, Julia with Arb and the Lean proofs (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §6). No other item is open.
+\end{itemize}
