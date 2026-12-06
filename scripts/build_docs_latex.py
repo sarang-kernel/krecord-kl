@@ -285,7 +285,6 @@ def code_inline(s):
 
 LONG_TOKEN = 24   # a word of ordinary text longer than this may break (hashes, DOIs, paths)
 TYPOGRAPHIC_CHARS = "\u2013\u2014\u201c\u201d\u2018\u2019"   # en and em dash, curly quotes
-TYPOGRAPHIC = re.compile("([" + TYPOGRAPHIC_CHARS + "])")
 
 
 def wrap_code(text, width=CODE_WIDTH):
@@ -493,11 +492,6 @@ def transform(ast, doc, ids):
         s = e["c"]
         if len(s) > LONG_TOKEN and not doc.in_header:
             return [_rawi(breakable(s))]
-        if TYPOGRAPHIC.search(s):
-            # pandoc's LaTeX writer turns dashes and curly quotes into --, ---, `` and '', which print
-            # as typed with TeX ligatures off (M37); the characters themselves go through as raw text
-            return [_rawi(p) if TYPOGRAPHIC.fullmatch(p) else {"t": "Str", "c": p}
-                    for p in TYPOGRAPHIC.split(s) if p]
         return None
 
     actions = {"Header": header, "Link": link, "Image": image, "Table": table, "Str": long_str,
@@ -581,7 +575,9 @@ def convert(path, text, *, known, tex_dir, base_abs, book, pandoc, meta_line=Non
                        text=True, encoding="utf-8", check=True)
     ast = transform(json.loads(p.stdout), doc, ids)
     top = "chapter" if book else "section"
-    args = [pandoc, "-f", "json", "-t", "latex", f"--top-level-division={top}", "--wrap=preserve"]
+    # without smart, the writer keeps dashes and curly quotes as characters instead of --, --- and
+    # quote pairs, which would print as typed with TeX ligatures off (M37); an ASCII -- stays two hyphens
+    args = [pandoc, "-f", "json", "-t", "latex-smart", f"--top-level-division={top}", "--wrap=preserve"]
     if not book:
         args.append("--shift-heading-level-by=-1")
     p = subprocess.run(args, input=json.dumps(ast), capture_output=True, text=True,

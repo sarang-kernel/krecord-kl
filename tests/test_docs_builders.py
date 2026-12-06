@@ -128,12 +128,13 @@ def test_heading_id_must_match_heading_text():
 @pytest.mark.skipif(not PANDOC, reason="pandoc not found")
 def test_dashes_and_curly_quotes_are_written_as_characters(tmp_path):
     # pandoc's writer would give --, --- and quote pairs, which print as typed with TeX ligatures off
-    text = "# T\n\nC1\u2013C24 \u2014 a \u201cq\u201d it\u2019s, and `--quick`.\n"
+    text = "# T\n\n## Basis (R1\u2013R10)\n\nC1\u2013C24 \u2014 a \u201cq\u201d it\u2019s, and `--quick`.\n"
     body, _ = L.convert("docs/t.md", text, known={"docs/t.md"}, tex_dir=str(tmp_path),
                         base_abs=str(tmp_path), book=True, pandoc=PANDOC)
     prose = body[body.index("C1"):body.index("\\texttt")]
     assert all(c in prose for c in "\u2013\u2014\u201c\u201d\u2019")
     assert "--" not in prose and "``" not in prose and "''" not in prose
+    assert "texorpdfstring" not in body and "(R1\u2013R10)" in body     # the bookmark keeps the dash
 
 
 @pytest.mark.skipif(not PANDOC, reason="pandoc not found")
