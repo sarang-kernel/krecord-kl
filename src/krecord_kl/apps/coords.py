@@ -312,7 +312,15 @@ def quantile_from_sample(x, q, level=0.95):
     # decided in log space (review findings O19, O25): binom.ppf is not resolved in double precision for
     # very small q, and a search driven by it ran for hours at q = 1e-12
     la = math.log(a / 2)
-    n = max(_smallest_n(lambda m: m * math.log1p(-q) < la, la / math.log1p(-q)),
-            _smallest_n(lambda m: m * math.log(q) <= la, la / math.log(q)), N + 1)
+    x_l, x_u = la / math.log1p(-q), la / math.log(q)     # float division overflows to inf, without an error
+    big = max(x_l, x_u)
+    if not big < 2.0 ** 52:
+        # beyond 2^52 the conditions cannot be decided integer by integer in double precision, so the closed-form
+        # boundary is given as it is (review finding O25); at q = 5e-324 it is infinite
+        need = f"about {big:.3g}" if math.isfinite(big) else "more than 1e308"
+        return Quantile(q=q, estimate=est, ci=None, ranks=None, level=level,
+                        note=f"no distribution-free interval with N = {N}; it needs N of {need}")
+    n = max(_smallest_n(lambda m: m * math.log1p(-q) < la, x_l),
+            _smallest_n(lambda m: m * math.log(q) <= la, x_u), N + 1)
     return Quantile(q=q, estimate=est, ci=None, ranks=None, level=level,
                     note=f"no distribution-free interval with N = {N}; it needs N >= {n}")

@@ -170,6 +170,18 @@ def test_quantile_sample_size_closed_form_is_the_smallest_valid_size():
         assert valid(n, q) and not valid(n - 1, q)
 
 
+def test_quantile_without_interval_beyond_double_precision():
+    # review finding O25 (round 4): below q of about 1e-16 the integer search walked a floating-point plateau
+    # (9 s at 1e-23), and q = 5e-324 raised OverflowError; the closed-form size is now given as 'about'
+    import time
+    x = np.linspace(1.0, 2.0, 100)
+    for q, want in ((1e-23, "about 3.69e+23"), (1e-25, "about 3.69e+25"), (5e-324, "more than 1e308"),
+                    (1 - 1e-16, "about 3.32e+16")):
+        t0 = time.perf_counter()
+        r = quantile_from_sample(x, q)
+        assert time.perf_counter() - t0 < 0.5 and r.ci is None and want in r.note
+
+
 def test_quantile_without_interval_answers_at_once_for_tiny_q():
     # review finding O25: the search for the smallest sample size was driven by binom.ppf, which is not
     # resolved in double precision for q near 0 or 1; at q = 1e-12 it ran for hours

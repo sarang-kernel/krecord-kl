@@ -140,6 +140,20 @@ def test_np_test_size_searched_from_one_is_not_below_the_bound():
         assert R >= replicates_lower_bound(n, m, s, a, b).values_only
 
 
+def test_binary_kl_is_accurate_near_one_and_for_extreme_ratios():
+    # review finding M36 (round 4): with both arguments near 1 the log of a rounded ratio lost up to 4e-4
+    import mpmath as mp
+    from krecord_kl.apps.design import binary_kl
+    mp.mp.dps = 60
+    rng = np.random.default_rng(36)
+    pairs = [(1 - 1e-9, 1 - 3e-9), (1 - 1e-12, 1 - 3e-12), (0.5, 1e-300), (1e-320, 0.5), (0.999, 0.001)]
+    pairs += [tuple(1 - 10 ** rng.uniform(-14, -2, 2)) for _ in range(100)]
+    for a, c in pairs:
+        A, C = mp.mpf(float(a)), mp.mpf(float(c))
+        ref = A * mp.log(A / C) + (1 - A) * mp.log((1 - A) / (1 - C))
+        assert abs(binary_kl(float(a), float(c)) - float(ref)) <= 1e-13 * float(ref)
+
+
 def test_binary_kl_is_accurate_for_nearly_equal_arguments():
     # review finding M36: the first-order parts of the two terms cancelled for nearly equal arguments
     import mpmath as mp

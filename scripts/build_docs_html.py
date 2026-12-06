@@ -80,9 +80,10 @@ def doc_id(path):
 
 
 def _git_head():
+    """Short commit id of the sources, with "-dirty" when the working tree has changes."""
     try:
-        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
-                             text=True, timeout=20)
+        out = subprocess.run(["git", "describe", "--always", "--dirty", "--abbrev=7"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20)
         return out.stdout.strip() or "unknown"
     except (OSError, subprocess.SubprocessError):
         return "unknown"
@@ -150,25 +151,71 @@ HTML_TAGS = frozenset("""a abbr b blockquote br code dd del details div dl dt em
     ins kbd li ol p pre q s samp small span strong sub summary sup table tbody td th thead tr u ul""".split())
 
 
+VOID_TAGS = frozenset({"br", "hr", "img"})
+_LIST_ITEM = re.compile(r"^ {0,3}(?:[-*+]|\d+[.)])\s")
+
+
+def code_mask(lines):
+    """True for each line inside a fenced (``` or ~~~) or indented code block.
+
+    An indented block is a run of lines indented by four or more spaces (or a tab) that
+    follows a blank line and is not the continuation of a list item."""
+    mask, fence, in_list, prev_blank = [], None, False, True
+    for line in lines:
+        s = line.lstrip()
+        if fence:
+            mask.append(True)
+            if s.startswith(fence):
+                fence = None
+            continue
+        if s.startswith("```") or s.startswith("~~~"):
+            fence = s[:3]
+            mask.append(True)
+            prev_blank = False
+            continue
+        blank = not line.strip()
+        indented = line.startswith("    ") or line.startswith("\t")
+        if blank:
+            mask.append(False)
+        elif indented and not in_list and (prev_blank or (mask and mask[-1])):
+            mask.append(True)
+        else:
+            mask.append(False)
+            if _LIST_ITEM.match(line):
+                in_list = True
+            elif not indented:
+                in_list = False
+        prev_blank = blank
+    return mask
+
+
+def _placeholder(m, rest):
+    close, name, attrs = m.group(1), m.group(2), m.group(3) or ""
+    low = name.lower()
+    if low not in HTML_TAGS:
+        return f"&lt;{close}{name}{attrs}&gt;"          # also <file name>, which is no HTML
+    if not close and low not in VOID_TAGS and f"</{low}>" not in rest.lower():
+        return f"&lt;{name}&gt;"          # a tag name with no closing tag, as in "order <b>"
+    return m.group(0)
+
+
 def _literal_placeholders(text):
     """Show placeholders such as <pkg> or <name> literally, outside code.
 
     The documents write file-name patterns like data/cards/<id>.md. A Markdown renderer
-    passes <id> through as an HTML tag, which a browser hides; only real tag names stay."""
-    out, fence = [], False
-    for line in text.split("\n"):
-        if line.lstrip().startswith("```"):
-            fence = not fence
-            out.append(line)
-            continue
-        if fence:
+    passes <id> through as an HTML tag, which a browser hides; only real tag names with
+    their closing tag (or void tags such as <br>) stay."""
+    lines = text.split("\n")
+    mask = code_mask(lines)
+    out = []
+    for line, code in zip(lines, mask):
+        if code:
             out.append(line)
             continue
         parts = re.split(r"(`+[^`]*`+)", line)
         for i in range(0, len(parts), 2):
-            parts[i] = re.sub(r"<(/?)([A-Za-z][\w-]*)>",
-                              lambda m: m.group(0) if m.group(2).lower() in HTML_TAGS
-                              else f"&lt;{m.group(1)}{m.group(2)}&gt;", parts[i])
+            parts[i] = re.sub(r"<(/?)([A-Za-z][\w-]*)((?:\s[^<>]*)?)>",
+                              lambda m, p=parts[i]: _placeholder(m, p[m.end():]), parts[i])
         out.append("".join(parts))
     return "\n".join(out)
 
@@ -178,13 +225,10 @@ def _literal_underscores(text):
 
     The documents never use underscores for emphasis. They appear in notation such as
     F̄_{n,k}, where Python-Markdown would open an emphasis after the combining accent."""
-    out, fence = [], False
-    for line in text.split("\n"):
-        if line.lstrip().startswith("```"):
-            fence = not fence
-            out.append(line)
-            continue
-        if fence:
+    lines = text.split("\n")
+    out = []
+    for line, code in zip(lines, code_mask(lines)):
+        if code:
             out.append(line)
             continue
         parts = re.split(r"(`+[^`]*`+|\]\([^)]*\))", line)

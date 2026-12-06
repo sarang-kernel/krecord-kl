@@ -46,7 +46,9 @@ class RawGuard:
         if hits >= self.min_matches and hits >= self.min_fraction * a.size:
             raise RawDataError(f"column {name!r}: {hits} of {a.size} values equal observations of the data")
 
-    _DECIMAL = re.compile(r"(?<![\w.])[-\u2212]?\d+\.(\d+)(?![\w.])")   # positional decimals, not versions
+    # positional decimals, not versions such as 1.2.3; a full stop after the number may end the sentence
+    # (review findings N35, M38, O13)
+    _DECIMAL = re.compile(r"(?<![\w.])[-\u2212]?\d+\.(\d+)(?!\w|\.\d)")
 
     def check_text(self, name, text, *, min_matches=4, alpha=1e-4, window=25):
         """Refuses a block of report text whose decimal numbers equal observations more often than chance

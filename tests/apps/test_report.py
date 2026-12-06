@@ -138,3 +138,26 @@ def test_text_guard_is_calibrated_on_the_density_of_the_data():
             except RawDataError:
                 refused += 1
     assert refused <= 4                                  # at most 0.2 % of 2000 blocks
+
+
+def test_text_guard_reads_the_last_number_of_a_sentence():
+    # review findings N35, M38, O13 (round 4): a decimal directly before a full stop was not read, so a
+    # sentence-final list was judged on one number fewer; version strings stay unread
+    rng = np.random.default_rng(20261206)
+    x = np.round(1.63 * rng.weibull(5.78, 63), 2)
+    g = RawGuard({"strength": x})
+
+    def refused(text):
+        try:
+            g.check_text("prose", text)
+        except RawDataError:
+            return True
+        return False
+
+    for k in (4, 5, 6):
+        vals = ", ".join(f"{v:.2f}" for v in np.unique(x)[:k])
+        final, inner = f"The weakest fibres broke at {vals}.", f"The weakest fibres broke at {vals} units."
+        assert len(RawGuard._DECIMAL.findall(final)) == k
+        assert refused(final) == refused(inner)
+    assert [m.group(0) for m in RawGuard._DECIMAL.finditer("at 0.55, 0.74 and 0.93. Version 1.2.3")] == \
+        ["0.55", "0.74", "0.93"]

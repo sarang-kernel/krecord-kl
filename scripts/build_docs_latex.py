@@ -34,8 +34,11 @@ escaped, as in build_docs_html.py. The pandoc document is then rewritten here:
   later heading moves down one level.
 
 Needs pandoc 3, the Python package `markdown` (pip install "krecord-kl[docs]"), LuaLaTeX with
-fontspec and unicode-math, and the DejaVu fonts (Serif, Sans, Sans Mono). Characters these
-fonts lack are taken from Latin Modern Math.
+fontspec, unicode-math and pdflscape, and the DejaVu fonts (Serif, Sans, Sans Mono). Characters
+these fonts lack are taken from Latin Modern Math. With PyMuPDF installed, the build also checks
+that no straight quotation mark was typeset as a curly one. The build exits with status 1 on a
+broken link, anything left out of a document, a character missing from the fonts, an undefined
+reference or an added curly quote.
 """
 from __future__ import annotations
 
@@ -83,10 +86,10 @@ PREAMBLE = r"""% Preamble of the LaTeX editions; written by scripts/build_docs_l
 \usepackage{fontspec}
 \usepackage{unicode-math}
 \directlua{luaotfload.add_fallback("krklfallback", {"Latin Modern Math:mode=node;"})}
-\defaultfontfeatures{Ligatures=TeXOff}
-\setmainfont{DejaVu Serif}[Scale=0.92,RawFeature={fallback=krklfallback}]
-\setsansfont{DejaVu Sans}[Scale=0.92,RawFeature={fallback=krklfallback}]
-\setmonofont{DejaVu Sans Mono}[Scale=0.85,RawFeature={fallback=krklfallback}]
+% TeX ligatures off on every font: a straight " or -- of the Markdown is printed as written
+\setmainfont{DejaVu Serif}[Scale=0.92,Ligatures=TeXOff,RawFeature={fallback=krklfallback}]
+\setsansfont{DejaVu Sans}[Scale=0.92,Ligatures=TeXOff,RawFeature={fallback=krklfallback}]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85,Ligatures=TeXOff,RawFeature={fallback=krklfallback}]
 \setmathfont{Latin Modern Math}
 \usepackage{xcolor}
 \usepackage{graphicx}
@@ -139,22 +142,26 @@ SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.I)
 
 # ----------------------------------------------------------------------------- text pass
 
-_PROTECT = re.compile(r"(`+[^`]*`+|\]\([^)]*\)|(?<![\\$])\$(?=\S)[^$\n]*?(?<=\S)\$(?!\d))")
+_PROTECT = re.compile(r"(`+[^`]*`+|\]\([^)]*\)|<[a-z][a-z0-9+.-]*:[^>\s]*>|\$\$.*?\$\$"
+                      r"|(?<![\\$])\$(?=\S)[^$\n]*?(?<=\S)\$(?!\d))")
 
 
 def literal_underscores(text):
-    """Escape underscores outside fenced code, code spans, link targets and $...$ math.
+    """Escape underscores outside code (fenced or indented), code spans, link targets and
+    $...$ math.
 
     The documents never use underscores for emphasis; they appear in notation such as
     F̄_{n,k}. Unlike build_docs_html._literal_underscores, math is left alone, since LaTeX
     typesets it."""
-    out, fence = [], False
-    for line in text.split("\n"):
-        if line.lstrip().startswith("```"):
-            fence = not fence
+    lines = text.split("\n")
+    out, display = [], False
+    for line, code in zip(lines, B.code_mask(lines)):
+        if code:
             out.append(line)
             continue
-        if fence:
+        if display or (line.count("$$") % 2 == 1):      # inside, or at an end of, a multi-line $$ block
+            if line.count("$$") % 2 == 1:
+                display = not display
             out.append(line)
             continue
         parts = _PROTECT.split(line)
@@ -162,6 +169,52 @@ def literal_underscores(text):
             parts[i] = re.sub(r"(?<!\\)_", r"\\_", parts[i])
         out.append("".join(parts))
     return "\n".join(out)
+
+
+_CODE_SPAN = re.compile(r"(`+)(.+?)\1")
+
+
+def _row_cells(line):
+    """Number of cells of a pipe-table row; pipes inside code spans must be escaped."""
+    s = _CODE_SPAN.sub(lambda m: "x" * len(m.group(0)), line.strip())
+    s = re.sub(r"\\\|", "x", s)
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    return s.count("|") + 1
+
+
+def table_pipes(text, path):
+    """Escape '|' inside code spans of pipe-table rows, and check every row's cell count.
+
+    GitHub-style tables split a row at every unescaped pipe, code spans included; Python-
+    Markdown keeps a pipe inside a code span. Escaping it gives the cells the HTML edition
+    shows. A row whose cell count differs from its header's stops the build, since pandoc
+    would silently drop or pad cells."""
+    lines = text.split("\n")
+    mask = B.code_mask(lines)
+    out, header_cells = [], None
+    sep = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
+    for i, line in enumerate(lines):
+        is_row = not mask[i] and line.lstrip().startswith("|")
+        if is_row:
+            line = _CODE_SPAN.sub(lambda m: m.group(1) + re.sub(r"(?<!\\)\|", r"\\|", m.group(2)) + m.group(1),
+                                  line)
+            if i + 1 < len(lines) and sep.match(lines[i + 1]) and header_cells is None:
+                header_cells = _row_cells(line)
+            elif header_cells is not None and not sep.match(line) and _row_cells(line) != header_cells:
+                raise ValueError(f"{path}, line {i + 1}: table row has {_row_cells(line)} cells, "
+                                 f"its header {header_cells}")
+        else:
+            header_cells = None
+        out.append(line)
+    return "\n".join(out)
+
+
+def _slug(value):
+    from markdown.extensions.toc import slugify_unicode
+    return slugify_unicode(value, "-")
 
 
 def html_heading_ids(text, did):
@@ -174,7 +227,7 @@ def html_heading_ids(text, did):
 
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
                            extension_configs={"toc": {"slugify": slug}})
-    md.convert(B._literal_underscores(text))
+    md.convert(B._literal_underscores(B._literal_placeholders(text)))
     return [(t["level"], t["id"]) for t in B._flatten(md.toc_tokens)]
 
 
@@ -209,10 +262,11 @@ def breakable(s):
     """LaTeX for s with break opportunities after / _ . - , = : ( and inside long runs."""
     out = []
     run = 0
-    for ch in s:
+    for i, ch in enumerate(s):
         out.append(tex_escape(ch))
         run = run + 1 if ch.isalnum() else 0
-        if ch in "/_.-,=:(" or run >= 16:
+        in_number = ch in ".," and 0 < i < len(s) - 1 and s[i - 1].isdigit() and s[i + 1].isdigit()
+        if (ch in "/_.-,=:(" and not in_number) or run >= 16:
             out.append(r"\allowbreak{}")
             run = 0
     return "".join(out)
@@ -306,6 +360,10 @@ def transform(ast, doc, ids):
                              "(a heading needs a blank line before it after a table or list)")
         if lv != level:
             raise ValueError(f"{doc.path}: heading level mismatch at {plain(inl)!r}: {level} vs {lv}")
+        want = doc.did + "--" + _slug(plain(inl))
+        if hid != want and not re.fullmatch(re.escape(want) + r"_\d+", hid):
+            raise ValueError(f"{doc.path}: heading {plain(inl)!r} got id {hid!r}; the headings of "
+                             "pandoc and Python-Markdown are out of step")
         doc.ids.add(hid)
         doc.in_header = True
         if level == 1 and not doc.h1_seen:
@@ -406,8 +464,30 @@ def transform(ast, doc, ids):
                "CodeBlock": code_block, "Code": lambda e: [_rawi(code_inline(e["c"][1]))],
                "RawInline": raw_inline, "RawBlock": raw_block}
 
+    def html_spans(x):
+        """<sup>..</sup> and <sub>..</sub> written as raw HTML become Superscript and Subscript."""
+        if not any(isinstance(e, dict) and e.get("t") == "RawInline" and e["c"][0] == "html"
+                   and e["c"][1].strip().lower() in ("<sup>", "<sub>") for e in x):
+            return x
+        out, i = [], 0
+        while i < len(x):
+            e = x[i]
+            tag = e["c"][1].strip().lower() if isinstance(e, dict) and e.get("t") == "RawInline" else ""
+            if tag in ("<sup>", "<sub>"):
+                close = "</" + tag[1:]
+                j = next((k for k in range(i + 1, len(x)) if isinstance(x[k], dict) and x[k].get("t") == "RawInline"
+                          and x[k]["c"][1].strip().lower() == close), None)
+                if j is not None:
+                    out.append({"t": "Superscript" if tag == "<sup>" else "Subscript", "c": x[i + 1:j]})
+                    i = j + 1
+                    continue
+            out.append(e)
+            i += 1
+        return out
+
     def walk(x):
         if isinstance(x, list):
+            x = html_spans(x)
             out = []
             for e in x:
                 if isinstance(e, dict) and e.get("t") in actions:
@@ -454,7 +534,7 @@ def convert(path, text, *, known, tex_dir, base_abs, book, pandoc, meta_line=Non
     doc = Doc(path, known, tex_dir, base_abs, did, book)
     ids = html_heading_ids(text, did)
     doc.multi_h1 = sum(1 for lv, _ in ids if lv == 1) > 1
-    src = literal_underscores(text)
+    src = literal_underscores(B._literal_placeholders(table_pipes(text, path)))
     p = subprocess.run([pandoc, "-f", READER, "-t", "json"], input=src, capture_output=True,
                        text=True, encoding="utf-8", check=True)
     ast = transform(json.loads(p.stdout), doc, ids)
@@ -561,6 +641,23 @@ def _overfull(log):
     return {"count": len(w), "over_5pt": sum(x > 5 for x in w), "max_pt": max(w, default=0.0)}
 
 
+def curly_quotes_added(pdf, sources):
+    """Curly double quotes in the PDF's text beyond those of the sources (0 if PyMuPDF is missing).
+
+    A straight quote of the Markdown must stay straight; a surplus means TeX ligatures were on."""
+    try:
+        import pymupdf as fitz
+    except ImportError:
+        try:
+            import fitz
+        except ImportError:
+            return 0
+    with fitz.open(pdf) as d:
+        text = "".join(page.get_text() for page in d)
+    count = lambda t: t.count("\u201c") + t.count("\u201d")  # noqa: E731
+    return max(0, count(text) - sum(count(s) for s in sources))
+
+
 def check_links(docs):
     ids = set()
     for d in docs:
@@ -581,10 +678,11 @@ def build_all(pandoc, lualatex=None, pdf=True):
     summary = {}
     write(os.path.join(LATEX_DIR, "preamble.tex"), PREAMBLE)
     for name, (title, subtitle, bparts, paths) in books.items():
-        known, docs = set(paths), []
+        known, docs, texts = set(paths), [], []
         for p in paths:
             with open(os.path.join(ROOT, *p.split("/")), encoding="utf-8") as f:
                 meta, text = R._front_matter(f.read())
+            texts.append(text)
             line = "; ".join(f"{k} = {v}" for k, v in meta.items()) or None
             body, doc = convert(p, text, known=known, tex_dir=LATEX_DIR,
                                 base_abs=os.path.join(ROOT, *posixpath.dirname(p).split("/")),
@@ -598,6 +696,7 @@ def build_all(pandoc, lualatex=None, pdf=True):
                 "warnings": [(d.path, w) for d in docs for w in d.warnings]}
         if pdf:
             info.update(compile_pdf(os.path.join(LATEX_DIR, name + ".tex"), lualatex))
+            info["curly_quotes_added"] = curly_quotes_added(os.path.join(LATEX_DIR, name + ".pdf"), texts)
         summary[name] = info
     return summary
 
@@ -620,6 +719,7 @@ def build_one(src, out, pandoc, lualatex=None, pdf=False, title=None):
     info = {"broken_links": check_links([doc]), "warnings": doc.warnings}
     if pdf:
         info.update(compile_pdf(out, lualatex))
+        info["curly_quotes_added"] = curly_quotes_added(os.path.splitext(out)[0] + ".pdf", [text])
     return info
 
 
@@ -639,12 +739,13 @@ def main(argv=None):
         out = args.out or os.path.splitext(args.one)[0] + ".tex"
         info = build_one(args.one, out, pandoc, lualatex, want_pdf)
         print(json.dumps({out: info}, indent=1, ensure_ascii=False, default=str))
-        bad = info["broken_links"] or info.get("missing_chars") or info.get("undefined_refs")
+        bad = (info["broken_links"] or info["warnings"] or info.get("missing_chars") or info.get("undefined_refs")
+               or info.get("curly_quotes_added"))
     else:
         summary = build_all(pandoc, lualatex, want_pdf)
         print(json.dumps(summary, indent=1, ensure_ascii=False, default=str))
-        bad = any(s["broken_links"] or s.get("missing_chars") or s.get("undefined_refs")
-                  for s in summary.values())
+        bad = any(s["broken_links"] or s["warnings"] or s.get("missing_chars") or s.get("undefined_refs")
+                  or s.get("curly_quotes_added") for s in summary.values())
     return 1 if bad else 0
 
 

@@ -349,12 +349,13 @@ def run(ctx):
                                      "cond_prob_n": me.cond_prob_n if me else math.nan,
                                      "cond_prob_m": me.cond_prob_m if me else math.nan, **brk,
                                      "ties_at_t": ties_t,
+                                     "F_bar_ge": float(np.mean(x >= t - 1e-9)) if meth.startswith("Clopper") else math.nan,
                                      "F_bar_jitter_low": jlo if meth.startswith("Clopper") else math.nan,
                                      "F_bar_jitter_high": jhi if meth.startswith("Clopper") else math.nan,
                                      "note": "" if me else (why if empty else "measure not computable")})
     fixed_rows = rows
     write_table(rows, T / "fixed_levels.csv", guard=guard,
-                exempt=("t", "k", "n", "m", "F_bar", "F_bar_low", "F_bar_high", "ties_at_t", "F_bar_jitter_low",
+                exempt=("t", "k", "n", "m", "F_bar", "F_bar_low", "F_bar_high", "ties_at_t", "F_bar_ge", "F_bar_jitter_low",
                         "F_bar_jitter_high") + tuple(
                     f"break_{L}y{e}" for L in HORIZONS for e in ("", "_low", "_high")))  # probabilities: j/N, 0 at no exceedances
     rep.table(T / "fixed_levels.csv", "At each level t fixed before the data were fetched and each order k: F-bar(t) "
@@ -362,8 +363,10 @@ def run(ctx):
               "D_{n,m}(s) with its end-point interval and the conditioning probabilities P(U_n > s) and P(U_m > s); "
               "and the probability that the current record is broken by a value above t within 10 and 30 years, "
               "1 - F(max(t, record))^L, with its approximate (parametric percentile bootstrap) interval; ties_at_t, "
-              "the number of annual maxima equal to t, and F_bar_jitter_low and F_bar_jitter_high, the range of the "
-              "empirical F-bar(t) over random jitterings within the resolution (review finding N31). A series "
+              "the number of annual maxima equal to t, F_bar_ge, the empirical F-bar(t) when maxima equal to t count "
+              "as exceedances (F_bar is the share above t), and F_bar_jitter_low and F_bar_jitter_high, the range "
+              "of the empirical F-bar(t) over random jitterings within the resolution (review findings N31, M40). A "
+              "series "
               "whose gate rejects has one row, 'gate rejected'.", template="F", source="data", measure="yes",
               section="Coordinate")
     tied_lv = [r_ for r_ in rows if r_.get("ties_at_t") and r_["method"].startswith("Clopper") and r_["k"] == 1
@@ -372,8 +375,9 @@ def run(ctx):
         rep.section("Coordinate", " ".join(
             f"{r_['series']}, t = {r_['t']:g}: {r_['ties_at_t']} annual "
             f"{'maximum equals' if r_['ties_at_t'] == 1 else 'maxima equal'} t, so the empirical F-bar(t) "
-            f"depends on the tie convention: {r_['F_bar']:.3f} with x > t, between {r_['F_bar_jitter_low']:.3f} and "
-            f"{r_['F_bar_jitter_high']:.3f} over jitterings within the resolution (GEV: {_gev_fbar(rows, r_):.3f})."
+            f"depends on the tie convention: {r_['F_bar']:.3f} with x > t and {r_['F_bar_ge']:.3f} with x >= t; "
+            f"between {r_['F_bar_jitter_low']:.3f} and {r_['F_bar_jitter_high']:.3f} over {ctx.size(200, 20)} "
+            f"jitterings within the resolution (GEV: {_gev_fbar(rows, r_):.3f})."
             for r_ in tied_lv))
 
     # ---- Table 2.5 return levels (Template D)

@@ -32,6 +32,30 @@ def test_placeholders_shown_but_real_tags_kept():
     assert out == "data/cards/&lt;id&gt;.md, &lt;pkg&gt;/data/&lt;name&gt;.*, a<br>b, <sup>2</sup>, `x <id>`"
 
 
+def test_tag_named_placeholder_without_closing_tag_is_shown():
+    assert B._literal_placeholders("For each order <b> of the treaty") == "For each order &lt;b&gt; of the treaty"
+    assert B._literal_placeholders("a <b>bold</b> word") == "a <b>bold</b> word"
+
+
+def test_code_blocks_are_left_alone_by_both_escapes():
+    text = ("Para x_y <id>\n\n    run <case> --out a_b\n\n~~~\nq_r <id>\n~~~\n\n- item\n\n    item_text <id>\n")
+    lines = text.split("\n")
+    assert B.code_mask(lines) == [False, False, True, False, True, True, True, False, False, False,
+                                  False, False]
+    out = L.literal_underscores(B._literal_placeholders(text)).split("\n")
+    assert out[0] == "Para x\\_y &lt;id&gt;"
+    assert out[2] == "    run <case> --out a_b" and out[5] == "q_r <id>"
+    assert out[10] == "    item\\_text &lt;id&gt;"       # list continuation, not code
+
+
+def test_table_pipes_escaped_in_code_and_row_counts_checked():
+    row = "| `f` | `KL(p|S)` | text |"
+    out = L.table_pipes("| a | b | c |\n|---|---|---|\n" + row, "x.md")
+    assert out.split("\n")[2] == "| `f` | `KL(p\\|S)` | text |"
+    with pytest.raises(ValueError, match="4 cells, its header 2"):
+        L.table_pipes("| a | b |\n|---|---|\n| E|X| | 2 |", "x.md")
+
+
 def test_column_widths_sum_to_one_and_respect_word_floors():
     # the floors fit (sum 0.70 at 300 characters): every column gets at least its longest word
     w = L.column_widths([26] + [6] * 26, [13] + [6] * 26, 300.0)
@@ -71,6 +95,26 @@ def test_every_tracked_document_is_in_a_book():
     placed = [p for _, ps in parts for p in ps] + list(reports)
     assert len(placed) == len(set(placed))
     assert set(L.tracked_markdown()) <= set(placed)
+
+
+@pytest.mark.skipif(not PANDOC, reason="pandoc not found")
+def test_headings_out_of_step_stop_the_build(tmp_path):
+    # a heading for pandoc only, then one for Python-Markdown only, at the same level
+    text = ("# T\n\n| a |\n|---|\n| 1 |\n## After a table row\n\n##Unspaced\n\ntext\n")
+    with pytest.raises(ValueError, match="out of step|more headings"):
+        L.convert("docs/probe.md", text, known=set(), tex_dir=str(tmp_path), base_abs=str(tmp_path),
+                  book=True, pandoc=PANDOC)
+
+
+def test_heading_id_must_match_heading_text():
+    doc = L.Doc("docs/p.md", set(), ".", ".", "doc-docs-p", True)
+    doc.multi_h1 = False
+    ast = {"blocks": [{"t": "Header", "c": [2, ["", [], []], [{"t": "Str", "c": "Alpha"}]]}]}
+    with pytest.raises(ValueError, match="out of step"):
+        L.transform(ast, doc, [(2, "doc-docs-p--beta")])
+    ok = L.transform({"blocks": [{"t": "Header", "c": [2, ["", [], []], [{"t": "Str", "c": "Alpha"}]]}]},
+                     doc, [(2, "doc-docs-p--alpha_1")])           # a repeated heading's suffix is allowed
+    assert ok["blocks"][0]["c"][1][0] == "doc-docs-p--alpha_1"
 
 
 @pytest.mark.skipif(not PANDOC, reason="pandoc not found")

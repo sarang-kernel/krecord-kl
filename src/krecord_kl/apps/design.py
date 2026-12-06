@@ -90,11 +90,21 @@ def binary_kl(a, c):
         return max(0.0, a * _x_minus_log1p(d / a) + (1 - a) * _x_minus_log1p(-d / (1 - a)))
     # a ln(a/c) from the ratio, (1 - a) ln((1 - a)/(1 - c)) with log1p: both stay accurate when a and c
     # are far below 1e-16, where the (c - a) part of the second term matters (review finding O11)
+    # Each term is -w log1p(e / w) with e an exact difference: c - a, and (1 - c) - (1 - a) = a - c, where
+    # 1 - a and 1 - c are exact for arguments near 1 (Sterbenz); taking the log of a rounded ratio lost up
+    # to 4e-4 relative there (review finding M36). A ratio beyond the float range falls back to logs.
     t1 = 0.0
     if a > 0:
-        r = a / c
-        t1 = a * (math.log(r) if 0 < r < math.inf else math.log(a) - math.log(c))
-    t2 = (1 - a) * (math.log1p(-a) - math.log1p(-c)) if a < 1 else 0.0
+        e = (c - a) / a
+        if -0.5 < e < math.inf:                 # ratio near 1 or above: log1p is exact enough and in range
+            t1 = -a * math.log1p(e)
+        else:                                   # c far below a, or a ratio beyond the float range
+            t1 = a * (math.log(a) - math.log(c))
+    t2 = 0.0
+    if a < 1:
+        w = 1 - a
+        e = (a - c) / w
+        t2 = -w * math.log1p(e) if -0.5 < e < math.inf else w * (math.log1p(-a) - math.log1p(-c))
     return max(0.0, float(t1 + t2))
 
 

@@ -131,6 +131,9 @@ def test_case_quick_real_data(tmp_path, case):
         fl = pd.read_csv(tmp_path / case / "tables" / "fixed_levels.csv")
         cp = fl[(fl["series"] == "Central Park TMAX") & (fl["t"] == 35.0) & fl["method"].str.startswith("Clopper")]
         assert (cp["ties_at_t"] > 0).all() and (cp["F_bar_jitter_low"] > cp["F_bar"]).all()
+        # review finding M40: both tie conventions are given; the jitter range lies between them
+        assert (cp["F_bar_ge"] > cp["F_bar_jitter_high"]).all()
+        assert ((cp["F_bar_ge"] - cp["F_bar"]) * 157 - cp["ties_at_t"]).abs().max() < 1e-6
         assert "depends on the tie convention" in (tmp_path / case / "report.md").read_text(encoding="utf-8")
 
 
