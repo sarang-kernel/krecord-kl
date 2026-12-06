@@ -1,7 +1,7 @@
 series,source,unit,first_year,last_year,years,dropped_years,tied_maxima,distinct_maxima,resolution,licence,note
 Fort Collins precipitation,"daily precipitation, R package extRemes data set Fort",in,1900,1999,100,none,42,78,0.009999999999999787,package License field (recorded from DESCRIPTION at fetch),
 Venice sea level,"annual maximum (rank 1) of venice2, R package evd",cm,1887,2011,125,none,101,61,1.0,package License field (recorded from DESCRIPTION at fetch),
-Fort Collins TMAX,GHCN-Daily USC00053005 TMAX,deg C,1895,2025,131,1893 1894,130,14,0.5,US federal data (17 U.S.C. 105); US stations only,station moves and inhomogeneities not corrected
-Central Park TMAX,GHCN-Daily USW00094728 TMAX,deg C,1869,2025,157,none,155,16,0.5,US federal data (17 U.S.C. 105); US stations only,station moves and inhomogeneities not corrected
+Fort Collins TMAX,GHCN-Daily USC00053005 TMAX,deg C,1895,2025,131,1893 1894,130,14,0.5,US federal data (17 U.S.C. 105); US stations only,station moves and inhomogeneities not corrected; values lie on the whole-degree Fahrenheit grid converted to deg C (steps of 5/9 deg C)
+Central Park TMAX,GHCN-Daily USW00094728 TMAX,deg C,1869,2025,157,none,155,16,0.5,US federal data (17 U.S.C. 105); US stations only,station moves and inhomogeneities not corrected; values lie on the whole-degree Fahrenheit grid converted to deg C (steps of 5/9 deg C)
 Central Park precipitation,GHCN-Daily USW00094728 PRCP,mm,1869,2025,157,none,63,122,0.19999999999999574,US federal data (17 U.S.C. 105); US stations only,station moves and inhomogeneities not corrected
 Potomac discharge,"USGS-01646500 daily mean discharge, water years (October to September)",ft3/s,1931,2025,95,1930,16,86,100.0,US federal data; provisional values may be revised,regulation and withdrawals upstream not corrected; all values approved

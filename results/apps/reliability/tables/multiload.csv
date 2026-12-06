@@ -1,73 +1,97 @@
-parent,n_loads,t_low,t_high,target_rel_rmse,design,scheme,size,loaded_mean,destroyed_mean,basis
-Weibull fit,2,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information
-Weibull fit,2,1.0,1.3,0.1,T2,separate pass/fail test at each load,1945,1945.0,170.51544445958694,binomial (R9)
-Weibull fit,2,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9)
-Weibull fit,2,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9)
-Weibull fit,2,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,172,1961.0788467924128,172.0,geometric counts (R9)
-Weibull fit,2,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information
-Weibull fit,2,1.0,1.3,0.2,T2,separate pass/fail test at each load,487,487.0,42.672358807407065,binomial (R9)
-Weibull fit,2,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9)
-Weibull fit,2,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9)
-Weibull fit,2,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,44,497.7269824797178,44.0,geometric counts (R9)
-Weibull fit,5,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information
-Weibull fit,5,1.0,1.3,0.1,T2,separate pass/fail test at each load,4166,4166.0,431.9614973068204,binomial (R9)
-Weibull fit,5,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9)
-Weibull fit,5,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9)
-Weibull fit,5,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,435,4195.691048319073,435.0,geometric counts (R9)
-Weibull fit,5,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information
-Weibull fit,5,1.0,1.3,0.2,T2,separate pass/fail test at each load,1044,1044.0,108.24946234720385,binomial (R9)
-Weibull fit,5,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9)
-Weibull fit,5,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9)
-Weibull fit,5,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,110,1057.8036589200829,110.0,geometric counts (R9)
-Weibull fit,10,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information
-Weibull fit,10,1.0,1.3,0.1,T2,separate pass/fail test at each load,8066,8066.0,865.7564551111354,binomial (R9)
-Weibull fit,10,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9)
-Weibull fit,10,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9)
-Weibull fit,10,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,872,8124.58910585693,872.0,geometric counts (R9)
-Weibull fit,10,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information
-Weibull fit,10,1.0,1.3,0.2,T2,separate pass/fail test at each load,2019,2019.0,216.7619290755191,binomial (R9)
-Weibull fit,10,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9)
-Weibull fit,10,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9)
-Weibull fit,10,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,222,2064.1452649387184,222.0,geometric counts (R9)
-Weibull fit,20,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information
-Weibull fit,20,1.0,1.3,0.1,T2,separate pass/fail test at each load,15914,15914.0,1733.8660252200461,binomial (R9)
-Weibull fit,20,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9)
-Weibull fit,20,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9)
-Weibull fit,20,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,1741,15987.139677523046,1741.0,geometric counts (R9)
-Weibull fit,20,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information
-Weibull fit,20,1.0,1.3,0.2,T2,separate pass/fail test at each load,3985,3985.0,434.231869932672,binomial (R9)
-Weibull fit,20,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9)
-Weibull fit,20,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9)
-Weibull fit,20,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,443,4063.5648153679435,443.0,geometric counts (R9)
-lognormal fit,2,1.0,1.3,0.1,T2,separate pass/fail test at each load,1545,1545.0,160.8080886540154,binomial (R9)
-lognormal fit,2,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9)
-lognormal fit,2,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9)
-lognormal fit,2,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,162,1559.2964151329456,162.0,geometric counts (R9)
-lognormal fit,2,1.0,1.3,0.2,T2,separate pass/fail test at each load,387,387.0,40.380760023224184,binomial (R9)
-lognormal fit,2,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9)
-lognormal fit,2,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9)
-lognormal fit,2,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,41,396.9971035563809,41.0,geometric counts (R9)
-lognormal fit,5,1.0,1.3,0.1,T2,separate pass/fail test at each load,3093,3093.0,407.59318399531287,binomial (R9)
-lognormal fit,5,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9)
-lognormal fit,5,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9)
-lognormal fit,5,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,410,3115.0906582732,410.0,geometric counts (R9)
-lognormal fit,5,1.0,1.3,0.2,T2,separate pass/fail test at each load,776,776.0,102.44943035328227,binomial (R9)
-lognormal fit,5,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9)
-lognormal fit,5,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9)
-lognormal fit,5,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,104,793.8671736126765,104.0,geometric counts (R9)
-lognormal fit,10,1.0,1.3,0.1,T2,separate pass/fail test at each load,5886,5886.0,817.2043703712362,binomial (R9)
-lognormal fit,10,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9)
-lognormal fit,10,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9)
-lognormal fit,10,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,822,5927.068299257002,822.0,geometric counts (R9)
-lognormal fit,10,1.0,1.3,0.2,T2,separate pass/fail test at each load,1474,1474.0,204.89628701832683,binomial (R9)
-lognormal fit,10,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9)
-lognormal fit,10,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9)
-lognormal fit,10,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,208,1501.257885533276,208.0,geometric counts (R9)
-lognormal fit,20,1.0,1.3,0.1,T2,separate pass/fail test at each load,11525,11525.0,1636.3625690167282,binomial (R9)
-lognormal fit,20,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9)
-lognormal fit,20,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9)
-lognormal fit,20,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,1646,11602.368812348079,1646.0,geometric counts (R9)
-lognormal fit,20,1.0,1.3,0.2,T2,separate pass/fail test at each load,2887,2887.0,410.0912212749874,binomial (R9)
-lognormal fit,20,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9)
-lognormal fit,20,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9)
-lognormal fit,20,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,419,2954.641691060638,419.0,geometric counts (R9)
+parent,n_loads,t_low,t_high,target_rel_rmse,design,scheme,size,loaded_mean,destroyed_mean,basis,achieved_rel_rmse
+Weibull fit,2,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information,
+Weibull fit,2,1.0,1.3,0.1,T2,separate pass/fail test at each load,1945,1945.0,170.51544445958694,binomial (R9),
+Weibull fit,2,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9),
+Weibull fit,2,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9),
+Weibull fit,2,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,172,1961.0788467924128,172.0,geometric counts (R9),
+Weibull fit,2,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information,
+Weibull fit,2,1.0,1.3,0.2,T2,separate pass/fail test at each load,487,487.0,42.672358807407065,binomial (R9),
+Weibull fit,2,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9),
+Weibull fit,2,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9),
+Weibull fit,2,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,44,497.7269824797178,44.0,geometric counts (R9),
+Weibull fit,5,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information,
+Weibull fit,5,1.0,1.3,0.1,T2,separate pass/fail test at each load,4166,4166.0,431.9614973068204,binomial (R9),
+Weibull fit,5,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9),
+Weibull fit,5,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9),
+Weibull fit,5,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,435,4195.691048319073,435.0,geometric counts (R9),
+Weibull fit,5,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information,
+Weibull fit,5,1.0,1.3,0.2,T2,separate pass/fail test at each load,1044,1044.0,108.24946234720385,binomial (R9),
+Weibull fit,5,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9),
+Weibull fit,5,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9),
+Weibull fit,5,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,110,1057.8036589200829,110.0,geometric counts (R9),
+Weibull fit,10,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information,
+Weibull fit,10,1.0,1.3,0.1,T2,separate pass/fail test at each load,8066,8066.0,865.7564551111354,binomial (R9),
+Weibull fit,10,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9),
+Weibull fit,10,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9),
+Weibull fit,10,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,872,8124.58910585693,872.0,geometric counts (R9),
+Weibull fit,10,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information,
+Weibull fit,10,1.0,1.3,0.2,T2,separate pass/fail test at each load,2019,2019.0,216.7619290755191,binomial (R9),
+Weibull fit,10,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9),
+Weibull fit,10,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9),
+Weibull fit,10,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,222,2064.1452649387184,222.0,geometric counts (R9),
+Weibull fit,20,1.0,1.3,0.1,T1,one full test,696,696,696,Weibull Fisher information,
+Weibull fit,20,1.0,1.3,0.1,T2,separate pass/fail test at each load,15914,15914.0,1733.8660252200461,binomial (R9),
+Weibull fit,20,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1625,1625.0,387.3108485417526,binomial (R9),
+Weibull fit,20,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",285,4914.053773064347,1096.4991149409095,Poisson count (R9),
+Weibull fit,20,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,1741,15987.139677523046,1741.0,geometric counts (R9),
+Weibull fit,20,1.0,1.3,0.2,T1,one full test,174,174,174,Weibull Fisher information,
+Weibull fit,20,1.0,1.3,0.2,T2,separate pass/fail test at each load,3985,3985.0,434.231869932672,binomial (R9),
+Weibull fit,20,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",407,407.0,97.00647098861127,binomial (R9),
+Weibull fit,20,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",72,1241.4451637215193,277.010302721914,Poisson count (R9),
+Weibull fit,20,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,443,4063.5648153679435,443.0,geometric counts (R9),
+Weibull fit,2,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",95,1641.998,365.553,simulated at the lowest load (1000 experiments),0.09933966736324695
+Weibull fit,5,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",95,1641.998,365.553,simulated at the lowest load (1000 experiments),0.09933966736324695
+Weibull fit,10,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",95,1641.998,365.553,simulated at the lowest load (1000 experiments),0.09933966736324695
+Weibull fit,20,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",95,1641.998,365.553,simulated at the lowest load (1000 experiments),0.09933966736324695
+Weibull fit,2,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,484.04,107.53,simulated at the lowest load (1000 experiments),0.1929618976979344
+Weibull fit,5,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,484.04,107.53,simulated at the lowest load (1000 experiments),0.1929618976979344
+Weibull fit,10,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,484.04,107.53,simulated at the lowest load (1000 experiments),0.1929618976979344
+Weibull fit,20,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,484.04,107.53,simulated at the lowest load (1000 experiments),0.1929618976979344
+Weibull fit,2,1.0,1.3,0.1,T3/ML,"record values, sequences run past the lowest load",64,1109.348,245.984,simulated at the lowest load (500 experiments),0.09587250628753774
+Weibull fit,5,1.0,1.3,0.1,T3/ML,"record values, sequences run past the lowest load",64,1109.348,245.984,simulated at the lowest load (500 experiments),0.09587250628753774
+Weibull fit,10,1.0,1.3,0.1,T3/ML,"record values, sequences run past the lowest load",64,1109.348,245.984,simulated at the lowest load (500 experiments),0.09587250628753774
+Weibull fit,20,1.0,1.3,0.1,T3/ML,"record values, sequences run past the lowest load",64,1109.348,245.984,simulated at the lowest load (500 experiments),0.09587250628753774
+Weibull fit,2,1.0,1.3,0.2,T3/ML,"record values, sequences run past the lowest load",19,326.57,73.166,simulated at the lowest load (500 experiments),0.1944004755215813
+Weibull fit,5,1.0,1.3,0.2,T3/ML,"record values, sequences run past the lowest load",19,326.57,73.166,simulated at the lowest load (500 experiments),0.1944004755215813
+Weibull fit,10,1.0,1.3,0.2,T3/ML,"record values, sequences run past the lowest load",19,326.57,73.166,simulated at the lowest load (500 experiments),0.1944004755215813
+Weibull fit,20,1.0,1.3,0.2,T3/ML,"record values, sequences run past the lowest load",19,326.57,73.166,simulated at the lowest load (500 experiments),0.1944004755215813
+lognormal fit,2,1.0,1.3,0.1,T2,separate pass/fail test at each load,1545,1545.0,160.8080886540154,binomial (R9),
+lognormal fit,2,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9),
+lognormal fit,2,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9),
+lognormal fit,2,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,162,1559.2964151329456,162.0,geometric counts (R9),
+lognormal fit,2,1.0,1.3,0.2,T2,separate pass/fail test at each load,387,387.0,40.380760023224184,binomial (R9),
+lognormal fit,2,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9),
+lognormal fit,2,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9),
+lognormal fit,2,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,41,396.9971035563809,41.0,geometric counts (R9),
+lognormal fit,5,1.0,1.3,0.1,T2,separate pass/fail test at each load,3093,3093.0,407.59318399531287,binomial (R9),
+lognormal fit,5,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9),
+lognormal fit,5,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9),
+lognormal fit,5,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,410,3115.0906582732,410.0,geometric counts (R9),
+lognormal fit,5,1.0,1.3,0.2,T2,separate pass/fail test at each load,776,776.0,102.44943035328227,binomial (R9),
+lognormal fit,5,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9),
+lognormal fit,5,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9),
+lognormal fit,5,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,104,793.8671736126765,104.0,geometric counts (R9),
+lognormal fit,10,1.0,1.3,0.1,T2,separate pass/fail test at each load,5886,5886.0,817.2043703712362,binomial (R9),
+lognormal fit,10,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9),
+lognormal fit,10,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9),
+lognormal fit,10,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,822,5927.068299257002,822.0,geometric counts (R9),
+lognormal fit,10,1.0,1.3,0.2,T2,separate pass/fail test at each load,1474,1474.0,204.89628701832683,binomial (R9),
+lognormal fit,10,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9),
+lognormal fit,10,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9),
+lognormal fit,10,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,208,1501.257885533276,208.0,geometric counts (R9),
+lognormal fit,20,1.0,1.3,0.1,T2,separate pass/fail test at each load,11525,11525.0,1636.3625690167282,binomial (R9),
+lognormal fit,20,1.0,1.3,0.1,T2,"one test to the highest load, breaking loads recorded",1335,1335.0,430.70143488098165,binomial (R9),
+lognormal fit,20,1.0,1.3,0.1,T4,"record counts, sequences run past the lowest load",267,3830.3818788591866,978.1467906628103,Poisson count (R9),
+lognormal fit,20,1.0,1.3,0.1,T5,separate inverse-sampling test at each load,1646,11602.368812348079,1646.0,geometric counts (R9),
+lognormal fit,20,1.0,1.3,0.2,T2,separate pass/fail test at each load,2887,2887.0,410.0912212749874,binomial (R9),
+lognormal fit,20,1.0,1.3,0.2,T2,"one test to the highest load, breaking loads recorded",334,334.0,107.75601441966133,binomial (R9),
+lognormal fit,20,1.0,1.3,0.2,T4,"record counts, sequences run past the lowest load",67,961.1819696013689,245.45256544722207,Poisson count (R9),
+lognormal fit,20,1.0,1.3,0.2,T5,separate inverse-sampling test at each load,419,2954.641691060638,419.0,geometric counts (R9),
+lognormal fit,2,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",97,1396.385,355.014,simulated at the lowest load (1000 experiments),0.09891547394912
+lognormal fit,5,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",97,1396.385,355.014,simulated at the lowest load (1000 experiments),0.09891547394912
+lognormal fit,10,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",97,1396.385,355.014,simulated at the lowest load (1000 experiments),0.09891547394912
+lognormal fit,20,1.0,1.3,0.1,T3,"record values, sequences run past the lowest load",97,1396.385,355.014,simulated at the lowest load (1000 experiments),0.09891547394912
+lognormal fit,2,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,404.242,102.931,simulated at the lowest load (1000 experiments),0.18988743801605087
+lognormal fit,5,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,404.242,102.931,simulated at the lowest load (1000 experiments),0.18988743801605087
+lognormal fit,10,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,404.242,102.931,simulated at the lowest load (1000 experiments),0.18988743801605087
+lognormal fit,20,1.0,1.3,0.2,T3,"record values, sequences run past the lowest load",28,404.242,102.931,simulated at the lowest load (1000 experiments),0.18988743801605087

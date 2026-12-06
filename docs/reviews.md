@@ -452,10 +452,36 @@ All three approve; no finding is open.
 
 ## Follow-up after the closing round (2026-12-03, commit c01a9a6)
 
-Two items that the second council round had accepted as stated limits were closed after all, and one record was corrected. No reviewer was involved; the council's third round (below, when recorded) reviews them.
+Two items that the second council round had accepted as stated limits were closed after all, and one record was corrected. No reviewer was involved; the council's third round (below) reviewed them.
 
 | Id | Severity | Finding (summary) | Disposition |
 |---|---|---|---|
 | O13 | should | The raw-data guard did not read free text and did not know transformed values. | **Applied** (D85). `Report.set_guard` checks every block, extra section and caption; case study 3 declares the excesses over its thresholds. Integers and decimals of one or two significant digits are not matched in text (stated in `docs/apps.md`). |
 | N12 | should | 'Record-breaking designs pay off when F is wanted at several loads' was not supported by a computation. | **Applied** (D86). `tables/multiload.csv` computes the cost for 2 to 20 loads; the report and §9.1 of the revision state the comparison from generated numbers. |
 | M27 | nit | One tie convention at t. | **Applied further** (D75): the convention is stated once, in `sequences.passes`, and used by every caller. |
+
+## Council review of the revision, round 3 (2026-12-06, commit 1749353)
+
+The three council reviewers of rounds 1 and 2 (M, N and O) read the changes since their round-2 snapshot (57f29d3, renamed 6be8d47 by the history rebuild): the round-2 fixes, the closing round with its own reviewers (P, Q, S) and the follow-up (D69 to D86). For the first time each received the whole repository and the data cache, so each ran the fast tests (452 passed) and case studies on the real data: M four quick runs and the full climate case (all 8 tables and the report identical to the committed ones), N three quick runs, O four quick runs. None ran the slow, data or network tests or Maple (no licence); M and O could not view the PDF pages (text extraction only), and N viewed one page. Every reviewer recomputed numbers independently: the four profile-likelihood intervals of Table 4 against an independent constrained profile (deviance 3.8415 at every end), the simulated Neyman-Pearson size (power 0.949 at 53 and 0.952 at 54 residual values, 100 000 experiments), every number of the multi-load table, and the tie convention on rounded data.
+
+| Reviewer | Verdict | Score (of 10) | Earlier findings still open | New findings |
+|---|---|---|---|---|
+| M | APPROVE | 9 | none of M10, M11, M23, M26, M28-M32 | M33, M34 (should); M35, M36 (nits) |
+| N | APPROVE | 8 | none of N10, N18, N25-N28, N12 | N29, N31 (should); N30, N32, N33 (nits) |
+| O | APPROVE | 9 | none; O13 restated as a calibration nit | O25, O26, O27 (nits); O13 (nit) |
+
+| Id | Severity | Finding (summary) | Disposition |
+|---|---|---|---|
+| M33 | should | 'Record-breaking designs pay off only against separate tests at many loads' was shown only for the record-count design; the reviewer's simulations of T3 (about 105 fibres) and T3/ML (about 75) contradicted it. | **Applied** (D86). The multi-load table adds T3 and T3/ML, sized by simulation at the lowest load: 108 and 73 fibres at relative RMSE 0.2, for any number of loads. The report, D86, the design document and §9.1 of the revision now restrict the conclusion to record counts and give both figures (two generated keys). |
+| M34 | should | The record-count (Poisson) coordinate is biased on rounded data by ties among records, without a note. | **Applied** (D92). `coord_from_sequences` labels the interval 'poisson (tied records)', adds a note and warns; the limit is in `docs/apps.md`. |
+| M35, N32, O13 | nit | The text-guard rule was misdescribed, and it missed short listings of coarse values (the six weakest fibre strengths) while refusing blocks of unrelated three-digit decimals in up to 22 % of random blocks. | **Applied** (D85). New rule on the local density of the observations (Poisson-binomial chance at most 10⁻⁴, at least 4 matches); six weakest strengths refused, no false refusal in 12 000 random blocks; detection rates and limits stated in `docs/apps.md`. |
+| M36 | nit | (a) Stale test counts; (b) a generated sentence without antecedent; (c) `binary_kl` imprecise for nearly equal arguments. | **Applied** (D93): counts updated in CHANGELOG, `docs/reproducibility.md` and `docs/verification.md`; the first clause names its subject; `binary_kl` in the form a·g(δ/a) + (1 − a)·g(−δ/(1 − a)), accurate to 10⁻¹⁵ against 50-digit arithmetic. |
+| N29 | should | The profile interval's inner search could enter ξ < −1 and narrow the interval (1 of 36 light-tailed samples). | **Applied** (D90). The inner objective is +∞ for ξ ≤ −1; the reviewer's sample now gives 1.0528–1.3125 (was 1.0547–1.2874); regression test on that sample. The Table 4 intervals are unchanged. |
+| N30 | nit | `fit_parent(x, 'gev')` could raise OverflowError from the second start. | **Applied** (D90). ln σ ≥ 700 is an infeasible point; a failing start is skipped with a note; regression test on the reviewer's sample. |
+| N31 | should | 20 of 157 Central Park maxima equal the fixed level 35.0 °C (95 °F), so the empirical coordinate depends on the tie convention; the data card gave the resolution as 0.5. | **Applied** (D91). `fixed_levels.csv` gains `ties_at_t` and the jitter range of F̄(t) (0.662–0.726 against 0.637 with x > t and 0.708 from the GEV); the report states it; the data cards note the whole-degree Fahrenheit grid. |
+| N33 | nit | §9.1 said 'lower records at or above t'. | **Applied.** 'above t'. |
+| O25 | nit | `quantile_from_sample` could run for hours at q = 10⁻¹². | **Applied** (D87). Log-space conditions; same answers on 306 configurations; regression test. |
+| O26 | nit | Counts written as words were outside the number checker. | **Applied** (D88). The checker reads three to twelve; 26 occurrences classified; the generator asserts the five that restate computed counts; 'The three are cases …' reworded. |
+| O27 | nit | Without git history the source could not be tied to the run commit. | **Applied** (D89). `src_sha256` in `provenance.csv`, checked by the generator with or without git. |
+
+The code fixes are commits 861eefd and 6911342; the four cases were rerun from 6911342 and the revision regenerated (280 numbers; against the reviewed snapshot only the two new keys and the run commit differ). The dead statement in the data fetcher noted during the follow-up was removed in the same commit. The fixes of this round were verified here (tests, reviewers' samples, reruns); they were not sent back to the reviewers.

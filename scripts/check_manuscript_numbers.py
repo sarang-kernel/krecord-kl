@@ -26,6 +26,8 @@ Checks, each of which must pass (exit status 1 otherwise):
    and the text just before it), and every row must match exactly as many occurrences
    as its ``count`` column says (1 if empty),
    so a new number in the text fails the check until it is generated or classified.
+   The number words three to twelve outside mathematics are listed the same way (review
+   finding O26); "one" and "two" are not read, being ordinary words of the text.
    ``--list-integers`` prints the occurrences with their context.
 """
 from __future__ import annotations
@@ -128,6 +130,11 @@ def integer_occurrences(tex):
         if in_math and int(m.group()) < 10 and len(m.group()) == 1:
             continue
         out.append((m.group(), body[max(0, m.start() - 40):m.start()]))
+    # counts written as words (review finding O26): three to twelve, outside mathematics; "one" and "two"
+    # are not read, since they serve as ordinary words throughout ("one sequence", "the two terms")
+    for m in re.finditer(r"\b(three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b", body, re.I):
+        if not any(a <= m.start() < b for a, b in spans):
+            out.append((m.group().lower(), body[max(0, m.start() - 40):m.start()]))
     return out
 
 
@@ -178,7 +185,7 @@ def main(argv=None):
         return 1
     print(f"OK ({TEX}): numbers.tex and numbers_full.csv reproduce byte for byte; "
           f"{n_used} keys used, {n_defined} defined; no hard-coded decimals in the body; "
-          f"{n_int} integer literals, each classified in integer_literals.csv")
+          f"{n_int} integer literals and number words, each classified in integer_literals.csv")
     return 0
 
 

@@ -2,7 +2,9 @@
 
 ## Unreleased (2026-12-03)
 
-Closing the points left open on 2 December 2026 (decisions D75–D86). The library core is unchanged.
+Closing the points left open on 2 December 2026 (decisions D75–D93). The library core is unchanged.
+
+- **Third council round (2026-12-06; commits 861eefd and 6911342):** the three council reviewers approve (`docs/reviews.md`). Fixes: the multi-load table adds the designs that record the values of the records (T3 108 and T3/ML 73 fibres at relative RMSE 0.2), and the conclusion of §9.1 now concerns record counts only (D86); the report-text guard is calibrated on the density of the observations (D85); `quantile_from_sample` decides in log space (D87); number words are classified by the checker (D88); `provenance.csv` records a content hash of the code (D89); the profile interval stays in ξ > −1 and the GEV fit no longer overflows (D90); maxima tied at a fixed level are counted and jittered, and the temperature cards note the Fahrenheit grid (D91); the record-count coordinate flags tied records (D92); `binary_kl` is accurate for nearly equal arguments (D93). The four cases were rerun from 6911342; the revision has 280 generated numbers, of which only the two new ones and the run commit changed.
 
 - **Follow-up (commit c01a9a6 and after):** the tie convention at t is one public function, `sequences.passes` (D75); the raw-data guard reads the report text and knows the excesses over the GPD thresholds (D85, finding O13); case study 1 computes the cost of estimating F at several loads (`tables/multiload.csv`, D86, finding N12), and the revision states the result from generated numbers (278 in all); the four cases were rerun from c01a9a6 on the Windows host and agree with the Linux runs from 19ac045 to within 1.5 × 10⁻⁶ relative; the thesis Goel (2019) is checked through its Shodhganga record; display (2.5) of the corrected manuscript no longer overflows the line.
 
@@ -11,7 +13,7 @@ Closing the points left open on 2 December 2026 (decisions D75–D86). The libra
 - **Cross-checks:** the R/MPFR comparison was rerun against the current library, with figure titles and the claim-precision paragraph written from the data (D82); a Maple check is ready to run, with a dry run of its algorithm in mpmath that agrees with MPFR at all 324 points tried (D83).
 - **Review:** a closing review round of two passes; all three reviewers approve (`docs/reviews.md`).
 - **Case studies:** all four rerun from commit 19ac045 with the data fetched again (every pinned file matched); the previously generated numbers of the revision are unchanged, and the revision gains the simulated Neyman–Pearson size and the profile-likelihood intervals.
-- **Tests** (2026-12-03): 449 fast tests pass (278 under `tests/`, 171 under `tests/apps/`) in 27 s; the 20 slow, 7 data and 7 network tests pass in 217 s.
+- **Tests** (2026-12-06, at the run commit 6911342 on the Windows host): all 494 tests pass in 768 s: 460 fast (278 under `tests/`, 182 under `tests/apps/`; about 115 s alone), 20 slow (7 library, 13 toolkit), 7 data and 7 network. On 3 December, at 055b027 on the Linux machine, 449 fast tests passed in 27 s and the 20 slow, 7 data and 7 network tests in 217 s.
 
 ## 2026-12-02
 

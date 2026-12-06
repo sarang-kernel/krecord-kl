@@ -279,6 +279,8 @@ def design(c):
     c.count("des.repsmin", reps["gev-return-level"], "coverage.csv reps (GEV return level)")
     short = [r for r in cov if f(r, "coverage") < f(r, "nominal") - 3 * f(r, "coverage_se")]
     c.count("des.short", len(short), "coverage.csv rows below nominal by more than 3 SE")
+    # "four standard routes" in Section 9.4 (review finding O26)
+    assert {"np-bootstrap", "weibull-param-bootstrap", "product-limit", "gev-return-level"} <= {r["route"] for r in cov}
     gf = [r for r in short if r["route"] == "garwood-fixed"]
     npb = sorted((r for r in short if r["route"] == "np-bootstrap"), key=lambda r: int(float(r["N"])))
     assert len(gf) == 1 and len(npb) == 2 and len(short) == 3
@@ -310,6 +312,8 @@ def design(c):
 # ---------------------------------------------------------------- numerics and cross-checks
 def numerics(c):
     acc = [r for r in rows(ROOT / "results/diagrams/accuracy_map.csv") if r["rel_error"].strip()]
+    # "Five regimes are used" (review finding O26): the branches of the float evaluation drawn in regime_map.csv
+    assert len({r["regime"] for r in rows(ROOT / "results/diagrams/regime_map.csv")}) == 5
     wD = max(f(r, "rel_error") for r in acc if r["function"] == "D")
     wP = max(f(r, "rel_error") for r in acc if r["function"] == "D_prime")
     wAll = max(f(r, "rel_error") for r in acc)
@@ -407,6 +411,8 @@ def reliability(c):
     lw = H1 ** (-1.0 / cw)
     c.fix("cs1.fitc", cw, 2, "Weibull shape from coordinates.csv F at t = 1.0 and 1.3 (fitted Weibull)")
     c.fix("cs1.B1fit", lw * (-math.log(0.99)) ** (1.0 / cw), 3, "B1 life of the fitted Weibull (same source)")
+    # "five destructive designs" (O26): T1-T5; T3/ML and T4/ML are estimators of T3 and T4, not designs
+    assert {r["design"].split("/")[0] for r in rows(APPS / "reliability/tables/designs.csv")} == {"T1", "T2", "T3", "T4", "T5"}
     # F wanted at several loads (review finding N12): multiload.csv, fitted Weibull, the larger target error
     from krecord_kl.apps.cases import cs1_reliability as _cs1   # settings from the code constants (M10)
     eps, Ks = _cs1.MULTI_EPS[-1], tuple(_cs1.MULTI_K)
@@ -436,6 +442,14 @@ def reliability(c):
     c.count("cs1.mlTfiveMax", round(t5[k1]), "multiload.csv destroyed_mean (T5, most loads)")
     c.count("cs1.mlramp", round(ramp[k0]), "multiload.csv destroyed_mean (T2, one test to the highest load)")
     c.count("cs1.mlTone", round(t1[k0]), "multiload.csv destroyed_mean (T1, full test)")
+    # record-breaking designs that record the values (review finding M33): simulated, independent of K
+    pl = {K: destroyed("T3", K) for K in Ks}
+    mlw = {K: destroyed("T3/ML", K) for K in Ks}
+    for d_ in (pl, mlw):
+        assert max(d_.values()) == min(d_.values())
+    assert pl[k0] <= 0.5 * t4[k0] and mlw[k0] <= 0.5 * t4[k0]   # "far less" than record counts
+    c.count("cs1.mlTthreePL", round(pl[k0]), "multiload.csv destroyed_mean (T3, product limit; simulated)")
+    c.count("cs1.mlTthreeML", round(mlw[k0]), "multiload.csv destroyed_mean (T3/ML, Weibull record likelihood; simulated)")
 
 
 def climate(c):
@@ -450,6 +464,11 @@ def climate(c):
     g = rows(APPS / "climate/tables/gates.csv")
     rej = [r for r in g if r["verdict"] == "rejected"]
     assert {r["series"] for r in rej} == {"Venice sea level", "Fort Collins TMAX"}
+    # counts written as words in Section 9.2 (review finding O26): six series, of which the other four passed the
+    # gate; three values per year in the r-largest model
+    assert len(cards) == 6 and len({r["series"] for r in cards} - {r["series"] for r in rej}) == 4
+    from krecord_kl.apps.cases import cs2_climate as _cs2w
+    assert max(_cs2w.VENICE_J) == 3
     c.sig("cs2.rejp", max(f(r, "holm_adjusted") for r in rej), 1, "gates.csv Holm-adjusted p (rejected series)")
     g2 = one(g, series="Fort Collins precipitation", test="G2 lag-1 rank autocorrelation")
     c.sig("cs2.fcpG2raw", f(g2, "p_value"), 2, "gates.csv FC precipitation G2 raw p")
@@ -609,10 +628,11 @@ def insurance(c):
 
 def software(c):
     c.given("sw.version", kk.__version__)
-    commits = set()
+    commits, trees = set(), set()
     for case in ("reliability", "climate", "insurance", "design"):
         pv = {r["key"]: r["value"] for r in rows(APPS / case / "provenance.csv")}
         commits.add(pv["git_commit"][:7])
+        trees.add(pv["src_sha256"])
         assert pv.get("git_code_state", "clean") == "clean", (case, pv.get("git_code_state"))
     assert len(commits) == 1, commits
     run = commits.pop()
@@ -625,8 +645,10 @@ def software(c):
         assert gitexe, "git is needed to compare src/ with the run commit"
         res = subprocess.run([gitexe, "diff", "--quiet", "--no-textconv", run, "--", "src"], cwd=ROOT)
         assert res.returncode == 0, f"src/ differs from the case-run commit {run}; rerun the cases"
-    else:
-        print(f"note: not a git checkout; src/ was not compared with the run commit {run}", file=sys.stderr)
+    # and, with or without git history, the content hash of the package recorded by every case (O27)
+    from krecord_kl.apps.data.provenance import src_tree_sha256
+    assert len(trees) == 1 and trees.pop() == src_tree_sha256(ROOT / "src" / "krecord_kl"), \
+        "src/ differs from the code that produced results/apps; rerun the cases"
     c.text("sw.runcommit", run, "results/apps/*/provenance.csv git_commit (all four cases); src/ equal to it")
 
 
