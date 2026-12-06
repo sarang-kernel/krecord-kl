@@ -113,6 +113,38 @@ def _multiload(parent, pname, weib):
     return rows
 
 
+def _multiload_sim(ctx, parent, pname, weibull_truth, design_rows, reps_main, reps_ml):
+    """Sequences needed by the record-breaking designs that use the record values (review finding M33): T3 with
+    the product-limit estimator and, under the fitted Weibull, T3/ML. One set of sequences run past the lowest load
+    serves every load above it, so the size does not depend on K; the relative error is largest at the lowest load,
+    so the size is the smallest R whose simulated relative RMSE there meets the target. The search starts from the
+    simulated R = 50 row of the designs table scaled as 1/sqrt(R) and steps up by half the scaled shortfall."""
+    t_low = min(LOADS)
+    rows = []
+    for design in ("T3", "T3/ML") if weibull_truth else ("T3",):
+        ref = [r for r in design_rows if r["design"] == design and r["parent"] == pname and r["t"] == t_low
+               and r["kind"] == "simulated" and r["size"] == max(SIM_R)]
+        if not ref or not np.isfinite(ref[0]["rel_rmse"]):
+            continue
+        reps = reps_ml if "/ML" in design else reps_main
+        for eps in MULTI_EPS:
+            g = ctx.rng(f"multiload:{pname}:{design}:{eps}")
+            R = max(2, math.ceil((ref[0]["rel_rmse"] * math.sqrt(max(SIM_R)) / eps) ** 2))
+            for _ in range(15):
+                run = simulate_destructive_designs(parent, t_low, [design], {design: (R,)}, reps, rng=g)[0]
+                if run.rel_rmse <= eps:
+                    break
+                R += max(1, math.ceil(R * ((run.rel_rmse / eps) ** 2 - 1) / 2))
+            for K in MULTI_K:
+                rows.append({"parent": pname, "n_loads": K, "t_low": t_low, "t_high": max(LOADS),
+                             "target_rel_rmse": eps, "design": design,
+                             "scheme": "record values, sequences run past the lowest load", "size": R,
+                             "loaded_mean": run.loaded_mean, "destroyed_mean": run.destroyed_mean,
+                             "basis": f"simulated at the lowest load ({reps} experiments)",
+                             "achieved_rel_rmse": run.rel_rmse})
+    return rows
+
+
 def _multiload_text(rows):
     """Computed summary of the multi-load table for the fitted Weibull at the looser target."""
     w = [r for r in rows if r["parent"] == "Weibull fit" and r["target_rel_rmse"] == max(MULTI_EPS)]
@@ -139,7 +171,19 @@ def _multiload_text(rows):
     t1 = [r for r in w if r["n_loads"] == K0 and r["design"] == "T1"]
     if t1:
         text += f", and a full test analysed with the Weibull model destroys {t1[0]['destroyed_mean']:.0f}"
-    return text + "."
+    text += "."
+    # the record-breaking designs that use the record values (review finding M33)
+    rv = {r["design"]: r for r in w if r["n_loads"] == K0 and r["design"] in ("T3", "T3/ML")}
+    if rv:
+        parts = [f"{rv[d]['destroyed_mean']:.0f} with "
+                 f"{'the product-limit estimator (T3)' if d == 'T3' else 'the Weibull record likelihood (T3/ML)'}"
+                 for d in ("T3", "T3/ML") if d in rv]
+        fewer = all(r["destroyed_mean"] < t4[0]["destroyed_mean"] for r in rv.values())
+        text += (" By simulation at the lowest load, record-breaking designs that record the values of the records "
+                 f"destroy {' and '.join(parts)} fibres for any number of loads: "
+                 f"{'fewer than' if fewer else 'not fewer than'} record counts (T4), against "
+                 f"{one['destroyed_mean']:.0f} for the one ramped proof test.")
+    return text
 
 
 def _basis(r, reps):
@@ -190,13 +234,16 @@ def _check_text(design_rows):
         over = {k: v for k, v in small.items() if v < -0.10}
         close = {k: v for k, v in small.items() if abs(v) <= 0.10}
         parts = []
+        # the first clause names its subject; later clauses refer back to it (review finding M36)
         if under:
             parts.append(f"the analytic values understate the simulated RMSE of {label(under)} by up to "
                          f"{100 * max(under.values()):.0f} %")
         if over:
-            parts.append(f"they overstate it for {label(over)} by up to {100 * -min(over.values()):.0f} %")
+            parts.append(("they overstate it" if parts else "the analytic values overstate the simulated RMSE")
+                         + f" for {label(over)} by up to {100 * -min(over.values()):.0f} %")
         if close:
-            parts.append(f"they agree within {100 * max(abs(v) for v in close.values()):.0f} % for {label(close)}")
+            parts.append(("they agree" if parts else "the analytic and simulated values agree")
+                         + f" within {100 * max(abs(v) for v in close.values()):.0f} % for {label(close)}")
         out.append("At the smallest sizes " + "; ".join(parts) + ".")
     text = " ".join(out)
     ml = [r for r in sims if r["design"] == "T3/ML" and np.isfinite(r["coverage"])]
@@ -308,14 +355,19 @@ def run(ctx):
                                         "basis": _basis(r, reps_ml if '/ML' in r.design else reps_main)})
     write_table(design_rows, T / "designs.csv", guard=guard, exempt=("t", "size"))
     multi_rows = []
-    for pname, (par, weib) in models.items():
-        multi_rows += _multiload(par, pname, weib)
+    with log.timed("multi-load designs"):
+        for pname, (par, weib) in models.items():
+            multi_rows += _multiload(par, pname, weib)
+            multi_rows += _multiload_sim(ctx, par, pname, weib is not None, design_rows, reps_main, reps_ml)
     write_table(multi_rows, T / "multiload.csv", guard=guard, exempt=("n_loads", "t_low", "t_high", "target_rel_rmse",
                                                                        "size"))
-    rep.table(T / "multiload.csv", "F wanted at several loads (review finding N12): fibres loaded and destroyed for a "
-              "target relative RMSE of F-hat(t) at every one of K loads evenly spaced over the two proof loads, from "
-              "the large-sample formulas of the designs table (R1, R9), for each design and testing scheme and both "
-              "fitted families.", template="none", source="data", measure="no")
+    rep.table(T / "multiload.csv", "F wanted at several loads (review findings N12, M33): fibres loaded and destroyed "
+              "for a target relative RMSE of F-hat(t) at every one of K loads evenly spaced over the two proof loads. "
+              "T1, T2, T4 and T5 from the large-sample formulas of the designs table (R1, R9); the record-breaking "
+              "designs that use the record values (T3, product limit; T3/ML, Weibull record likelihood with survivor "
+              "counts, under the fitted Weibull only, where its model holds) by simulation at the lowest load, where "
+              "the relative error is largest, with achieved_rel_rmse the simulated value at the size found.",
+              template="none", source="data", measure="no")
     rep.table(T / "designs.csv", "Destructive-test designs T1-T5 at each load and size, for the fitted Weibull and "
               "the fitted lognormal as truth: mean fibres loaded and destroyed, relative RMSE of F-hat(t), and the "
               "coverage (with Monte Carlo SE) and mean width of the design's nominal 95 % interval for F(t). Analytic "

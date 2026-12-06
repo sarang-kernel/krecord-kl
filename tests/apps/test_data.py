@@ -234,3 +234,19 @@ def test_load_each_cached_data_set(did):
     if not any(r.dataset_id == did for r in read_manifest(DEFAULT_CACHE)):
         pytest.skip(f"{did} is not cached")
     assert len(F.load(did, DEFAULT_CACHE)) > 0
+
+
+def test_src_tree_hash_ignores_line_endings_and_sees_every_change(tmp_path):
+    # review finding O27: a copy without git history can check that its code is the code of the runs
+    import shutil
+    from pathlib import Path
+    from krecord_kl.apps.data.provenance import src_tree_sha256
+    pkg = Path(__file__).resolve().parents[2] / "src" / "krecord_kl"
+    copy = tmp_path / "krecord_kl"
+    shutil.copytree(pkg, copy, ignore=shutil.ignore_patterns("__pycache__"))
+    assert src_tree_sha256(copy) == src_tree_sha256(pkg)
+    f = copy / "apps" / "sequences.py"
+    f.write_bytes(f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    assert src_tree_sha256(copy) == src_tree_sha256(pkg)
+    f.write_bytes(f.read_bytes() + b"# changed\r\n")
+    assert src_tree_sha256(copy) != src_tree_sha256(pkg)

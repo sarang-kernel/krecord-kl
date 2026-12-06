@@ -344,6 +344,8 @@ def _loglik_factory(family, x, fixed):
 def _gev_nll_grad(th, x):
     """Negative log-likelihood of the GEV in (mu, ln sigma, xi) and its gradient."""
     mu, ls, xi = th
+    if not ls < 700.0:                     # exp would overflow: out of range like an infeasible point (N30)
+        return 1e10, np.zeros(3)
     sg = math.exp(ls)
     n = x.size
     w = (x - mu) / sg
@@ -495,10 +497,14 @@ def fit_parent(x, family, floc="auto"):
         # did not move (review finding M11)
         g = _fit_gumbel(x)
         for xi0 in (0.05, -0.05):
-            p2 = _fit_gev(x, start=[g["loc"], math.log(g["sigma"]), xi0])
-            th2 = np.array([p2[n] for n in names])
-            ll2 = f(th2)
-            th2, ll2 = _newton_finish(f, th2, ll2) if np.isfinite(ll2) else (th2, ll2)
+            try:                            # a start that fails numerically is skipped (review finding N30)
+                p2 = _fit_gev(x, start=[g["loc"], math.log(g["sigma"]), xi0])
+                th2 = np.array([p2[n] for n in names])
+                ll2 = f(th2)
+                th2, ll2 = _newton_finish(f, th2, ll2) if np.isfinite(ll2) else (th2, ll2)
+            except (ArithmeticError, ValueError, np.linalg.LinAlgError):
+                notes.append(f"gev: the second start at xi = {xi0:+.2f} failed numerically and was skipped")
+                continue
             if np.isfinite(ll2) and ll2 > ll:
                 theta, ll = th2, ll2
                 p.update(dict(zip(names, map(float, theta))))

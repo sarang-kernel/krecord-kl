@@ -96,3 +96,41 @@ def test_return_level_profile_interval_light_tail_and_unit_invariance():
     b = return_level_profile_interval(100 * x, m100, 10)
     assert abs(a[0] - b[0] / 100) < 1e-6 * abs(a[0]) and abs(a[1] - b[1] / 100) < 1e-6 * abs(a[1])
     assert abs(a[0] - 1.2569985) < 1e-6           # the end at deviance chi2_1(0.95), checked by a constrained fit
+
+
+# samples of review findings N29 and N30 (GEV, xi = -0.9 and -0.7, n = 30), as supplied by the reviewer
+_N29 = [0.5749994825922832, 0.03465951538717977, -0.21953332899584443, 0.7328912871781644, 0.960197098403525, -0.32138393258155307, 1.0465751009421205, -0.4640422110169927, 0.7328012381036827, 0.48541956727760627, -0.8004375065223364, 0.287722513109182, 0.18599188371130232, 0.9370399655639532, 1.0678633187290627, -0.7282420368153724, 0.6187409060944631, 0.6339460599175899, 0.051786103133601616, 0.36049330194857704, 0.3204499462686356, -0.24372604263567496, 1.0299011408099512, 0.049833850239250355, 0.8907356480673974, 0.32278391983630106, 0.8518718292134407, -0.022161931263701137, 0.5848994312981813, 1.0907334759813274]
+_N30 = [0.44869396715834736, 0.13123375914925017, -0.311048004468202, 0.921443550478871, 0.6685150019329691, 0.07949132551071736, 1.1991316873302889, -0.856480935141507, -1.8377418576399636, 0.7005998798258626, -1.0225279151717683, -0.5023128837573853, 1.2077908492942235, 0.8909901923004102, 0.7002585508420045, 0.2905579091259003, -1.0545941943396853, 0.6725787537848099, 1.0920140980150017, 1.2595439826824735, 0.3194338009962037, 1.2732851786010952, 1.2558011370644089, -0.06076513041262396, 0.77166591176502, 0.5128171464876639, 0.24198842141241717, 0.6487601833162163, 0.1282503435012949, 0.6558441852430248]
+
+
+def test_profile_interval_keeps_the_inner_search_inside_xi_above_minus_one():
+    # review finding N29: the inner maximisation entered xi < -1, raised l-hat and narrowed the interval
+    from scipy import optimize, stats
+    from krecord_kl.apps.extremes import _gev_mu, return_level_profile_interval
+    from krecord_kl.apps.fitting import _logpdf_sum, fit_parent
+    x = np.asarray(_N29)
+    m = fit_parent(x, "gev")
+    lo, hi = return_level_profile_interval(x, m, 100)
+    y = -np.log1p(-1.0 / 100)
+
+    def prof(z):                                     # independent profile over xi in (-1, 1), many starts
+        f = lambda th: -_logpdf_sum("gev", {"loc": _gev_mu(z, np.exp(th[0]), th[1], y), "sigma": np.exp(th[0]),
+                                            "xi": th[1]}, x)
+        best = np.inf
+        for ls0 in np.log(m.params["sigma"]) + np.array([-0.5, 0.0, 0.5, 1.0]):
+            for xi0 in (-0.95, -0.8, -0.5, -0.2, 0.1):
+                r = optimize.minimize(lambda th: f(th) if np.isfinite(f(th)) else 1e300, [ls0, xi0],
+                                      method="L-BFGS-B", bounds=[(None, None), (-0.999, 1.0)])
+                best = min(best, r.fun)
+        return -best
+    lhat = max(prof(float(m.parent.isf(0.01)) if hasattr(m.parent, "isf") else 0.0), m.loglik)
+    crit = stats.chi2.ppf(0.95, 1)
+    for z in (lo, hi):
+        assert abs(2 * (lhat - prof(z)) - crit) < 0.05
+
+
+def test_gev_fit_returns_instead_of_overflowing():
+    # review finding N30: the second start at xi = -0.05 raised OverflowError
+    from krecord_kl.apps.fitting import fit_parent
+    m = fit_parent(np.asarray(_N30), "gev")
+    assert np.isfinite(m.loglik)

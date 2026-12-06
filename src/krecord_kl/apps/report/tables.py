@@ -22,8 +22,8 @@ class RawGuard:
     fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing. The guard
     matches exact values only: transforms of the observations are matched only when they are declared to it
     (unit conversions, excesses over thresholds; review finding O13), and summaries fine enough to
-    reconstruct the data are avoided by construction (for example a coarse ECDF grid). check_text applies the
-    same rule to the numbers in a block of report text (review finding O13)."""
+    reconstruct the data are avoided by construction (for example a coarse ECDF grid). check_text reads the
+    decimal numbers of a block of report text and refuses runs of observations that chance does not explain."""
 
     def __init__(self, arrays, min_rows=5, min_matches=5, min_fraction=0.5):
         vals = []
@@ -46,24 +46,50 @@ class RawGuard:
         if hits >= self.min_matches and hits >= self.min_fraction * a.size:
             raise RawDataError(f"column {name!r}: {hits} of {a.size} values equal observations of the data")
 
-    _NUMBER = re.compile(r"(?<![\w.])[-\u2212]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\w])")
+    _DECIMAL = re.compile(r"(?<![\w.])[-\u2212]?\d+\.(\d+)(?![\w.])")   # positional decimals, not versions
 
-    @staticmethod
-    def _significant(token):
-        digits = token.lstrip("-\u2212").split("e")[0].split("E")[0].replace(".", "").lstrip("0")
-        return len(digits)
+    def check_text(self, name, text, *, min_matches=4, alpha=1e-4, window=25):
+        """Refuses a block of report text whose decimal numbers equal observations more often than chance
+        allows (review findings O13). Each distinct decimal number v with d decimals is compared with the
+        observations on its own lattice, step h = 10^-d: its chance of matching by coincidence is taken as
+        the fraction of the 2 * window + 1 lattice points around v that are observations. The block is
+        refused when at least min_matches numbers equal observations and the probability of at least that
+        many coincidental matches (a Poisson-binomial tail) is at most alpha. A p-value written with two
+        decimals beside rain recorded in hundredths matches almost surely by chance and does not count; a
+        list of the weakest fibre strengths, where observations are sparse, does. Integers (years, counts)
+        and numbers in exponent notation are not read. Where nearly every lattice value is an observation
+        (the dense middle of a sample) a listing cannot be told from coincidence and is not detected."""
+        if self._obs.size == 0:
+            return
+        seen, p, hits = set(), [], 0
+        for m in self._DECIMAL.finditer(str(text or "")):
+            d = len(m.group(1))
+            v = float(m.group(0).replace("\u2212", "-"))
+            if (v, d) in seen:
+                continue
+            seen.add((v, d))
+            h = 10.0 ** -d
+            k = round(v / h)
+            lo, hi = np.searchsorted(self._obs, [(k - window - 0.5) * h, (k + window + 0.5) * h])
+            near = self._obs[lo:hi]
+            on = np.unique(np.round(near[np.abs(near / h - np.round(near / h)) < 1e-6] / h))
+            p.append(min(1.0, on.size / (2 * window + 1)))
+            hits += int(np.isin(v, self._obs))
+        if hits < min_matches:
+            return
+        tail = _poisson_binomial_tail(p, hits)
+        if tail <= alpha:
+            raise RawDataError(f"text {name!r}: {hits} of {len(p)} decimal numbers equal observations of the data "
+                               f"(chance of so many coincidences {tail:.1e})")
 
-    def check_text(self, name, text):
-        """Refuses a block of text whose numbers equal observations by the rule of check (at least
-        min_rows numbers, of which at least min_matches and min_fraction equal observations). Only decimal
-        numbers with at least three significant digits count: integers (years, counts) and two-digit decimals
-        (p-values such as 0.56) coincide with integer-valued or coarsely recorded data (daily discharge, rain
-        in hundredths of an inch) without revealing anything, so a listing of such observations in text is
-        not detected."""
-        toks = [m.group() for m in self._NUMBER.finditer(str(text or ""))]
-        nums = [float(t.replace("\u2212", "-")) for t in toks if "." in t and self._significant(t) >= 3]
-        if nums:
-            self.check(name, nums)
+def _poisson_binomial_tail(p, m):
+    """P(M >= m) for M the number of successes of independent trials with success probabilities p."""
+    dist = np.zeros(len(p) + 1)
+    dist[0] = 1.0
+    for pi in p:
+        dist[1:] = dist[1:] * (1.0 - pi) + dist[:-1] * pi
+        dist[0] *= 1.0 - pi
+    return float(dist[m:].sum())
 
 
 def _columns(rows):

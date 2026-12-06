@@ -102,7 +102,12 @@ def _poisson_coordinate(n, R, level):
 
 def coord_from_sequences(seqs, t, level=0.95):
     """Records-only exact coordinate: Garwood interval for the Poisson count of k-record values
-    under a declared pass-t stopping rule (R3)."""
+    under a declared pass-t stopping rule (R3).
+
+    The Poisson law of the count holds for a continuous parent. When any sequence had tied arrivals (n_tied > 0,
+    rounded data), ties among the record values shorten the count and the interval is biased (review finding
+    M34): the method is then labelled 'poisson (tied records)' instead of 'poisson-exact', the coordinate carries a
+    note, and a warning is issued. coord_from_stopping_counts stays valid on rounded data."""
     _check_level(level)
     seqs = list(seqs)
     if not seqs:
@@ -118,9 +123,18 @@ def coord_from_sequences(seqs, t, level=0.95):
     R = len(seqs)
     k, kind = seqs[0].k, seqs[0].kind
     v, lo, hi = _poisson_coordinate(n, R, level)
-    return Coordinate(kind=kind, value=v, ci_low=lo, ci_high=hi, level=level, method="poisson-exact", t=float(t),
+    tied = sum(int(getattr(q, "n_tied", 0) or 0) for q in seqs)
+    notes, method = (), "poisson-exact"
+    if tied:
+        method = "poisson (tied records)"
+        notes = (f"{tied} tied arrivals among the records: the Poisson law of the record count assumes a continuous "
+                 f"parent, and ties shorten the count, so this interval is biased; coord_from_stopping_counts stays "
+                 f"valid on rounded data",)
+        import warnings
+        warnings.warn(notes[0], stacklevel=2)
+    return Coordinate(kind=kind, value=v, ci_low=lo, ci_high=hi, level=level, method=method, t=float(t),
                       k=float(k), prob=math.exp(-v / k), prob_ci=(math.exp(-hi / k), math.exp(-lo / k)),
-                      n_events=int(n), exposure=float(R))
+                      n_events=int(n), exposure=float(R), notes=notes)
 
 
 def coord_from_counts(L, t, k=1, kind="lower", level=0.95):
@@ -265,6 +279,16 @@ def coord_bootstrap(x, t, k=1, kind="upper", level=0.95, B=999, *, rng):
                       notes=("approximate",))
 
 
+def _smallest_n(ok, x):
+    """Smallest n >= 1 with ok(n), for a condition monotone in n whose boundary lies within a step of x."""
+    n = max(1, math.ceil(x))
+    while n > 1 and ok(n - 1):
+        n -= 1
+    while not ok(n):
+        n += 1
+    return n
+
+
 def quantile_from_sample(x, q, level=0.95):
     """Sample q-quantile with the distribution-free order-statistic interval [X_(l), X_(u)],
     l = binom.ppf(a/2, N, q), u = binom.ppf(1 - a/2, N, q) + 1; it exists only if 1 <= l and u <= N."""
@@ -284,18 +308,11 @@ def quantile_from_sample(x, q, level=0.95):
     if 1 <= l_ and u_ <= N:
         return Quantile(q=q, estimate=est, ci=(float(x[l_ - 1]), float(x[u_ - 1])), ranks=(l_, u_), level=level,
                         note=f"distribution-free, ranks {l_} and {u_} of {N}")
-    # smallest n with an interval: rank l >= 1 needs (1 - q)^n < a/2, rank u <= n needs q^n <= a/2
-    # (closed form; the earlier search over n took minutes for small q, review finding O19)
-    n = max(math.floor(math.log(a / 2) / math.log1p(-q)) + 1, math.ceil(math.log(a / 2) / math.log(q)), N + 1)
-    while n > N + 1:                      # guard against rounding at the boundary: step down while still valid
-        l2, u2 = ranks(n - 1)
-        if not (1 <= l2 and u2 <= n - 1):
-            break
-        n -= 1
-    while True:                           # and up until valid
-        l2, u2 = ranks(n)
-        if 1 <= l2 and u2 <= n:
-            break
-        n += 1
+    # smallest n with an interval: rank l >= 1 needs (1 - q)^n < a/2, rank u <= n needs q^n <= a/2. Both are
+    # decided in log space (review findings O19, O25): binom.ppf is not resolved in double precision for
+    # very small q, and a search driven by it ran for hours at q = 1e-12
+    la = math.log(a / 2)
+    n = max(_smallest_n(lambda m: m * math.log1p(-q) < la, la / math.log1p(-q)),
+            _smallest_n(lambda m: m * math.log(q) <= la, la / math.log(q)), N + 1)
     return Quantile(q=q, estimate=est, ci=None, ranks=None, level=level,
                     note=f"no distribution-free interval with N = {N}; it needs N >= {n}")

@@ -1,5 +1,6 @@
 """Each case study end to end in quick mode: every listed output is written and the report lints clean.
 Synthetic inputs (marked slow); the real cache as well (marked slow and data, skipped when absent)."""
+import numpy as np
 import pytest
 
 from krecord_kl.apps.cases import run_case
@@ -24,6 +25,7 @@ OUTPUTS = {
         "tables/designs.csv",
         "tables/index.csv",
         "tables/matched_parents.csv",
+        "tables/multiload.csv",
     ],
     "climate": [
         "figures/index.csv",
@@ -124,6 +126,12 @@ def test_case_quick_real_data(tmp_path, case):
     res = run_case(case, out=tmp_path, cache=DEFAULT_CACHE, quick=True)
     assert res.missing_required == []
     _check(tmp_path / case, case)
+    if case == "climate":                 # review finding N31: maxima tied at a fixed level are counted and jittered
+        import pandas as pd
+        fl = pd.read_csv(tmp_path / case / "tables" / "fixed_levels.csv")
+        cp = fl[(fl["series"] == "Central Park TMAX") & (fl["t"] == 35.0) & fl["method"].str.startswith("Clopper")]
+        assert (cp["ties_at_t"] > 0).all() and (cp["F_bar_jitter_low"] > cp["F_bar"]).all()
+        assert "depends on the tie convention" in (tmp_path / case / "report.md").read_text(encoding="utf-8")
 
 
 def _row(design, parent, t, size, kind, rmse, cov=float("nan")):
@@ -148,8 +156,9 @@ def test_reliability_decision_text_follows_the_sign_of_the_deviation():
             _row("T1", "Weibull fit", 1.0, 50, "analytic", 0.30), _row("T1", "Weibull fit", 1.0, 50, "simulated", 0.31),
             _row("T1", "Weibull fit", 1.0, 500, "analytic", 0.10), _row("T1", "Weibull fit", 1.0, 500, "simulated", 0.10)]
     text = _check_text(rows)
-    assert "overstate it for T2 (N = 50) by up to 20 %" in text
-    assert "agree within 3 % for T1 (N = 50)" in text
+    # with no understated design the first clause names its subject (review finding M36)
+    assert "At the smallest sizes the analytic values overstate the simulated RMSE for T2 (N = 50) by up to 20 %" in text
+    assert "they agree within 3 % for T1 (N = 50)" in text
     assert "understate" not in text and "optimistic" not in text
 
 
@@ -163,7 +172,7 @@ def test_reliability_decision_text_states_only_what_the_table_shows():
             _row("T3/ML", "Weibull fit", 1.0, 50, "simulated", 0.1, 0.90),
             _row("T3/ML", "lognormal fit", 1.0, 50, "simulated", 0.2, 0.93)]
     text = _check_text(rows)
-    assert "T4" not in text and "overstate it for T5 (R = 5) by up to 25 %" in text
+    assert "T4" not in text and "the analytic values overstate the simulated RMSE for T5 (R = 5) by up to 25 %" in text
     assert "falls to" not in text and "is at least 0.93" in text
 
 
@@ -180,3 +189,12 @@ def test_multiload_table_puts_record_counts_and_one_ramped_test_at_a_cost_indepe
         sep = d("T5", "separate")
         assert sep == sorted(sep) and len(sep) == len(MULTI_K)
     assert "record-count design T4 destroys" in _multiload_text(rows)
+
+
+def test_grid_note_detects_whole_fahrenheit_values_converted_to_celsius():
+    # review finding N31: GHCN TMAX in deg C lies on the whole-degree Fahrenheit grid (steps of 5/9 deg C)
+    from krecord_kl.apps.cases.cs2_climate import _grid_note
+    on = np.round((np.arange(85.0, 105.0) - 32.0) / 1.8, 1)
+    assert "Fahrenheit" in _grid_note(on, "deg C")
+    assert _grid_note(np.round(np.linspace(29.0, 41.0, 121), 1), "deg C") == ""
+    assert _grid_note(on, "mm") == ""

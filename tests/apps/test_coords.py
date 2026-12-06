@@ -168,3 +168,44 @@ def test_quantile_sample_size_closed_form_is_the_smallest_valid_size():
         res = quantile_from_sample(np.arange(3.0), q)
         n = int(res.note.split(">= ")[1])
         assert valid(n, q) and not valid(n - 1, q)
+
+
+def test_quantile_without_interval_answers_at_once_for_tiny_q():
+    # review finding O25: the search for the smallest sample size was driven by binom.ppf, which is not
+    # resolved in double precision for q near 0 or 1; at q = 1e-12 it ran for hours
+    import re
+    import time
+    x = np.linspace(1.0, 2.0, 100)
+    for q in (1e-9, 1e-12, 1 - 1e-12):
+        t0 = time.perf_counter()
+        r = quantile_from_sample(x, q)
+        assert time.perf_counter() - t0 < 1.0 and r.ci is None
+        n = int(re.search(r"needs N >= (\d+)", r.note).group(1))
+        la = math.log(0.025)
+        ok = lambda m: m * math.log1p(-q) < la and m * math.log(q) <= la
+        assert ok(n) and not ok(n - 1)
+    # where the binomial quantiles are resolved, the answer is the one they give
+    for q, N in ((0.01, 63), (0.001, 50), (0.99, 20)):
+        n = int(re.search(r"needs N >= (\d+)", quantile_from_sample(np.arange(1.0, N + 1), q).note).group(1))
+        lo, hi = stats.binom.ppf(0.025, n, q), stats.binom.ppf(0.975, n, q) + 1
+        assert lo >= 1 and hi <= n
+        lo1, hi1 = stats.binom.ppf(0.025, n - 1, q), stats.binom.ppf(0.975, n - 1, q) + 1
+        assert not (lo1 >= 1 and hi1 <= n - 1)
+
+
+def test_record_count_coordinate_flags_tied_records():
+    # review finding M34: on rounded data ties among the record values bias the Poisson count
+    import warnings
+    from krecord_kl.apps.sequences import simulate_sequences
+
+    class _Rounded:                                  # Weibull rounded to 0.1, the parent interface of simulate_sequences
+        def rvs(self, size, rng):
+            return np.round(1.63 * rng.weibull(5.78, size), 1)
+    seqs = simulate_sequences(_Rounded(), 1, 300, until_passing=1.0, kind="lower", rng=np.random.default_rng(3))
+    assert sum(q.n_tied for q in seqs) > 0
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        c = coord_from_sequences(seqs, 1.0)
+    assert c.method == "poisson (tied records)" and c.notes and any("tied" in str(x.message) for x in w)
+    s = coord_from_stopping_counts(seqs, 1.0)
+    assert s.method == "negbin-exact" and not s.notes

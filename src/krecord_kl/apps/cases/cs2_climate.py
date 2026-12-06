@@ -94,6 +94,23 @@ def _extract(spec, df):
     return np.asarray(yrs, dtype=int), np.asarray(mx, dtype=float), list(dropped), top
 
 
+def _grid_note(x, unit):
+    """A note when maxima in deg C lie on the whole-degree Fahrenheit grid (converted values, steps of 5/9 deg C),
+    so that the measured resolution, the smallest gap, understates the grid (review finding N31)."""
+    if "C" not in unit or x.size == 0:
+        return ""
+    f = np.asarray(x, dtype=float) * 1.8 + 32.0
+    on = float(np.mean(np.abs(f - np.round(f)) <= 0.09))
+    return "values lie on the whole-degree Fahrenheit grid converted to deg C (steps of 5/9 deg C)" if on >= 0.99 else ""
+
+
+def _gev_fbar(rows, r_):
+    """F-bar(t) of the GEV row that matches the Clopper-Pearson row r_."""
+    hit = [g for g in rows if g["series"] == r_["series"] and g["t"] == r_["t"] and g["k"] == r_["k"]
+           and g["n"] == r_["n"] and g["m"] == r_["m"] and g["method"].startswith("GEV")]
+    return float(hit[0]["F_bar"]) if hit else math.nan
+
+
 def _analyse(ctx, spec, yrs, x, log, nc):
     sid = spec["id"]
     out = {"spec": spec, "years": yrs, "x": x, "N": x.size, "ties": tie_summary(x)}
@@ -234,10 +251,11 @@ def run(ctx):
                      "dropped_years": " ".join(map(str, r["dropped"])) if r["dropped"] else "none",
                      "tied_maxima": tz["tied"], "distinct_maxima": tz["distinct"], "resolution": tz["resolution"],
                      "licence": DATASETS[sp["dataset"]].terms,
-                     "note": {"potomac": "regulation and withdrawals upstream not corrected; all values approved",
+                     "note": "; ".join(p_ for p_ in ({"potomac": "regulation and withdrawals upstream not corrected; all values approved",
                               "fc_tmax": "station moves and inhomogeneities not corrected",
                               "nyc_tmax": "station moves and inhomogeneities not corrected",
-                              "nyc_prcp": "station moves and inhomogeneities not corrected"}.get(sid, "")})
+                              "nyc_prcp": "station moves and inhomogeneities not corrected"}.get(sid, ""),
+                             _grid_note(r["x"], sp["unit"])) if p_)})
     write_table(rows, T / "data_cards.csv", guard=guard, exempt=yexempt + ("resolution", "tied_maxima", "distinct_maxima"))
     rep.table(T / "data_cards.csv", "Data cards: source, first and last year, years dropped for fewer than 90 % valid "
               "days, ties among the annual maxima and their resolution, licence.", template="none", source="data",
@@ -299,6 +317,16 @@ def run(ctx):
         m, fits, x = r["gev"], r["fits"], r["x"]
         cur = float(x.max())
         for t in sp["levels"]:
+            # maxima equal to t make the empirical F-bar(t) a matter of the tie convention (review finding N31):
+            # count them and give the range of F-bar(t) over jitterings within the resolution, as case study 1 does
+            ties_t = int(np.sum(np.isclose(x, t, rtol=0.0, atol=1e-9)))
+            res_ = float(r["ties"]["resolution"]) if np.isfinite(r["ties"]["resolution"]) else 0.0
+            if res_ > 0:
+                g_ = ctx.rng(f"{sid}:fixed-level jitter:{t}")
+                jv = [float(np.mean(x + g_.uniform(-res_ / 2, res_ / 2, x.size) > t)) for _ in range(ctx.size(200, 20))]
+                jlo, jhi = min(jv), max(jv)
+            else:
+                jlo = jhi = math.nan
             brk = {}
             for L in HORIZONS:
                 lo, hi = record_break_interval(fits, cur, t, L)
@@ -320,18 +348,33 @@ def run(ctx):
                                      "measure_high": me.ci_high if me else math.nan,
                                      "cond_prob_n": me.cond_prob_n if me else math.nan,
                                      "cond_prob_m": me.cond_prob_m if me else math.nan, **brk,
+                                     "ties_at_t": ties_t,
+                                     "F_bar_jitter_low": jlo if meth.startswith("Clopper") else math.nan,
+                                     "F_bar_jitter_high": jhi if meth.startswith("Clopper") else math.nan,
                                      "note": "" if me else (why if empty else "measure not computable")})
     fixed_rows = rows
     write_table(rows, T / "fixed_levels.csv", guard=guard,
-                exempt=("t", "k", "n", "m", "F_bar", "F_bar_low", "F_bar_high") + tuple(
+                exempt=("t", "k", "n", "m", "F_bar", "F_bar_low", "F_bar_high", "ties_at_t", "F_bar_jitter_low",
+                        "F_bar_jitter_high") + tuple(
                     f"break_{L}y{e}" for L in HORIZONS for e in ("", "_low", "_high")))  # probabilities: j/N, 0 at no exceedances
     rep.table(T / "fixed_levels.csv", "At each level t fixed before the data were fetched and each order k: F-bar(t) "
               "(Clopper-Pearson, exact; GEV parametric bootstrap, approximate), s = -k ln F-bar(t), the measure "
               "D_{n,m}(s) with its end-point interval and the conditioning probabilities P(U_n > s) and P(U_m > s); "
               "and the probability that the current record is broken by a value above t within 10 and 30 years, "
-              "1 - F(max(t, record))^L, with its approximate (parametric percentile bootstrap) interval. A series "
+              "1 - F(max(t, record))^L, with its approximate (parametric percentile bootstrap) interval; ties_at_t, "
+              "the number of annual maxima equal to t, and F_bar_jitter_low and F_bar_jitter_high, the range of the "
+              "empirical F-bar(t) over random jitterings within the resolution (review finding N31). A series "
               "whose gate rejects has one row, 'gate rejected'.", template="F", source="data", measure="yes",
               section="Coordinate")
+    tied_lv = [r_ for r_ in rows if r_.get("ties_at_t") and r_["method"].startswith("Clopper") and r_["k"] == 1
+               and (r_["n"], r_["m"]) == PAIRS[0]]
+    if tied_lv:
+        rep.section("Coordinate", " ".join(
+            f"{r_['series']}, t = {r_['t']:g}: {r_['ties_at_t']} annual "
+            f"{'maximum equals' if r_['ties_at_t'] == 1 else 'maxima equal'} t, so the empirical F-bar(t) "
+            f"depends on the tie convention: {r_['F_bar']:.3f} with x > t, between {r_['F_bar_jitter_low']:.3f} and "
+            f"{r_['F_bar_jitter_high']:.3f} over jitterings within the resolution (GEV: {_gev_fbar(rows, r_):.3f})."
+            for r_ in tied_lv))
 
     # ---- Table 2.5 return levels (Template D)
     rows = []

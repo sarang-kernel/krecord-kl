@@ -108,10 +108,33 @@ def test_guard_checks_declared_transforms_and_report_text(tmp_path):
     with pytest.raises(RawDataError):
         g.check_text("prose", "The claims were 10.5, 12.25, 13.00, 17.75 and 21.50 million.")
     g.check_text("prose", "The median payout is 14.5 (8.43 to 23.4), with 109 exceedances in 11 years.")
-    coarse = RawGuard({"rain": np.array([0.56, 0.15, 0.78, 0.39, 0.94, 0.66, 1931.0, 2011.0])})
-    coarse.check_text("prose", "p = 0.56, 0.15, 0.78, 0.39, 0.94 and 0.66 for 1931, 2011, 1931 and 2011.")
+    # rain recorded in hundredths: nearly every two-decimal value is an observation, so p-values written
+    # with two decimals match by coincidence and are not refused; integers (years) are not read
+    coarse = RawGuard({"rain": np.round(np.arange(1, 301) / 100, 2), "year": np.arange(1900.0, 2026.0)})
+    coarse.check_text("prose", "p = 0.56, 0.15, 0.78, 0.39, 0.94, 0.03, 0.12, 0.47 and 0.66 for 1931 and 2011.")
     rep = Report("t", "T", ["poisson"], False).bind(tmp_path)
     rep.set_guard(g)
     rep.section("Domain results", "Claims 10.5, 12.25, 13.00, 17.75, 21.50 and 30.125.")
     with pytest.raises(RawDataError):
         rep.write()
+
+
+def test_text_guard_is_calibrated_on_the_density_of_the_data():
+    # review finding O13, round 3: the six weakest values of a sparse sample, written with two significant
+    # digits, are refused; unrelated numbers at the data's resolution are refused rarely
+    rng = np.random.default_rng(20261206)
+    x = np.round(1.63 * rng.weibull(5.78, 63), 2)
+    g = RawGuard({"strength": x})
+    weakest = ", ".join(f"{v:.2f}" for v in np.unique(x)[:6])
+    with pytest.raises(RawDataError):
+        g.check_text("prose", f"The weakest fibres broke at {weakest}.")
+    g.check_text("prose", f"The weakest fibre broke at {np.unique(x)[0]:.2f}.")      # one value: fewer than 4
+    lattice = np.round(np.arange(100, 225) / 100, 2)
+    refused = 0
+    for n in (5, 8, 10, 15, 25):
+        for _ in range(400):
+            try:
+                g.check_text("prose", " ".join(f"{v:.2f}" for v in rng.choice(lattice, n)))
+            except RawDataError:
+                refused += 1
+    assert refused <= 4                                  # at most 0.2 % of 2000 blocks

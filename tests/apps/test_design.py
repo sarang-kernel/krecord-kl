@@ -138,3 +138,14 @@ def test_np_test_size_searched_from_one_is_not_below_the_bound():
     for n, m, s, a, b in [(3, 1, 1.0, 0.05, 0.05), (2, 1, 1.0, 0.05, 0.2), (1, 2, 0.5, 0.1, 0.1)]:
         R = np_test_size(n, m, s, a, b, 6000, rng=np.random.default_rng(7), r_min=1)
         assert R >= replicates_lower_bound(n, m, s, a, b).values_only
+
+
+def test_binary_kl_is_accurate_for_nearly_equal_arguments():
+    # review finding M36: the first-order parts of the two terms cancelled for nearly equal arguments
+    import mpmath as mp
+    from krecord_kl.apps.design import binary_kl
+    mp.mp.dps = 50
+    for a, c in ((1e-9, 1e-9 * (1 + 1e-6)), (0.5, 0.5 + 1e-9), (0.25, 0.2499999999), (0.999999, 0.9999991)):
+        A, C = mp.mpf(a), mp.mpf(c)
+        ref = A * mp.log(A / C) + (1 - A) * mp.log((1 - A) / (1 - C))
+        assert abs(binary_kl(a, c) - float(ref)) <= 1e-14 * float(ref)

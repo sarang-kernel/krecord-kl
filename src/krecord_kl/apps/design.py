@@ -61,6 +61,18 @@ class Threshold:
     note: str
 
 
+def _x_minus_log1p(x):
+    """x - log1p(x) >= 0, without cancellation for small |x| (series below 1e-2)."""
+    if abs(x) < 1e-2:
+        s, p, sign = 0.0, x * x, 1.0
+        for j in range(2, 14):
+            s += sign * p / j
+            p *= x
+            sign = -sign
+        return s
+    return x - math.log1p(x)
+
+
 def binary_kl(a, c):
     """b(a || c) = a ln(a/c) + (1 - a) ln((1 - a)/(1 - c)), in nats, for a, c in [0, 1].
 
@@ -71,6 +83,11 @@ def binary_kl(a, c):
         return 0.0
     if (c == 0.0 and a > 0) or (c == 1.0 and a < 1):
         return math.inf
+    d = c - a
+    if 0 < a < 1 and abs(d) < 0.5 * min(a, 1 - a):
+        # nearly equal arguments: a g(d/a) + (1 - a) g(-d/(1 - a)) with g(x) = x - log1p(x), two non-negative
+        # terms, so the first-order parts no longer cancel (review finding M36)
+        return max(0.0, a * _x_minus_log1p(d / a) + (1 - a) * _x_minus_log1p(-d / (1 - a)))
     # a ln(a/c) from the ratio, (1 - a) ln((1 - a)/(1 - c)) with log1p: both stay accurate when a and c
     # are far below 1e-16, where the (c - a) part of the second term matters (review finding O11)
     t1 = 0.0

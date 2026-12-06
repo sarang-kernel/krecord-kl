@@ -90,10 +90,23 @@ def _git_code_state():
         return "unknown"
 
 
+def src_tree_sha256(package=None):
+    """Content identifier of the code: SHA-256 over the sorted list of (path, SHA-256) of the .py files of the
+    krecord_kl package, with line endings normalised to LF. A copy without git history (an archive) can
+    recompute it and compare it with provenance.csv (review finding O27)."""
+    pkg = Path(package) if package else Path(__file__).resolve().parents[2]
+    h = hashlib.sha256()
+    for p in sorted(pkg.rglob("*.py"), key=lambda q: q.relative_to(pkg).as_posix()):
+        data = p.read_bytes().replace(b"\r\n", b"\n")
+        h.update(f"{p.relative_to(pkg).as_posix()}\0{hashlib.sha256(data).hexdigest()}\n".encode())
+    return h.hexdigest()
+
+
 def environment_rows():
     """Versions and platform for provenance.csv."""
     from ... import __version__
     rows = [("krecord_kl", __version__), ("git_commit", _git_commit()), ("git_code_state", _git_code_state()),
+            ("src_sha256", src_tree_sha256()),
             ("platform", platform.platform()),
             ("python", sys.version.split()[0])]
     for mod in ("numpy", "scipy", "mpmath", "pandas", "matplotlib", "rdata"):

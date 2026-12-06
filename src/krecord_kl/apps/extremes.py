@@ -85,7 +85,8 @@ def return_level_profile_interval(x, model, T, level=0.95, *, max_scale=50.0):
     times the larger of sigma-hat and |z_T - mu-hat| is returned as +inf or -inf: the deviance stays below
     chi2_1(level) over that whole range (as for heavy upper tails); it does not mean that the level is
     unbounded. `model` is the GEV FittedModel of x. A fit with xi-hat <= -1 is
-    refused, since the GEV likelihood is unbounded there and l-hat is not a maximum."""
+    refused, since the GEV likelihood is unbounded there and l-hat is not a maximum; for the same reason
+    the inner maximisation is restricted to xi > -1 (review finding N29)."""
     from scipy import optimize, stats
 
     from .fitting import _logpdf_sum
@@ -107,6 +108,8 @@ def return_level_profile_interval(x, model, T, level=0.95, *, max_scale=50.0):
         return _logpdf_sum("gev", {"loc": _gev_mu(z, sg, xi, y), "sigma": sg, "xi": xi}, x)
 
     def nll(z, th):
+        if not th[1] > -1:                 # the region the refusal excludes: unbounded likelihood (N29)
+            return np.inf
         v = ll(z, th[0], th[1])
         return -v if np.isfinite(v) else np.inf
 

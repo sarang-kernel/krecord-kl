@@ -79,7 +79,6 @@ def _now():
 
 def _cran_packages(opener, timeout):
     if "cran" not in _PACKAGES:
-        tmp = Path(os.environ.get("TMP", ".")) if False else None
         req = urllib.request.Request("https://cran.r-project.org/src/contrib/PACKAGES.gz")
         with opener.open(req, timeout=timeout) as resp:
             raw = resp.read(50 * 2**20)
