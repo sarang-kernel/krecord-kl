@@ -8,7 +8,7 @@ synthetic: false
 
 ## Decision
 
-At a single proof load, use the inverse-sampling proof test T5 (or the binomial proof test T2): per fibre destroyed they estimate F(t) with the smallest error, and T5 destroys one fibre per sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = 2.35 at t = 1.0 from the sample, 2.85 under the fitted Weibull used in the simulated rows); they may pay off when F is wanted at several loads, which this study does not assess. At the larger simulated sizes the simulated relative RMSEs agree with the analytic large-sample values to within 6 %. At the smallest sizes the analytic values understate the simulated RMSE of T4 (R = 5) and T5 (R = 5) by up to 65 %; they agree within 3 % for T1 (N = 50) and T2 (N = 50). With the fitted Weibull as truth, the interval of the record likelihood with survivor counts (T3/ML) covers 0.938 to 0.948; with the lognormal as truth the Weibull likelihood is misspecified, and its coverage falls to 0.53 at t = 1 with 50 sequences. T4 (records only) is less precise than T5, as R9 predicts.
+At a single proof load, use the inverse-sampling proof test T5 (or the binomial proof test T2): per fibre destroyed they estimate F(t) with the smallest error, and T5 destroys one fibre per sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = 2.35 at t = 1.0 from the sample, 2.85 under the fitted Weibull used in the simulated rows); the multi-load table below shows whether that pays off when F is wanted at several loads. At the larger simulated sizes the simulated relative RMSEs agree with the analytic large-sample values to within 6 %. At the smallest sizes the analytic values understate the simulated RMSE of T4 (R = 5) and T5 (R = 5) by up to 65 %; they agree within 3 % for T1 (N = 50) and T2 (N = 50). With the fitted Weibull as truth, the interval of the record likelihood with survivor counts (T3/ML) covers 0.938 to 0.948; with the lognormal as truth the Weibull likelihood is misspecified, and its coverage falls to 0.53 at t = 1 with 50 sequences. When F is wanted at several loads between 1 and 1.3 to relative RMSE 0.2 at each (Table multiload.csv, fitted Weibull), the record-count design T4 destroys 277 fibres whatever the number of loads, against 44 for separate inverse-sampling tests at 2 loads and 443 at 20; of the numbers of loads examined (2, 5, 10 and 20), it destroys no more than they do at 20. One proof test to the highest load with the breaking loads recorded destroys 97 fibres for any number of loads, fewer than T4, and a full test analysed with the Weibull model destroys 174. T4 (records only) is less precise than T5, as R9 predicts.
 
 
 ## Domain results
@@ -28,6 +28,73 @@ At a single proof load, use the inverse-sampling proof test T5 (or the binomial 
 | unit | not stated in the help page (data units) |
 | licence | GPL (>= 2), package ismev (DESCRIPTION) |
 | source | Smith and Naylor (1987), Applied Statistics 36; R package ismev, data set glass |
+
+**Table `tables/multiload.csv`.** F wanted at several loads (review finding N12): fibres loaded and destroyed for a target relative RMSE of F-hat(t) at every one of K loads evenly spaced over the two proof loads, from the large-sample formulas of the designs table (R1, R9), for each design and testing scheme and both fitted families.
+
+| parent | n_loads | t_low | t_high | target_rel_rmse | design | scheme | size | loaded_mean | destroyed_mean | basis |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Weibull fit | 2 | 1 | 1.3 | 0.1 | T1 | one full test | 696 | 696 | 696 | Weibull Fisher information |
+| Weibull fit | 2 | 1 | 1.3 | 0.1 | T2 | separate pass/fail test at each load | 1945 | 1945 | 170.5 | binomial (R9) |
+| Weibull fit | 2 | 1 | 1.3 | 0.1 | T2 | one test to the highest load, breaking loads recorded | 1625 | 1625 | 387.3 | binomial (R9) |
+| Weibull fit | 2 | 1 | 1.3 | 0.1 | T4 | record counts, sequences run past the lowest load | 285 | 4914 | 1096 | Poisson count (R9) |
+| Weibull fit | 2 | 1 | 1.3 | 0.1 | T5 | separate inverse-sampling test at each load | 172 | 1961 | 172 | geometric counts (R9) |
+| Weibull fit | 2 | 1 | 1.3 | 0.2 | T1 | one full test | 174 | 174 | 174 | Weibull Fisher information |
+| Weibull fit | 2 | 1 | 1.3 | 0.2 | T2 | separate pass/fail test at each load | 487 | 487 | 42.67 | binomial (R9) |
+| Weibull fit | 2 | 1 | 1.3 | 0.2 | T2 | one test to the highest load, breaking loads recorded | 407 | 407 | 97.01 | binomial (R9) |
+| Weibull fit | 2 | 1 | 1.3 | 0.2 | T4 | record counts, sequences run past the lowest load | 72 | 1241 | 277 | Poisson count (R9) |
+| Weibull fit | 2 | 1 | 1.3 | 0.2 | T5 | separate inverse-sampling test at each load | 44 | 497.7 | 44 | geometric counts (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.1 | T1 | one full test | 696 | 696 | 696 | Weibull Fisher information |
+| Weibull fit | 5 | 1 | 1.3 | 0.1 | T2 | separate pass/fail test at each load | 4166 | 4166 | 432 | binomial (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.1 | T2 | one test to the highest load, breaking loads recorded | 1625 | 1625 | 387.3 | binomial (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.1 | T4 | record counts, sequences run past the lowest load | 285 | 4914 | 1096 | Poisson count (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.1 | T5 | separate inverse-sampling test at each load | 435 | 4196 | 435 | geometric counts (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.2 | T1 | one full test | 174 | 174 | 174 | Weibull Fisher information |
+| Weibull fit | 5 | 1 | 1.3 | 0.2 | T2 | separate pass/fail test at each load | 1044 | 1044 | 108.2 | binomial (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.2 | T2 | one test to the highest load, breaking loads recorded | 407 | 407 | 97.01 | binomial (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.2 | T4 | record counts, sequences run past the lowest load | 72 | 1241 | 277 | Poisson count (R9) |
+| Weibull fit | 5 | 1 | 1.3 | 0.2 | T5 | separate inverse-sampling test at each load | 110 | 1058 | 110 | geometric counts (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.1 | T1 | one full test | 696 | 696 | 696 | Weibull Fisher information |
+| Weibull fit | 10 | 1 | 1.3 | 0.1 | T2 | separate pass/fail test at each load | 8066 | 8066 | 865.8 | binomial (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.1 | T2 | one test to the highest load, breaking loads recorded | 1625 | 1625 | 387.3 | binomial (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.1 | T4 | record counts, sequences run past the lowest load | 285 | 4914 | 1096 | Poisson count (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.1 | T5 | separate inverse-sampling test at each load | 872 | 8125 | 872 | geometric counts (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.2 | T1 | one full test | 174 | 174 | 174 | Weibull Fisher information |
+| Weibull fit | 10 | 1 | 1.3 | 0.2 | T2 | separate pass/fail test at each load | 2019 | 2019 | 216.8 | binomial (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.2 | T2 | one test to the highest load, breaking loads recorded | 407 | 407 | 97.01 | binomial (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.2 | T4 | record counts, sequences run past the lowest load | 72 | 1241 | 277 | Poisson count (R9) |
+| Weibull fit | 10 | 1 | 1.3 | 0.2 | T5 | separate inverse-sampling test at each load | 222 | 2064 | 222 | geometric counts (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.1 | T1 | one full test | 696 | 696 | 696 | Weibull Fisher information |
+| Weibull fit | 20 | 1 | 1.3 | 0.1 | T2 | separate pass/fail test at each load | 15914 | 15914 | 1734 | binomial (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.1 | T2 | one test to the highest load, breaking loads recorded | 1625 | 1625 | 387.3 | binomial (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.1 | T4 | record counts, sequences run past the lowest load | 285 | 4914 | 1096 | Poisson count (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.1 | T5 | separate inverse-sampling test at each load | 1741 | 1.599e+04 | 1741 | geometric counts (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.2 | T1 | one full test | 174 | 174 | 174 | Weibull Fisher information |
+| Weibull fit | 20 | 1 | 1.3 | 0.2 | T2 | separate pass/fail test at each load | 3985 | 3985 | 434.2 | binomial (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.2 | T2 | one test to the highest load, breaking loads recorded | 407 | 407 | 97.01 | binomial (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.2 | T4 | record counts, sequences run past the lowest load | 72 | 1241 | 277 | Poisson count (R9) |
+| Weibull fit | 20 | 1 | 1.3 | 0.2 | T5 | separate inverse-sampling test at each load | 443 | 4064 | 443 | geometric counts (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.1 | T2 | separate pass/fail test at each load | 1545 | 1545 | 160.8 | binomial (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.1 | T2 | one test to the highest load, breaking loads recorded | 1335 | 1335 | 430.7 | binomial (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.1 | T4 | record counts, sequences run past the lowest load | 267 | 3830 | 978.1 | Poisson count (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.1 | T5 | separate inverse-sampling test at each load | 162 | 1559 | 162 | geometric counts (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.2 | T2 | separate pass/fail test at each load | 387 | 387 | 40.38 | binomial (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.2 | T2 | one test to the highest load, breaking loads recorded | 334 | 334 | 107.8 | binomial (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.2 | T4 | record counts, sequences run past the lowest load | 67 | 961.2 | 245.5 | Poisson count (R9) |
+| lognormal fit | 2 | 1 | 1.3 | 0.2 | T5 | separate inverse-sampling test at each load | 41 | 397 | 41 | geometric counts (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.1 | T2 | separate pass/fail test at each load | 3093 | 3093 | 407.6 | binomial (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.1 | T2 | one test to the highest load, breaking loads recorded | 1335 | 1335 | 430.7 | binomial (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.1 | T4 | record counts, sequences run past the lowest load | 267 | 3830 | 978.1 | Poisson count (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.1 | T5 | separate inverse-sampling test at each load | 410 | 3115 | 410 | geometric counts (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.2 | T2 | separate pass/fail test at each load | 776 | 776 | 102.4 | binomial (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.2 | T2 | one test to the highest load, breaking loads recorded | 334 | 334 | 107.8 | binomial (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.2 | T4 | record counts, sequences run past the lowest load | 67 | 961.2 | 245.5 | Poisson count (R9) |
+| lognormal fit | 5 | 1 | 1.3 | 0.2 | T5 | separate inverse-sampling test at each load | 104 | 793.9 | 104 | geometric counts (R9) |
+| lognormal fit | 10 | 1 | 1.3 | 0.1 | T2 | separate pass/fail test at each load | 5886 | 5886 | 817.2 | binomial (R9) |
+| lognormal fit | 10 | 1 | 1.3 | 0.1 | T2 | one test to the highest load, breaking loads recorded | 1335 | 1335 | 430.7 | binomial (R9) |
+| lognormal fit | 10 | 1 | 1.3 | 0.1 | T4 | record counts, sequences run past the lowest load | 267 | 3830 | 978.1 | Poisson count (R9) |
+| lognormal fit | 10 | 1 | 1.3 | 0.1 | T5 | separate inverse-sampling test at each load | 822 | 5927 | 822 | geometric counts (R9) |
+
+*12 further rows in the CSV.*
 
 **Table `tables/designs.csv`.** Destructive-test designs T1-T5 at each load and size, for the fitted Weibull and the fitted lognormal as truth: mean fibres loaded and destroyed, relative RMSE of F-hat(t), and the coverage (with Monte Carlo SE) and mean width of the design's nominal 95 % interval for F(t). Analytic rows from R1 and R9 (T1 from the Weibull Fisher information); simulated rows check them. T3/ML and T4/ML are the parametric record likelihoods (with and without survivor counts).
 

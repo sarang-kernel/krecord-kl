@@ -407,6 +407,35 @@ def reliability(c):
     lw = H1 ** (-1.0 / cw)
     c.fix("cs1.fitc", cw, 2, "Weibull shape from coordinates.csv F at t = 1.0 and 1.3 (fitted Weibull)")
     c.fix("cs1.B1fit", lw * (-math.log(0.99)) ** (1.0 / cw), 3, "B1 life of the fitted Weibull (same source)")
+    # F wanted at several loads (review finding N12): multiload.csv, fitted Weibull, the larger target error
+    from krecord_kl.apps.cases import cs1_reliability as _cs1   # settings from the code constants (M10)
+    eps, Ks = _cs1.MULTI_EPS[-1], tuple(_cs1.MULTI_K)
+    ml = [r for r in rows(APPS / "reliability/tables/multiload.csv")
+          if r["parent"] == "Weibull fit" and float(r["target_rel_rmse"]) == eps]
+    assert sorted({int(r["n_loads"]) for r in ml}) == sorted(Ks)
+    assert all(float(r["t_low"]) == 1.0 and float(r["t_high"]) == 1.3 for r in ml)
+
+    def destroyed(design, K, scheme=None):
+        hit = [r for r in ml if r["design"] == design and int(r["n_loads"]) == K and (scheme is None or scheme in r["scheme"])]
+        assert len(hit) == 1, (design, K, scheme, len(hit))
+        return f(hit[0], "destroyed_mean")
+    t4 = {K: destroyed("T4", K) for K in Ks}
+    t5 = {K: destroyed("T5", K) for K in Ks}
+    ramp = {K: destroyed("T2", K, "one test to the highest load") for K in Ks}
+    t1 = {K: destroyed("T1", K) for K in Ks}
+    for d_ in (t4, ramp, t1):                       # independent of the number of loads
+        assert max(d_.values()) - min(d_.values()) < 1e-9 * max(d_.values())
+    k0, k1 = min(Ks), max(Ks)
+    assert all(t4[K] > t5[K] for K in Ks if K < k1) and t4[k1] <= t5[k1]   # T4 pays off only at the most loads
+    assert ramp[k0] < t1[k0] < t4[k0]               # one ramped test beats both
+    c.fix("cs1.mleps", eps, 1, "cs1_reliability.MULTI_EPS: target relative RMSE at each load")
+    c.count("cs1.mlKmin", k0, "cs1_reliability.MULTI_K: fewest loads")
+    c.count("cs1.mlKmax", k1, "cs1_reliability.MULTI_K: most loads")
+    c.count("cs1.mlTfour", round(t4[k0]), "multiload.csv destroyed_mean (T4, any number of loads)")
+    c.count("cs1.mlTfiveMin", round(t5[k0]), "multiload.csv destroyed_mean (T5, fewest loads)")
+    c.count("cs1.mlTfiveMax", round(t5[k1]), "multiload.csv destroyed_mean (T5, most loads)")
+    c.count("cs1.mlramp", round(ramp[k0]), "multiload.csv destroyed_mean (T2, one test to the highest load)")
+    c.count("cs1.mlTone", round(t1[k0]), "multiload.csv destroyed_mean (T1, full test)")
 
 
 def climate(c):

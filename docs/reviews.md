@@ -449,3 +449,13 @@ The same reviewers received the dispositions above and the diff from aa64b60, an
 | S10 | nit | Maple's `ln(1 − z)` and the dry run's `log1p(−z)` differ near the ends; for orders below 1, 1 − z can round to 0 at the singular end. | **Applied.** For orders below 1 the lower integral is taken in y = 1 − z (singular end at y = 0, exact), in both files; the dry run now uses ln(1 − z) as Maple does for orders of 1 or more. The final dry run is recorded in `crosscheck/maple/dryrun.csv`. |
 
 All three approve; no finding is open.
+
+## Follow-up after the closing round (2026-12-03, commit c01a9a6)
+
+Two items that the second council round had accepted as stated limits were closed after all, and one record was corrected. No reviewer was involved; the council's third round (below, when recorded) reviews them.
+
+| Id | Severity | Finding (summary) | Disposition |
+|---|---|---|---|
+| O13 | should | The raw-data guard did not read free text and did not know transformed values. | **Applied** (D85). `Report.set_guard` checks every block, extra section and caption; case study 3 declares the excesses over its thresholds. Integers and decimals of one or two significant digits are not matched in text (stated in `docs/apps.md`). |
+| N12 | should | 'Record-breaking designs pay off when F is wanted at several loads' was not supported by a computation. | **Applied** (D86). `tables/multiload.csv` computes the cost for 2 to 20 loads; the report and §9.1 of the revision state the comparison from generated numbers. |
+| M27 | nit | One tie convention at t. | **Applied further** (D75): the convention is stated once, in `sequences.passes`, and used by every caller. |

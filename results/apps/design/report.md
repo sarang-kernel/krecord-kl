@@ -174,10 +174,10 @@ No time-ordered data are used, so the gates do not apply.
 | id | quantity | parent | n | m | k | t | h | s_recovered | sf_recovered | sf_true | rel_error | kappa | cond_prob_n | cond_prob_m |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | H_exp | H(t) = D_{n,m}(s) | exponential(a=1.5) | 3 | 1 | 2 | 0.7 | 0.2146 | 2.1 | 0.3499 | 0.3499 | 1.244e-12 | 0.824 | 0.6496 | 0.1225 |
-| H_fr | H(t) = D_{n,m}(s) | finite-range(a=2,b=3) | 3 | 1 | 2 | 0.7 | 0.4443 | 1.063 | 0.5878 | 0.5878 | 2.546e-13 | 0.6186 | 0.9078 | 0.3455 |
-| H_weib | H(t) = D_{n,m}(s) | weibull(c=2) | 2 | 5 | 1 | 1.4 | 0.5982 | 1.96 | 0.1409 | 0.1409 | 4.78e-13 | 1.727 | 0.4169 | 0.9509 |
+| H_fr | H(t) = D_{n,m}(s) | finite-range(a=2,b=3) | 3 | 1 | 2 | 0.7 | 0.4443 | 1.063 | 0.5878 | 0.5878 | 2.544e-13 | 0.6186 | 0.9078 | 0.3455 |
+| H_weib | H(t) = D_{n,m}(s) | weibull(c=2) | 2 | 5 | 1 | 1.4 | 0.5982 | 1.96 | 0.1409 | 0.1409 | 4.794e-13 | 1.727 | 0.4169 | 0.9509 |
 | H_2x | H(t) = D_{n,m}(s) | f(x)=2x on (0,1] | 4 | 2 | 3 | 0.2 | 0.7136 | 0.1225 | 0.96 | 0.96 | 1.388e-12 | 2.223 | 1 | 0.9931 |
-| D_large | D_{n,m}(s), large s | (coordinate only) | 3 | 1 | 1 |  | 0.0001973 | 100 | 3.72e-44 | 3.72e-44 | 1.421e-16 | 50.34 | 1.898e-40 | 3.72e-44 |
+| D_large | D_{n,m}(s), large s | (coordinate only) | 3 | 1 | 1 |  | 0.0001973 | 100 | 3.72e-44 | 3.72e-44 | 2.842e-16 | 50.34 | 1.898e-40 | 3.72e-44 |
 
 **Table `tables/coverage.csv`.** Coverage of the true coordinate (or of the true 100-year level) by each route's nominal 95 % interval, with its Monte Carlo standard error and the mean width of the probability interval (of the mu interval for garwood-mu, of the level interval for gev-return-level). By monotonicity, the coverage of the measure interval equals that of the coordinate interval.
 

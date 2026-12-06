@@ -12,6 +12,7 @@ Record sequences: extraction, simulation, record-count laws (R1, R2).
 - **`count_before_passing(seq, t)`** (function). Number of k-record values at or below t (upper) or above t (lower): the records not beyond t, with the tie convention of the sample coordinate (a lower record value equal to t lies beyond t).
 - **`expected_record_count(N, k=1)`** (function). E(number of k-record values among N i.i.d. continuous observations) = 1 + sum_{i=k+1}^N k/i.
 - **`extract_k_records(x, k=1, kind='upper', ties='strict')`** (function). k-record values of an observed series (stopping rule ("fixed", None)).
+- **`passes(value, t, kind)`** (function). Whether a value lies beyond t, the one tie convention of the toolkit (review finding M27).
 - **`record_count_pmf(N, k=1)`** (function). Exact Poisson-binomial law of the number of k-record values (R2), by convolution.
 - **`record_count_variance(N, k=1)`** (function). Variance of the number of k-record values: sum_{i=k+1}^N (k/i)(1 - k/i).
 - **`simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind='upper', rng, max_records=1000000)`** (function). Record values only, from the Poisson process of R1.
@@ -186,7 +187,7 @@ Manifest, data cards and environment rows.
 Tables, figures, reports, lint and the output guard.
 
 - **`RawDataError(...)`** (class). A column about to be written looks like individual observations of a data set.
-- **`RawGuard(arrays, min_rows=5, min_matches=5, min_fraction=0.5)`** (class). Tripwire against committing observations verbatim: a numeric column with at least min_rows finite values (default 5, so short columns such as a handful of record values are checked too) is refused when at least min_matches of them, and at least min_fraction of them, equal observations exactly. The fraction keeps coarsely rounded data (two decimals) from matching unrelated summaries by coincidence; a column of observations matches almost entirely. Exact 0 and 1 are not match targets: derived probabilities reach them legitimately (a survival function beyond a fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing. The guard matches exact values only: it does not detect transformed observations or summaries fine enough to reconstruct them, which the case studies avoid by construction (for example a coarse ECDF grid).
+- **`RawGuard(arrays, min_rows=5, min_matches=5, min_fraction=0.5)`** (class). Tripwire against committing observations verbatim: a numeric column with at least min_rows finite values (default 5, so short columns such as a handful of record values are checked too) is refused when at least min_matches of them, and at least min_fraction of them, equal observations exactly. The fraction keeps coarsely rounded data (two decimals) from matching unrelated summaries by coincidence; a column of observations matches almost entirely. Exact 0 and 1 are not match targets: derived probabilities reach them legitimately (a survival function beyond a fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing. The guard matches exact values only: transforms of the observations are matched only when they are declared to it (unit conversions, excesses over thresholds; review finding O13), and summaries fine enough to reconstruct the data are avoided by construction (for example a coarse ECDF grid). check_text applies the same rule to the numbers in a block of report text (review finding O13).
 - **`Report(case_id, title, kinds, synthetic)`** (class).
 - **`apply_style()`** (function). Sets matplotlib rcParams for every case-study figure.
 - **`lint(report_dir)`** (function). Problems found in report_dir (one case) or in each case directory below it; empty when clean.
@@ -201,7 +202,7 @@ Case-study context, seeds and the runner.
 - **`CaseContext`** (dataclass). Fields: out, cache, seed, quick, synthetic.
 - **`CaseResult`** (dataclass). Fields: case_id, report, figures, tables, warnings, missing_required, missing_optional, seconds.
 - **`RunLog()`** (class). Warnings, missing data sets, refit failures and timings, written to run_log.txt.
-- **`guard_for(frames, conversions=())`** (function). RawGuard over the protected columns of every loaded data set, plus unit conversions.
+- **`guard_for(frames, conversions=())`** (function). RawGuard over the protected columns of every loaded data set, plus declared transforms of them (unit conversions, excesses over thresholds), given as (name, array) pairs.
 - **`load_dataset(ctx, dataset_id, log, report)`** (function). The processed table, or None with the reason recorded in the report and the run log.
 - **`now_utc()`** (function).
 - **`provenance_rows(ctx, case_id, datasets, fixed, log, start, end)`** (function).

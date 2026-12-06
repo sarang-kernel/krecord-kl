@@ -17,7 +17,9 @@
 
 The suite writes the versions it ran with into the first line of `results/verification_log.txt`.
 
-**Runs of 3 December 2026.** The tests, the R/MPFR comparison, the case studies (from commit 19ac045), the manuscripts and the Maple dry run of that day ran on Linux (2 logical CPUs, 8 GiB RAM) with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1, pandas 3.0.5, matplotlib 3.11.2, rdata 1.1.0 and pytest 9.1.1; R 4.5.3 with Rmpfr 1.1-1, gmp 0.7-5.1 and ggplot2 4.0.3; and pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023) for the PDFs. The data were fetched again that day: every raw and processed file matched the SHA-256 pinned in `data/manifest.csv`, except the raw GHCN and USGS downloads, which had grown at the source; their processed extracts, which are the pinned authority (cut at 2025-12-31 and 2025-09-30), matched.
+**Final runs of 3 December 2026 (recorded results).** The case studies were run again from commit c01a9a6 (code tree clean) on the 8-core Windows host (Windows 10.0.26200, 16 GiB RAM) with Python 3.11.16, numpy 2.4.6, scipy 1.17.1, mpmath 1.3.0, pandas 2.3.3, matplotlib 3.11.2, rdata 1.1.0 and pytest 9.2.0, from the local data cache, whose files match the SHA-256 pinned in `data/manifest.csv`; the manuscripts were built with pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026). The committed `results/apps/` are from these runs.
+
+**Runs of 3 December 2026 on Linux.** The tests, the R/MPFR comparison, the case studies (from commit 19ac045), the manuscripts and the Maple dry run of that day ran on Linux (2 logical CPUs, 8 GiB RAM) with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1, pandas 3.0.5, matplotlib 3.11.2, rdata 1.1.0 and pytest 9.1.1; R 4.5.3 with Rmpfr 1.1-1, gmp 0.7-5.1 and ggplot2 4.0.3; and pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023) for the PDFs. The data were fetched again that day: every raw and processed file matched the SHA-256 pinned in `data/manifest.csv`, except the raw GHCN and USGS downloads, which had grown at the source; their processed extracts, which are the pinned authority (cut at 2025-12-31 and 2025-09-30), matched.
 
 ## Installation
 
@@ -81,22 +83,22 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 
 **Data.** `python -m krecord_kl.apps data fetch --all` downloads the seven data sets; `data/manifest.csv` pins the SHA-256 of every raw and processed file, and a later fetch or `data verify` reports any difference as drift. The CRAN packages are pinned by version (ismev 1.43, evd 2.3-7.1, extRemes 2.2-1, fitdistrplus 1.2-6, ReIns 1.0.16); the GHCN-Daily extract ends on 2025-12-31 and the USGS extract on 2025-09-30.
 
-**Commands and recorded run times** (commit 19ac045, 3 December 2026; the four cases ran concurrently on the 2-core Linux machine above; at commit 7ab5e5e on the 8-core Windows host they took 955, 525, 249 and 1109 s):
+**Commands and recorded run times** (commit c01a9a6, 3 December 2026; the four cases ran concurrently on the 8-core Windows host above; at commit 19ac045 on the 2-core Linux machine they took 532, 308, 221 and 602 s, and at commit 7ab5e5e on the Windows host 955, 525, 249 and 1109 s):
 
 | Command | Time |
 |---|---|
-| `python -m krecord_kl.apps case run reliability` | 532 s |
-| `python -m krecord_kl.apps case run climate` | 308 s |
-| `python -m krecord_kl.apps case run insurance` | 221 s |
-| `python -m krecord_kl.apps case run design` | 602 s |
+| `python -m krecord_kl.apps case run reliability` | 1904 s |
+| `python -m krecord_kl.apps case run climate` | 947 s |
+| `python -m krecord_kl.apps case run insurance` | 387 s |
+| `python -m krecord_kl.apps case run design` | 2552 s |
 | `python -m krecord_kl.apps case run <case> --quick` | 13–75 s per case |
-| `python scripts/build_reports_html.py` | `docs_html/krecord-kl-case-studies.html`: the four reports in one file with the figures embedded (optional item O1) | a few seconds |
+| `python scripts/build_reports_html.py` (writes `docs_html/krecord-kl-case-studies.html`, the four reports in one file with the figures embedded; optional item O1) | a few seconds |
 | `pytest -q tests/apps` (fast) | about 15 s (171 tests) |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
 
 **Seeds.** Case study 1 uses 20261201, case study 2 20261202, case study 3 20261203 and case study 4 20261204 (`--seed` overrides). Each section draws from `numpy.random.default_rng(SeedSequence(seed, spawn_key=(stable_hash(section),)))`, with `stable_hash` a SHA-256 of the section name, so a section's numbers do not depend on which other sections ran.
 
-**Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs). On 3 December 2026 the four cases were run from 19ac045 on Linux; every table and figure-data file agreed with the run from 7ab5e5e on Windows to within 1.5 × 10⁻⁶ relative (the largest difference is in the bootstrap band of the record-break figure; the column of read-back errors, themselves of order 10⁻¹², is excepted), apart from the new columns and notes of this round, so none of the revision's previously generated numbers changed. After the second review round the four cases were run from 30cb12f, 07c6ed2 and 7ab5e5e, whose source differs only in the wording rule of the reliability decision text; all three runs gave byte-identical tables, figures, figure-data files and reports.
+**Determinism.** Rerunning a case with the same seed, data and versions reproduces every table, figure, figure-data file and the report byte for byte; only `provenance.csv` (start and end times) and `run_log.txt` (timings) differ. This was checked on 2026-12-02 by rerunning the insurance case into a separate directory (16 of 18 files identical, the two others as stated) and by rerunning all four cases from commit f7667e9 (identical tables and figures to the previous full runs). On 3 December 2026 the four cases were run from 19ac045 on Linux; every table and figure-data file agreed with the run from 7ab5e5e on Windows to within 1.5 × 10⁻⁶ relative (the largest difference is in the bootstrap band of the record-break figure; the column of read-back errors, themselves of order 10⁻¹², is excepted), apart from the new columns and notes of this round, so none of the revision's previously generated numbers changed. The final runs from c01a9a6 on Windows were compared with the Linux runs in the same way: of 48 table and figure-data files, 17 are byte-identical and the others agree to within 1.5 × 10⁻⁶ relative (again the bootstrap band of the record-break figure; read-back errors excepted); the only additions are the multi-load table of case study 1 and its row in `index.csv`. The climate and insurance reports are byte-identical; the reliability report differs by the multi-load text, the design report by three read-back errors of order 10⁻¹³ to 10⁻¹⁶. All 270 numbers of the revision generated before this change are unchanged. After the second review round the four cases were run from 30cb12f, 07c6ed2 and 7ab5e5e, whose source differs only in the wording rule of the reliability decision text; all three runs gave byte-identical tables, figures, figure-data files and reports.
 
 ## Repository history
 

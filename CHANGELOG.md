@@ -2,7 +2,9 @@
 
 ## Unreleased (2026-12-03)
 
-Closing the points left open on 2 December 2026 (decisions D75–D84). The library core is unchanged.
+Closing the points left open on 2 December 2026 (decisions D75–D86). The library core is unchanged.
+
+- **Follow-up (commit c01a9a6 and after):** the tie convention at t is one public function, `sequences.passes` (D75); the raw-data guard reads the report text and knows the excesses over the GPD thresholds (D85, finding O13); case study 1 computes the cost of estimating F at several loads (`tables/multiload.csv`, D86, finding N12), and the revision states the result from generated numbers (278 in all); the four cases were rerun from c01a9a6 on the Windows host and agree with the Linux runs from 19ac045 to within 1.5 × 10⁻⁶ relative; the thesis Goel (2019) is checked through its Shodhganga record; display (2.5) of the corrected manuscript no longer overflows the line.
 
 - **Toolkit:** the lower-kind tie convention of record counts and the pass-t rule now match the sample coordinate (D75); the heavy-tail rules of the reported premiums switch on the upper 95 % limit of ξ, and both gate tables give a verdict per test (D76); the record-break figure's data are checked by the raw-data guard (D77); the optional items O1 (HTML edition of the case reports), O2 for return levels (profile-likelihood intervals) and O3 (simulated Neyman–Pearson size, replacing an untested version that looped when n = m) are added (D79–D81).
 - **Manuscripts:** every integer of both manuscripts is generated or classified with a reason by the number checker (D78); the attribution of ψ(m + 1) − ln m to Ahmadi and Mohtashami Borzadaran (2013, p. 7) is confirmed against the paper and cited (D5); McNeil's thresholds were checked against his text; both bibliography tables cover every reference (D84).
