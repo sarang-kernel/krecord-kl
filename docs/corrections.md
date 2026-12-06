@@ -90,7 +90,7 @@ The LaTeX labels do not match the printed numbers. This repository uses the prin
 **Replacement text for the novelty statement:**
 
 ```latex
-The Kullback--Leibler divergence between the distributions of two record values is
+The Kullback–Leibler divergence between the distributions of two record values is
 distribution-free \cite{ShakilSinghKibria2008}, and the same holds for $k$-record values,
 for which $K(f_{m+1,k}\,\|\,f_{m,k})=\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
 We study the residual measure of \cite{EbrahimiKirmani1996a} for $k$-record values and
@@ -151,7 +151,7 @@ Let $F$ be continuous and $s=-k\ln\bar F(t)$. For every $t$ with $\bar F(t)>0$,
 H(f_{n,k}/f_{m,k};t)=D_{n,m}(s),\qquad
 D_{n,m}(s)=\ln\frac{\Gamma(m,s)}{\Gamma(n,s)}+(n-m)\,\frac{1}{\Gamma(n,s)}\int_s^\infty u^{n-1}e^{-u}\ln u\,du ,
 \]
-where $\Gamma(a,s)=\int_s^\infty u^{a-1}e^{-u}\,du$. $D_{n,m}(s)$ is the Kullback--Leibler
+where $\Gamma(a,s)=\int_s^\infty u^{a-1}e^{-u}\,du$. $D_{n,m}(s)$ is the Kullback–Leibler
 divergence between $\mathrm{Gamma}(n,1)$ and $\mathrm{Gamma}(m,1)$, both truncated to $(s,\infty)$.
 \end{proposition}
 \begin{proof}
@@ -193,7 +193,7 @@ $\bar F(t)=\exp\{-D_{n,m}^{-1}(H(f_{n,k}/f_{m,k};t))/k\}$, so $H$ determines $F$
 
 ```latex
 \item For each $t$ with $\bar F(t)>0$, $H(f_{n,k}/f_{m,k};t)\ge 0$, with equality if and only
-if $n=m$. Indeed $H$ is a Kullback--Leibler divergence, and $f_{n,k}/f_{m,k}\propto
+if $n=m$. Indeed $H$ is a Kullback–Leibler divergence, and $f_{n,k}/f_{m,k}\propto
 (-\ln\bar F)^{\,n-m}$ is not constant on $(t,\infty)$ when $n\neq m$.
 ```
 

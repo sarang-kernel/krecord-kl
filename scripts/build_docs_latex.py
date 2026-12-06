@@ -102,6 +102,7 @@ PREAMBLE = r"""% Preamble of the LaTeX editions; written by scripts/build_docs_l
 \usepackage{pdflscape}
 \usepackage[skip=5pt plus 1pt]{parskip}
 \setlength{\emergencystretch}{3em}
+\tolerance=1000
 \usepackage{enumitem}
 \setlist{itemsep=1pt,topsep=3pt}
 \usepackage{caption}
@@ -283,6 +284,8 @@ def code_inline(s):
 
 
 LONG_TOKEN = 24   # a word of ordinary text longer than this may break (hashes, DOIs, paths)
+TYPOGRAPHIC_CHARS = "\u2013\u2014\u201c\u201d\u2018\u2019"   # en and em dash, curly quotes
+TYPOGRAPHIC = re.compile("([" + TYPOGRAPHIC_CHARS + "])")
 
 
 def wrap_code(text, width=CODE_WIDTH):
@@ -490,6 +493,11 @@ def transform(ast, doc, ids):
         s = e["c"]
         if len(s) > LONG_TOKEN and not doc.in_header:
             return [_rawi(breakable(s))]
+        if TYPOGRAPHIC.search(s):
+            # pandoc's LaTeX writer turns dashes and curly quotes into --, ---, `` and '', which print
+            # as typed with TeX ligatures off (M37); the characters themselves go through as raw text
+            return [_rawi(p) if TYPOGRAPHIC.fullmatch(p) else {"t": "Str", "c": p}
+                    for p in TYPOGRAPHIC.split(s) if p]
         return None
 
     actions = {"Header": header, "Link": link, "Image": image, "Table": table, "Str": long_str,
@@ -692,6 +700,24 @@ def curly_quotes_added(pdf, sources):
     return max(0, count(text) - sum(count(s) for s in sources))
 
 
+def typography_lost(pdf, sources):
+    """{character: shortfall} for the dashes and curly quotes the PDF's text has fewer of than the sources.
+
+    With TeX ligatures off, a dash or curly quote that pandoc wrote as --, --- or a quote pair prints as
+    hyphens or backticks and is missing from the text ({} if PyMuPDF is missing)."""
+    try:
+        import pymupdf as fitz
+    except ImportError:
+        try:
+            import fitz
+        except ImportError:
+            return {}
+    with fitz.open(pdf) as d:
+        text = "".join(page.get_text() for page in d)
+    lost = {c: sum(s.count(c) for s in sources) - text.count(c) for c in TYPOGRAPHIC_CHARS}
+    return {c: n for c, n in lost.items() if n > 0}
+
+
 def check_links(docs):
     ids = set()
     for d in docs:
@@ -755,6 +781,7 @@ def build_all(pandoc, lualatex=None, pdf=True, check=False):
         if pdf and not check:
             info.update(compile_pdf(os.path.join(LATEX_DIR, name + ".tex"), lualatex))
             info["curly_quotes_added"] = curly_quotes_added(os.path.join(LATEX_DIR, name + ".pdf"), texts)
+            info["typography_lost"] = typography_lost(os.path.join(LATEX_DIR, name + ".pdf"), texts)
         summary[name] = info
     if check:
         summary["stale"] = stale
@@ -780,6 +807,7 @@ def build_one(src, out, pandoc, lualatex=None, pdf=False, title=None):
     if pdf:
         info.update(compile_pdf(out, lualatex))
         info["curly_quotes_added"] = curly_quotes_added(os.path.splitext(out)[0] + ".pdf", [text])
+        info["typography_lost"] = typography_lost(os.path.splitext(out)[0] + ".pdf", [text])
     return info
 
 
@@ -802,13 +830,13 @@ def main(argv=None):
         info = build_one(args.one, out, pandoc, lualatex, want_pdf)
         print(json.dumps({out: info}, indent=1, ensure_ascii=False, default=str))
         bad = (info["broken_links"] or info["warnings"] or info.get("missing_chars") or info.get("undefined_refs")
-               or info.get("curly_quotes_added"))
+               or info.get("curly_quotes_added") or info.get("typography_lost"))
     else:
         summary = build_all(pandoc, lualatex, want_pdf, check=args.check)
         print(json.dumps(summary, indent=1, ensure_ascii=False, default=str))
         stale = summary.pop("stale", [])
         bad = bool(stale) or any(s["broken_links"] or s["warnings"] or s.get("missing_chars") or s.get("undefined_refs")
-                  or s.get("curly_quotes_added") for s in summary.values())
+                  or s.get("curly_quotes_added") or s.get("typography_lost") for s in summary.values())
     return 1 if bad else 0
 
 
