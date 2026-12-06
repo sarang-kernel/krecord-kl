@@ -19,7 +19,7 @@
 
 The suite writes the versions it ran with into the first line of `results/verification_log.txt`.
 
-**Final runs (recorded results).** The case studies were run from commit 6911342 (6 December 2026, code tree clean), after the third council round, and before that from c01a9a6 (3 December), on the 8-core Windows host (Windows 10.0.26200, 16 GiB RAM) with Python 3.11.16, numpy 2.4.6, scipy 1.17.1, mpmath 1.3.0, pandas 2.3.3, matplotlib 3.11.2, rdata 1.1.0 and pytest 9.2.0, from the local data cache, whose files match the SHA-256 pinned in `data/manifest.csv`; the manuscripts were built with pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026). The committed `results/apps/` are from the run of 6911342.
+**Final runs (recorded results).** The case studies were run from commit a57b947 (6 December 2026, code tree clean), after the fourth council round, and before that from 6911342 (the same day, after the third round) and c01a9a6 (3 December), on the 8-core Windows host (Windows 10.0.26200, 16 GiB RAM) with Python 3.11.16, numpy 2.4.6, scipy 1.17.1, mpmath 1.3.0, pandas 2.3.3, matplotlib 3.11.2, rdata 1.1.0 and pytest 9.2.0, from the local data cache, whose files match the SHA-256 pinned in `data/manifest.csv`; the manuscripts were built with pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026). The committed `results/apps/` are from the run of a57b947.
 
 **Runs of 3 December 2026 on Linux.** The tests, the R/MPFR comparison, the case studies (from commit 19ac045), the manuscripts and the Maple dry run of that day ran on Linux (2 logical CPUs, 8 GiB RAM) with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1, pandas 3.0.5, matplotlib 3.11.2, rdata 1.1.0 and pytest 9.1.1; R 4.5.3 with Rmpfr 1.1-1, gmp 0.7-5.1 and ggplot2 4.0.3; and pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023) for the PDFs. The data were fetched again that day: every raw and processed file matched the SHA-256 pinned in `data/manifest.csv`, except the raw GHCN and USGS downloads, which had grown at the source; their processed extracts, which are the pinned authority (cut at 2025-12-31 and 2025-09-30), matched.
 
@@ -45,8 +45,8 @@ The package needs no network access at run time.
 | `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README, `docs/index.md` and the 16 documents it lists in one file, with the 10 figures embedded and the links between documents working offline | about 10 s |
 | `python scripts/calibrate.py` | the six files in `results/calibration/` | about 40 s (33 s of computation in the latest run) |
 | `python scripts/dev_measurements.py` | `results/dev_measurements.csv`: 64 development measurements, each with the document that quotes it | about 15 s |
-| `pytest -q` | 460 fast tests (278 under `tests/`, 182 under `tests/apps/`) | about 115 s on the Windows host above (6 December 2026); 27 s for the 449 tests of 3 December on the Linux machine below |
-| `pytest -q -m slow` | 20 slow tests (7 library, including a full suite run against the review table; 13 toolkit) | all 494 tests (`-m "slow or data or network or not slow"`) in 768 s on the Windows host above (6 December 2026); 217 s for the slow, data and network tests on the Linux machine of 3 December |
+| `pytest -q` | 476 fast tests (291 under `tests/`, 185 under `tests/apps/`) | 66 s on the Windows host above (6 December 2026); 27 s for the 449 tests of 3 December on the Linux machine below |
+| `pytest -q -m slow` | 21 slow tests (8 library, including a full suite run against the review table and the check that the committed LaTeX files are current; 13 toolkit) | the 510 tests other than the LaTeX check (`-m "slow or data or network or not slow"`) in 670 s on the Windows host above (6 December 2026); 217 s for the slow, data and network tests on the Linux machine of 3 December |
 
 The calibration tables in `results/calibration/` are written by `scripts/calibrate.py` (panel review B′-F4, C′-F6; until then they had been written by hand, without a kept script, and this paragraph wrongly attributed them to the calibration tests, which only assert maxima):
 - `calibration_grid.csv`: every point of the calibration grid;
@@ -85,17 +85,17 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 
 **Data.** `python -m krecord_kl.apps data fetch --all` downloads the seven data sets; `data/manifest.csv` pins the SHA-256 of every raw and processed file, and a later fetch or `data verify` reports any difference as drift. The CRAN packages are pinned by version (ismev 1.43, evd 2.3-7.1, extRemes 2.2-1, fitdistrplus 1.2-6, ReIns 1.0.16); the GHCN-Daily extract ends on 2025-12-31 and the USGS extract on 2025-09-30.
 
-**Commands and recorded run times** (commit 6911342, 6 December 2026; the four cases ran concurrently on the 8-core Windows host above; at commit c01a9a6 on the same host they took 1904, 947, 387 and 2552 s; at commit 19ac045 on the 2-core Linux machine they took 532, 308, 221 and 602 s, and at commit 7ab5e5e on the Windows host 955, 525, 249 and 1109 s):
+**Commands and recorded run times** (commit a57b947, 6 December 2026; the four cases ran concurrently on the 8-core Windows host above; at commit 6911342 on the same host they took 1644, 504, 222 and 1257 s; at commit c01a9a6 on the same host they took 1904, 947, 387 and 2552 s; at commit 19ac045 on the 2-core Linux machine they took 532, 308, 221 and 602 s, and at commit 7ab5e5e on the Windows host 955, 525, 249 and 1109 s):
 
 | Command | Time |
 |---|---|
-| `python -m krecord_kl.apps case run reliability` | 1644 s |
-| `python -m krecord_kl.apps case run climate` | 504 s |
-| `python -m krecord_kl.apps case run insurance` | 222 s |
-| `python -m krecord_kl.apps case run design` | 1257 s |
+| `python -m krecord_kl.apps case run reliability` | 1579 s |
+| `python -m krecord_kl.apps case run climate` | 468 s |
+| `python -m krecord_kl.apps case run insurance` | 202 s |
+| `python -m krecord_kl.apps case run design` | 1212 s |
 | `python -m krecord_kl.apps case run <case> --quick` | 20–135 s per case |
 | `python scripts/build_reports_html.py` (writes `docs_html/krecord-kl-case-studies.html`, the four reports in one file with the figures embedded; optional item O1) | a few seconds |
-| `python scripts/build_docs_latex.py` (writes `latex/documents/`, one LaTeX file per Markdown document, and compiles `latex/documentation.pdf`, 372 pages, and `latex/case-studies.pdf`, 64 pages, with up to three LuaLaTeX passes each; D95) | about 95 s; about 15 s with `--no-pdf` |
+| `python scripts/build_docs_latex.py` (writes `latex/documents/`, one LaTeX file per Markdown document, and compiles `latex/documentation.pdf` and `latex/case-studies.pdf`, with up to three LuaLaTeX passes each; D95, D96) | about 100 s; about 15 s with `--no-pdf` or `--check` |
 | `pytest -q tests/apps` (fast) | about 85 s (182 tests) |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
 

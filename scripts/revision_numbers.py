@@ -20,6 +20,7 @@ import argparse
 import csv
 import io
 import math
+import re
 import sys
 from decimal import ROUND_HALF_EVEN, Decimal
 from fractions import Fraction
@@ -90,6 +91,8 @@ def close(a, b, rtol=FLOAT_RTOL):
 
 
 def full(x):
+    if isinstance(x, str):          # text keys (commit ids, given strings) stay text (review finding M41)
+        return x
     try:
         return mp.nstr(mp.mpf(x), 15)
     except (TypeError, ValueError):
@@ -448,8 +451,17 @@ def reliability(c):
     for d_ in (pl, mlw):
         assert max(d_.values()) == min(d_.values())
     assert pl[k0] <= 0.5 * t4[k0] and mlw[k0] <= 0.5 * t4[k0]   # "far less" than record counts
-    c.count("cs1.mlTthreePL", round(pl[k0]), "multiload.csv destroyed_mean (T3, product limit; simulated)")
-    c.count("cs1.mlTthreeML", round(mlw[k0]), "multiload.csv destroyed_mean (T3/ML, Weibull record likelihood; simulated)")
+    # the simulated sizes are uncertain by about two sequences, 4-8 fibres (review finding O32): printed to the
+    # nearest 5 with "about", beside the number of simulated experiments per size
+    c.count("cs1.mlTthreePL", 5 * round(pl[k0] / 5), "multiload.csv destroyed_mean (T3, product limit; simulated), nearest 5")
+    c.count("cs1.mlTthreeML", 5 * round(mlw[k0] / 5), "multiload.csv destroyed_mean (T3/ML, Weibull record likelihood; simulated), nearest 5")
+
+    def experiments(design):
+        b = {r["basis"] for r in ml if r["design"] == design}
+        assert len(b) == 1, (design, b)
+        return int(re.search(r"\((\d+) experiments\)", b.pop()).group(1))
+    c.count("cs1.mlRepsPL", experiments("T3"), "multiload.csv basis (T3): simulated experiments per size")
+    c.count("cs1.mlRepsML", experiments("T3/ML"), "multiload.csv basis (T3/ML): simulated experiments per size")
 
 
 def climate(c):

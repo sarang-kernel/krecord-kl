@@ -1,6 +1,7 @@
 """Build the LaTeX editions of the documentation.
 
     python scripts/build_docs_latex.py [--pandoc PATH] [--lualatex PATH] [--no-pdf]
+    python scripts/build_docs_latex.py --check     # are the committed LaTeX files current?
     python scripts/build_docs_latex.py --one FILE.md [--out FILE.tex] [--pdf]
 
 Every Markdown document of the repository gets a LaTeX file of its own under
@@ -28,7 +29,10 @@ escaped, as in build_docs_html.py. The pandoc document is then rewritten here:
   files show the file's path, and links to missing sections are reported;
 - images point at the repository file;
 - wide tables get column widths from their contents;
-- code blocks are wrapped at CODE_WIDTH characters (a continuation line starts with ↪);
+- code blocks are wrapped at CODE_WIDTH characters (a continuation line starts with ↪); a line
+  reading \\end{Verbatim} inside a code block is printed with a space after \\end (the limit of
+  fancyvrb);
+- tables wider than MAX_COLUMNS columns are set in parts that repeat the first column;
 - inline code may break after / _ . - , = and :;
 - in a document with several top-level headings, the first is the chapter title and every
   later heading moves down one level.
@@ -68,8 +72,8 @@ TEXT_PT = {False: 459.0, True: 706.0}   # line width in pt, portrait and landsca
 CHAR_EM = 0.64             # advance of DejaVu Serif digits (0.636 em); lower case is 0.57 em
 # (largest column count, size command, size in pt, column gap in pt, landscape)
 TABLE_TIERS = ((6, r"\small", 9.0, 6.0, False), (9, r"\footnotesize", 8.0, 4.0, False),
-               (12, r"\footnotesize", 8.0, 3.0, True), (18, r"\scriptsize", 7.0, 2.5, True),
-               (10 ** 6, r"\tiny", 5.0, 2.0, True))
+               (12, r"\footnotesize", 8.0, 3.0, True), (10 ** 6, r"\scriptsize", 7.0, 2.5, True))
+MAX_COLUMNS = 16           # a wider table is set in parts that repeat its first column (no type below 6 pt)
 
 REPORTS = [f"results/apps/{c}/report.md" for c in R.CASES]
 PARTS = (  # documents outside docs/index.md, by kind
@@ -159,8 +163,9 @@ def literal_underscores(text):
         if code:
             out.append(line)
             continue
-        if display or (line.count("$$") % 2 == 1):      # inside, or at an end of, a multi-line $$ block
-            if line.count("$$") % 2 == 1:
+        edge = line.count("$$") % 2 == 1 and (line.lstrip().startswith("$$") or line.rstrip().endswith("$$"))
+        if display or edge:                    # inside, or at an end of, display math over several lines
+            if edge:
                 display = not display
             out.append(line)
             continue
@@ -403,8 +408,35 @@ def transform(ast, doc, ids):
         rel = os.path.relpath(p, doc.tex_dir).replace(os.sep, "/")
         return [{"t": "Image", "c": [attr, content, [rel, title]]}]
 
+    def split_table(e):
+        """Parts of at most MAX_COLUMNS columns, each repeating the first column (pipe tables have no spans)."""
+        attr, caption, colspecs, head, bodies, foot = e["c"]
+        n = len(colspecs)
+        step = MAX_COLUMNS - 1
+        groups = [[0] + list(range(i, min(i + step, n))) for i in range(1, n, step)]
+
+        def cut(row, cols):
+            return [row[0], [row[1][j] for j in cols]]
+
+        out = []
+        for g_i, cols in enumerate(groups, 1):
+            part = {"t": "Table", "c": [attr, caption, [colspecs[j] for j in cols],
+                                        [head[0], [cut(r, cols) for r in head[1]]],
+                                        [[b[0], b[1], [cut(r, cols) for r in b[2]], [cut(r, cols) for r in b[3]]]
+                                         for b in bodies],
+                                        [foot[0], [cut(r, cols) for r in foot[1]]]]}
+            note = (f"Part {g_i} of {len(groups)}: columns 1 and {cols[1] + 1}\u2013{cols[-1] + 1} of {n} "
+                    "(the first column is repeated in each part).")
+            body = table(part)
+            # the note goes inside the landscape page of the part, before the table
+            body[0] = _rawb(body[0]["c"][1] + "\n\\noindent{\\footnotesize\\itshape " + tex_escape(note) + "}\\par")
+            out += body
+        return out
+
     def table(e):
         attr, caption, colspecs, head, bodies, foot = e["c"]
+        if len(colspecs) > MAX_COLUMNS:
+            return split_table(e)
         rows = list(head[1])
         for b in bodies:
             rows += b[2] + b[3]
@@ -461,7 +493,9 @@ def transform(ast, doc, ids):
         return None
 
     actions = {"Header": header, "Link": link, "Image": image, "Table": table, "Str": long_str,
-               "CodeBlock": code_block, "Code": lambda e: [_rawi(code_inline(e["c"][1]))],
+               "CodeBlock": code_block,
+               # in a heading pandoc's own Code is kept, so that the PDF bookmark gets its text (O28)
+               "Code": lambda e: None if doc.in_header else [_rawi(code_inline(e["c"][1]))],
                "RawInline": raw_inline, "RawBlock": raw_block}
 
     def html_spans(x):
@@ -666,7 +700,22 @@ def check_links(docs):
     return [(d.path, tid, text) for d in docs for tid, text in d.links if tid not in ids]
 
 
-def build_all(pandoc, lualatex=None, pdf=True):
+def _same(path, text, ignore=None):
+    try:
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+    except OSError:
+        return False
+    if ignore:
+        old, text = (re.sub(ignore, "", t) for t in (old, text))
+    return old == text
+
+
+def build_all(pandoc, lualatex=None, pdf=True, check=False):
+    """Write (or, with check, compare) the LaTeX files and compile the books; return a summary per book.
+
+    With check, nothing is written: each generated file is compared with the committed one, and the
+    summary lists the files that differ (the build stamp of the two book files is ignored)."""
     parts, reports = plan()
     head, stamp = B._git_head(), _dt.date.today().isoformat()
     books = {
@@ -675,8 +724,16 @@ def build_all(pandoc, lualatex=None, pdf=True):
         "case-studies": ("krecord-kl case studies", "The four case-study reports",
                          [(None, reports)], reports),
     }
-    summary = {}
-    write(os.path.join(LATEX_DIR, "preamble.tex"), PREAMBLE)
+    summary, stale = {}, []
+
+    def emit(path, text, ignore=None):
+        if check:
+            if not _same(path, text, ignore):
+                stale.append(os.path.relpath(path, ROOT).replace(os.sep, "/"))
+        else:
+            write(path, text)
+
+    emit(os.path.join(LATEX_DIR, "preamble.tex"), PREAMBLE)
     for name, (title, subtitle, bparts, paths) in books.items():
         known, docs, texts = set(paths), [], []
         for p in paths:
@@ -687,17 +744,20 @@ def build_all(pandoc, lualatex=None, pdf=True):
             body, doc = convert(p, text, known=known, tex_dir=LATEX_DIR,
                                 base_abs=os.path.join(ROOT, *posixpath.dirname(p).split("/")),
                                 book=True, pandoc=pandoc, meta_line=line)
-            write(os.path.join(LATEX_DIR, DOCS_SUBDIR, *(p[:-3] + ".tex").split("/")),
-                  f"% {p}: written by scripts/build_docs_latex.py from the Markdown; do not edit.\n" + body)
+            emit(os.path.join(LATEX_DIR, DOCS_SUBDIR, *(p[:-3] + ".tex").split("/")),
+                 f"% {p}: written by scripts/build_docs_latex.py from the Markdown; do not edit.\n" + body)
             docs.append(doc)
-        write(os.path.join(LATEX_DIR, name + ".tex"),
-              _book(title, subtitle, bparts, head, stamp, "scripts/build\\_docs\\_latex.py"))
+        emit(os.path.join(LATEX_DIR, name + ".tex"),
+             _book(title, subtitle, bparts, head, stamp, "scripts/build\\_docs\\_latex.py"),
+             ignore=r"LaTeX edition built from commit .*? by")
         info = {"documents": len(paths), "broken_links": check_links(docs),
                 "warnings": [(d.path, w) for d in docs for w in d.warnings]}
-        if pdf:
+        if pdf and not check:
             info.update(compile_pdf(os.path.join(LATEX_DIR, name + ".tex"), lualatex))
             info["curly_quotes_added"] = curly_quotes_added(os.path.join(LATEX_DIR, name + ".pdf"), texts)
         summary[name] = info
+    if check:
+        summary["stale"] = stale
     return summary
 
 
@@ -731,9 +791,11 @@ def main(argv=None):
     ap.add_argument("--one", default=None, help="convert this one Markdown file")
     ap.add_argument("--out", default=None, help="with --one: the .tex file to write")
     ap.add_argument("--pdf", action="store_true", help="with --one: also compile it")
+    ap.add_argument("--check", action="store_true",
+                    help="compare the generated LaTeX with the committed files; write nothing, compile nothing")
     args = ap.parse_args(argv)
     pandoc = find_tool("pandoc", args.pandoc, "PANDOC")
-    want_pdf = args.pdf if args.one else not args.no_pdf
+    want_pdf = args.pdf if args.one else not (args.no_pdf or args.check)
     lualatex = find_tool("lualatex", args.lualatex, "LUALATEX") if want_pdf else None
     if args.one:
         out = args.out or os.path.splitext(args.one)[0] + ".tex"
@@ -742,9 +804,10 @@ def main(argv=None):
         bad = (info["broken_links"] or info["warnings"] or info.get("missing_chars") or info.get("undefined_refs")
                or info.get("curly_quotes_added"))
     else:
-        summary = build_all(pandoc, lualatex, want_pdf)
+        summary = build_all(pandoc, lualatex, want_pdf, check=args.check)
         print(json.dumps(summary, indent=1, ensure_ascii=False, default=str))
-        bad = any(s["broken_links"] or s["warnings"] or s.get("missing_chars") or s.get("undefined_refs")
+        stale = summary.pop("stale", [])
+        bad = bool(stale) or any(s["broken_links"] or s["warnings"] or s.get("missing_chars") or s.get("undefined_refs")
                   or s.get("curly_quotes_added") for s in summary.values())
     return 1 if bad else 0
 

@@ -48,6 +48,12 @@ def test_code_blocks_are_left_alone_by_both_escapes():
     assert out[10] == "    item\\_text &lt;id&gt;"       # list continuation, not code
 
 
+def test_display_math_over_several_lines_is_protected_but_prose_dollars_are_not():
+    text = "a_b\n$$\nD_{n,m}\n$$\nc_d mentions $$ in prose\ne_f"
+    out = L.literal_underscores(text).split("\n")
+    assert out == ["a\\_b", "$$", "D_{n,m}", "$$", "c\\_d mentions $$ in prose", "e\\_f"]
+
+
 def test_table_pipes_escaped_in_code_and_row_counts_checked():
     row = "| `f` | `KL(p|S)` | text |"
     out = L.table_pipes("| a | b | c |\n|---|---|---|\n" + row, "x.md")
@@ -72,7 +78,9 @@ def test_column_widths_sum_to_one_and_respect_word_floors():
 def test_table_layout_tiers():
     assert L.table_layout(3)[0] == r"\small" and not L.table_layout(3)[3]
     assert L.table_layout(10)[3]                       # ten or more columns: landscape
-    assert L.table_layout(27)[0] == r"\tiny"
+    # the smallest tier is \scriptsize (no table text below 6 pt); wider tables are split
+    assert L.table_layout(L.MAX_COLUMNS)[0] == r"\scriptsize" and L.table_layout(L.MAX_COLUMNS)[1] >= 6
+    assert all(pt >= 6 for _, _, pt, _, _ in L.TABLE_TIERS)
     # words that do not fit at the first tier push the table to a smaller size
     assert L.table_layout(8, [30] * 8)[1] < L.table_layout(8)[1]
 
@@ -130,3 +138,12 @@ def test_conversion_links_headings_tables(tmp_path):
     assert r"\begin{longtable}" in body and r"\begin{Verbatim}" in body
     # the section link resolves; the link to theory.md resolves only once that document is converted too
     assert L.check_links([doc]) == [("docs/one.md", "doc-docs-theory", "theory")]
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not PANDOC, reason="pandoc not found")
+def test_committed_latex_editions_are_current():
+    # review finding O30: an edit of a Markdown document must be followed by a rebuild of latex/
+    summary = L.build_all(PANDOC, pdf=False, check=True)
+    assert summary["stale"] == []
+    assert all(not s["broken_links"] and not s["warnings"] for k, s in summary.items() if k != "stale")
