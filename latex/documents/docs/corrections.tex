@@ -29,7 +29,7 @@ Meaning
 
 }
 
-For each item the document gives the reason, the check that settles it, the library function that evaluates the printed form (where there is one), and LaTeX replacement text. Line numbers refer to \texttt{reference/\allowbreak{}paper\_\allowbreak{}source.\allowbreak{}tex}; the line-numbered copy is \texttt{reference/\allowbreak{}paper\_\allowbreak{}source\_\allowbreak{}numbered.\allowbreak{}txt}. Proofs of every replacement are in \texttt{docs/\allowbreak{}theory.\allowbreak{}md}. Checks C1--C24 are catalogued in \texttt{docs/\allowbreak{}verification.\allowbreak{}md}.
+For each item the document gives the reason, the check that settles it, the library function that evaluates the printed form (where there is one), and LaTeX replacement text. Line numbers refer to \texttt{reference/\allowbreak{}paper\_\allowbreak{}source.\allowbreak{}tex}; the line-numbered copy is \texttt{reference/\allowbreak{}paper\_\allowbreak{}source\_\allowbreak{}numbered.\allowbreak{}txt}. Proofs of every replacement are in \texttt{docs/\allowbreak{}theory.\allowbreak{}md}. Checks C1–C24 are catalogued in \texttt{docs/\allowbreak{}verification.\allowbreak{}md}.
 
 \section{0. Printed numbers and source labels}\label{doc-docs-corrections--0-printed-numbers-and-source-labels}
 
@@ -45,27 +45,27 @@ Source label & Printed as & Line \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{eq:\allowbreak{}1.\allowbreak{}1}--\texttt{eq:\allowbreak{}1.\allowbreak{}5} & (1.1)--(1.5) & 71--99 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}1}, \texttt{eq:\allowbreak{}2.\allowbreak{}2}, \texttt{eq:\allowbreak{}2.\allowbreak{}3} & (2.1), (2.2), (2.3) & 120, 131, 146 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}13} & (2.4) & 157 \\
-\texttt{eq:\allowbreak{}4.\allowbreak{}1} & Theorem 2.1 & 168 \\
-\texttt{eq:\allowbreak{}4.\allowbreak{}2} & Lemma 2.1 & 173 \\
+\texttt{eq:\allowbreak{}1.1}–\texttt{eq:\allowbreak{}1.5} & (1.1)–(1.5) & 71–99 \\
+\texttt{eq:\allowbreak{}2.1}, \texttt{eq:\allowbreak{}2.2}, \texttt{eq:\allowbreak{}2.3} & (2.1), (2.2), (2.3) & 120, 131, 146 \\
+\texttt{eq:\allowbreak{}2.13} & (2.4) & 157 \\
+\texttt{eq:\allowbreak{}4.1} & Theorem 2.1 & 168 \\
+\texttt{eq:\allowbreak{}4.2} & Lemma 2.1 & 173 \\
 (no label) & Theorem 2.2 (characterisation) & 176 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}14} & (2.5) & 214 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}4} & (3.1) & 242 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}5} & Lemma 4.1 & 313 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}6} & (4.2), Remark 4.1 & 345 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}7} & Lemma 4.2 & 353 \\
-\texttt{eq:\allowbreak{}3.\allowbreak{}8} & (4.3) & 355 \\
-\texttt{eq:\allowbreak{}3.\allowbreak{}10} & (4.4) & 387 \\
-\texttt{eq:\allowbreak{}3.\allowbreak{}9} & (4.5) & 392 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}8} & (4.6), Remark 4.2 & 412 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}9} & (5.1) & 438 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}11} & (5.2) & 447 \\
-\texttt{eq:\allowbreak{}4.\allowbreak{}3} & (5.3) & 466 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}10} & (5.4) & 475 \\
-\texttt{eq:\allowbreak{}2.\allowbreak{}12} & (5.5) & 483 \\
-\texttt{eq:\allowbreak{}4.\allowbreak{}4} & (5.6) & 502 \\
+\texttt{eq:\allowbreak{}2.14} & (2.5) & 214 \\
+\texttt{eq:\allowbreak{}2.4} & (3.1) & 242 \\
+\texttt{eq:\allowbreak{}2.5} & Lemma 4.1 & 313 \\
+\texttt{eq:\allowbreak{}2.6} & (4.2), Remark 4.1 & 345 \\
+\texttt{eq:\allowbreak{}2.7} & Lemma 4.2 & 353 \\
+\texttt{eq:\allowbreak{}3.8} & (4.3) & 355 \\
+\texttt{eq:\allowbreak{}3.10} & (4.4) & 387 \\
+\texttt{eq:\allowbreak{}3.9} & (4.5) & 392 \\
+\texttt{eq:\allowbreak{}2.8} & (4.6), Remark 4.2 & 412 \\
+\texttt{eq:\allowbreak{}2.9} & (5.1) & 438 \\
+\texttt{eq:\allowbreak{}2.11} & (5.2) & 447 \\
+\texttt{eq:\allowbreak{}4.3} & (5.3) & 466 \\
+\texttt{eq:\allowbreak{}2.10} & (5.4) & 475 \\
+\texttt{eq:\allowbreak{}2.12} & (5.5) & 483 \\
+\texttt{eq:\allowbreak{}4.4} & (5.6) & 502 \\
 \end{longtable}
 }
 
@@ -96,14 +96,14 @@ Library
 \bottomrule\noalign{}
 \endlastfoot
 (1.4), (1.5) and the k-record definition & correct & C1 & \texttt{KRecord}, \texttt{\_\allowbreak{}direct.\allowbreak{}simulate\_\allowbreak{}*\_\allowbreak{}records} \\
-Theorem 2.1 & correct (standard), attribution wrong & --- & --- \\
-Lemma 2.1 & \textbf{false} as stated & counterexample y² & --- \\
+Theorem 2.1 & correct (standard), attribution wrong & — & — \\
+Lemma 2.1 & \textbf{false} as stated & counterexample y² & — \\
 Theorem 2.2 (characterisation) & statement true; \textbf{proof invalid} & C5, C6 & \texttt{paper.\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks}, \texttt{recover\_\allowbreak{}survival} \\
-first-derivative identity (lines 201--202) & correct & C5 & \texttt{D\_\allowbreak{}prime} \\
+first-derivative identity (lines 201–202) & correct & C5 & \texttt{D\_\allowbreak{}prime} \\
 c(t) (line 211) & \textbf{false} (factor Γ(n)/(Γ(m)k\^{}\{n−m\})) & C5 & \texttt{paper.\allowbreak{}c\_\allowbreak{}printed}, \texttt{paper.\allowbreak{}c\_\allowbreak{}claim} \\
 (2.5) & \textbf{bracket missing}; correct when restored & C5 & \texttt{paper.\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks} \\
 f(t, y) (line 231) & \textbf{false} & C5 & \texttt{paper.\allowbreak{}f\_\allowbreak{}ty\_\allowbreak{}printed} \\
-Property 1 & correct; equality condition needs restating & --- & --- \\
+Property 1 & correct; equality condition needs restating & — & — \\
 Property 2, (3.1) & correct; one line of the proof is wrong & C7 & \texttt{residual\_\allowbreak{}kl} \\
 Property 3 & \textbf{false} with reverse hazard rates; true with hazard rates & C8, C18, C21 & \texttt{paper.\allowbreak{}property3\_\allowbreak{}claim} \\
 Lemma 4.1 & correct & C2 & \texttt{paper.\allowbreak{}lemma\_\allowbreak{}4\_\allowbreak{}1}, \texttt{D} \\
@@ -111,7 +111,7 @@ Remark 4.1, (4.2) & holds only under one reading of E(ln ν*) & C3 & \texttt{pap
 Lemma 4.2, (4.3) & correct (argument of F̄\_\{n+1,k\} missing) & C4, C17 & \texttt{paper.\allowbreak{}lemma\_\allowbreak{}4\_\allowbreak{}2}, \texttt{D\_\allowbreak{}kvl} \\
 Example 4.1, (4.4) & \textbf{inconsistent with (4.2)} & C3 & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}4} \\
 Example 4.1, (4.5) & correct & C4 & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}5} \\
-Example 4.2 & same defect as (4.4) & --- & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}4} with \texttt{Uniform} \\
+Example 4.2 & same defect as (4.4) & — & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}4} with \texttt{Uniform} \\
 Remark 4.2, (4.6) & correct & C11 & \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}6} \\
 Bound 1, (5.1)/(5.3) & f-condition superfluous; vacuous for n \textgreater{} m; \textbf{reversal false} & C9 & \texttt{paper.\allowbreak{}bound1\_\allowbreak{}claim}, \texttt{residual\_\allowbreak{}hazard\_\allowbreak{}bound} \\
 Bound 2, (5.4) & needs n \textgreater{} m only; \textbf{reversal false} & C10 & \texttt{paper.\allowbreak{}bound2\_\allowbreak{}claim}, \texttt{past\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}bound} \\
@@ -137,16 +137,16 @@ Example 5.2 & first display vacuous; \textbf{second false} for t \textless{} 0.8
   \item
     Shakil, Singh and Kibria (2008, J. Statist. Res. 42(2)) show that the KL divergence between record-value distributions is distribution-free.
   \item
-    Ahmadi and Mohtashami Borzadaran (2013, "Kullback--Leibler information in view of an extended version of k-records", Commun. Stat. Appl. Methods 20(1), 1--13) do the same for k-records. For two consecutive upper k-records the KL is K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − ln m (H\_tot with n = m + 1, \texttt{docs/\allowbreak{}theory.\allowbreak{}md}). The 2013 paper states this expression on p. 7, for two consecutive upper k-records, after the general form (4.8) on p. 6 (checked against the publisher\textquotesingle s PDF; D5).
+    Ahmadi and Mohtashami Borzadaran (2013, "Kullback–Leibler information in view of an extended version of k-records", Commun. Stat. Appl. Methods 20(1), 1–13) do the same for k-records. For two consecutive upper k-records the KL is K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − ln m (H\_tot with n = m + 1, \texttt{docs/\allowbreak{}theory.\allowbreak{}md}). The 2013 paper states this expression on p. 7, for two consecutive upper k-records, after the general form (4.8) on p. 6 (checked against the publisher\textquotesingle s PDF; D5).
   \end{itemize}
 
   The paper\textquotesingle s own measure reduces to these at t = 0 (theory §2(b)).
 \item
-  \textbf{Credit for the measures.} The residual measure is due to Ebrahimi and Kirmani (1996), and the past-lifetime measure H̄ to Di Crescenzo and Longobardi (2004, Statist. Probab. Lett. 67, 173--182).
+  \textbf{Credit for the measures.} The residual measure is due to Ebrahimi and Kirmani (1996), and the past-lifetime measure H̄ to Di Crescenzo and Longobardi (2004, Statist. Probab. Lett. 67, 173–182).
 \item
   \textbf{(4.6) is the chain rule for KL} applied to the partition \{X ≤ t\}, \{X \textgreater{} t\}. Say so, or cite a source that states it.
 \item
-  \textbf{Motivation (lines 56, 68--70).} The claims about ecology, genetics and "registered distributions" are not used later, and the sentence at line 68 cannot be parsed. Either support them or remove them.
+  \textbf{Motivation (lines 56, 68–70).} The claims about ecology, genetics and "registered distributions" are not used later, and the sentence at line 68 cannot be parsed. Either support them or remove them.
 \item
   \textbf{References.}
 
@@ -155,9 +155,9 @@ Example 5.2 & first display vacuous; \textbf{second false} for t \textless{} 0.8
   \item
     "Mosayeb, M. and Borzadaran G.R., M. (2013)" should be Ahmadi, M. and Mohtashami Borzadaran, G. R. (2013).
   \item
-    Goel, Taneja and Kumar, "(2017), accepted", is published: J. Inf. Optim. Sci. 39(5) (2018), 1149--1161.
+    Goel, Taneja and Kumar, "(2017), accepted", is published: J. Inf. Optim. Sci. 39(5) (2018), 1149–1161.
   \item
-    Shannon (1948) is pp. 379--423, not 379--432 (line 558).
+    Shannon (1948) is pp. 379–423, not 379–432 (line 558).
   \item
     Goel (2019) is never cited.
   \item
@@ -170,7 +170,7 @@ Example 5.2 & first display vacuous; \textbf{second false} for t \textless{} 0.8
 \textbf{Replacement text for the novelty statement:}
 
 \begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
-The Kullback--Leibler divergence between the distributions of two record values is
+The Kullback–Leibler divergence between the distributions of two record values is
 distribution-free \cite{ShakilSinghKibria2008}, and the same holds for $k$-record values,
 for which $K(f_{m+1,k}\,\|\,f_{m,k})=\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
 We study the residual measure of \cite{EbrahimiKirmani1996a} for $k$-record values and
@@ -183,14 +183,14 @@ past-lifetime measure of \cite{DiCrescenzoLongobardi2004}, and corrected bounds.
 
 Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here: the expression is right (it is H\_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m (checked against the paper\textquotesingle s text on 3 December 2026; D5).
 
-\section{2. Theorem 2.1, Lemma 2.1 and Theorem 2.2 (lines 155--234)}\label{doc-docs-corrections--2-theorem-21-lemma-21-and-theorem-22-lines-155234}
+\section{2. Theorem 2.1, Lemma 2.1 and Theorem 2.2 (lines 155–234)}\label{doc-docs-corrections--2-theorem-21-lemma-21-and-theorem-22-lines-155234}
 
-\textbf{Theorem 2.1 and Lemma 2.1 (lines 166--175).}
+\textbf{Theorem 2.1 and Lemma 2.1 (lines 166–175).}
 
 \begin{itemize}
 \tightlist
 \item
-  These are standard results of Picard--Lindelöf type, and lines 166--167 attribute them to "Gupta and Kirmani (2008)". Cite an ODE text instead.
+  These are standard results of Picard–Lindelöf type, and lines 166–167 attribute them to "Gupta and Kirmani (2008)". Cite an ODE text instead.
 \item
   \textbf{Lemma 2.1 is false as stated.} On the convex set ℝ², the function f(x, y) = y² has a continuous ∂f/∂y but is not Lipschitz. The lemma needs ∂f/∂y bounded on D, or a conclusion that is only local, which suffices for uniqueness.
 \item
@@ -209,7 +209,7 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
   At line 223 the superscript (i) is attached only to f\_\{n,k\}, although f\_\{m,k\} also depends on F\_i.
 \end{itemize}
 
-\textbf{The proof is circular (lines 179--234).}
+\textbf{The proof is circular (lines 179–234).}
 
 \begin{itemize}
 \tightlist
@@ -233,7 +233,7 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
   The paper\textquotesingle s own (5.3) uses the correct ratio.
 \end{itemize}
 
-\textbf{(2.5) (lines 214--220) has a missing bracket.}
+\textbf{(2.5) (lines 214–220) has a missing bracket.}
 
 \begin{itemize}
 \tightlist
@@ -275,7 +275,7 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
   The paper does not address it. Corollary C does not need it.
 \end{itemize}
 
-\textbf{Replacement for lines 155--175 and 179--234.} Replace the ODE preliminaries and the proof with Propositions A and B and Corollary C:
+\textbf{Replacement for lines 155–175 and 179–234.} Replace the ODE preliminaries and the proof with Propositions A and B and Corollary C:
 
 \begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
 \begin{proposition}[Gamma-scale reduction]\label{prop:A}
@@ -285,7 +285,7 @@ H(f_{n,k}/f_{m,k};t)=D_{n,m}(s),\qquad
 D_{n,m}(s)=\ln\frac{\Gamma(m,s)}{\Gamma(n,s)}+(n-m)\,\frac{1}{\Gamma(n,s)}\int_s^\infty u^{n-1}e
 ↪ ^{-u}\ln u\,du ,
 \]
-where $\Gamma(a,s)=\int_s^\infty u^{a-1}e^{-u}\,du$. $D_{n,m}(s)$ is the Kullback--Leibler
+where $\Gamma(a,s)=\int_s^\infty u^{a-1}e^{-u}\,du$. $D_{n,m}(s)$ is the Kullback–Leibler
 divergence between $\mathrm{Gamma}(n,1)$ and $\mathrm{Gamma}(m,1)$, both truncated to $(s,\infty
 ↪ )$.
 \end{proposition}
@@ -334,11 +334,11 @@ $\bar F(t)=\exp\{-D_{n,m}^{-1}(H(f_{n,k}/f_{m,k};t))/k\}$, so $H$ determines $F$
 
 \begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
 \item For each $t$ with $\bar F(t)>0$, $H(f_{n,k}/f_{m,k};t)\ge 0$, with equality if and only
-if $n=m$. Indeed $H$ is a Kullback--Leibler divergence, and $f_{n,k}/f_{m,k}\propto
+if $n=m$. Indeed $H$ is a Kullback–Leibler divergence, and $f_{n,k}/f_{m,k}\propto
 (-\ln\bar F)^{\,n-m}$ is not constant on $(t,\infty)$ when $n\neq m$.
 \end{Verbatim}
 
-\section{4. Property 2, (3.1) (lines 241--270)}\label{doc-docs-corrections--4-property-2-31-lines-241270}
+\section{4. Property 2, (3.1) (lines 241–270)}\label{doc-docs-corrections--4-property-2-31-lines-241270}
 
 \textbf{Status:} correct, with a defect in its proof (C7).
 
@@ -360,7 +360,7 @@ and the result follows from Proposition~\ref{prop:A}.
 \end{proof}
 \end{Verbatim}
 
-\section{5. Property 3 (lines 271--308)}\label{doc-docs-corrections--5-property-3-lines-271308}
+\section{5. Property 3 (lines 271–308)}\label{doc-docs-corrections--5-property-3-lines-271308}
 
 \textbf{Status:} false as printed (reverse hazard rates); true with hazard rates.
 
@@ -389,14 +389,14 @@ states that $D_{n,n_3}(s)$ is non-decreasing in $n\ge n_3$.
 
 \section{6. Section 4: Lemma 4.1, Remark 4.1, Lemma 4.2, Examples 4.1 and 4.2, Remark 4.2}\label{doc-docs-corrections--6-section-4-lemma-41-remark-41-lemma-42-examples-41-and-42-remark-42}
 
-\textbf{Lemma 4.1 (lines 313--317).}
+\textbf{Lemma 4.1 (lines 313–317).}
 
 \begin{itemize}
 \tightlist
 \item
   Correct (C2: 42 cases, maximum difference 2.2 × 10⁻³¹ in this repository\textquotesingle s run, \texttt{results/\allowbreak{}verification\_\allowbreak{}log.\allowbreak{}txt}; 8.7 × 10⁻³¹ in the review\textquotesingle s run).
 \item
-  "Let \ldots{} are" should be "Let \ldots{} be".
+  "Let … are" should be "Let … be".
 \item
   The displayed equation has no label.
 \end{itemize}
@@ -437,7 +437,7 @@ J\_n(s), unnormalised & 2.547804734 & 0.4442937083 (correct) \\
 \item
   (4.4) is introduced with "Hence from (4.2)" (line 386).
 \item
-  Example 4.2 (lines 397--401) repeats the form of (4.4) for the uniform parent and has the same defect.
+  Example 4.2 (lines 397–401) repeats the form of (4.4) for the uniform parent and has the same defect.
 \end{itemize}
 
 \begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
@@ -447,7 +447,7 @@ H(f_{n,k}/f_{m,k};t)=\ln\frac{\Gamma(m,s)}{\Gamma(n,s)}+(n-m)\,E\left[\ln V\mid 
 
 followed by: "that is, \(E[\ln V\mid V>s]\) is the mean of \(\ln V\) for a standard gamma variable with shape \(n\) conditioned to exceed \(s\)." Use this form in (4.2), (4.4) and Example 4.2.
 
-\textbf{Lemma 4.2, (4.3) (lines 353--357).}
+\textbf{Lemma 4.2, (4.3) (lines 353–357).}
 
 \begin{itemize}
 \tightlist
@@ -456,14 +456,14 @@ followed by: "that is, \(E[\ln V\mid V>s]\) is the mean of \(\ln V\) for a stand
 \item
   F̄\_\{n+1,k\} lacks its argument (t).
 \item
-  The proof sits inside the \texttt{lemma} environment (lines 358--382), so it typesets in italics.
+  The proof sits inside the \texttt{lemma} environment (lines 358–382), so it typesets in italics.
 \item
   l has no stated range.
 \item
   For n = 1 the measure is the constant ln(k/l) + l/k − 1 (C13); this is worth stating.
 \end{itemize}
 
-\textbf{Example 4.1, (4.5) (lines 392--393).}
+\textbf{Example 4.1, (4.5) (lines 392–393).}
 
 \begin{itemize}
 \tightlist
@@ -477,11 +477,11 @@ followed by: "that is, \(E[\ln V\mid V>s]\) is the mean of \(\ln V\) for a stand
   "Γ n" should be Γ(n) (line 385).
 \end{itemize}
 
-\textbf{Remark 4.2, (4.6) (lines 409--414).} Correct (C11: 1.15242148964 on both sides, two parents). It is the chain rule for KL divergence; say so.
+\textbf{Remark 4.2, (4.6) (lines 409–414).} Correct (C11: 1.15242148964 on both sides, two parents). It is the chain rule for KL divergence; say so.
 
-\section{7. Section 5: Bounds 1--3}\label{doc-docs-corrections--7-section-5-bounds-13}
+\section{7. Section 5: Bounds 1–3}\label{doc-docs-corrections--7-section-5-bounds-13}
 
-\textbf{Bound 1, (5.1) and (5.3) (lines 437--472).}
+\textbf{Bound 1, (5.1) and (5.3) (lines 437–472).}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -491,7 +491,7 @@ followed by: "that is, \(E[\ln V\mid V>s]\) is the mean of \(\ln V\) for a stand
 \item
   \textbf{For n \textgreater{} m the bound is always true and always vacuous.} ln(λ\_\{n,k\}/λ\_\{m,k\}) ≤ 0.
 \item
-  \textbf{The reversal (line 444, lines 469--472) is false.} For an exponential(1.5) parent with n = 3, m = 1, k = 2 (C9):
+  \textbf{The reversal (line 444, lines 469–472) is false.} For an exponential(1.5) parent with n = 3, m = 1, k = 2 (C9):
 \end{enumerate}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -528,7 +528,7 @@ $H(f_{n,k}/f_{m,k};t)\le\rho-1-\ln\rho$ with $\rho=\lambda_{F_{m,k}}(t)/\lambda_
 (a consequence of Proposition~\ref{prop:B}); for $n<m$ this is sharper than the first bound.
 \end{Verbatim}
 
-\textbf{Bound 2, (5.4) (lines 474--481).}
+\textbf{Bound 2, (5.4) (lines 474–481).}
 
 \begin{itemize}
 \tightlist
@@ -550,7 +550,7 @@ where $\bar H(f_{n,k}/f_{m,k};t)=\ln\frac{\gamma(m,s)}{\gamma(n,s)}+(n-m)\frac{1
 \int_0^s u^{n-1}e^{-u}\ln u\,du$ and $\gamma(a,s)=\Gamma(a)-\Gamma(a,s)$.
 \end{Verbatim}
 
-\textbf{Bound 3, (5.5) and (5.6) (lines 482--505).}
+\textbf{Bound 3, (5.5) and (5.6) (lines 482–505).}
 
 \begin{itemize}
 \tightlist
@@ -574,7 +574,7 @@ which for $n=m+1$ reduces to $\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
 
 Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here: the expression is right (it is H\_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m (checked against the paper\textquotesingle s text on 3 December 2026; D5).
 
-\section{8. Examples 5.1 and 5.2 (lines 508--534)}\label{doc-docs-corrections--8-examples-51-and-52-lines-508534}
+\section{8. Examples 5.1 and 5.2 (lines 508–534)}\label{doc-docs-corrections--8-examples-51-and-52-lines-508534}
 
 \textbf{Example 5.1 (exponential).}
 
@@ -633,7 +633,7 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
 \begin{itemize}
 \tightlist
 \item
-  "Let \ldots{} is/are" should be "Let \ldots{} be" (lines 177, 314, 354).
+  "Let … is/are" should be "Let … be" (lines 177, 314, 354).
 \item
   "a increasing" and "a exponentially" (lines 437, 509).
 \item
@@ -647,11 +647,11 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
 \item
   The openers "Keeping in mind", "taking this in to mind" and "Considering the importance" are repeated (lines 56, 119, 536).
 \item
-  "refer to \ldots" is used as a clause (lines 104, 106, 421).
+  "refer to …" is used as a clause (lines 104, 106, 421).
 \item
-  Lines 166--167 announce the theorem and lemma twice.
+  Lines 166–167 announce the theorem and lemma twice.
 \item
-  Use one spelling: "Kullback--Leibler".
+  Use one spelling: "Kullback–Leibler".
 \end{itemize}
 
 \textbf{LaTeX}
@@ -659,7 +659,7 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{amsmath} is loaded twice (lines 2--3).
+  \texttt{amsmath} is loaded twice (lines 2–3).
 \item
   \texttt{epsfig}, \texttt{makeidx} and \texttt{\textbackslash{}makeindex} are unused.
 \item
@@ -681,13 +681,13 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
 \item
   "Raqab, M. Z. Awad, A. M." lacks "and"; "Tata M." lacks a comma; "SHIMA" is in capitals.
 \item
-  Asha and Chacko, volume 45(16), 4874--4885, appeared in 2016, not 2015 (online 16 June 2016; Crossref, doi:\allowbreak{}10.\allowbreak{}1080/\allowbreak{}03610926.\allowbreak{}2014.\allowbreak{}932806).\allowbreak{}
+  Asha and Chacko, volume 45(16), 4874–4885, appeared in 2016, not 2015 (online 16 June 2016; Crossref, doi:\allowbreak{}10.1080/\allowbreak{}03610926.2014.932806).\allowbreak{}
 \item
-  Dziubdziela and Kopociński appeared in Zastosowania Matematyki (Applicationes Mathematicae) 15, 187--190.
+  Dziubdziela and Kopociński appeared in Zastosowania Matematyki (Applicationes Mathematicae) 15, 187–190.
 \item
   Damaged characters at lines 543, 551 and 559.
 \item
-  Consider citing the authors\textquotesingle{} related k-record papers: R. Goel, H. C. Taneja and V. Kumar, "Measure of entropy for past lifetime and k-record statistics", Physica A 503 (2018), 623--631, doi:\allowbreak{}10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}physa.\allowbreak{}2018.\allowbreak{}02.\allowbreak{}200,\allowbreak{} on past entropy; and R. Goel, H. C. Taneja and V. Kumar, "Measure of inaccuracy and k-record statistics", Bull. Calcutta Math. Soc. 110 (2018), 151--166 (Zbl 1397.62166), on inaccuracy. The Physica A entry was checked against its Crossref record (\allowbreak{}doi:\allowbreak{}10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}physa.\allowbreak{}2018.\allowbreak{}02.\allowbreak{}200:\allowbreak{} title, volume 503, pages 623--631, authors Goel, Taneja and Kumar) on 2 December 2026. The Bull. Calcutta Math. Soc. entry is not in Crossref; it rests on a web search of 28 November 2026 and was not checked against a journal record.
+  Consider citing the authors\textquotesingle{} related k-record papers: R. Goel, H. C. Taneja and V. Kumar, "Measure of entropy for past lifetime and k-record statistics", Physica A 503 (2018), 623–631, doi:\allowbreak{}10.1016/\allowbreak{}j.\allowbreak{}physa.\allowbreak{}2018.02.200,\allowbreak{} on past entropy; and R. Goel, H. C. Taneja and V. Kumar, "Measure of inaccuracy and k-record statistics", Bull. Calcutta Math. Soc. 110 (2018), 151–166 (Zbl 1397.62166), on inaccuracy. The Physica A entry was checked against its Crossref record (\allowbreak{}doi:\allowbreak{}10.1016/\allowbreak{}j.\allowbreak{}physa.\allowbreak{}2018.02.200:\allowbreak{} title, volume 503, pages 623–631, authors Goel, Taneja and Kumar) on 2 December 2026. The Bull. Calcutta Math. Soc. entry is not in Crossref; it rests on a web search of 28 November 2026 and was not checked against a journal record.
 \item
   Consider adding MSC 94A17.
 \end{itemize}

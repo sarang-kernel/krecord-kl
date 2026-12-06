@@ -42,7 +42,7 @@ Proposition B, strict monotonicity & Asserted, not proved here & Corollaries C a
 Corollary C & Correct & D′(0+) = 0 when min(n,m) ≥ 2 is confirmed. Use the residual-KL derivative K′ = λ\_F K − λ\_F ln(λ\_F/λ\_G) + λ\_F − λ\_G; both gamma hazards tend to 0 at s = 0. If one index is 1, D′(0+) is −1 or −∞, so it is well conditioned. κ = h/(k\textbar D′(s)\textbar) is the correct relative condition number. Missing: κ also grows at large s, since κ ≈ s/(2k) = −½ ln F̄(t). Mild, but it should be stated. \\
 Corollary D & Correct, given Proposition B & It follows directly from K′ ≤ 0 in the derivative identity above. The hazards are evaluated at t. \\
 Lemma 4.2, n = 1 & Correct & It is the KL between Exp(k) and Exp(l) in the Λ scale. Memorylessness gives independence from t and F. \\
-Clopper--Pearson mapped through D(−k ln p) & Correct, coverage ≥ nominal & The map is increasing in p. Edge cases: p̂ = 0 gives H = 0; p̂ = 1 gives H\_tot. \\
+Clopper–Pearson mapped through D(−k ln p) & Correct, coverage ≥ nominal & The map is increasing in p. Edge cases: p̂ = 0 gives H = 0; p̂ = 1 gives H\_tot. \\
 \end{longtable}
 }
 
@@ -201,7 +201,7 @@ Suggestion: drop U3.3, or restate it as a bounded-layer total-variation bound wi
 \item
   The k-versus-l measure at n = 1 is the constant ln(k/l) + l/k − 1. It cannot discriminate treaties with r and r′ at any t.
 \item
-  The common Danish set is already thresholded at 1 M DKK (2167 claims, 1980--1990), so F is conditional.
+  The common Danish set is already thresholded at 1 M DKK (2167 claims, 1980–1990), so F is conditional.
 \end{itemize}
 
 Suggestion:
@@ -265,7 +265,7 @@ Suggestion: require explicit \texttt{kind} handling and the endpoint swap in the
 
 Suggestion: use a parametric bootstrap for the null distribution, pool spacings across replicate sequences or stations, and report power curves in the report.
 
-\textbf{M6. U4.3 is mis-specified as a practical question.} See the verdict above. Suggestion: report max(d(α‖1−β)/D\_\{n,m\}, d(β‖1−α)/D\_\{m,n\}) in units of conditioned replicate sequences. Pair it with an achievable rate (Stein exponent, or simulated Neyman--Pearson tests on Gamma-truncated laws) so users see how loose the bound is.
+\textbf{M6. U4.3 is mis-specified as a practical question.} See the verdict above. Suggestion: report max(d(α‖1−β)/D\_\{n,m\}, d(β‖1−α)/D\_\{m,n\}) in units of conditioned replicate sequences. Pair it with an achievable rate (Stein exponent, or simulated Neyman–Pearson tests on Gamma-truncated laws) so users see how loose the bound is.
 
 \textbf{M7. Data and licensing traps.}
 
@@ -308,9 +308,9 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 \item
   \textbf{N4. U4.2 target range.} Targets h ≥ H\_tot have no solution, and h near H\_tot is ill-conditioned when min(n,m) ≥ 2. Validate inputs and report κ alongside t*.
 \item
-  \textbf{N5. Samaniego--Whitaker likelihood.} Fix the k\_i indexing convention in the design and test it against a published worked example.
+  \textbf{N5. Samaniego–Whitaker likelihood.} Fix the k\_i indexing convention in the design and test it against a published worked example.
 \item
-  \textbf{N6. Numerical accuracy range.} The quoted 10⁻¹² accuracy covers orders 0.5--20. Confirm the s range the case studies actually hit, for example k = r + 1 with s up to about k ln N, and check for Γ(n,s) underflow at large s.
+  \textbf{N6. Numerical accuracy range.} The quoted 10⁻¹² accuracy covers orders 0.5–20. Confirm the s range the case studies actually hit, for example k = r + 1 with s up to about k ln N, and check for Γ(n,s) underflow at large s.
 \item
   \textbf{N7. Completion metric.} "About 90 \% of a complete system" has no metric. Define the deliverable checklist instead.
 \end{itemize}
@@ -356,7 +356,7 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 
 \subsection{Codebase Details Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--codebase-details-brainstormer}
 
-\section{\texorpdfstring{Codebase Details Brainstormer: review of \texttt{brainstorm\_\allowbreak{}input.\allowbreak{}md} (Mode: BRAINSTORM)}{Codebase Details Brainstormer: review of  (Mode: BRAINSTORM)}}\label{doc-docs-designs-applications-brainstorm-reports--codebase-details-brainstormer-review-of-brainstorm_inputmd-mode-brainstorm}
+\section{\texorpdfstring{Codebase Details Brainstormer: review of \texttt{brainstorm\_input.md} (Mode: BRAINSTORM)}{Codebase Details Brainstormer: review of brainstorm\_input.md (Mode: BRAINSTORM)}}\label{doc-docs-designs-applications-brainstorm-reports--codebase-details-brainstormer-review-of-brainstorm_inputmd-mode-brainstorm}
 
 \textbf{Overall verdict.} Proposition A is the most important fact in the document, and the use-case list has not yet absorbed it. Most use cases estimate F̄(t) and then report it through a fixed curve, D. Section 3 also shows that s = kΛ(t) is the expected number of k-records at or below t. That is a directly interpretable quantity that H only re-encodes.
 
@@ -387,7 +387,7 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 \item
   The first k-record occurs at i = k with probability 1. So the expected count up to N is 1 + Σ{\_}\^{}\{N\} k/i.
 \item
-  Writing Σ k/i over i = 1 \ldots{} N overstates the count by k·H\_k − 1. For k = 3 that is 4.5 extra records.
+  Writing Σ k/i over i = 1 … N overstates the count by k·H\_k − 1. For k = 3 that is 4.5 extra records.
 \item
   "Distribution-free" holds only for continuous F. Rounded daily precipitation, streamflow and claim amounts produce ties, which break both the exact null and the indicators.
 \item
@@ -406,7 +406,7 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 \item
   The symbol k\_i clashes with the k of k-records. Rename it.
 \item
-  The literature does not support "consistent \ldots{} except in the extreme tail". A single sequence identifies essentially nothing nonparametrically, because the records pile up towards the lower endpoint at a rate of about ln N. Consistency of the nonparametric MLE comes from the number of replicated sequences tending to infinity. Rephrase as: "nonparametric consistency requires replicated sequences".
+  The literature does not support "consistent … except in the extreme tail". A single sequence identifies essentially nothing nonparametrically, because the records pile up towards the lower endpoint at a rate of about ln N. Consistency of the nonparametric MLE comes from the number of replicated sequences tending to infinity. Rephrase as: "nonparametric consistency requires replicated sequences".
 \end{itemize}
 
 \textbf{Claim 3.4: ECOMOR.}
@@ -590,7 +590,7 @@ Corrections to the text:
   \item
     proof test (binomial);
   \item
-    record-breaking with survivor counts (the Samaniego--Whitaker likelihood or NPMLE);
+    record-breaking with survivor counts (the Samaniego–Whitaker likelihood or NPMLE);
   \item
     record counts only.
   \end{itemize}
@@ -605,14 +605,14 @@ Corrections to the text:
 \item
   The lower-record residual measure is D̄(u) with u = −k ln F(t). It has to be built from \texttt{D\_\allowbreak{}past} and \texttt{u\_\allowbreak{}of\_\allowbreak{}t} in the new subpackage, since the library is frozen.
 \item
-  Mapping Clopper--Pearson limits for F(t) through p ↦ D̄(−k ln p) is valid only if D̄ is monotone in u. Proposition B covers D, not D̄. The endpoints suggest increasing behaviour (D̄(0) = ln(n/m) + m/n − 1, rising to H\_tot) but do not prove it.
+  Mapping Clopper–Pearson limits for F(t) through p ↦ D̄(−k ln p) is valid only if D̄ is monotone in u. Proposition B covers D, not D̄. The endpoints suggest increasing behaviour (D̄(0) = ln(n/m) + m/n − 1, rising to H\_tot) but do not prove it.
 \item
   \textbf{Suggestion.} Prove or numerically certify the monotonicity of D̄ over the orders used. Until then, take the minimum and maximum of D̄ over the u-interval.
 
   \begin{itemize}
   \tightlist
   \item
-    \texttt{D\_\allowbreak{}past} costs 1--8 ms per value in the centred regime. Budget this for any coverage simulation.
+    \texttt{D\_\allowbreak{}past} costs 1–8 ms per value in the centred regime. Budget this for any coverage simulation.
   \end{itemize}
 \end{itemize}
 
@@ -636,7 +636,7 @@ Corrections to the text:
   \item
     If D\_kvl stays, use n ≥ 2 and say what decision it informs.
   \item
-    Benchmark D\_kvl at the adjacent l/k ratios you plan to use: the centred form costs 2--6 ms per value.
+    Benchmark D\_kvl at the adjacent l/k ratios you plan to use: the centred form costs 2–6 ms per value.
   \end{itemize}
 \end{itemize}
 
@@ -676,7 +676,7 @@ Corrections to the text:
   \item
     Base the count test on its exact null distribution: a Poisson-binomial with p\_i = k/i for i \textgreater{} k, plus 1 at i = k.
   \item
-    Also use backward record counts (Foster--Stuart style).
+    Also use backward record counts (Foster–Stuart style).
   \item
     Handle ties explicitly, either by randomised tie-breaking or by excluding tied values.
   \item
@@ -703,7 +703,7 @@ Problem
 \bottomrule\noalign{}
 \endlastfoot
 Venice (\texttt{ismev}/\texttt{evd}) & A well-known linear trend (subsidence), so it is not i.i.d. \\
-Danish fire & Only claims above 1 MDKK are included. Inflation and exposure change over 1980--1990, and several claims fall on the same date, so the within-day order is arbitrary. \\
+Danish fire & Only claims above 1 MDKK are included. Inflation and exposure change over 1980–1990, and several claims fall on the same date, so the within-day order is arbitrary. \\
 GHCN-Daily & Some non-US station data carry redistribution restrictions. The full archive does not fit in memory at 1.5 GiB; fetch per-station files. \\
 USGS & The legacy water services are being migrated. Confirm the endpoint and pin a snapshot. \\
 R packages generally & Package datasets are distributed under GPL. Check the licence of the underlying data before vendoring derived CSV files into offline test fixtures. \\
@@ -829,7 +829,7 @@ R packages generally & Package datasets are distributed under GPL. Check the lic
   \item
     Add the proof-test and survivor-count baselines to U1.2.
   \item
-    Prove or certify the monotonicity of D̄ before reusing the mapped Clopper--Pearson interval for lower records (B3, M1, M2).
+    Prove or certify the monotonicity of D̄ before reusing the mapped Clopper–Pearson interval for lower records (B3, M1, M2).
   \end{itemize}
 \item
   \textbf{Put a data and assumption gate in front of every case study.}
@@ -841,7 +841,7 @@ R packages generally & Package datasets are distributed under GPL. Check the lic
   \item
     Keep a provenance and licence manifest.
   \item
-    Reformulate Area 3 around the ECOMOR payout, and restate pooling in total-variation terms for bounded layers (M3--M6).
+    Reformulate Area 3 around the ECOMOR payout, and restate pooling in total-variation terms for bounded layers (M3–M6).
   \end{itemize}
 \end{enumerate}
 
@@ -892,7 +892,7 @@ I did no code search, so "existing library" means only what the input lists. Num
 \item
   As u → 0, D̄ does \textbf{not} go to 0. It tends to ln(n/m) + m/n − 1, and to H\_tot as u → ∞.
 \item
-  Monotonicity of D̄ in u is not stated in the input. The Clopper--Pearson mapping and the inversion need it for lower records, which is the U1.1 use case.
+  Monotonicity of D̄ in u is not stated in the input. The Clopper–Pearson mapping and the inversion need it for lower records, which is the U1.1 use case.
 \end{itemize}
 
 \textbf{Corollary C: correct.} Because D is strictly decreasing, the inversion exists only for h in (0, H\_tot). The input does not say this. Where D′(0) = 0 (min(n,m) ≥ 2), the inversion is flat and ill-conditioned. For min(n,m) = 1 it is fine.
@@ -937,7 +937,7 @@ Fix n, m, k. By A + B + C, H is a strictly monotone function of the single numbe
 \begin{itemize}
 \tightlist
 \item
-  \textbf{U1.1, U2.1, U3.1, U4.5.} The Clopper--Pearson interval for p, or the Poisson interval for s, is the real result.
+  \textbf{U1.1, U2.1, U3.1, U4.5.} The Clopper–Pearson interval for p, or the Poisson interval for s, is the real result.
 \item
   \textbf{U4.2.} Inversion is a tautology (\texttt{recover\_\allowbreak{}survival} already exists).
 \item
@@ -1015,7 +1015,7 @@ The area-level questions (reliability proof load, design flood, retention) are a
 \begin{itemize}
 \tightlist
 \item
-  \textbf{U1.3 and U2.2.} Exponential-spacing tests and record-count tests against Σ k/i are the Foster--Stuart (1954) and Glick (1978) tradition, reviewed in Arnold, Balakrishnan and Nagaraja, \emph{Records} (1998). Climate applications are Rahmstorf and Coumou (2011) and related work.
+  \textbf{U1.3 and U2.2.} Exponential-spacing tests and record-count tests against Σ k/i are the Foster–Stuart (1954) and Glick (1978) tradition, reviewed in Arnold, Balakrishnan and Nagaraja, \emph{Records} (1998). Climate applications are Rahmstorf and Coumou (2011) and related work.
 \item
   \textbf{Power.} With a fitted Weibull the spacings need a parametric bootstrap, since the fitted parameters are not free of the data. With about ln N records per sequence, power is low.
 \item
@@ -1024,7 +1024,7 @@ The area-level questions (reliability proof load, design flood, retention) are a
   \textbf{Suggestion:} present these as companion diagnostics and cite the literature, not as H applications.
 \end{itemize}
 
-\textbf{M4. Tail extrapolation by GPD or GEV adds nothing beyond ln F̄(t).} Since H depends on t only through s = kΛ(t), a GPD fit matters only through the extrapolated F̄(t), and there H ≈ (n−m)²/(2s²) is tiny. At non-extrapolated t, the empirical p̂ with the Clopper--Pearson interval is sufficient. A GEV/GPD parametric fit gives precision gains for p̂, which is a worthwhile but separate question: it is about estimating F̄(t), not about H.
+\textbf{M4. Tail extrapolation by GPD or GEV adds nothing beyond ln F̄(t).} Since H depends on t only through s = kΛ(t), a GPD fit matters only through the extrapolated F̄(t), and there H ≈ (n−m)²/(2s²) is tiny. At non-extrapolated t, the empirical p̂ with the Clopper–Pearson interval is sufficient. A GEV/GPD parametric fit gives precision gains for p̂, which is a worthwhile but separate question: it is about estimating F̄(t), not about H.
 
 \begin{itemize}
 \tightlist
@@ -1179,7 +1179,7 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 \item
   \textbf{"Destroys about ln N of N": right for k = 1 only.} In general it is about k ln(N/k) + 1.
 \item
-  \textbf{Samaniego--Whitaker likelihood: index mismatch.}
+  \textbf{Samaniego–Whitaker likelihood: index mismatch.}
 
   \begin{itemize}
   \tightlist
@@ -1208,7 +1208,7 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
   \item
     It is vacuous when α+β ≥ 1.
   \item
-    It is only a necessary N, and the loose bound is unnecessary here. The likelihood ratio is ∝ y\^{}\{n−m\}, monotone, so the Neyman--Pearson test is a threshold test on Σ ln yᵢ. Exact power is computable by simulation or convolution.
+    It is only a necessary N, and the loose bound is unnecessary here. The likelihood ratio is ∝ y\^{}\{n−m\}, monotone, so the Neyman–Pearson test is a threshold test on Σ ln yᵢ. Exact power is computable by simulation or convolution.
   \item
     "N independent observations" is undefined operationally: see finding M1.
   \end{itemize}
@@ -1295,7 +1295,7 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 \item
   Define the experiment: R independent replicate sequences, and only those with X\_n \textgreater{} t retained, which is a random subset of size about R·Γ(n,s)/Γ(n). Total R needed is N divided by that probability.
 \item
-  Suggestion: replace the bound by an exact Neyman--Pearson power table, and keep the KL bound only as a cross-check.
+  Suggestion: replace the bound by an exact Neyman–Pearson power table, and keep the KL bound only as a cross-check.
 \end{itemize}
 
 \textbf{M2 (Major): Replicate sequences and censoring in U1.2 and U4.5.}
@@ -1321,7 +1321,7 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 \item
   "Load to the current minimum; survivors are not destroyed" ignores damage accumulation: survivors have been stressed. That breaks i.i.d. strength if survivors are reused or if the loading order is not randomised.
 \item
-  The Samaniego--Whitaker protocol is k = 1. A k-record protocol (loading to the current kth-lowest break) needs an explicit definition and a reference. If none exists, say so.
+  The Samaniego–Whitaker protocol is k = 1. A k-record protocol (loading to the current kth-lowest break) needs an explicit definition and a reference. If none exists, say so.
 \item
   For k = 1, H collapses to D\_\{n,m\}(−ln F(t)) and the k-dimension of U3.2 is trivial.
 \item
@@ -1343,11 +1343,11 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 \begin{itemize}
 \tightlist
 \item
-  The Σ k/i record-count test is distribution-free (continuous F) but has little power. For annual maxima with N ≈ 60--100 and k = 1, the expected count is about 5, so it cannot detect realistic trends. Foster--Stuart-type alternatives are better, and k-records raise the count.
+  The Σ k/i record-count test is distribution-free (continuous F) but has little power. For annual maxima with N ≈ 60–100 and k = 1, the expected count is about 5, so it cannot detect realistic trends. Foster–Stuart-type alternatives are better, and k-records raise the count.
 \item
-  Gamma-spacing checks need F known. With a fitted Weibull the exponential test needs parametric-bootstrap calibration; Kolmogorov--Smirnov with plug-in parameters is invalid.
+  Gamma-spacing checks need F known. With a fitted Weibull the exponential test needs parametric-bootstrap calibration; Kolmogorov–Smirnov with plug-in parameters is invalid.
 \item
-  Suggestion: include a power study, calibrate by parametric bootstrap, and disclose the number of records per sequence (about 5--10) so that the readers see the weakness.
+  Suggestion: include a power study, calibrate by parametric bootstrap, and disclose the number of records per sequence (about 5–10) so that the readers see the weakness.
 \end{itemize}
 
 \textbf{M5 (Major): Climate use cases.}
@@ -1406,7 +1406,7 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 
 \textbf{N2 (Nit): Accuracy claim.} D is a difference of two logarithmic terms that cancels to O(1/s²). Relative accuracy of 10⁻¹² probably degrades for s ≳ 10³ (roughly s²·ε). Test against mpmath in the large-s regime and document the valid range.
 
-\textbf{N3 (Nit): Exact intervals.} Clopper--Pearson at one t has coverage ≥ nominal but is not simultaneous over t, so curves with bands need a different construction (e.g. DKW or Poisson-process bands).
+\textbf{N3 (Nit): Exact intervals.} Clopper–Pearson at one t has coverage ≥ nominal but is not simultaneous over t, so curves with bands need a different construction (e.g. DKW or Poisson-process bands).
 
 \textbf{N4 (Nit): Edge-case behaviour.}
 
@@ -1448,7 +1448,7 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 \item
   \textbf{Repair the ECOMOR and replicate-sequence foundations.} Replace the ECOMOR k-record identification with the actual treaty-year order-statistic model. State the stopping rule, the independence requirement and the same-F requirement for the record-count interval, and add simulation checks of coverage under permutation and censoring.
 \item
-  \textbf{Fix U4.3 and U3.3 so they ask real questions.} Give orientation-explicit exact Neyman--Pearson power computed over the retained subset, and report P(X\_\{n,k\} \textgreater{} t) beside every H and every pooling threshold. In the same pass, add the D/D̄ × upper/lower table, with the domain of D̄ stated.
+  \textbf{Fix U4.3 and U3.3 so they ask real questions.} Give orientation-explicit exact Neyman–Pearson power computed over the retained subset, and report P(X\_\{n,k\} \textgreater{} t) beside every H and every pooling threshold. In the same pass, add the D/D̄ × upper/lower table, with the domain of D̄ stated.
 \end{enumerate}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -1516,7 +1516,7 @@ All checks below are analytic. I did not run the library. I did spot-check the n
 \item
   \textbf{Proposition A′:} the algebra is correct, but the library\textquotesingle s t-scale functions are upper-record only. Lower-record measures need the toolkit to call \texttt{D} and \texttt{D\_\allowbreak{}past} directly with u = −k ln F(t) (or reflect the parent). Also confirm that D̄(s) is monotone before relying on "exact interval by monotone mapping". The docs state monotonicity only for D, not D̄.
 \item
-  \textbf{Clopper--Pearson mapped through the increasing map p ↦ D(−k ln p): valid.} Beware that the interval for H is narrow whenever s is near 0 and n, m ≥ 2, because D is flat there. Coverage is fine, but a narrow H interval does not mean F̄ is well known.
+  \textbf{Clopper–Pearson mapped through the increasing map p ↦ D(−k ln p): valid.} Beware that the interval for H is narrow whenever s is near 0 and n, m ≥ 2, because D is flat there. Coverage is fine, but a narrow H interval does not mean F̄ is well known.
 \end{itemize}
 
 \textbf{U4.3 (N ≥ d(α‖1−β)/D\_\{n,m\}(s)): correct as a necessary condition, but incomplete.}
@@ -1567,7 +1567,7 @@ Verdict
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-U1.1 & Re-expression. Report p̂ with Clopper--Pearson. H is an optional unit change. \\
+U1.1 & Re-expression. Report p̂ with Clopper–Pearson. H is an optional unit change. \\
 U1.2 & H irrelevant. The real question is the precision of F(t) per specimen destroyed and per specimen loaded. Keep it, drop H. \\
 U1.3 & H irrelevant, and spacing-based checks have low power with about ln N records. For Weibull, X\^{}c spacings are i.i.d. exponential, so this reduces to a classical exponentiality test. \\
 U2.1 & Re-expression. The engineering quantity is the return level. \\
@@ -1648,7 +1648,7 @@ Fitting F from the data and then testing spacings needs adjusted critical values
 \item
   Suggestion: split U2.2 into (a) the distribution-free record-count and record-time test, and (b) a bootstrap-calibrated spacing test.
 \item
-  With N = 100 annual maxima and k = 1 there are about 5 records, so power is poor. Add power curves against a linear trend, and cite the climate record-statistics literature (Foster--Stuart, Glick, Benestad, Wergen--Krug). This record-count trend test is the strongest missing area-2 use case.
+  With N = 100 annual maxima and k = 1 there are about 5 records, so power is poor. Add power curves against a linear trend, and cite the climate record-statistics literature (Foster–Stuart, Glick, Benestad, Wergen–Krug). This record-count trend test is the strongest missing area-2 use case.
 \end{itemize}
 
 \textbf{5. U3.3 pooling conflates record indices with layer claims.}
@@ -1656,9 +1656,9 @@ Fitting F from the data and then testing spacings needs adjusted critical values
 \begin{itemize}
 \tightlist
 \item
-  An excess-of-loss layer is priced from all claims above t, not from the sparse record subsample. Showing that residual laws of record indices n and m agree beyond t says the record process is memoryless in kΛ-scale. That is the same fact behind peaks-over-threshold and Pickands--Balkema--de Haan.
+  An excess-of-loss layer is priced from all claims above t, not from the sparse record subsample. Showing that residual laws of record indices n and m agree beyond t says the record process is memoryless in kΛ-scale. That is the same fact behind peaks-over-threshold and Pickands–Balkema–de Haan.
 \item
-  Suggestion: reframe U3.3 as a threshold-stability diagnostic for the record process, or drop the layer-pricing language. The ε--threshold has a near-closed form, so show the closed form against the exact D.
+  Suggestion: reframe U3.3 as a threshold-stability diagnostic for the record process, or drop the layer-pricing language. The ε–threshold has a near-closed form, so show the closed form against the exact D.
 \end{itemize}
 
 \textbf{6. U4.3 and U4.1 lack an application.}
@@ -1675,7 +1675,7 @@ Telling index n from index m matters only for unlabelled record values from sequ
 \end{itemize}
 
 \textbf{7. U1.2 has the wrong comparator.}
-Comparing against "testing every specimen" ignores the real alternatives: a proof-load test at t (binomial, destroying about M·F(t)) and staircase designs such as Bruceton or Dixon--Mood.
+Comparing against "testing every specimen" ignores the real alternatives: a proof-load test at t (binomial, destroying about M·F(t)) and staircase designs such as Bruceton or Dixon–Mood.
 
 \begin{itemize}
 \tightlist
@@ -1787,7 +1787,7 @@ I did no computation. All checks below are by derivation from the input text. I 
 \item
   \textbf{k-versus-l measure for n = 1.} Correct. The residual hazards are kλ and lλ, which are proportional, so in the Λ scale the residual laws are memoryless Exp(k) and Exp(l). The result is the constant ln(k/l) + l/k − 1, independent of F, t and the data.
 \item
-  \textbf{Exact interval via Clopper--Pearson.} Correct. The map is monotone, so coverage is at least nominal, but only for a \emph{pre-specified} t and independent observations.
+  \textbf{Exact interval via Clopper–Pearson.} Correct. The map is monotone, so coverage is at least nominal, but only for a \emph{pre-specified} t and independent observations.
 \end{itemize}
 
 \textbf{U4.3 (sample-size lower bound).} The inequality is a valid necessary condition, with caveats.
@@ -1801,7 +1801,7 @@ I did no computation. All checks below are by derivation from the input text. I 
 \item
   Both directions D\_\{n,m\} and D\_\{m,n\} are valid, so take the maximum.
 \item
-  It is a lower bound for known F, and hence also for unknown F (known F makes testing easier). It is not a sample-size rule. It is asymptotically tight only in the Chernoff--Stein sense.
+  It is a lower bound for known F, and hence also for unknown F (known F makes testing easier). It is not a sample-size rule. It is asymptotically tight only in the Chernoff–Stein sense.
 \item
   "Independent observations" must be \emph{draws from the conditional law given \textgreater{} t}. Replicate sequences give unconditional draws, and discarding those below t costs a factor 1/Γ̄\_n(s)/Γ(n). The counts of retained draws are themselves informative about n versus m, so the bound is not the right one for any realistic design.
 \item
@@ -1849,7 +1849,7 @@ For lower records the count is of records \emph{at or above} t, with mean −k l
 \emph{Suggestion:} before design, confirm D̄\textquotesingle s monotonicity, its u → 0 limit and the direction of the interval mapping, and either add a lower-record estimator in the toolkit (not the library) or run strength data through the reflection x ↦ −x, stated explicitly.
 
 \textbf{M3. U4.5 completeness and efficiency.}
-(i) Each replicate sequence must run until the running k-th largest exceeds t. Otherwise the count is censored and the Poisson interval is not valid. (ii) The expected cost per replicate is about k/F̄(t) observations, which can be enormous for small F̄(t). (iii) At equal total observations, the full-sample estimator has variance about k(1−p)/R versus k·ln(1/p)/R for records only. So the records-only estimator is worse by a factor ln(1/p)/(1−p), and the case study must say so. (iv) The Samaniego--Whitaker survivor counts (k\_i) carry additional information that U4.5 discards.
+(i) Each replicate sequence must run until the running k-th largest exceeds t. Otherwise the count is censored and the Poisson interval is not valid. (ii) The expected cost per replicate is about k/F̄(t) observations, which can be enormous for small F̄(t). (iii) At equal total observations, the full-sample estimator has variance about k(1−p)/R versus k·ln(1/p)/R for records only. So the records-only estimator is worse by a factor ln(1/p)/(1−p), and the case study must say so. (iv) The Samaniego–Whitaker survivor counts (k\_i) carry additional information that U4.5 discards.
 \emph{Suggestion:} state the stopping rule, provide a Monte Carlo coverage check with and without censoring, and report the efficiency ratio against p̂.
 
 \textbf{M4. U2 data traps (dependence, ties, stationarity).}
@@ -1972,7 +1972,7 @@ The concept contains one real invariant and several false compromises. The invar
 \item
   The running (r+1)th largest is indeed the (r+1)-record process. However, the retention resets each period.
 \item
-  The (r+1)-record process of the whole 1980--1990 Danish sequence is therefore not the ECOMOR retention of any treaty.
+  The (r+1)-record process of the whole 1980–1990 Danish sequence is therefore not the ECOMOR retention of any treaty.
 \end{itemize}
 
 \subsubsection{Section 2 claims I checked in passing}\label{doc-docs-designs-applications-brainstorm-reports--section-2-claims-i-checked-in-passing}
@@ -1994,7 +1994,7 @@ These all check out:
 \item
   \textbf{n = 1 k-versus-l constant:} correct, Exp(k) versus Exp(l) on the Λ scale.
 \item
-  \textbf{Clopper--Pearson mapped through the increasing map p ↦ D(−k ln p):} correct.
+  \textbf{Clopper–Pearson mapped through the increasing map p ↦ D(−k ln p):} correct.
 \end{itemize}
 
 One addition: for n \textgreater{} 1 the k-versus-l measure depends on F only through Λ(t). It therefore inherits Proposition A as well.
@@ -2094,7 +2094,7 @@ What it requires:
 \item
   \emph{Contradiction:} fixed observation window versus unbiased records-only count.
 \item
-  \emph{What goes wrong:} at design thresholds (for example a 100-year level), a 50--150-year series often has not seen its k-record pass t. The count is censored, and R = 1 per station.
+  \emph{What goes wrong:} at design thresholds (for example a 100-year level), a 50–150-year series often has not seen its k-record pass t. The count is censored, and R = 1 per station.
 \item
   \emph{Suggestion:} restrict the Poisson estimator to settings with a pass-t stopping rule. Those are simulated designs and replicated destructive tests. For fixed-length series, use the censored likelihood instead. Label the station "records-only" interval as infeasible beyond the observed range rather than reporting it.
 \item
@@ -2147,7 +2147,7 @@ U4.4 & Tautology \\
   \item
     Make s(t) = kΛ(t) the single estimand of the toolkit, interpretable as the expected number of k-records at or below t.
   \item
-    Provide one estimator interface: binomial/\allowbreak{}Clopper–Pearson,\allowbreak{} Poisson record count, parametric (Weibull/GEV/GPD), and the Samaniego--Whitaker NPMLE.
+    Provide one estimator interface: binomial/\allowbreak{}Clopper–Pearson,\allowbreak{} Poisson record count, parametric (Weibull/GEV/GPD), and the Samaniego–Whitaker NPMLE.
   \item
     Derive H, F̄ and t* as pure monotone transforms, so intervals propagate for free.
   \item
@@ -2284,7 +2284,7 @@ Proof testing therefore wins on both cost and precision.
 \item
   \textbf{N2. Lower-records orientation.} U1.1 must use the lower-record residual measure D̄\_\{n,m\}(u) with u = −k ln F(t) (Proposition A′). Orientation slips are likely here; add a test.
 \item
-  \textbf{N3. Numerical accuracy at large s.} The 10⁻¹² accuracy claim is stated for orders, not for s. For large s (high thresholds), D \textasciitilde{} 10⁻⁶ or smaller and the formula ln Γ(m,s)/Γ(n,s) + \ldots{} suffers cancellation. Test relative accuracy up to s of about 10³. Vectorize or cache D before bootstrap loops; mpmath inside loops will hurt on shared cores.
+  \textbf{N3. Numerical accuracy at large s.} The 10⁻¹² accuracy claim is stated for orders, not for s. For large s (high thresholds), D \textasciitilde{} 10⁻⁶ or smaller and the formula ln Γ(m,s)/Γ(n,s) + … suffers cancellation. Test relative accuracy up to s of about 10³. Vectorize or cache D before bootstrap loops; mpmath inside loops will hurt on shared cores.
 \item
   \textbf{N4. Reading published H values back (U4.2).} This requires n, m, k, the KL direction and the log base. A sharper use case is a literature audit: show that published residual-KL tables for different parents collapse onto D\_\{n,m\}(s).
 \item

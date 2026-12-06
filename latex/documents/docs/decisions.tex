@@ -2,7 +2,7 @@
 \chapter{Decision log}\label{doc-docs-decisions--decision-log}
 \label{doc-docs-decisions}\docpath{docs/decisions.md}
 
-The user delegated every decision of this task to the implementer: "you are free to decide how and what to use". Each entry records the decision, the alternatives, the reason and the evidence. "Measured" means that the number was produced by code in this repository; the file that holds it is named (for development figures, \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}). A figure marked "development observation, not rerun" comes from a run whose code was not kept. Entries D1--D9 concern the referee review, and D10 onwards concern the codebase.
+The user delegated every decision of this task to the implementer: "you are free to decide how and what to use". Each entry records the decision, the alternatives, the reason and the evidence. "Measured" means that the number was produced by code in this repository; the file that holds it is named (for development figures, \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}). A figure marked "development observation, not rerun" comes from a run whose code was not kept. Entries D1–D9 concern the referee review, and D10 onwards concern the codebase.
 
 \section{Review}\label{doc-docs-decisions--review}
 
@@ -65,7 +65,7 @@ The user delegated every decision of this task to the implementer: "you are free
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Reason:} the labels (\texttt{eq:\allowbreak{}2.\allowbreak{}13} and so on) do not match the printed numbers. A reader of the PDF sees only the printed numbers.
+  \textbf{Reason:} the labels (\texttt{eq:\allowbreak{}2.13} and so on) do not match the printed numbers. A reader of the PDF sees only the printed numbers.
 \end{itemize}
 
 \textbf{D7. Neutral labels in all records.}
@@ -125,7 +125,7 @@ The user delegated every decision of this task to the implementer: "you are free
 \item
   \textbf{Reason:} the mp backend is the reference, and it reproduces the review\textquotesingle s 30-digit values. The float backend is needed for grids, inversion and simulation.
 \item
-  \textbf{Evidence (measured):} mp takes 0.9--15 ms per value at 30 digits; float takes 12--16 µs per value for D (30 µs near the diagonal), vectorised over 10⁴ values (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}*.\allowbreak{}csv}, latest run on an idle machine, \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §1). Earlier runs gave 21--26 µs and 1.5--33 ms, and under machine load 31--50 µs and 2--37 ms.
+  \textbf{Evidence (measured):} mp takes 0.9–15 ms per value at 30 digits; float takes 12–16 µs per value for D (30 µs near the diagonal), vectorised over 10⁴ values (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}*.\allowbreak{}csv}, latest run on an idle machine, \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §1). Earlier runs gave 21–26 µs and 1.5–33 ms, and under machine load 31–50 µs and 2–37 ms.
 \end{itemize}
 
 \textbf{D13. Float regimes for D.}
@@ -133,7 +133,7 @@ The user delegated every decision of this task to the implementer: "you are free
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Regimes:} closed form for s ≤ 1; centred Gauss--Laguerre with N = 80 for 1 \textless{} s \textless{} s\_asym(n, m); the asymptotic series beyond.
+  \textbf{Regimes:} closed form for s ≤ 1; centred Gauss–Laguerre with N = 80 for 1 \textless{} s \textless{} s\_asym(n, m); the asymptotic series beyond.
 \item
   \textbf{Alternatives:} the closed form everywhere (rejected); the uncentred stable form (C20); adaptive quadrature.
 \item
@@ -144,7 +144,7 @@ The user delegated every decision of this task to the implementer: "you are free
   \item
     The closed form with the exact scaled recurrence has relative error 1.5 × 10⁻¹² at s = 100, 8.4 × 10⁻¹⁰ at 10³, 2.0 × 10⁻⁷ at 10⁴ and 1.7 × 10⁻³ at 10⁶ (C24).
   \item
-    At s = 0.25 Gauss--Laguerre has error 2.9 × 10⁻⁷, against 6.1 × 10⁻¹⁵ for the closed form. At s = 1 they are 1.6 × 10⁻¹³ and 1.3 × 10⁻¹². Hence the switch point S\_SMALL = 1.
+    At s = 0.25 Gauss–Laguerre has error 2.9 × 10⁻⁷, against 6.1 × 10⁻¹⁵ for the closed form. At s = 1 they are 1.6 × 10⁻¹³ and 1.3 × 10⁻¹². Hence the switch point S\_SMALL = 1.
   \item
     N = 160 is worse than N = 80, because numpy\textquotesingle s Laguerre weights underflow.
   \end{itemize}
@@ -200,14 +200,14 @@ The user delegated every decision of this task to the implementer: "you are free
   \textbf{Evidence (measured):} worst error 1.2 × 10⁻¹¹ (C24).
 \end{itemize}
 
-\textbf{D17. Near-diagonal pairs (\textbar n − m\textbar{} \textless{} 0.25) at small s use a centred Gauss--Legendre rule (N = 256) on X = ln U.}
+\textbf{D17. Near-diagonal pairs (\textbar n − m\textbar{} \textless{} 0.25) at small s use a centred Gauss–Legendre rule (N = 256) on X = ln U.}
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Alternative:} adaptive quadrature of the centred form. It was accurate but far too slow. A timing run of 10⁴ values, about 3300 of them in this regime, did not finish within 600 s and was stopped; the Gauss--Legendre rule measured about 140 µs per value in that run (development observations, not rerun; the current near-diagonal timing is 41 µs for D, \texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv}).
+  \textbf{Alternative:} adaptive quadrature of the centred form. It was accurate but far too slow. A timing run of 10⁴ values, about 3300 of them in this regime, did not finish within 600 s and was stopped; the Gauss–Legendre rule measured about 140 µs per value in that run (development observations, not rerun; the current near-diagonal timing is 41 µs for D, \texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv}).
 \item
-  \textbf{Reason:} the closed form loses accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴. The density of X is entire and decays doubly exponentially, so Gauss--Legendre converges exponentially.
+  \textbf{Reason:} the closed form loses accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴. The density of X is entire and decays doubly exponentially, so Gauss–Legendre converges exponentially.
 \item
   \textbf{Evidence (measured):} ≤ 4.7 × 10⁻¹⁵ on six near-diagonal pairs at s ≤ 1 (\texttt{results/\allowbreak{}calibration/\allowbreak{}near\_\allowbreak{}diagonal\_\allowbreak{}and\_\allowbreak{}large\_\allowbreak{}orders.\allowbreak{}csv}).
 \end{itemize}
@@ -300,7 +300,7 @@ The user delegated every decision of this task to the implementer: "you are free
   \textbf{Reason:} keeping them makes rows comparable with the review. The vocabulary is documented, and the 33 expected FAIL rows are enumerated by reading the fixture.
 \end{itemize}
 
-\textbf{D26. Estimator interval: Clopper--Pearson mapped through the monotone D.}
+\textbf{D26. Estimator interval: Clopper–Pearson mapped through the monotone D.}
 
 \begin{itemize}
 \tightlist
@@ -363,7 +363,7 @@ The user delegated every decision of this task to the implementer: "you are free
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Reason:} the fixed 80-node Gauss--Laguerre rule has its largest node at 296.97. The weight (1 + v/s)\^{}\{a−1\}e\^{}\{−v\} peaks at v = a − 1 − s with width about √a, so for a above about 220 the mass lies beyond the rule. The threshold 60 matches \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER} in \texttt{divergence}, which is where the centred rule was calibrated.
+  \textbf{Reason:} the fixed 80-node Gauss–Laguerre rule has its largest node at 296.97. The weight (1 + v/s)\^{}\{a−1\}e\^{}\{−v\} peaks at v = a − 1 − s with width about √a, so for a above about 220 the mass lies beyond the rule. The threshold 60 matches \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER} in \texttt{divergence}, which is where the centred rule was calibrated.
 \item
   \textbf{Alternatives considered:}
 
@@ -372,7 +372,7 @@ The user delegated every decision of this task to the implementer: "you are free
   \item
     Fall back to the closed form only when the centred value is non-finite. Rejected: that leaves the D′ bulk path wrong.
   \item
-    A larger Gauss--Laguerre rule. Rejected: any fixed rule fails for some order.
+    A larger Gauss–Laguerre rule. Rejected: any fixed rule fails for some order.
   \end{itemize}
 \item
   \textbf{Cost:} about two adaptive quadratures per evaluation, only for orders above 60, which were already on the adaptive path.
@@ -388,7 +388,7 @@ The user delegated every decision of this task to the implementer: "you are free
 
 \section{Panel review fixes}\label{doc-docs-decisions--panel-review-fixes}
 
-The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}). The measured figures come from \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}) and from \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}).
+The ids B′-… and C′-… are those of the panel review (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}). The measured figures come from \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}) and from \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}).
 
 \textbf{D34. The past measure has a centred form, used wherever the closed form would cancel (B′-F3, C′-F2).}
 
@@ -398,7 +398,7 @@ The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{d
 \item
   \textbf{When.} For \textbar d\textbar{} \textless{} 0.25, and wherever the closed form\textquotesingle s cancellation factor (\textbar ln γ(m, s)\textbar{} + \textbar ln γ(n, s)\textbar{} + \textbar d μ\textbar)/\textbar D̄\textbar{} exceeds \texttt{CANCEL\_\allowbreak{}MAX} = 10³, about three digits. A fixed threshold on \textbar d\textbar{} is not enough: at order 1000, d = 1 is effectively near the diagonal (the closed form lost 8.2 × 10⁻⁵ for (1000, 999) at s = 10⁻³⁰⁰).
 \item
-  \textbf{Alternatives considered.} Documenting the limit only (B′\textquotesingle s smallest fix): rejected, because the loss reached 6.3 × 10⁻⁵ at order 3. A centred Gauss--Legendre rule on X = ln U, mirroring the residual measure: rejected, because the weight\textquotesingle s left tail decays only like e\^{}\{−n v\} and a fixed window must be tuned per order.
+  \textbf{Alternatives considered.} Documenting the limit only (B′\textquotesingle s smallest fix): rejected, because the loss reached 6.3 × 10⁻⁵ at order 3. A centred Gauss–Legendre rule on X = ln U, mirroring the residual measure: rejected, because the weight\textquotesingle s left tail decays only like e\^{}\{−n v\} and a fixed window must be tuned per order.
 \item
   \textbf{Cost.} About 1 to 8 ms per value, against 43 µs for the closed form at (3, 1). Measured over 1000 values of s in {[}10⁻⁴, 10⁶{]}: D̄(5, 4) 1.3 ms, D̄(20, 19) 6.1 ms and D̄′(20, 19) 7.5 ms per value (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, single run).
 \item
@@ -457,7 +457,7 @@ The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{d
 \item
   \textbf{Rule.} From the point where the series\textquotesingle{} last kept terms fall below 10⁻¹² of the leading term (\texttt{PRIME\_\allowbreak{}SERIES\_\allowbreak{}TOL}). D keeps the stricter 10⁻¹⁵ threshold.
 \item
-  \textbf{Reason.} Just below s\_asym both forms of D′ cancel by a factor of about s: 1.7 × 10⁻¹⁰ for orders 45--60, above the 10⁻¹⁰ target. The series is accurate to about 10⁻¹² there. With tolerance 10⁻¹³ (switch at about 0.63 s\_asym) the centred form was still 9 × 10⁻¹¹ just below the switch; 10⁻¹² balances the two errors.
+  \textbf{Reason.} Just below s\_asym both forms of D′ cancel by a factor of about s: 1.7 × 10⁻¹⁰ for orders 45–60, above the 10⁻¹⁰ target. The series is accurate to about 10⁻¹² there. With tolerance 10⁻¹³ (switch at about 0.63 s\_asym) the centred form was still 9 × 10⁻¹¹ just below the switch; 10⁻¹² balances the two errors.
 \end{itemize}
 
 \textbf{D38. The k-versus-l measure has a centred form for l/k near 1 (C′-F13; the switch rule was revised in D48).}
@@ -545,7 +545,7 @@ The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{d
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Reason.} The same rule as D34 for the past measure. A fixed \textbar d\textbar{} \textless{} 0.25 was not enough at orders 55--60: (59.5, 59.245) reached 1.1 × 10⁻¹⁰ in the closed form (measured by the reviewer). The centred Gauss--Legendre rule of §3.4 handles these pairs; the worst error over 18 pairs at s ≤ 1 is now 1.6 × 10⁻¹², the grid maximum.
+  \textbf{Reason.} The same rule as D34 for the past measure. A fixed \textbar d\textbar{} \textless{} 0.25 was not enough at orders 55–60: (59.5, 59.245) reached 1.1 × 10⁻¹⁰ in the closed form (measured by the reviewer). The centred Gauss–Legendre rule of §3.4 handles these pairs; the worst error over 18 pairs at s ≤ 1 is now 1.6 × 10⁻¹², the grid maximum.
 \end{itemize}
 
 \textbf{D47. At t equal to the lower end of the support, dH/dt and the record hazards are the products of their factors\textquotesingle{} right limits (panel review round 2, B′-R2-N2).}
@@ -611,7 +611,7 @@ The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{d
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Problem.} After D39, H\_tot = D(0) is exact, while D at 0+ carries the rounding of its closed form, so D − h could change sign between 0 and 10⁻³⁰⁰. brentq on {[}0, hi{]} then converged towards 0 by bisection, about 1040 steps against \texttt{maxiter} = 500. The reviewer found RuntimeError at 21 of 9570 grid points (orders 19--30 at s = 1.5 and 2), for example \texttt{recover\_\allowbreak{}survival(\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}Exponential(\allowbreak{}1),\allowbreak{} 20,\allowbreak{} 21,\allowbreak{} 1,\allowbreak{} 1.\allowbreak{}5),\allowbreak{} 20,\allowbreak{} 21,\allowbreak{} 1)}.
+  \textbf{Problem.} After D39, H\_tot = D(0) is exact, while D at 0+ carries the rounding of its closed form, so D − h could change sign between 0 and 10⁻³⁰⁰. brentq on {[}0, hi{]} then converged towards 0 by bisection, about 1040 steps against \texttt{maxiter} = 500. The reviewer found RuntimeError at 21 of 9570 grid points (orders 19–30 at s = 1.5 and 2), for example \texttt{recover\_\allowbreak{}survival(\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}Exponential(\allowbreak{}1),\allowbreak{} 20,\allowbreak{} 21,\allowbreak{} 1,\allowbreak{} 1.5),\allowbreak{} 20,\allowbreak{} 21,\allowbreak{} 1)}.
 \item
   \textbf{Rule.} If D(10⁻³⁰⁰) ≤ h, the root lies below 10⁻³⁰⁰ and 0 is returned. Otherwise the bracket is {[}10⁻³⁰⁰, hi{]} with \texttt{maxiter} = 1100; at most log₂(hi/10⁻³⁰⁰), about 1000, steps are needed.
 \item
@@ -627,7 +627,7 @@ The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{d
     \textbar D(59.5, 60, 10⁻³⁰⁰) − H\_tot\textbar/H\_tot = 7.0 × 10⁻¹⁵ after D46 (the reviewer measured 2.2 × 10⁻¹¹ at commit a21f001, before D46).
   \end{itemize}
 \item
-  \textbf{Test.} \texttt{test\_\allowbreak{}invert\_\allowbreak{}D\_\allowbreak{}adjacent\_\allowbreak{}and\_\allowbreak{}nearby\_\allowbreak{}orders\_\allowbreak{}grid} covers orders 18--30 at s = 1.5 and 2.
+  \textbf{Test.} \texttt{test\_\allowbreak{}invert\_\allowbreak{}D\_\allowbreak{}adjacent\_\allowbreak{}and\_\allowbreak{}nearby\_\allowbreak{}orders\_\allowbreak{}grid} covers orders 18–30 at s = 1.5 and 2.
 \item
   \textbf{Consequence for flat D.} For adjacent orders from about 18, D equals H\_tot to rounding for s up to about 2, so every s there is a root to double precision. Once D46 made D(0+) agree with H\_tot, the inversion of such a value returns a point of this flat region rather than s = 0: for (18, 17) at s = 1 it returned 1.0128. The condition number is above 10⁶ and \texttt{recover\_\allowbreak{}survival} warns. The fast-test run after the round-2 fixes caught this in \texttt{test\_\allowbreak{}recover\_\allowbreak{}survival\_\allowbreak{}accepts\_\allowbreak{}own\_\allowbreak{}values\_\allowbreak{}near\_\allowbreak{}zero}, which had asserted s = 0. The test now asserts what A′-S1 asked for: no error, D(s) = h to 10⁻¹³ (or s = 0), and the warning.
 \end{itemize}
@@ -721,7 +721,7 @@ The ids B′-\ldots{} and C′-\ldots{} are those of the panel review (\texttt{d
     The reviewer found 18 failures in a 448-point scan, all with an order ≤ 1 and a partner above 60.
   \end{itemize}
 \item
-  \textbf{Rule.} For s \textless{} 1 and n ≤ 2, break points s, 10s, \ldots, 1 are added (at most 60 intervals, spaced geometrically), and the subdivision limit grows with their number.
+  \textbf{Rule.} For s \textless{} 1 and n ≤ 2, break points s, 10s, …, 1 are added (at most 60 intervals, spaced geometrically), and the subdivision limit grows with their number.
 \item
   \textbf{Evidence.} The scan was rerun with orders \{0.05, 0.1, 0.2, 0.4193, 0.5, 0.7, 0.9, 1, 1.1, 1.5, 2, 5\} against partners \{61, 65, 100, 300, 443.25, 1000\}, in both orderings, at 12 values of s from 10⁻³⁰⁰ to 1: 1728 points (development observation; the probe\textquotesingle s code was not kept). No point exceeds 10⁻¹⁰. The worst errors are 9.6 × 10⁻¹² for D, at (5, 61, 10⁻³⁰⁰), outside the changed branch, and 1.5 × 10⁻¹³ for D′. The kept checks are the group "D and D′, order ≤ 1 with a partner above 60, small s" of \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} and \texttt{test\_\allowbreak{}large\_\allowbreak{}order\_\allowbreak{}partner\_\allowbreak{}of\_\allowbreak{}small\_\allowbreak{}order\_\allowbreak{}tiny\_\allowbreak{}s}.
 \item
@@ -779,9 +779,9 @@ The design and its review record are \texttt{docs/\allowbreak{}designs/\allowbre
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Problem.} The generic scipy fits took 15--51 ms per fit, and the bootstraps need about 10⁴ fits per case.
+  \textbf{Problem.} The generic scipy fits took 15–51 ms per fit, and the bootstraps need about 10⁴ fits per case.
 \item
-  \textbf{Rule.} Profile score for the Weibull shape; L-BFGS-B with the analytic gradient from an L-moment start for the GEV. Evidence: never worse than scipy in log-likelihood (largest difference 7 × 10⁻⁸); 8--9 times faster (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}, Costs).
+  \textbf{Rule.} Profile score for the Weibull shape; L-BFGS-B with the analytic gradient from an L-moment start for the GEV. Evidence: never worse than scipy in log-likelihood (largest difference 7 × 10⁻⁸); 8–9 times faster (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}, Costs).
 \end{itemize}
 
 \textbf{D58. Record counts of claims use random orders within each time} (deviation 4).
@@ -845,7 +845,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \item
   \textbf{Problem.} \texttt{fit\_\allowbreak{}from\_\allowbreak{}records} started L-BFGS-B once, at shape 1. For the reliability truth (shape 5.78) a fifth to a quarter of fits stopped far below the maximum, so the T3/ML rows of the designs table measured failed optimisations.
 \item
-  \textbf{Rule.} Starts at shapes 1, 2, 5 and 10 with the scale started at the median record value; the best start is polished by Nelder--Mead and finished by Newton steps (D62). Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}studies.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}fit\_\allowbreak{}with\_\allowbreak{}survivor\_\allowbreak{}counts\_\allowbreak{}reaches\_\allowbreak{}the\_\allowbreak{}optimum} (slow); in the full runs at 336e052 the T3/ML rows with the Weibull as truth have coverage 0.938 to 0.948, and no fit failed.
+  \textbf{Rule.} Starts at shapes 1, 2, 5 and 10 with the scale started at the median record value; the best start is polished by Nelder–Mead and finished by Newton steps (D62). Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}studies.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}fit\_\allowbreak{}with\_\allowbreak{}survivor\_\allowbreak{}counts\_\allowbreak{}reaches\_\allowbreak{}the\_\allowbreak{}optimum} (slow); in the full runs at 336e052 the T3/ML rows with the Weibull as truth have coverage 0.938 to 0.948, and no fit failed.
 \end{itemize}
 
 \textbf{D64. Failed fits in the design simulations are counted and excluded.}
@@ -996,7 +996,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \textbf{Rule.} Check 4 of \texttt{scripts/\allowbreak{}check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py} lists every integer of the body outside mathematics and every integer of 10 or more inside it; each must match a row of \texttt{integer\_\allowbreak{}literals.\allowbreak{}csv} (the literal and the text just before it, with a reason), and every row must match. Settings that the code fixes and the paper printed as literals (the Venice year, the size of the simulated series, the sizes of the bootstrap cells that fall short) are now generated keys.
 \end{itemize}
 
-\textbf{D79. The simulated Neyman--Pearson size of scheme (a)} (optional item O3).
+\textbf{D79. The simulated Neyman–Pearson size of scheme (a)} (optional item O3).
 
 \begin{itemize}
 \tightlist
@@ -1067,7 +1067,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \item
   \textbf{Problem.} \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} searched for the smallest sample with an interval by stepping n with \texttt{binom.\allowbreak{}ppf}, which is not resolved in double precision for q near 0 or 1; at q = 10\^{}−12 the search ran for hours.
 \item
-  \textbf{Rule.} Rank l ≥ 1 needs (1 − q)\^{}n \textless{} α/2 and rank u ≤ n needs q\^{}n ≤ α/2; both are decided with n·log1p(−q) and n·log q, from the closed-form boundary and at most a few steps. On 306 configurations where the old search finished, the answer is the same. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}coords.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}quantile\_\allowbreak{}without\_\allowbreak{}interval\_\allowbreak{}answers\_\allowbreak{}at\_\allowbreak{}once\_\allowbreak{}for\_\allowbreak{}tiny\_\allowbreak{}q}.
+  \textbf{Rule.} Rank l ≥ 1 needs (1 − q)\^{}n \textless{} α/2 and rank u ≤ n needs q\^{}n ≤ α/2; both are decided with n·log1p(−q) and n·log q, from the closed-form boundary and at most a few steps. Beyond 2\^{}52 these products cannot be decided integer by integer in double precision, so the note gives the closed-form size as "about" (for example about 3.69e+25 at q = 10\^{}−25), and an infinite size as "more than 1e308" (round 4, O25). On 306 configurations where the old search finished, the answer is the same. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}coords.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}quantile\_\allowbreak{}without\_\allowbreak{}interval\_\allowbreak{}answers\_\allowbreak{}at\_\allowbreak{}once\_\allowbreak{}for\_\allowbreak{}tiny\_\allowbreak{}q}.
 \end{itemize}
 
 \textbf{D88. Counts written as words are classified like integers} (O26).
@@ -1075,7 +1075,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Rule.} \texttt{check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py} also reads the number words three to twelve outside mathematics; each occurrence must be listed with a reason in \texttt{integer\_\allowbreak{}literals.\allowbreak{}csv} (25 rows for the revision, 1 for the corrected manuscript). Where a word restates a count taken from the results or the code, the generator asserts it: five evaluation regimes (\texttt{results/\allowbreak{}diagrams/\allowbreak{}regime\_\allowbreak{}map.\allowbreak{}csv}), four standard interval routes (\texttt{coverage.\allowbreak{}csv}), six climate series of which four passed the gate, three values per year (\texttt{VENICE\_\allowbreak{}J}), five destructive designs (\texttt{designs.\allowbreak{}csv}). "The three are cases the study was designed to expose" became "These are the cases \ldots". The words one and two are not read: they are ordinary words of the text.
+  \textbf{Rule.} \texttt{check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py} also reads the number words three to twelve outside mathematics; each occurrence must be listed with a reason in \texttt{integer\_\allowbreak{}literals.\allowbreak{}csv} (25 rows for the revision, 1 for the corrected manuscript). Where a word restates a count taken from the results or the code, the generator asserts it: five evaluation regimes (\texttt{results/\allowbreak{}diagrams/\allowbreak{}regime\_\allowbreak{}map.\allowbreak{}csv}), four standard interval routes (\texttt{coverage.\allowbreak{}csv}), six climate series of which four passed the gate, three values per year (\texttt{VENICE\_\allowbreak{}J}), five destructive designs (\texttt{designs.\allowbreak{}csv}). "The three are cases the study was designed to expose" became "These are the cases …". The words one and two are not read: they are ordinary words of the text.
 \end{itemize}
 
 \textbf{D89. Provenance records a content hash of the code} (O27).
@@ -1091,7 +1091,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Rule.} The inner maximisation of the profile-likelihood interval returns +∞ for ξ ≤ −1, where the refusal already places the likelihood out of bounds; before, a light-tailed sample could reach ξ = −1.045, raise l̂ above the maximum and narrow the interval (the reviewer\textquotesingle s sample: 1.0547--1.2874 before, 1.0528--1.3125 now, each end at deviance 3.8415). \texttt{\_\allowbreak{}gev\_\allowbreak{}nll\_\allowbreak{}grad} treats ln σ ≥ 700 as an infeasible point instead of raising OverflowError, and each second GEV start is wrapped so that a numerical failure is skipped with a note. None of the intervals or fits of the case studies changed. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}extremes.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}profile\_\allowbreak{}interval\_\allowbreak{}keeps\_\allowbreak{}the\_\allowbreak{}inner\_\allowbreak{}search\_\allowbreak{}inside\_\allowbreak{}xi\_\allowbreak{}above\_\allowbreak{}minus\_\allowbreak{}one}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}gev\_\allowbreak{}fit\_\allowbreak{}returns\_\allowbreak{}instead\_\allowbreak{}of\_\allowbreak{}overflowing} (the reviewer\textquotesingle s samples).
+  \textbf{Rule.} The inner maximisation of the profile-likelihood interval returns +∞ for ξ ≤ −1, where the refusal already places the likelihood out of bounds; before, a light-tailed sample could reach ξ = −1.045, raise l̂ above the maximum and narrow the interval (the reviewer\textquotesingle s sample: 1.0547–1.2874 before, 1.0528–1.3125 now, each end at deviance 3.8415). \texttt{\_\allowbreak{}gev\_\allowbreak{}nll\_\allowbreak{}grad} treats ln σ ≥ 700 as an infeasible point instead of raising OverflowError, and each second GEV start is wrapped so that a numerical failure is skipped with a note. None of the intervals or fits of the case studies changed. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}extremes.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}profile\_\allowbreak{}interval\_\allowbreak{}keeps\_\allowbreak{}the\_\allowbreak{}inner\_\allowbreak{}search\_\allowbreak{}inside\_\allowbreak{}xi\_\allowbreak{}above\_\allowbreak{}minus\_\allowbreak{}one}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}gev\_\allowbreak{}fit\_\allowbreak{}returns\_\allowbreak{}instead\_\allowbreak{}of\_\allowbreak{}overflowing} (the reviewer\textquotesingle s samples).
 \end{itemize}
 
 \textbf{D91. Maxima tied at a fixed level are counted and jittered} (N31).
@@ -1101,7 +1101,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \item
   \textbf{Problem.} The GHCN temperature series lie on the whole-degree Fahrenheit grid converted to °C (steps of 5/9 °C); 35.0 °C is 95 °F, and 20 of the 157 Central Park maxima equal it, so the empirical F̄(35) depends on the tie convention: 0.637 with x \textgreater{} t, 0.662 to 0.726 over 200 jitterings within the resolution, against 0.708 from the GEV fit (full run from 861eefd).
 \item
-  \textbf{Rule.} \texttt{fixed\_\allowbreak{}levels.\allowbreak{}csv} gains \texttt{ties\_\allowbreak{}at\_\allowbreak{}t} and the range of the empirical F̄(t) over 200 jitterings within the resolution (\texttt{F\_\allowbreak{}bar\_\allowbreak{}jitter\_\allowbreak{}low}, \texttt{F\_\allowbreak{}bar\_\allowbreak{}jitter\_\allowbreak{}high}), as case study 1 does for its proof loads; the report states each tied level; the data cards note the Fahrenheit grid, detected from the maxima. The revision does not quote these rows.
+  \textbf{Rule.} \texttt{fixed\_\allowbreak{}levels.\allowbreak{}csv} gains \texttt{ties\_\allowbreak{}at\_\allowbreak{}t} and the range of the empirical F̄(t) over 200 jitterings within the resolution (\texttt{F\_\allowbreak{}bar\_\allowbreak{}jitter\_\allowbreak{}low}, \texttt{F\_\allowbreak{}bar\_\allowbreak{}jitter\_\allowbreak{}high}), as case study 1 does for its proof loads; the report states each tied level; the data cards note the Fahrenheit grid, detected from the maxima. The revision does not quote these rows. Round 4 (M40): the jitter range lies between the two conventions and depends on the number of jitterings, so \texttt{F\_\allowbreak{}bar\_\allowbreak{}ge}, the empirical F̄(t) with maxima equal to t counted as exceedances (0.764 for Central Park at 35 °C), is added, and the report gives both conventions before the jitter range.
 \end{itemize}
 
 \textbf{D92. The record-count coordinate flags tied records} (M34).
@@ -1119,7 +1119,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Rule.} \texttt{binary\_\allowbreak{}kl} computes nearly equal arguments as a·g(δ/a) + (1 − a)·g(−δ/(1 − a)) with g(x) = x − log1p(x), so the first-order parts no longer cancel (agreement with 50-digit arithmetic to 10\^{}−15 where the old form lost all digits); the arguments the toolkit uses are far apart, so no reported number changed. The generated sentence on the smallest simulated sizes names its subject when no design is understated.
+  \textbf{Rule.} \texttt{binary\_\allowbreak{}kl} computes nearly equal arguments as a·g(δ/a) + (1 − a)·g(−δ/(1 − a)) with g(x) = x − log1p(x), so the first-order parts no longer cancel (agreement with 50-digit arithmetic to 10\^{}−15 where the old form lost all digits); the arguments the toolkit uses are far apart, so no reported number changed. Round 4 (M36): with both arguments near 1 and not nearly equal, the logarithm of the rounded ratio a/c still lost up to 4 × 10\^{}−4; each term is now −w·log1p(e/w) with an exact difference e (c − a, and a − c over 1 − a, which is exact near 1), falling back to logarithms when the ratio is far from 1. Against 60-digit arithmetic the largest relative error on 900 pairs near 0, ½ and 1 and at extreme ratios is 1.6 × 10\^{}−14. The generated sentence on the smallest simulated sizes names its subject when no design is understated.
 \end{itemize}
 
 \textbf{D94. The Secura knot is the order statistic X\_\{n−95,n\} of Beirlant et al. (2004)} (open item of round 3).
@@ -1127,7 +1127,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Evidence.} The book was read on 6 December 2026. §6.2.2 and Figure 6.12(b) (pp. 192--193) choose k̂ = 95 tail claims by minimum estimated asymptotic mean squared error of the Hill estimator. The exponential--Pareto mixture of §6.2.4 (p. 198) switches to the Pareto tail at X\_\{n−k̂,n\}. The book gives no amount; in the 371 claims of \texttt{secura} this order statistic is 2 580 026 EUR (the next claim is 2 602 479 EUR), and the Hill estimate there is 0.271. The data set matches the book\textquotesingle s description (371 claims from 1988 to 2001, each at least 1.2 million EUR, corrected for inflation; pp. 25 and 188).
+  \textbf{Evidence.} The book was read on 6 December 2026. §6.2.2 and Figure 6.12(b) (pp. 192–193) choose k̂ = 95 tail claims by minimum estimated asymptotic mean squared error of the Hill estimator. The exponential–Pareto mixture of §6.2.4 (p. 198) switches to the Pareto tail at X\_\{n−k̂,n\}. The book gives no amount; in the 371 claims of \texttt{secura} this order statistic is 2 580 026 EUR (the next claim is 2 602 479 EUR), and the Hill estimate there is 0.271. The data set matches the book\textquotesingle s description (371 claims from 1988 to 2001, each at least 1.2 million EUR, corrected for inflation; pp. 25 and 188).
 \item
   \textbf{Rule.} The revised manuscript prints the knot as 2.58 million EUR (key \texttt{cs3.\allowbreak{}sec.\allowbreak{}knot}, before: 2.6 from secondary accounts) with k̂ = 95 (key \texttt{cs3.\allowbreak{}sec.\allowbreak{}kopt}); \texttt{scripts/\allowbreak{}revision\_\allowbreak{}numbers.\allowbreak{}py} checks the order statistic whenever the data cache is present. The toolkit\textquotesingle s threshold of 2.5 million EUR and its sensitivity runs are unchanged.
 \item
@@ -1142,4 +1142,20 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \textbf{Rule.} \texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}latex.\allowbreak{}py} writes one LaTeX file per Markdown document (\texttt{latex/\allowbreak{}documents/\allowbreak{}}) and compiles two books with LuaLaTeX: \texttt{latex/\allowbreak{}documentation.\allowbreak{}pdf} (the HTML edition\textquotesingle s contents, then every other document except the case-study reports, in parts by kind) and \texttt{latex/\allowbreak{}case-\allowbreak{}studies.\allowbreak{}pdf} (the four reports). The build stops if a tracked Markdown document is in neither book. pandoc reads the Markdown as CommonMark with the extensions Python-Markdown lacks turned off; headings keep the HTML edition\textquotesingle s ids, so links between documents and to sections resolve. A link to a missing section, a character missing from the fonts or an undefined reference makes the build exit with status 1.
 \item
   \textbf{Found on the way.} A heading in \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md} followed a table row without a blank line, so the HTML edition showed it as table text (fixed). Placeholders such as \texttt{<pkg>} and \texttt{<id>} were passed to the browser as HTML tags and hidden; both builders now show them as text.
+\end{itemize}
+
+\textbf{D96. Fourth council round: fixes} (findings of M, N and O on 2fbf4c6).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Text guard} (N35, M38, O13). The number reader skipped a decimal followed by a full stop, so the last value of a sentence was not read; its look-ahead is now (?!\textbackslash w\textbar.\textbackslash d), which still leaves version strings such as 1.2.3 unread. The limits that remain (.55, 0,55, 0.55GPa) are listed in \texttt{docs/\allowbreak{}apps.\allowbreak{}md}. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}report.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}text\_\allowbreak{}guard\_\allowbreak{}reads\_\allowbreak{}the\_\allowbreak{}last\_\allowbreak{}number\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}sentence}.
+\item
+  \textbf{Code} (O25, M36, M40): see D87, D93 and D91. The four cases were rerun from the code commit of these fixes (a57b947); apart from the new column \texttt{F\_\allowbreak{}bar\_\allowbreak{}ge} and the tie sentence of case study 2, every table, figure and report is unchanged, except for changes in the last digit (at most 9.1 × 10⁻¹⁶ relative) of two columns of the design case\textquotesingle s \texttt{replicates.\allowbreak{}csv}, which come from the new \texttt{binary\_\allowbreak{}kl}.
+\item
+  \textbf{Multi-load sizes in the revision} (O32). The simulated sizes of the record-value designs (108 and 73 fibres destroyed) cannot be resolved to one or two sequences with 1000 and 500 experiments per size, so the revision prints them to the nearest 5 with "about" and gives the numbers of experiments (keys \texttt{cs1.\allowbreak{}mlTthreePL}, \texttt{cs1.\allowbreak{}mlTthreeML}, \texttt{cs1.\allowbreak{}mlRepsPL}, \texttt{cs1.\allowbreak{}mlRepsML}); \texttt{multiload.\allowbreak{}csv} keeps the simulated values.
+\item
+  \textbf{LaTeX editions} (N34, N36, N37, N38, M37, M39, O28 to O31). Pipes inside code spans of table rows are escaped before pandoc reads them, and a row whose cell count differs from its header\textquotesingle s stops the build (this found a row of \texttt{docs/\allowbreak{}reviews.\allowbreak{}md} with bare pipes, whose last cells both editions had dropped). Each heading\textquotesingle s id is compared with the slug of its text. Fenced code with \textasciitilde\textasciitilde\textasciitilde, indented code, autolinks and display math over several lines are left alone by the escapes; a placeholder with a space, or one named like an HTML tag but without its closing tag, is shown as text; \textless sup\textgreater{} and \textless sub\textgreater{} become super- and subscripts; anything else left out of a document makes the build fail. TeX ligatures are off on every font, so a straight quotation mark stays straight; with PyMuPDF the build checks that the PDFs have no more curly quotes than the sources. Turning the ligatures off also stopped pandoc\textquotesingle s \texttt{-\allowbreak{}-\allowbreak{}} and \texttt{-\allowbreak{}-\allowbreak{}-\allowbreak{}} (its LaTeX for en and em dashes) from printing as dashes, which the rebuild of the books showed; pandoc\textquotesingle s LaTeX writer now runs without its \texttt{smart} extension, which keeps dashes and curly quotes as characters (headings and bookmarks included), and the build fails if a PDF has fewer of them than its sources (\texttt{typography\_\allowbreak{}lost}). \texttt{\textbackslash{}tolerance=\allowbreak{}1000} lets a line with long inline code be loose rather than run into the margin. Inline code in a heading keeps its text in the PDF bookmark. No table type is smaller than 6 pt: a table of more than 16 columns is set in parts that repeat its first column. The stamp marks a working tree with changes ("-dirty"), and \texttt{-\allowbreak{}-\allowbreak{}check} compares freshly generated LaTeX with the committed files (a slow test runs it).
+\item
+  \textbf{Records} (M41, O33, M36(a)). The round-3 record gives M\textquotesingle s three quick runs; text keys of \texttt{numbers\_\allowbreak{}full.\allowbreak{}csv} stay text; test counts are stated for the delivered commit.
 \end{itemize}

@@ -64,9 +64,9 @@ Source
 \bottomrule\noalign{}
 \endlastfoot
 elan & 4.5.0 (36ddaff58 2026-11-30) & \texttt{logs/\allowbreak{}setup.\allowbreak{}log} \\
-Lean & 4.36.0, commit 611c117bfaf7b7ae\allowbreak{}1cfcf246ce6fba31\allowbreak{}e8f509e9 (\texttt{lean-\allowbreak{}toolchain}: \texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.\allowbreak{}36.\allowbreak{}0}) & \texttt{logs/\allowbreak{}setup.\allowbreak{}log} \\
+Lean & 4.36.0, commit 611c117bfaf7b7ae\allowbreak{}1cfcf246ce6fba31\allowbreak{}e8f509e9 (\texttt{lean-\allowbreak{}toolchain}: \texttt{leanprover/\allowbreak{}lean4:\allowbreak{}v4.36.0}) & \texttt{logs/\allowbreak{}setup.\allowbreak{}log} \\
 Lake & 5.0.0-src+611c117 & \texttt{logs/\allowbreak{}setup.\allowbreak{}log} \\
-Mathlib & tag \texttt{v4.\allowbreak{}36.\allowbreak{}0}, commit fc4f59e577feb1a4\allowbreak{}956671bc04ac18aa\allowbreak{}af8cd842 & \texttt{lake-\allowbreak{}manifest.\allowbreak{}json} \\
+Mathlib & tag \texttt{v4.36.0}, commit fc4f59e577feb1a4\allowbreak{}956671bc04ac18aa\allowbreak{}af8cd842 & \texttt{lake-\allowbreak{}manifest.\allowbreak{}json} \\
 Mathlib prebuilt cache & 9117 files downloaded and decompressed (\texttt{lake exe cache get}) & \texttt{logs/\allowbreak{}setup.\allowbreak{}log} \\
 \end{longtable}
 }
@@ -145,7 +145,7 @@ beyond positivity of the quantities that are divided by or logged, and where the
 "T" is \texttt{docs/\allowbreak{}theory.\allowbreak{}md}, "C" is \texttt{docs/\allowbreak{}corrections.\allowbreak{}md}. The elaborated statements are in
 \texttt{statements\_\allowbreak{}output.\allowbreak{}txt}.
 
-\subsection{\texorpdfstring{(a) \texttt{ρ -\allowbreak{} 1 -\allowbreak{} ln ρ} (\texttt{KRecordKL/\allowbreak{}Phi.\allowbreak{}lean}, 6 theorems)}{(a)  (, 6 theorems)}}\label{doc-crosscheck-lean-report--a-ux3c1-1-ln-ux3c1-krecordklphilean-6-theorems}
+\subsection{\texorpdfstring{(a) \texttt{ρ\ -\ 1\ -\ ln\ ρ} (\texttt{KRecordKL/Phi.lean}, 6 theorems)}{(a) ρ - 1 - ln ρ (KRecordKL/Phi.lean, 6 theorems)}}\label{doc-crosscheck-lean-report--a-ux3c1-1-ln-ux3c1-krecordklphilean-6-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -173,14 +173,14 @@ Used in
 \texttt{phi\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff} & \texttt{ρ -\allowbreak{} 1 -\allowbreak{} ln ρ =\allowbreak{} 0 ↔ ρ =\allowbreak{} 1} & \texttt{ρ > 0} & same \\
 \texttt{phi\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}ne\_\allowbreak{}one} & \texttt{ρ -\allowbreak{} 1 -\allowbreak{} ln ρ > 0} & \texttt{ρ > 0}, \texttt{ρ ≠ 1} & same \\
 \texttt{phi\_\allowbreak{}one} & \texttt{phi 1 =\allowbreak{} 0} & none & used by \texttt{phi\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff} \\
-\texttt{phi\_\allowbreak{}lt\_\allowbreak{}neg\_\allowbreak{}log} & \texttt{ρ -\allowbreak{} 1 -\allowbreak{} ln ρ < -\allowbreak{}ln ρ} & \texttt{ρ < 1} & T §6 "for n \textless{} m \ldots{} Corollary D is sharper than Bound 1"; C §7 Bound 1 replacement text \\
+\texttt{phi\_\allowbreak{}lt\_\allowbreak{}neg\_\allowbreak{}log} & \texttt{ρ -\allowbreak{} 1 -\allowbreak{} ln ρ < -\allowbreak{}ln ρ} & \texttt{ρ < 1} & T §6 "for n \textless{} m … Corollary D is sharper than Bound 1"; C §7 Bound 1 replacement text \\
 \texttt{neg\_\allowbreak{}log\_\allowbreak{}eq\_\allowbreak{}log\_\allowbreak{}inv} & \texttt{-\allowbreak{}ln ρ =\allowbreak{} ln ρ⁻¹} & none & rewriting Bound 1 as \texttt{ln(\allowbreak{}λ\_\allowbreak{}n/\allowbreak{}λ\_\allowbreak{}m)} with \texttt{ρ =\allowbreak{} λ\_\allowbreak{}m/\allowbreak{}λ\_\allowbreak{}n} \\
 \end{longtable}
 }
 
 }
 
-\subsection{\texorpdfstring{(b) Corrected bounds, Bound 3, examples (\texttt{KRecordKL/\allowbreak{}Bounds.\allowbreak{}lean}, 19 theorems; \texttt{KRecordKL/\allowbreak{}UpperGamma.\allowbreak{}lean}, 5 theorems)}{(b) Corrected bounds, Bound 3, examples (, 19 theorems; , 5 theorems)}}\label{doc-crosscheck-lean-report--b-corrected-bounds-bound-3-examples-krecordklboundslean-19-theorems-krecordkluppergammalean-5-theorems}
+\subsection{\texorpdfstring{(b) Corrected bounds, Bound 3, examples (\texttt{KRecordKL/Bounds.lean}, 19 theorems; \texttt{KRecordKL/UpperGamma.lean}, 5 theorems)}{(b) Corrected bounds, Bound 3, examples (KRecordKL/Bounds.lean, 19 theorems; KRecordKL/UpperGamma.lean, 5 theorems)}}\label{doc-crosscheck-lean-report--b-corrected-bounds-bound-3-examples-krecordklboundslean-19-theorems-krecordkluppergammalean-5-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -212,7 +212,7 @@ Used in
 \texttt{bound1\_\allowbreak{}gamma} & \texttt{D\_\allowbreak{}\{n,\allowbreak{}m\}(\allowbreak{}s) ≤ ln(\allowbreak{}s\textasciicircum{}(\allowbreak{}n-\allowbreak{}m) Γ(\allowbreak{}m,\allowbreak{}s)/\allowbreak{}Γ(\allowbreak{}n,\allowbreak{}s))} & \texttt{n ≤ m}; \textbf{\texttt{ln s ≤ μ}} & T §6 Bound 1 corrected; C §7 replacement text \\
 \texttt{bound1\_\allowbreak{}corrected} & \texttt{H(\allowbreak{}t) ≤ ln(\allowbreak{}λ\_\allowbreak{}\{n,\allowbreak{}k\}(\allowbreak{}t)/\allowbreak{}λ\_\allowbreak{}\{m,\allowbreak{}k\}(\allowbreak{}t))} & \texttt{n ≤ m}, \texttt{c > 0}; \textbf{\texttt{ln s ≤ μ}} & same (t-scale form) \\
 \texttt{bound1\_\allowbreak{}rhs\_\allowbreak{}nonneg} & the right side of Bound 1 is \texttt{≥ 0} & \textbf{\texttt{s\textasciicircum{}(\allowbreak{}m-\allowbreak{}n) Γ(\allowbreak{}n,\allowbreak{}s) ≤ Γ(\allowbreak{}m,\allowbreak{}s)}} (true for \texttt{n ≤ m}) & T §6 "with a positive right side" \\
-\texttt{bound1\_\allowbreak{}reverse\_\allowbreak{}vacuous} & for \texttt{n ≥ m}: \texttt{ln(\allowbreak{}λ\_\allowbreak{}n/\allowbreak{}λ\_\allowbreak{}m) ≤ H} and \texttt{ln(\allowbreak{}λ\_\allowbreak{}n/\allowbreak{}λ\_\allowbreak{}m) ≤ 0} & \texttt{m ≤ n}; \textbf{\texttt{ln s ≤ μ}}, \textbf{\texttt{s\textasciicircum{}(\allowbreak{}n-\allowbreak{}m) Γ(\allowbreak{}m,\allowbreak{}s) ≤ Γ(\allowbreak{}n,\allowbreak{}s)}} & T §6 "For n \textgreater{} m the inequality reverses \ldots{} weaker than H ≥ 0"; C §7 item 2; C9 \\
+\texttt{bound1\_\allowbreak{}reverse\_\allowbreak{}vacuous} & for \texttt{n ≥ m}: \texttt{ln(\allowbreak{}λ\_\allowbreak{}n/\allowbreak{}λ\_\allowbreak{}m) ≤ H} and \texttt{ln(\allowbreak{}λ\_\allowbreak{}n/\allowbreak{}λ\_\allowbreak{}m) ≤ 0} & \texttt{m ≤ n}; \textbf{\texttt{ln s ≤ μ}}, \textbf{\texttt{s\textasciicircum{}(\allowbreak{}n-\allowbreak{}m) Γ(\allowbreak{}m,\allowbreak{}s) ≤ Γ(\allowbreak{}n,\allowbreak{}s)}} & T §6 "For n \textgreater{} m the inequality reverses … weaker than H ≥ 0"; C §7 item 2; C9 \\
 \texttt{example51\_\allowbreak{}first\_\allowbreak{}display\_\allowbreak{}false} & a positive \texttt{H} is not \texttt{≤ ln(\allowbreak{}λ\_\allowbreak{}n/\allowbreak{}λ\_\allowbreak{}m)} when the latter is \texttt{≤ 0} & \textbf{\texttt{H > 0}} (Property 1 / Proposition B), \textbf{\texttt{s\textasciicircum{}(\allowbreak{}n-\allowbreak{}m) Γ(\allowbreak{}m,\allowbreak{}s) ≤ Γ(\allowbreak{}n,\allowbreak{}s)}} & T §9 Example 5.1 first display; C §8; C12, C14 \\
 \texttt{bound2\_\allowbreak{}gamma} & \texttt{D̄\_\allowbreak{}\{n,\allowbreak{}m\}(\allowbreak{}s) ≤ ln(\allowbreak{}s\textasciicircum{}(\allowbreak{}n-\allowbreak{}m) γ(\allowbreak{}m,\allowbreak{}s)/\allowbreak{}γ(\allowbreak{}n,\allowbreak{}s))} & \texttt{m ≤ n}; \textbf{\texttt{μbar ≤ ln s}} & T §6 Bound 2 corrected; C §7 replacement text; C10 \\
 \texttt{bound2\_\allowbreak{}corrected} & \texttt{H̄(\allowbreak{}t) ≤ ln(\allowbreak{}r\_\allowbreak{}\{n,\allowbreak{}k\}(\allowbreak{}t)/\allowbreak{}r\_\allowbreak{}\{m,\allowbreak{}k\}(\allowbreak{}t))} & \texttt{m ≤ n}, \texttt{c > 0}; \textbf{\texttt{μbar ≤ ln s}} & same (t-scale form) \\
@@ -233,7 +233,7 @@ Used in
 
 }
 
-\subsection{\texorpdfstring{(b) Derivative formula and Corollary D (\texttt{KRecordKL/\allowbreak{}CorollaryD.\allowbreak{}lean}, 9 theorems)}{(b) Derivative formula and Corollary D (, 9 theorems)}}\label{doc-crosscheck-lean-report--b-derivative-formula-and-corollary-d-krecordklcorollarydlean-9-theorems}
+\subsection{\texorpdfstring{(b) Derivative formula and Corollary D (\texttt{KRecordKL/CorollaryD.lean}, 9 theorems)}{(b) Derivative formula and Corollary D (KRecordKL/CorollaryD.lean, 9 theorems)}}\label{doc-crosscheck-lean-report--b-derivative-formula-and-corollary-d-krecordklcorollarydlean-9-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -260,27 +260,27 @@ Used in
 \texttt{hfun\_\allowbreak{}pos} & \texttt{h\_\allowbreak{}a(\allowbreak{}s) > 0} & \texttt{s > 0}, \texttt{Γ(\allowbreak{}a,\allowbreak{}s) > 0} & Corollary D \\
 \texttt{log\_\allowbreak{}hazard\_\allowbreak{}ratio} & \texttt{ln(\allowbreak{}h\_\allowbreak{}m/\allowbreak{}h\_\allowbreak{}n) =\allowbreak{} (\allowbreak{}m -\allowbreak{} n) ln s -\allowbreak{} ln(\allowbreak{}Γ(\allowbreak{}m,\allowbreak{}s)/\allowbreak{}Γ(\allowbreak{}n,\allowbreak{}s))} & \texttt{s,\allowbreak{} Γ(\allowbreak{}n,\allowbreak{}s),\allowbreak{} Γ(\allowbreak{}m,\allowbreak{}s) > 0} & T §4 derivative formula, step 2 \\
 \texttt{mu\_\allowbreak{}minus\_\allowbreak{}log\_\allowbreak{}identity} & \texttt{d(\allowbreak{}μ -\allowbreak{} ln s) =\allowbreak{} D + ln r}, \texttt{r =\allowbreak{} h\_\allowbreak{}m/\allowbreak{}h\_\allowbreak{}n} & same & T §4 step 2 \\
-\texttt{derivative\_\allowbreak{}forms\_\allowbreak{}agree} & \texttt{h\_\allowbreak{}n -\allowbreak{} h\_\allowbreak{}m + d h\_\allowbreak{}n (\allowbreak{}μ -\allowbreak{} ln s) =\allowbreak{} h\_\allowbreak{}n [D -\allowbreak{} (\allowbreak{}r -\allowbreak{} 1 -\allowbreak{} ln r)]} & same & T §4 steps 1--3 \\
-\texttt{hasDerivAt\_\allowbreak{}Dfun} & \texttt{D'(\allowbreak{}s) =\allowbreak{} h\_\allowbreak{}n(\allowbreak{}s) [D(\allowbreak{}s) -\allowbreak{} (\allowbreak{}r -\allowbreak{} 1 -\allowbreak{} ln r)]} & \textbf{\texttt{Γ(\allowbreak{}n,\allowbreak{}·)' =\allowbreak{} -\allowbreak{}s\textasciicircum{}\{n-\allowbreak{}1\}e\textasciicircum{}\{-\allowbreak{}s\}}, \texttt{Γ(\allowbreak{}m,\allowbreak{}·)' =\allowbreak{} -\allowbreak{}s\textasciicircum{}\{m-\allowbreak{}1\}e\textasciicircum{}\{-\allowbreak{}s\}}, \texttt{J\_\allowbreak{}n' =\allowbreak{} -\allowbreak{}s\textasciicircum{}\{n-\allowbreak{}1\}e\textasciicircum{}\{-\allowbreak{}s\} ln s} at \texttt{s}} (fundamental theorem of calculus); \texttt{s > 0} & T §4 derivative formula; the paper\textquotesingle s first-derivative identity (lines 201--202); C §2; C5 \\
+\texttt{derivative\_\allowbreak{}forms\_\allowbreak{}agree} & \texttt{h\_\allowbreak{}n -\allowbreak{} h\_\allowbreak{}m + d h\_\allowbreak{}n (\allowbreak{}μ -\allowbreak{} ln s) =\allowbreak{} h\_\allowbreak{}n [D -\allowbreak{} (\allowbreak{}r -\allowbreak{} 1 -\allowbreak{} ln r)]} & same & T §4 steps 1–3 \\
+\texttt{hasDerivAt\_\allowbreak{}Dfun} & \texttt{D'(\allowbreak{}s) =\allowbreak{} h\_\allowbreak{}n(\allowbreak{}s) [D(\allowbreak{}s) -\allowbreak{} (\allowbreak{}r -\allowbreak{} 1 -\allowbreak{} ln r)]} & \textbf{\texttt{Γ(\allowbreak{}n,\allowbreak{}·)' =\allowbreak{} -\allowbreak{}s\textasciicircum{}\{n-\allowbreak{}1\}e\textasciicircum{}\{-\allowbreak{}s\}}, \texttt{Γ(\allowbreak{}m,\allowbreak{}·)' =\allowbreak{} -\allowbreak{}s\textasciicircum{}\{m-\allowbreak{}1\}e\textasciicircum{}\{-\allowbreak{}s\}}, \texttt{J\_\allowbreak{}n' =\allowbreak{} -\allowbreak{}s\textasciicircum{}\{n-\allowbreak{}1\}e\textasciicircum{}\{-\allowbreak{}s\} ln s} at \texttt{s}} (fundamental theorem of calculus); \texttt{s > 0} & T §4 derivative formula; the paper\textquotesingle s first-derivative identity (lines 201–202); C §2; C5 \\
 \texttt{hasDerivAt\_\allowbreak{}nonpos\_\allowbreak{}of\_\allowbreak{}antitoneOn} & a function non-increasing near \texttt{x} with derivative \texttt{f'} at \texttt{x} has \texttt{f' ≤ 0} & none & Corollary D ("By Proposition B, D′ ≤ 0") \\
 \texttt{corollaryD} & \texttt{D\_\allowbreak{}\{n,\allowbreak{}m\}(\allowbreak{}s) ≤ r -\allowbreak{} 1 -\allowbreak{} ln r} & the derivative hypotheses above; \textbf{\texttt{D} non-increasing on \texttt{(\allowbreak{}0,\allowbreak{}∞)}} (Proposition B, weak form); \texttt{s > 0} & T §6 Corollary D; C §7 Bound 1 replacement text \\
 \texttt{corollaryD\_\allowbreak{}tscale} & \texttt{H(\allowbreak{}t) ≤ ρ -\allowbreak{} 1 -\allowbreak{} ln ρ}, \texttt{ρ =\allowbreak{} λ\_\allowbreak{}\{m,\allowbreak{}k\}(\allowbreak{}t)/\allowbreak{}λ\_\allowbreak{}\{n,\allowbreak{}k\}(\allowbreak{}t)} & same, and \texttt{c =\allowbreak{} k λ\_\allowbreak{}F(\allowbreak{}t) > 0} & T §6 Corollary D (t-scale) \\
-\texttt{corollaryD\_\allowbreak{}sharper\_\allowbreak{}than\_\allowbreak{}bound1} & \texttt{ρ < 1} and \texttt{ρ -\allowbreak{} 1 -\allowbreak{} ln ρ < -\allowbreak{}ln ρ} & \textbf{\texttt{s\textasciicircum{}(\allowbreak{}m-\allowbreak{}n) Γ(\allowbreak{}n,\allowbreak{}s) < Γ(\allowbreak{}m,\allowbreak{}s)}} (strict comparison; for \texttt{n < m}) & T §6 "for n \textless{} m \ldots{} sharper than Bound 1" \\
+\texttt{corollaryD\_\allowbreak{}sharper\_\allowbreak{}than\_\allowbreak{}bound1} & \texttt{ρ < 1} and \texttt{ρ -\allowbreak{} 1 -\allowbreak{} ln ρ < -\allowbreak{}ln ρ} & \textbf{\texttt{s\textasciicircum{}(\allowbreak{}m-\allowbreak{}n) Γ(\allowbreak{}n,\allowbreak{}s) < Γ(\allowbreak{}m,\allowbreak{}s)}} (strict comparison; for \texttt{n < m}) & T §6 "for n \textless{} m … sharper than Bound 1" \\
 \end{longtable}
 }
 
 }
 
-\subsection{\texorpdfstring{(c) Decomposition (4.6), the chain rule for KL (\texttt{KRecordKL/\allowbreak{}ChainRule.\allowbreak{}lean}, 4 theorems)}{(c) Decomposition (4.6), the chain rule for KL (, 4 theorems)}}\label{doc-crosscheck-lean-report--c-decomposition-46-the-chain-rule-for-kl-krecordklchainrulelean-4-theorems}
+\subsection{\texorpdfstring{(c) Decomposition (4.6), the chain rule for KL (\texttt{KRecordKL/ChainRule.lean}, 4 theorems)}{(c) Decomposition (4.6), the chain rule for KL (KRecordKL/ChainRule.lean, 4 theorems)}}\label{doc-crosscheck-lean-report--c-decomposition-46-the-chain-rule-for-kl-krecordklchainrulelean-4-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3982}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2777}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2016}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4151}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2453}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2171}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Lean name
@@ -295,8 +295,8 @@ Used in
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{block\_\allowbreak{}identity} & `P · KL(p & S ‖ q & S) + P ln(P/Q) = Σ\_S p ln(p/q)` \\
-\texttt{kl\_\allowbreak{}chain\_\allowbreak{}rule} & `KL(p‖q) = P·KL(p & S‖q & S) + P ln(P/Q) + P\textquotesingle·KL(p \\
+\texttt{block\_\allowbreak{}identity} & \texttt{P · KL(\allowbreak{}p|S ‖ q|S) + P ln(\allowbreak{}P/\allowbreak{}Q) =\allowbreak{} Σ\_\allowbreak{}S p ln(\allowbreak{}p/\allowbreak{}q)} & \texttt{P =\allowbreak{} p(\allowbreak{}S) ≠ 0}, \texttt{Q =\allowbreak{} q(\allowbreak{}S) ≠ 0}, \texttt{p x ≠ 0 → q x ≠ 0} on \texttt{S} & building block \\
+\texttt{kl\_\allowbreak{}chain\_\allowbreak{}rule} & \texttt{KL(\allowbreak{}p‖q) =\allowbreak{} P·KL(\allowbreak{}p|S‖q|S) + P ln(\allowbreak{}P/\allowbreak{}Q) + P'·KL(\allowbreak{}p|Sᶜ‖q|Sᶜ) + P' ln(\allowbreak{}P'/\allowbreak{}Q')} on a finite type split into \texttt{S} and \texttt{Sᶜ} & nonzero block masses; absolute continuity & T §2(f); C §1 item 3; C §6 Remark 4.2; C11 \\
 \texttt{mass\_\allowbreak{}compl} & \texttt{p(\allowbreak{}Sᶜ) =\allowbreak{} 1 -\allowbreak{} p(\allowbreak{}S)} & \texttt{Σ p =\allowbreak{} 1} & \texttt{eq\_\allowbreak{}4\_\allowbreak{}6} \\
 \texttt{eq\_\allowbreak{}4\_\allowbreak{}6} & \texttt{H\_\allowbreak{}tot =\allowbreak{} F\_\allowbreak{}n H̄ + F\_\allowbreak{}n ln(\allowbreak{}F\_\allowbreak{}n/\allowbreak{}F\_\allowbreak{}m) + (\allowbreak{}1 -\allowbreak{} F\_\allowbreak{}n) H + (\allowbreak{}1 -\allowbreak{} F\_\allowbreak{}n) ln(\allowbreak{}(\allowbreak{}1 -\allowbreak{} F\_\allowbreak{}n)/\allowbreak{}(\allowbreak{}1 -\allowbreak{} F\_\allowbreak{}m))} & \texttt{p}, \texttt{q} probability vectors, \texttt{q > 0}, \texttt{0 < F\_\allowbreak{}n,\allowbreak{} F\_\allowbreak{}m < 1} & T §2(f), (4.6) verbatim \\
 \end{longtable}
@@ -311,7 +311,7 @@ past part and \texttt{H} the residual part. The first two terms are the divergen
 by integrals against the densities \texttt{f\_\allowbreak{}\{n,\allowbreak{}k\}}, \texttt{f\_\allowbreak{}\{m,\allowbreak{}k\}} each step holds unchanged (given that the
 three divergences are finite). The measure-theoretic version is not formalised here.
 
-\subsection{\texorpdfstring{(d) Large-s coefficients (\texttt{KRecordKL/\allowbreak{}LargeS.\allowbreak{}lean}, 16 theorems)}{(d) Large-s coefficients (, 16 theorems)}}\label{doc-crosscheck-lean-report--d-large-s-coefficients-krecordkllargeslean-16-theorems}
+\subsection{\texorpdfstring{(d) Large-s coefficients (\texttt{KRecordKL/LargeS.lean}, 16 theorems)}{(d) Large-s coefficients (KRecordKL/LargeS.lean, 16 theorems)}}\label{doc-crosscheck-lean-report--d-large-s-coefficients-krecordkllargeslean-16-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -336,10 +336,10 @@ Used in
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{gbinom\_\allowbreak{}zero}, \texttt{gbinom\_\allowbreak{}one}, \texttt{gbinom\_\allowbreak{}two}, \texttt{gbinom\_\allowbreak{}three} & values of the generalised binomial coefficient \texttt{C(\allowbreak{}a,\allowbreak{} i)} for \texttt{i ≤ 3} & none & binomial series \\
-\texttt{numCoeff\_\allowbreak{}00} \ldots{} \texttt{numCoeff\_\allowbreak{}30} (9 theorems) & coefficients \texttt{C(\allowbreak{}n-\allowbreak{}1,\allowbreak{} i)(\allowbreak{}i+j)!} of \texttt{N\_\allowbreak{}j(\allowbreak{}ε)} for \texttt{i + j ≤ 3} & none & (H1) \\
+\texttt{numCoeff\_\allowbreak{}00} … \texttt{numCoeff\_\allowbreak{}30} (9 theorems) & coefficients \texttt{C(\allowbreak{}n-\allowbreak{}1,\allowbreak{} i)(\allowbreak{}i+j)!} of \texttt{N\_\allowbreak{}j(\allowbreak{}ε)} for \texttt{i + j ≤ 3} & none & (H1) \\
 \texttt{large\_\allowbreak{}s\_\allowbreak{}moments} & \texttt{E[V] =\allowbreak{} 1 + (\allowbreak{}n-\allowbreak{}1)ε + (\allowbreak{}n-\allowbreak{}1)(\allowbreak{}n-\allowbreak{}3)ε² + …}, \texttt{E[V²] =\allowbreak{} 2 + 4(\allowbreak{}n-\allowbreak{}1)ε + …}, \texttt{E[V³] =\allowbreak{} 6 + …} & (H1) & T §4 large-s expansion \\
-\texttt{large\_\allowbreak{}s\_\allowbreak{}coefficients} & \texttt{c₁ =\allowbreak{} 0}, \texttt{c₂ =\allowbreak{} d²/\allowbreak{}2}, \texttt{c₃ =\allowbreak{} d²(\allowbreak{}n -\allowbreak{} 3) -\allowbreak{} d³/\allowbreak{}3} & (H1)--(H5) below & T §4: \texttt{D =\allowbreak{} d²/\allowbreak{}(\allowbreak{}2s²) + [d²(\allowbreak{}n − 3) − d³/\allowbreak{}3]/\allowbreak{}s³ + O(\allowbreak{}s⁻⁴)}; C §2 Proposition B replacement text; C6, C19 \\
-\texttt{large\_\allowbreak{}s\_\allowbreak{}coefficients\_\allowbreak{}2\_\allowbreak{}1} & for \texttt{(\allowbreak{}n,\allowbreak{} m) =\allowbreak{} (\allowbreak{}2,\allowbreak{} 1)}: \texttt{c₂ =\allowbreak{} 1/\allowbreak{}2}, \texttt{c₃ =\allowbreak{} -\allowbreak{}4/\allowbreak{}3} & none & T §4 example "(2, 1) gives 1/2, −4/3, \ldots" \\
+\texttt{large\_\allowbreak{}s\_\allowbreak{}coefficients} & \texttt{c₁ =\allowbreak{} 0}, \texttt{c₂ =\allowbreak{} d²/\allowbreak{}2}, \texttt{c₃ =\allowbreak{} d²(\allowbreak{}n -\allowbreak{} 3) -\allowbreak{} d³/\allowbreak{}3} & (H1)–(H5) below & T §4: \texttt{D =\allowbreak{} d²/\allowbreak{}(\allowbreak{}2s²) + [d²(\allowbreak{}n − 3) − d³/\allowbreak{}3]/\allowbreak{}s³ + O(\allowbreak{}s⁻⁴)}; C §2 Proposition B replacement text; C6, C19 \\
+\texttt{large\_\allowbreak{}s\_\allowbreak{}coefficients\_\allowbreak{}2\_\allowbreak{}1} & for \texttt{(\allowbreak{}n,\allowbreak{} m) =\allowbreak{} (\allowbreak{}2,\allowbreak{} 1)}: \texttt{c₂ =\allowbreak{} 1/\allowbreak{}2}, \texttt{c₃ =\allowbreak{} -\allowbreak{}4/\allowbreak{}3} & none & T §4 example "(2, 1) gives 1/2, −4/3, …" \\
 \end{longtable}
 }
 
@@ -364,7 +364,7 @@ given \texttt{U > s}):
 
 The conclusion is an identity of polynomials in \texttt{n} and \texttt{m}.
 
-\subsection{\texorpdfstring{(e) Sign argument of Proposition B (\texttt{KRecordKL/\allowbreak{}PropB.\allowbreak{}lean}, 7 theorems)}{(e) Sign argument of Proposition B (, 7 theorems)}}\label{doc-crosscheck-lean-report--e-sign-argument-of-proposition-b-krecordklpropblean-7-theorems}
+\subsection{\texorpdfstring{(e) Sign argument of Proposition B (\texttt{KRecordKL/PropB.lean}, 7 theorems)}{(e) Sign argument of Proposition B (KRecordKL/PropB.lean, 7 theorems)}}\label{doc-crosscheck-lean-report--e-sign-argument-of-proposition-b-krecordklpropblean-7-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -391,7 +391,7 @@ Used in
 \texttt{centred\_\allowbreak{}cumulant} & \texttt{ln E exp(\allowbreak{}-\allowbreak{}d(\allowbreak{}X -\allowbreak{} EX)) =\allowbreak{} d EX + ln E e\textasciicircum{}\{-\allowbreak{}dX\}} on a probability space & \textbf{\texttt{e\textasciicircum{}\{-\allowbreak{}dX\}} integrable} & T §4 Step 1 \\
 \texttt{D\_\allowbreak{}eq\_\allowbreak{}centred\_\allowbreak{}cumulant} & \texttt{ln(\allowbreak{}Γ(\allowbreak{}m,\allowbreak{}s)/\allowbreak{}Γ(\allowbreak{}n,\allowbreak{}s)) + d μ =\allowbreak{} ln E exp(\allowbreak{}-\allowbreak{}d(\allowbreak{}X\_\allowbreak{}s -\allowbreak{} EX\_\allowbreak{}s))} & \textbf{\texttt{E e\textasciicircum{}\{-\allowbreak{}dX\_\allowbreak{}s\} =\allowbreak{} Γ(\allowbreak{}m,\allowbreak{}s)/\allowbreak{}Γ(\allowbreak{}n,\allowbreak{}s)}}, \textbf{\texttt{EX\_\allowbreak{}s =\allowbreak{} μ}}, integrability & T §4 Step 1 \\
 \texttt{chebyshev\_\allowbreak{}monotoneOn} & \texttt{E[f(\allowbreak{}Y) β(\allowbreak{}Y)] ≥ 0} for \texttt{f} monotone, \texttt{β} monotone on a set \texttt{K} carrying \texttt{Y}, \texttt{E β(\allowbreak{}Y) =\allowbreak{} 0} & integrability of \texttt{β(\allowbreak{}Y)} and \texttt{f(\allowbreak{}Y)β(\allowbreak{}Y)} & T §4 Step 4 (Chebyshev) \\
-\texttt{propB\_\allowbreak{}sign\_\allowbreak{}integral} & \texttt{E exp(\allowbreak{}-\allowbreak{}d(\allowbreak{}Y -\allowbreak{} EY)) < E exp(\allowbreak{}-\allowbreak{}d(\allowbreak{}φ(\allowbreak{}Y) -\allowbreak{} Eφ(\allowbreak{}Y)))} & \texttt{d ≠ 0}; \textbf{\texttt{φ(\allowbreak{}y) -\allowbreak{} y} strictly increasing on \texttt{K}} (Step 3); \textbf{\texttt{Y} not a.s. constant}; \textbf{integrability} of \texttt{Y}, \texttt{φ(\allowbreak{}Y)}, \texttt{g(\allowbreak{}A)}, \texttt{g(\allowbreak{}A + B)}, \texttt{g'(\allowbreak{}A) B} & T §4 Steps 4--5 \\
+\texttt{propB\_\allowbreak{}sign\_\allowbreak{}integral} & \texttt{E exp(\allowbreak{}-\allowbreak{}d(\allowbreak{}Y -\allowbreak{} EY)) < E exp(\allowbreak{}-\allowbreak{}d(\allowbreak{}φ(\allowbreak{}Y) -\allowbreak{} Eφ(\allowbreak{}Y)))} & \texttt{d ≠ 0}; \textbf{\texttt{φ(\allowbreak{}y) -\allowbreak{} y} strictly increasing on \texttt{K}} (Step 3); \textbf{\texttt{Y} not a.s. constant}; \textbf{integrability} of \texttt{Y}, \texttt{φ(\allowbreak{}Y)}, \texttt{g(\allowbreak{}A)}, \texttt{g(\allowbreak{}A + B)}, \texttt{g'(\allowbreak{}A) B} & T §4 Steps 4–5 \\
 \texttt{propB\_\allowbreak{}sign} & \texttt{D(\allowbreak{}s') < D(\allowbreak{}s)} in the form \texttt{ln E exp(\allowbreak{}-\allowbreak{}d(\allowbreak{}X -\allowbreak{} EX))}, \texttt{X\_\allowbreak{}\{s'\} =\allowbreak{} Y}, \texttt{X\_\allowbreak{}s =\allowbreak{} φ(\allowbreak{}Y)} & same & T §4 Step 5 \\
 \texttt{propB\_\allowbreak{}strictAnti} & \texttt{D} strictly decreasing on \texttt{[0,\allowbreak{} ∞)} & \texttt{d ≠ 0}; \textbf{for every \texttt{0 ≤ s < s'} a \texttt{PropBInput}}: the law of \texttt{X\_\allowbreak{}\{s'\}}, the map \texttt{φ} with \texttt{X\_\allowbreak{}s =\allowbreak{}d φ(\allowbreak{}X\_\allowbreak{}\{s'\})}, the facts above, and \texttt{D(\allowbreak{}s)}, \texttt{D(\allowbreak{}s')} in centred cumulant form & T §4 Proposition B; C §2 replacement text; C6 \\
 \texttt{strictMonoOn\_\allowbreak{}sub\_\allowbreak{}id} & \texttt{φ' > 1} on the interior of a convex \texttt{K} implies \texttt{φ(\allowbreak{}x) -\allowbreak{} x} strictly increasing on \texttt{K} & \texttt{φ} continuous on \texttt{K}, differentiable on its interior & T §4 Step 3, last implication \\
@@ -434,18 +434,18 @@ Proposition B; the polynomial algebra of \texttt{c₁,\allowbreak{} c₂,\allowb
   Proposition B in weak form (\texttt{D} non-increasing) for Corollary D.
 \item
   For Proposition B: the dispersive-order coupling \texttt{X\_\allowbreak{}s =\allowbreak{}d φ(\allowbreak{}X\_\allowbreak{}\{s'\})} with \texttt{φ(\allowbreak{}y) -\allowbreak{} y} strictly
-  increasing on the support (Steps 2--3: log-concavity of \texttt{exp(\allowbreak{}n x -\allowbreak{} eˣ)}, increasing hazard,
+  increasing on the support (Steps 2–3: log-concavity of \texttt{exp(\allowbreak{}n x -\allowbreak{} eˣ)}, increasing hazard,
   quantile comparison), the integrability of the five quantities, non-degeneracy, and the
   identifications \texttt{E e\textasciicircum{}\{-\allowbreak{}dX\_\allowbreak{}s\} =\allowbreak{} Γ(\allowbreak{}m,\allowbreak{}s)/\allowbreak{}Γ(\allowbreak{}n,\allowbreak{}s)}, \texttt{E X\_\allowbreak{}s =\allowbreak{} μ}.
 \item
-  For the large-s coefficients: the formal power-series expansions (H1)--(H5).
+  For the large-s coefficients: the formal power-series expansions (H1)–(H5).
 \item
   \texttt{H > 0} in \texttt{example51\_\allowbreak{}first\_\allowbreak{}display\_\allowbreak{}false}.
 \end{enumerate}
 
 \textbf{Out of scope (not formalised):} the incomplete gamma functions beyond the two facts in
 \texttt{UpperGamma} (in particular \texttt{J\_\allowbreak{}n}, the derivatives, \texttt{γ}); Proposition A (the gamma-scale
-reduction and invariance of KL under a common bijection); Steps 2--3 of Proposition B; the
+reduction and invariance of KL under a common bijection); Steps 2–3 of Proposition B; the
 strict-derivative remark \texttt{D'(\allowbreak{}s) < 0}; the limits \texttt{D(\allowbreak{}0) =\allowbreak{} H\_\allowbreak{}tot}, \texttt{D(\allowbreak{}s) → 0}; Corollary C
 (inversion); the asymptotic (non-convergent) nature of the large-s series and its remainder; the
 measure-theoretic chain rule; Property 3; the k-versus-l measure; the estimator of §10.
@@ -513,7 +513,7 @@ Content
 \texttt{Audit.\allowbreak{}lean}, \texttt{audit\_\allowbreak{}output.\allowbreak{}txt}, \texttt{audit\_\allowbreak{}axioms.\allowbreak{}csv} & \texttt{\#print axioms} for all 66 theorems and its parsed table \\
 \texttt{Statements.\allowbreak{}lean}, \texttt{statements\_\allowbreak{}output.\allowbreak{}txt} & elaborated statement of every theorem \\
 \texttt{logs/\allowbreak{}setup.\allowbreak{}log} & elan, toolchain and Mathlib cache installation \\
-\texttt{logs/\allowbreak{}build\_\allowbreak{}b1.\allowbreak{}log} \ldots{} \texttt{logs/\allowbreak{}build\_\allowbreak{}b5.\allowbreak{}log} & the five builds: b1 failed (renamed Mathlib lemmas, a \texttt{simp} normal form, a dependent rewrite), b2 failed (a misplaced \texttt{omit}), b3--b5 succeeded \\
+\texttt{logs/\allowbreak{}build\_\allowbreak{}b1.\allowbreak{}log} … \texttt{logs/\allowbreak{}build\_\allowbreak{}b5.\allowbreak{}log} & the five builds: b1 failed (renamed Mathlib lemmas, a \texttt{simp} normal form, a dependent rewrite), b2 failed (a misplaced \texttt{omit}), b3–b5 succeeded \\
 \texttt{remote/\allowbreak{}setup\_\allowbreak{}lean.\allowbreak{}sh}, \texttt{remote/\allowbreak{}build\_\allowbreak{}lean.\allowbreak{}sh} & scripts run on the build host \\
 \end{longtable}
 }

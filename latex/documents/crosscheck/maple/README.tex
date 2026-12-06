@@ -29,14 +29,14 @@ that neither the library nor the R check takes:
 \end{itemize}
 
 Each value is computed at two settings of \texttt{Digits} (d and d + 25) until they agree to 10⁻⁴⁰ relative.
-The paper-claim quantities of Theorem 2.2 and (4.2)--(4.6) and the two-term asymptotic diagnostic (65
+The paper-claim quantities of Theorem 2.2 and (4.2)–(4.6) and the two-term asymptotic diagnostic (65
 points) are not covered; the R check covers them.
 
 \textbf{What the dry run cannot show.} It uses mpmath\textquotesingle s tanh-sinh quadrature, not Maple\textquotesingle s \texttt{evalf(\allowbreak{}Int)}.
 \texttt{kr\_\allowbreak{}quad} asks Maple for its double-exponential rule (\texttt{method =\allowbreak{} \_\allowbreak{}Dexp}), the same family, on every
 piece, including the semi-infinite pieces {[}b, ∞) of the upper integrals; how Maple\textquotesingle s \texttt{\_\allowbreak{}Dexp} treats an
 infinite range, and whether it handles the end-point singularity y\^{}(a−1) of the lower integrand for
-orders below 1 (taken at y = 0, where y is exact) at 75--400 digits, is untested. If Maple refuses a
+orders below 1 (taken at y = 0, where y is exact) at 75–400 digits, is untested. If Maple refuses a
 method or a range, the points fail visibly with an error row. A quadrature that
 is wrong in the same way at both precisions passes the two-precision control, so a disagreement with
 MPFR in \texttt{REPORT\_\allowbreak{}maple.\allowbreak{}md} is the real test. The dry run also never takes the branch for D′ at s = 0,

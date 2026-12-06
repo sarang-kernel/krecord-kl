@@ -2,7 +2,7 @@
 \chapter{krecord-kl}\label{doc-readme--krecord-kl}
 \label{doc-readme}\docpath{README.md}
 
-This is a reference implementation of the residual Kullback--Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the referee review of that paper and its full verification.
+This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the referee review of that paper and its full verification.
 
 \section{The idea in one line}\label{doc-readme--the-idea-in-one-line}
 
@@ -115,7 +115,7 @@ Each case study reports the domain quantity first (a breaking fraction, a return
 
 \section{Accuracy}\label{doc-readme--accuracy}
 
-The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 6.0 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ \{0.5, \ldots, 20\} and s ∈ {[}10⁻⁶, 10⁸{]} (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders up to 1 paired with orders above 60 at small s are also measured (≤ 4.5 × 10⁻¹³). Orders below about 0.01 are a documented limit. See \texttt{docs/\allowbreak{}numerics.\allowbreak{}md}. Mp results are mpf numbers; print them with \texttt{mp.\allowbreak{}nstr(\allowbreak{}value,\allowbreak{} digits)}, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.
+The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 6.0 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ \{0.5, …, 20\} and s ∈ {[}10⁻⁶, 10⁸{]} (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders up to 1 paired with orders above 60 at small s are also measured (≤ 4.5 × 10⁻¹³). Orders below about 0.01 are a documented limit. See \texttt{docs/\allowbreak{}numerics.\allowbreak{}md}. Mp results are mpf numbers; print them with \texttt{mp.\allowbreak{}nstr(\allowbreak{}value,\allowbreak{} digits)}, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.
 
 \section{Licence}\label{doc-readme--licence}
 

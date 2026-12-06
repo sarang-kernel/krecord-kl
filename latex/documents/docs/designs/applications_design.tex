@@ -42,7 +42,7 @@
 
 \section{Overview}\label{doc-docs-designs-applications-design--overview}
 
-\texttt{krecord\_\allowbreak{}kl} computes the residual Kullback--Leibler (KL) measure of Goel and Kumar between the nth and the mth upper k-record values of a parent distribution F, with the corrections of the referee review (\texttt{docs/\allowbreak{}corrections.\allowbreak{}md}). Its central fact is Proposition A (\texttt{docs/\allowbreak{}theory.\allowbreak{}md} §2): for every continuous F, the measure H(t) equals a fixed function D\_\{n,m\} of s = −k ln F̄(t). Section "Definitions and Notation" below restates every object this design uses.
+\texttt{krecord\_\allowbreak{}kl} computes the residual Kullback–Leibler (KL) measure of Goel and Kumar between the nth and the mth upper k-record values of a parent distribution F, with the corrections of the referee review (\texttt{docs/\allowbreak{}corrections.\allowbreak{}md}). Its central fact is Proposition A (\texttt{docs/\allowbreak{}theory.\allowbreak{}md} §2): for every continuous F, the measure H(t) equals a fixed function D\_\{n,m\} of s = −k ln F̄(t). Section "Definitions and Notation" below restates every object this design uses.
 
 This design adds a subpackage, \texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps}, and four reproducible case studies:
 
@@ -65,7 +65,7 @@ The design rests on one consequence of Proposition A. \textbf{For fixed (n, m, k
 
 \section{Definitions and Notation}\label{doc-docs-designs-applications-design--definitions-and-notation}
 
-\textbf{The measures} (repository: \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §1--2, \texttt{docs/\allowbreak{}api.\allowbreak{}md}).
+\textbf{The measures} (repository: \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §1–2, \texttt{docs/\allowbreak{}api.\allowbreak{}md}).
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -111,7 +111,7 @@ KL direction & every D\_\{n,m\} is KL(law of index n ‖ law of index m); D\_\{n
 \item
   \textbf{Corollary D.} H(t) ≤ ρ − 1 − ln ρ, with ρ the ratio of the two record hazards at t.
 \item
-  \textbf{Exact interval} (\texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}). The Clopper--Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
+  \textbf{Exact interval} (\texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}). The Clopper–Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
 \end{itemize}
 
 \textbf{Parent interface used by the toolkit} (\texttt{docs/\allowbreak{}api.\allowbreak{}md}, "Parents"):
@@ -158,9 +158,9 @@ s, u, μ & coordinates (next table) \\
 p & the probability that the coordinate is built from: F̄(t), F(t), or F̄(t) of a claim \\
 b(a‖c) & binary KL divergence a ln(a/c) + (1 − a) ln((1 − a)/(1 − c)) \\
 G\_j & a Gamma(j, 1) variable \\
-L1--L5, A1--A5 & the limits and additions of §"What the Measure Adds and What It Does Not" \\
-T1--T5 & the destructive-test designs of Area 1 \\
-O1--O4 & optional items of §"Acceptance Criteria" \\
+L1–L5, A1–A5 & the limits and additions of §"What the Measure Adds and What It Does Not" \\
+T1–T5 & the destructive-test designs of Area 1 \\
+O1–O4 & optional items of §"Acceptance Criteria" \\
 \end{longtable}
 }
 
@@ -183,7 +183,7 @@ O1--O4 & optional items of §"Acceptance Criteria" \\
 \item
   \textbf{ECOMOR:} the reinsurer pays the part of the r largest claims that exceeds the (r + 1)th largest (Thépaut 1950).
 \item
-  \textbf{Foster--Stuart counts:} the numbers of upper and lower records of a series and of its time reversal.
+  \textbf{Foster–Stuart counts:} the numbers of upper and lower records of a series and of its time reversal.
 \end{itemize}
 
 \section{The Problem}\label{doc-docs-designs-applications-design--the-problem}
@@ -477,7 +477,7 @@ Template D rows carry no conditioning probabilities, because the measure there i
   \begin{itemize}
   \tightlist
   \item
-    a pre-registered primary gate per series: a Mann--Kendall trend test and a lag-1 rank-autocorrelation test, with randomisation p-values and a Holm correction;
+    a pre-registered primary gate per series: a Mann–Kendall trend test and a lag-1 rank-autocorrelation test, with randomisation p-values and a Holm correction;
   \item
     a Poisson dispersion test per level for claim counts;
   \item
@@ -609,7 +609,7 @@ For these statements no literature search beyond the cited sources was made, so 
 
 \textbf{R0. Repository results.} Propositions A, A′ and B; Corollaries C and D; the k-versus-l measure; the exact interval of \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}. Status: repository.
 
-\textbf{R1. k-record values form a Poisson process on the coordinate scale.} For continuous F, the sequence of upper k-record values has the same joint law as the sequence of ordinary upper record values of the law with survival function F̄\^{}k (Dziubdziela and Kopociński 1976). The points kΛ(X\_\{1,k\}) \textless{} kΛ(X\_\{2,k\}) \textless{} \ldots{} therefore form a unit-rate Poisson process on (0, ∞). Consequences:
+\textbf{R1. k-record values form a Poisson process on the coordinate scale.} For continuous F, the sequence of upper k-record values has the same joint law as the sequence of ordinary upper record values of the law with survival function F̄\^{}k (Dziubdziela and Kopociński 1976). The points kΛ(X\_\{1,k\}) \textless{} kΛ(X\_\{2,k\}) \textless{} … therefore form a unit-rate Poisson process on (0, ∞). Consequences:
 
 \begin{itemize}
 \tightlist
@@ -731,7 +731,7 @@ The coverage 0.948 at R = 50 is within one Monte Carlo standard error (about 0.0
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Reversed hazard.} X has density f(x) = exp(nx − eˣ)/Γ(n). Let F\_X be its distribution function and q = f/F\_X its reversed hazard. (ln f)′(x) = n − eˣ is strictly decreasing, and f(y) → 0 as y → −∞. Hence f(x) = ∫\_\{−∞\}\^{}x (ln f)′(y) f(y) dy \textgreater{} (ln f)′(x) F\_X(x), that is, f(x)² \textgreater{} f′(x) F\_X(x). So q′ = (f′F\_X − f²)/F\_X² \textless{} 0, and q is strictly decreasing. (Log-concavity alone gives only a non-increasing q; Bagnoli and Bergstrom 2005, \emph{Economic Theory} 26, 445--469.)
+  \textbf{Reversed hazard.} X has density f(x) = exp(nx − eˣ)/Γ(n). Let F\_X be its distribution function and q = f/F\_X its reversed hazard. (ln f)′(x) = n − eˣ is strictly decreasing, and f(y) → 0 as y → −∞. Hence f(x) = ∫\_\{−∞\}\^{}x (ln f)′(y) f(y) dy \textgreater{} (ln f)′(x) F\_X(x), that is, f(x)² \textgreater{} f′(x) F\_X(x). So q′ = (f′F\_X − f²)/F\_X² \textless{} 0, and q is strictly decreasing. (Log-concavity alone gives only a non-increasing q; Bagnoli and Bergstrom 2005, \emph{Economic Theory} 26, 445–469.)
 \item
   \textbf{Centred form.} For b = ln u, let X\_b be X conditioned on X ≤ b. The density ratio of Gamma(m, 1) to Gamma(n, 1), both truncated to (0, u), is proportional to e\^{}\{−dX\} with d = n − m. Hence D̄(u) = d E{[}X\_b{]} + ln E{[}e\^{}\{−dX\_b\}{]} = ln E exp(−d(X\_b − E X\_b)). The expectations are finite because X\_b is bounded above and E{[}U\^{}\{−d\}; U \textless{} u{]} = (1/Γ(n)) ∫₀\^{}u v\^{}\{m−1\}e\^{}\{−v\} dv = γ(m, u)/Γ(n) \textless{} ∞ for m \textgreater{} 0.
 \item
@@ -796,7 +796,7 @@ With R5, every map in the orientation table is monotone, so intervals are mapped
 \item
   KL divergence is invariant under a common map that is injective on a set of full measure under both laws. The map x ↦ νF̄(x) is non-increasing and is flat only on intervals that carry no F-mass, so it is injective on a set of full measure under both laws (as in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} Lemma 2.1). So the KL divergence between the residual laws of X₍ᵢ₎ and X₍ⱼ₎, each given that it exceeds t, is D̄\_\{i,j\}(μ(t)).
 \item
-  Jointly, νF̄(X₍₁₎) \textless{} νF̄(X₍₂₎) \textless{} \ldots{} are the points of a unit-rate Poisson process on (0, ν). The top r + 1 claims can therefore be simulated in O(r) operations: X₍ⱼ₎ = F̄⁻¹(G\_j/ν) while G\_j \textless{} ν, with G\_j the cumulative sums of Exp(1) draws.
+  Jointly, νF̄(X₍₁₎) \textless{} νF̄(X₍₂₎) \textless{} … are the points of a unit-rate Poisson process on (0, ν). The top r + 1 claims can therefore be simulated in O(r) operations: X₍ⱼ₎ = F̄⁻¹(G\_j/ν) while G\_j \textless{} ν, with G\_j the cumulative sums of Exp(1) draws.
 \end{enumerate}
 
 The ECOMOR retention of a treaty of order r is X₍ᵣ₊₁₎. The KL divergence between the residual laws of the retentions of treaties r and r′ above t is therefore D̄\_\{r+1,r′+1\}(μ(t)).
@@ -806,7 +806,7 @@ Status:
 \begin{itemize}
 \tightlist
 \item
-  Steps 1 and 4 are the classical Poisson-process representation of the largest claims (Poisson--gamma duality and the mapping theorem).
+  Steps 1 and 4 are the classical Poisson-process representation of the largest claims (Poisson–gamma duality and the mapping theorem).
 \item
   Step 3 is derived here as a statement about treaty retentions.
 \end{itemize}
@@ -825,7 +825,7 @@ Checks (checks: group \texttt{simulation}):
   \item
     νF̄(X₍₂₎) had mean 0.6046, against 0.6078 for Gamma(2, 1) truncated to (0, 1) (z = −1.82);
   \item
-    the Kolmogorov--Smirnov distance to that law was 0.008445, below the 5 \% critical value 0.009603.
+    the Kolmogorov–Smirnov distance to that law was 0.008445, below the 5 \% critical value 0.009603.
   \end{itemize}
 \end{itemize}
 
@@ -917,7 +917,7 @@ p\_n, p\_m
 
 }
 
-At (2, 1, 5), most of the information that separates the indices is in the exceedance indicator, which is tail-probability information. The toolkit reports all three schemes and rounds R up. Other values: b(0.05‖0.80) = 1.342 and b(0.01‖0.99) = 4.503. The exact Neyman--Pearson sample size by simulation is optional item O3.
+At (2, 1, 5), most of the information that separates the indices is in the exceedance indicator, which is tail-probability information. The toolkit reports all three schemes and rounds R up. Other values: b(0.05‖0.80) = 1.342 and b(0.01‖0.99) = 4.503. The exact Neyman–Pearson sample size by simulation is optional item O3.
 
 \textbf{R9. Efficiency of records-only and stopping-count designs.} Take upper records of order k, or lower records with F in place of F̄, and let p be the probability defining the coordinate.
 
@@ -975,8 +975,8 @@ P(U\_m \textgreater{} s\_ε)
 (3, 1) & 0.01 & 1.152 & 13.40 & 14.14 & 1.578 × 10⁻⁴ & 1.514 × 10⁻⁶ \\
 (6, 1) & 0.01 & 3.743 & 36.54 & 35.36 & 8.480 × 10⁻¹¹ & 1.355 × 10⁻¹⁶ \\
 (2, 1) & 0.001 & 0.4228 & 21.05 & 22.36 & 1.589 × 10⁻⁸ & 7.205 × 10⁻¹⁰ \\
-(6, 5) & 0.1 & 0.09668 & 0 (H\_tot ≤ ε) & --- & 1 & 1 \\
-(5, 6) & 0.1 & 0.1033 & 1.001 & --- & 0.9963 & 0.9994 \\
+(6, 5) & 0.1 & 0.09668 & 0 (H\_tot ≤ ε) & — & 1 & 1 \\
+(5, 6) & 0.1 & 0.1033 & 1.001 & — & 0.9963 & 0.9994 \\
 \end{longtable}
 }
 
@@ -995,7 +995,7 @@ Library function names are those of \texttt{docs/\allowbreak{}api.\allowbreak{}m
 \begin{itemize}
 \tightlist
 \item
-  \textbf{G1:} the two-sided Mann--Kendall trend test (Kendall\textquotesingle s τ between the series and time);
+  \textbf{G1:} the two-sided Mann–Kendall trend test (Kendall\textquotesingle s τ between the series and time);
 \item
   \textbf{G2:} the two-sided lag-1 Spearman rank-autocorrelation test.
 \end{itemize}
@@ -1007,7 +1007,7 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
 \item
   \textbf{Verdict.} "Not rejected" if neither test rejects, otherwise "rejected". A report never says "confirmed" or "admissible".
 \item
-  \textbf{Descriptive statistics.} The record counts (upper and lower, forward and backward, k ∈ \{1, 2, 3\}), the two-sided record trend statistic (Foster--Stuart type) and the spacing test (k = 1) are reported as descriptive statistics with their own p-values. They do not enter the verdict. Record-count p-values use the exact law of R2 for untied series and a permutation null for tied series.
+  \textbf{Descriptive statistics.} The record counts (upper and lower, forward and backward, k ∈ \{1, 2, 3\}), the two-sided record trend statistic (Foster–Stuart type) and the spacing test (k = 1) are reported as descriptive statistics with their own p-values. They do not enter the verdict. Record-count p-values use the exact law of R2 for untied series and a permutation null for tied series.
 \item
   \textbf{Ties.} Jittering within the data\textquotesingle s resolution is a sensitivity run only.
 \item
@@ -1062,7 +1062,7 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
   \begin{itemize}
   \tightlist
   \item
-    Nonparametric: \texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}sample(\allowbreak{}x,\allowbreak{} t,\allowbreak{} k,\allowbreak{} kind=\allowbreak{}"lower")} gives u and F̂(t) = \#\{x\_i ≤ t\}/N, with the Clopper--Pearson interval.
+    Nonparametric: \texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}sample(\allowbreak{}x,\allowbreak{} t,\allowbreak{} k,\allowbreak{} kind=\allowbreak{}"lower")} gives u and F̂(t) = \#\{x\_i ≤ t\}/N, with the Clopper–Pearson interval.
   \item
     Parametric: \texttt{apps.\allowbreak{}fitting.\allowbreak{}fit\_\allowbreak{}parent(\allowbreak{}x,\allowbreak{} "weibull")}, then \texttt{apps.\allowbreak{}fitting.\allowbreak{}bootstrap\_\allowbreak{}fits(\allowbreak{}model,\allowbreak{} B,\allowbreak{} rng=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}, then \texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}fit(\allowbreak{}model,\allowbreak{} t,\allowbreak{} k,\allowbreak{} kind=\allowbreak{}"lower",\allowbreak{} fits=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}. The replicates are shared by every (t, k).
   \end{itemize}
@@ -1077,7 +1077,7 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
     For a fitted parent, \texttt{apps.\allowbreak{}transforms.\allowbreak{}lower\_\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} composes \texttt{Parent.\allowbreak{}u\_\allowbreak{}of\_\allowbreak{}t} with \texttt{D\_\allowbreak{}past}.
   \end{itemize}
 \item
-  \textbf{Designs T1--T5.} \texttt{apps.\allowbreak{}studies.\allowbreak{}simulate\_\allowbreak{}destructive\_\allowbreak{}designs(\allowbreak{}parent,\allowbreak{} t,\allowbreak{} designs,\allowbreak{} sizes,\allowbreak{} reps,\allowbreak{} rng=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})} simulates them from the fitted Weibull and, separately, from the fitted lognormal. It records fibres loaded and destroyed and the estimate and interval of each design. The estimators:
+  \textbf{Designs T1–T5.} \texttt{apps.\allowbreak{}studies.\allowbreak{}simulate\_\allowbreak{}destructive\_\allowbreak{}designs(\allowbreak{}parent,\allowbreak{} t,\allowbreak{} designs,\allowbreak{} sizes,\allowbreak{} reps,\allowbreak{} rng=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})} simulates them from the fitted Weibull and, separately, from the fitted lognormal. It records fibres loaded and destroyed and the estimate and interval of each design. The estimators:
 
   \begin{itemize}
   \tightlist
@@ -1088,12 +1088,12 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
   \item
     T5: \texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}counts} on the simulated counts (\texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}stopping\_\allowbreak{}counts} for observed sequences);
   \item
-    intervals: T1 and the parametric T3 use Wald intervals for F(t) from \texttt{FittedModel.\allowbreak{}cov} by the delta method, on the logit scale; T2 uses Clopper--Pearson, the T3 product limit its Greenwood interval, T4 Garwood, and T5 the exact negative-binomial interval;
+    intervals: T1 and the parametric T3 use Wald intervals for F(t) from \texttt{FittedModel.\allowbreak{}cov} by the delta method, on the logit scale; T2 uses Clopper–Pearson, the T3 product limit its Greenwood interval, T4 Garwood, and T5 the exact negative-binomial interval;
   \item
     analytic rows of Table 1.3: T2, T4 and T5 from R9. T1 from the Weibull Fisher information: with w = c ln(t/λ), Var F̂(t) ≈ (e\^{}\{w − eʷ\})² (1.10866 − 0.51404 w + 0.60793 w²)/N. The coefficients are the inverse of the information I = {[}{[}1, 1 − γ\_E{]}, {[}1 − γ\_E, (1 − γ\_E)² + π²/6{]}{]} of the log-strength (smallest extreme value) model in (ln λ, 1/c). A simulation of 4000 replicates (N = 200, c = 5, seed 20261201) gave standard deviations of F̂(t) 0.989 and 1.005 times this value at F(t) = 0.1 and 0.5. T3 has no analytic row; its row reads "simulation only".
   \end{itemize}
 \item
-  \textbf{Matched parents.} \texttt{apps.\allowbreak{}checks.\allowbreak{}matched\_\allowbreak{}parents(\allowbreak{}t=\allowbreak{}1.\allowbreak{}0,\allowbreak{} p=\allowbreak{}F̂(\allowbreak{}1.\allowbreak{}0),\allowbreak{} families=\allowbreak{}[(\allowbreak{}"weibull",\allowbreak{} \{"c":\allowbreak{} 2\}),\allowbreak{} (\allowbreak{}"lognormal",\allowbreak{} \{"sigma":\allowbreak{} 1\}),\allowbreak{} (\allowbreak{}"gamma",\allowbreak{} \{"a":\allowbreak{} 2\})],\allowbreak{} kind=\allowbreak{}"lower")}, with the B1 and B10 lives of each.
+  \textbf{Matched parents.} \texttt{apps.\allowbreak{}checks.\allowbreak{}matched\_\allowbreak{}parents(\allowbreak{}t=\allowbreak{}1.0,\allowbreak{} p=\allowbreak{}F̂(\allowbreak{}1.0),\allowbreak{} families=\allowbreak{}[(\allowbreak{}"weibull",\allowbreak{} \{"c":\allowbreak{} 2\}),\allowbreak{} (\allowbreak{}"lognormal",\allowbreak{} \{"sigma":\allowbreak{} 1\}),\allowbreak{} (\allowbreak{}"gamma",\allowbreak{} \{"a":\allowbreak{} 2\})],\allowbreak{} kind=\allowbreak{}"lower")}, with the B1 and B10 lives of each.
 \end{itemize}
 
 \subsubsection{Estimation of F(t) and u}\label{doc-docs-designs-applications-design--estimation-of-ft-and-u}
@@ -1116,8 +1116,8 @@ parametric
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-full sample & binomial F̂(t), exact Clopper--Pearson (T2; T1 data) & Weibull maximum likelihood from all N strengths (T1), parametric bootstrap \\
-records only & T3: product limit (Kaplan--Meier) on breaks and survivors, Greenwood interval with the log--log transform (\texttt{scipy.\allowbreak{}stats.\allowbreak{}ecdf}), approximate; T4: Poisson count of lower records ≥ t, Garwood interval; T5: geometric stopping counts, exact negative-binomial interval & T3: record-breaking likelihood Σ ln f(r\_i) + c\_i ln F̄(r\_i), where c\_i fibres survived load r\_i before the next break (Samaniego and Whitaker 1986); T4: values-only record likelihood \\
+full sample & binomial F̂(t), exact Clopper–Pearson (T2; T1 data) & Weibull maximum likelihood from all N strengths (T1), parametric bootstrap \\
+records only & T3: product limit (Kaplan–Meier) on breaks and survivors, Greenwood interval with the log–log transform (\texttt{scipy.\allowbreak{}stats.\allowbreak{}ecdf}), approximate; T4: Poisson count of lower records ≥ t, Garwood interval; T5: geometric stopping counts, exact negative-binomial interval & T3: record-breaking likelihood Σ ln f(r\_i) + c\_i ln F̄(r\_i), where c\_i fibres survived load r\_i before the next break (Samaniego and Whitaker 1986); T4: values-only record likelihood \\
 \end{longtable}
 }
 
@@ -1133,11 +1133,11 @@ records only & T3: product limit (Kaplan--Meier) on breaks and survivors, Greenw
   \begin{itemize}
   \tightlist
   \item
-    Clopper--Pearson (T1 data, T2);
+    Clopper–Pearson (T1 data, T2);
   \item
     Garwood (T4);
   \item
-    the exact negative-binomial interval (T5): the Clopper--Pearson form with beta quantiles, for R breaks in ΣL\_j trials.
+    the exact negative-binomial interval (T5): the Clopper–Pearson form with beta quantiles, for R breaks in ΣL\_j trials.
   \end{itemize}
 \item
   Greenwood (T3, approximate). Its coverage is checked in CS4.
@@ -1149,7 +1149,7 @@ records only & T3: product limit (Kaplan--Meier) on breaks and survivors, Greenw
 
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs}
 
-Tables 1.1--1.4 and Figures 1.1--1.3 (§"Case Studies").
+Tables 1.1–1.4 and Figures 1.1–1.3 (§"Case Studies").
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported}
 
@@ -1188,7 +1188,7 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
 \item
   Values are given to two decimals and repeat. The strict record rule is used, with a jitter sensitivity run.
 \item
-  Designs T2--T5 assume that loading a surviving fibre does not weaken it.
+  Designs T2–T5 assume that loading a surviving fibre does not weaken it.
 \item
   With 63 values, the design comparison rests on fitted models; results are shown for two families.
 \end{itemize}
@@ -1239,9 +1239,9 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
   \begin{itemize}
   \tightlist
   \item
-    \texttt{fort\_\allowbreak{}collins\_\allowbreak{}precip}: daily precipitation 1900--1999, which gives 100 annual maxima.
+    \texttt{fort\_\allowbreak{}collins\_\allowbreak{}precip}: daily precipitation 1900–1999, which gives 100 annual maxima.
   \item
-    \texttt{venice}: the ten largest sea levels per year, 1887--2011 (\texttt{venice2}).
+    \texttt{venice}: the ten largest sea levels per year, 1887–2011 (\texttt{venice2}).
   \end{itemize}
 \item
   \textbf{Optional} (network; item O4).
@@ -1262,14 +1262,14 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Annual maxima.} \texttt{apps.\allowbreak{}extremes.\allowbreak{}annual\_\allowbreak{}maxima(\allowbreak{}dates,\allowbreak{} values,\allowbreak{} min\_\allowbreak{}fraction=\allowbreak{}0.\allowbreak{}9)}. Years with less than 90 \% valid days are dropped and listed.
+  \textbf{Annual maxima.} \texttt{apps.\allowbreak{}extremes.\allowbreak{}annual\_\allowbreak{}maxima(\allowbreak{}dates,\allowbreak{} values,\allowbreak{} min\_\allowbreak{}fraction=\allowbreak{}0.9)}. Years with less than 90 \% valid days are dropped and listed.
 \item
   \textbf{Gate.}
 
   \begin{itemize}
   \tightlist
   \item
-    \texttt{apps.\allowbreak{}checks.\allowbreak{}gate(\allowbreak{}x,\allowbreak{} alpha=\allowbreak{}0.\allowbreak{}05,\allowbreak{} B=\allowbreak{}9999,\allowbreak{} rng=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}, which runs G1 and G2 with Holm.
+    \texttt{apps.\allowbreak{}checks.\allowbreak{}gate(\allowbreak{}x,\allowbreak{} alpha=\allowbreak{}0.05,\allowbreak{} B=\allowbreak{}9999,\allowbreak{} rng=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}, which runs G1 and G2 with Holm.
   \item
     Descriptive statistics: \texttt{apps.\allowbreak{}checks.\allowbreak{}record\_\allowbreak{}count\_\allowbreak{}test}, \texttt{apps.\allowbreak{}checks.\allowbreak{}record\_\allowbreak{}trend\_\allowbreak{}test} and \texttt{apps.\allowbreak{}checks.\allowbreak{}tie\_\allowbreak{}summary}; \texttt{apps.\allowbreak{}checks.\allowbreak{}spacing\_\allowbreak{}test} for the k = 1 records against the GEV fit.
   \end{itemize}
@@ -1329,7 +1329,7 @@ parametric
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-full series & empirical F̄(t) at the fixed levels, exact Clopper--Pearson & GEV; J-largest GEV with trend (Venice); parametric bootstrap from \texttt{model.\allowbreak{}sample} \\
+full series & empirical F̄(t) at the fixed levels, exact Clopper–Pearson & GEV; J-largest GEV with trend (Venice); parametric bootstrap from \texttt{model.\allowbreak{}sample} \\
 records only & not possible: there is one sequence per series (R = 1), and the pass-t rule does not hold for a fixed-length series (R3); the code refuses & k = 1 record likelihood with record times and the censored final run (the correct likelihood for a fixed-length series), with a two-parameter Gumbel model and standard errors from the observed information; shown against the full-series Gumbel fit to show what records alone lose; skipped if fewer than 5 records \\
 \end{longtable}
 }
@@ -1341,7 +1341,7 @@ records only & not possible: there is one sequence per series (R = 1), and the p
 \begin{itemize}
 \tightlist
 \item
-  Exact Clopper--Pearson at the fixed levels.
+  Exact Clopper–Pearson at the fixed levels.
 \item
   Parametric bootstrap (B = 999) for return levels and record-breaking probabilities.
 \item
@@ -1352,7 +1352,7 @@ records only & not possible: there is one sequence per series (R = 1), and the p
 
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs_1}
 
-Tables 2.1--2.7 and Figures 2.1--2.5 (§"Case Studies").
+Tables 2.1–2.7 and Figures 2.1–2.5 (§"Case Studies").
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported_1}
 
@@ -1428,7 +1428,7 @@ For each series, whether a stationary analysis can be reported. The verdict foll
     \textbf{Dispersion} of the yearly counts at each level t ∈ \{1, 10, 20, 50\} million DKK (1 is the reporting threshold), or \{1.2, 2.5, 5, 7.5\} million EUR for Secura. The test is the exact conditional (multinomial) Monte Carlo test with B = 9999, and its alternative is overdispersion.
   \end{itemize}
 \item
-  \textbf{Q3.2 (domain).} For an ECOMOR treaty of order r ∈ \{1, \ldots, 10\}, and for LCR:
+  \textbf{Q3.2 (domain).} For an ECOMOR treaty of order r ∈ \{1, …, 10\}, and for LCR:
 
   \begin{itemize}
   \tightlist
@@ -1462,9 +1462,9 @@ For each series, whether a stationary analysis can be reported. The verdict foll
 \begin{itemize}
 \tightlist
 \item
-  \texttt{danish\_\allowbreak{}fire}: 2167 dated losses above 1 million DKK, 1980--1990, inflation-adjusted to 1985.
+  \texttt{danish\_\allowbreak{}fire}: 2167 dated losses above 1 million DKK, 1980–1990, inflation-adjusted to 1985.
 \item
-  \texttt{secura}: 371 automobile claims above 1.2 million EUR, 1988--2001, with year (replication).
+  \texttt{secura}: 371 automobile claims above 1.2 million EUR, 1988–2001, with year (replication).
 \end{itemize}
 
 \subsubsection{Computation}\label{doc-docs-designs-applications-design--computation_2}
@@ -1483,7 +1483,7 @@ For each series, whether a stationary analysis can be reported. The verdict foll
   \item
     ν̂ is the number of claims per year.
   \item
-    \texttt{apps.\allowbreak{}fitting.\allowbreak{}fit\_\allowbreak{}gpd\_\allowbreak{}tail(\allowbreak{}x,\allowbreak{} threshold=\allowbreak{}10.\allowbreak{}0,\allowbreak{} periods=\allowbreak{}years)} gives a spliced parent, empirical below 10 and GPD above, with the claim rate. Sensitivity runs use thresholds 5 and 20; for Secura the thresholds are 2.5, then 2.0 and 3.5.
+    \texttt{apps.\allowbreak{}fitting.\allowbreak{}fit\_\allowbreak{}gpd\_\allowbreak{}tail(\allowbreak{}x,\allowbreak{} threshold=\allowbreak{}10.0,\allowbreak{} periods=\allowbreak{}years)} gives a spliced parent, empirical below 10 and GPD above, with the claim rate. Sensitivity runs use thresholds 5 and 20; for Secura the thresholds are 2.5, then 2.0 and 3.5.
   \end{itemize}
 \item
   \textbf{Premiums.}
@@ -1509,7 +1509,7 @@ For each series, whether a stationary analysis can be reported. The verdict foll
   \begin{itemize}
   \tightlist
   \item
-    \texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}exceedances(\allowbreak{}n\_\allowbreak{}exceed,\allowbreak{} periods=\allowbreak{}11,\allowbreak{} t=\allowbreak{}t,\allowbreak{} n\_\allowbreak{}total=\allowbreak{}2167)}: exact Garwood for μ, plus Clopper--Pearson for F̄(t) among claims above the reporting threshold.
+    \texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}exceedances(\allowbreak{}n\_\allowbreak{}exceed,\allowbreak{} periods=\allowbreak{}11,\allowbreak{} t=\allowbreak{}t,\allowbreak{} n\_\allowbreak{}total=\allowbreak{}2167)}: exact Garwood for μ, plus Clopper–Pearson for F̄(t) among claims above the reporting threshold.
   \item
     The year-block interval for μ, always printed beside it.
   \item
@@ -1518,7 +1518,7 @@ For each series, whether a stationary analysis can be reported. The verdict foll
 \item
   \textbf{Measure.} \texttt{apps.\allowbreak{}transforms.\allowbreak{}retention\_\allowbreak{}from\_\allowbreak{}coord(\allowbreak{}coord,\allowbreak{} r1,\allowbreak{} r2)}. This is \texttt{measure\_\allowbreak{}from\_\allowbreak{}coord(\allowbreak{}coord,\allowbreak{} r1 + 1,\allowbreak{} r2 + 1)}, and gives the end-point interval and both conditioning probabilities. The numeric \texttt{retention\_\allowbreak{}kl(\allowbreak{}r1,\allowbreak{} r2,\allowbreak{} mu)} draws the data-free curves of Figure 3.3.
 \item
-  \textbf{Matched tails.} \texttt{apps.\allowbreak{}checks.\allowbreak{}matched\_\allowbreak{}parents(\allowbreak{}t=\allowbreak{}20,\allowbreak{} p=\allowbreak{}μ̂(\allowbreak{}20),\allowbreak{} families=\allowbreak{}[(\allowbreak{}"genpareto",\allowbreak{} \{"xi":\allowbreak{} ξ̂\}),\allowbreak{} (\allowbreak{}"lognormal",\allowbreak{} \{"sigma":\allowbreak{} 1.\allowbreak{}0\})],\allowbreak{} kind=\allowbreak{}"poisson",\allowbreak{} nu=\allowbreak{}ν̂)}. Their premiums are computed with \texttt{xi=\allowbreak{}ξ̂} (GPD) and \texttt{xi=\allowbreak{}0} (lognormal).
+  \textbf{Matched tails.} \texttt{apps.\allowbreak{}checks.\allowbreak{}matched\_\allowbreak{}parents(\allowbreak{}t=\allowbreak{}20,\allowbreak{} p=\allowbreak{}μ̂(\allowbreak{}20),\allowbreak{} families=\allowbreak{}[(\allowbreak{}"genpareto",\allowbreak{} \{"xi":\allowbreak{} ξ̂\}),\allowbreak{} (\allowbreak{}"lognormal",\allowbreak{} \{"sigma":\allowbreak{} 1.0\})],\allowbreak{} kind=\allowbreak{}"poisson",\allowbreak{} nu=\allowbreak{}ν̂)}. Their premiums are computed with \texttt{xi=\allowbreak{}ξ̂} (GPD) and \texttt{xi=\allowbreak{}0} (lognormal).
 \end{itemize}
 
 \subsubsection{Estimation of F̄(t) and μ}\label{doc-docs-designs-applications-design--estimation-of-ft-and-ux3bc}
@@ -1541,7 +1541,7 @@ parametric
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-full sample & exceedance counts per year: exact Garwood interval for μ (Poisson model) and year-block interval; Clopper--Pearson for F̄(t) & GPD tail above the threshold with ν̂; parametric bootstrap of (ν, GPD) and year-block bootstrap \\
+full sample & exceedance counts per year: exact Garwood interval for μ (Poisson model) and year-block interval; Clopper–Pearson for F̄(t) & GPD tail above the threshold with ν̂; parametric bootstrap of (ν, GPD) and year-block bootstrap \\
 records only & not used for inference (one sequence); time-ordered record counts are descriptive & not used (one fixed-length sequence; see Area 2) \\
 \end{longtable}
 }
@@ -1560,7 +1560,7 @@ records only & not used for inference (one sequence); time-ordered record counts
 
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs_2}
 
-Tables 3.1--3.5 and Figures 3.1--3.4 (§"Case Studies").
+Tables 3.1–3.5 and Figures 3.1–3.4 (§"Case Studies").
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported_2}
 
@@ -1640,7 +1640,7 @@ An exact, distribution-free reading at a retention level defined by its expected
   \begin{itemize}
   \tightlist
   \item
-    Clopper--Pearson mapped to D (full sample, upper) and to D̄ (lower);
+    Clopper–Pearson mapped to D (full sample, upper) and to D̄ (lower);
   \item
     Garwood mapped to D under a declared pass-t rule, and its failure on fixed-length sequences (R3);
   \item
@@ -1702,7 +1702,7 @@ An exact, distribution-free reading at a retention level defined by its expected
 
 \subsubsection{Estimation}\label{doc-docs-designs-applications-design--estimation}
 
-Every route of the estimation tables of Areas 1--3 is run on synthetic data with known truth. Bias, interval coverage and interval width are compared.
+Every route of the estimation tables of Areas 1–3 is run on synthetic data with known truth. Bias, interval coverage and interval width are compared.
 
 \subsubsection{Uncertainty}\label{doc-docs-designs-applications-design--uncertainty_3}
 
@@ -1710,7 +1710,7 @@ Each estimated coverage is printed with its Monte Carlo standard error, sqrt(p(1
 
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs_3}
 
-Tables 4.1--4.6 and Figures 4.1--4.6.
+Tables 4.1–4.6 and Figures 4.1–4.6.
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported_3}
 
@@ -1731,7 +1731,7 @@ Whether the measure can answer a given question at all; if it can, which (n, m, 
 \begin{itemize}
 \tightlist
 \item
-  The design numbers of A2--A4: reference values, the radius, the replicate bounds, the threshold for a target h, and the index-offset penalty.
+  The design numbers of A2–A4: reference values, the radius, the replicate bounds, the threshold for a target h, and the index-offset penalty.
 \item
   These are functions of the coordinate and of (n, m, k), computed without data.
 \end{itemize}
@@ -1773,16 +1773,16 @@ Basis
 \endlastfoot
 CS1 proof loads t & 1.0 and 1.3 (data units; the unit is recorded from the help page at fetch) & inside the strength range of the glass-fibre data, from general knowledge of the data set before fetch \\
 CS1 orders and pairs & k ∈ \{1, 2\}; (n, m) ∈ \{(2, 1), (3, 1)\} & the smallest non-trivial cases \\
-CS1 design sizes & analytic table (R9): T1, T2 at N ∈ \{20, 50, 100, 200, 500\} fibres, T3--T5 at R ∈ \{2, 5, 10, 20, 50\} sequences; simulation check at N ∈ \{50, 500\} and R ∈ \{5, 50\} & spans small laboratory series to large programmes; the simulation checks the formulas, it does not replace them \\
+CS1 design sizes & analytic table (R9): T1, T2 at N ∈ \{20, 50, 100, 200, 500\} fibres, T3–T5 at R ∈ \{2, 5, 10, 20, 50\} sequences; simulation check at N ∈ \{50, 500\} and R ∈ \{5, 50\} & spans small laboratory series to large programmes; the simulation checks the formulas, it does not replace them \\
 CS2 absolute levels & Fort Collins annual maximum daily precipitation 2.0 and 3.0 in; Venice annual maximum 140 and 160 cm; GHCN TMAX 35 and 37 °C (both stations); GHCN PRCP 100 and 150 mm (Central Park); USGS 01646500 100 000 and 200 000 ft³/s & round values in the upper part of each series\textquotesingle{} range, from general knowledge of the climatology before fetch; the report states this basis \\
 CS2 return periods and horizons & T ∈ \{10, 50, 100\}; L ∈ \{10, 30\} years & conventional choices \\
-CS2 power study & N = 100; linear trends 0 to 0.02 standard deviations per year in 6 steps; Gumbel noise & a slope of 0.02 SD per year is 2 SD over the series; a reviewer\textquotesingle s rough estimate puts Mann--Kendall power near 1 there, and Figure 2.2 measures it \\
+CS2 power study & N = 100; linear trends 0 to 0.02 standard deviations per year in 6 steps; Gumbel noise & a slope of 0.02 SD per year is 2 SD over the series; a reviewer\textquotesingle s rough estimate puts Mann–Kendall power near 1 there, and Figure 2.2 measures it \\
 CS2 matched parents & GEV with the fitted ξ̂ and σ̂, Gumbel with the fitted σ̂, and lognormal with σ = 0.5, matched at the fixed Fort Collins level 3.0 in with the empirical F̄(3.0) (2.0 in if no annual maximum exceeds 3.0 in) & settings fix all parameters but the solved one (§"Technical Plan (Architecture)", \texttt{matched\_\allowbreak{}parents}); a fixed level keeps the figure independent of the gate result, and the fitted values serve only as shape settings \\
 CS2 orders & k ∈ \{1, 2, 3\} (record statistics); J ∈ \{1, 2, 3\} (Venice r-largest) & a conservative choice: the r-largest model assumes that the J largest values of a year come from separate, independent events \\
-CS3 GPD threshold & Danish 10 million DKK (sensitivity 5 and 20); Secura 2.5 million EUR (sensitivity 2.0 and 3.5) & taken from prior analyses of these data sets (for the Danish data, McNeil 1997, \emph{ASTIN Bulletin} 27(1), 117--137, whose bibliographic details and use of these data were confirmed by web search on 2026-12-01; for Secura, Beirlant et al. 2004). That these analyses used these thresholds is from general knowledge and is checked in P0 \\
+CS3 GPD threshold & Danish 10 million DKK (sensitivity 5 and 20); Secura 2.5 million EUR (sensitivity 2.0 and 3.5) & taken from prior analyses of these data sets (for the Danish data, McNeil 1997, \emph{ASTIN Bulletin} 27(1), 117–137, whose bibliographic details and use of these data were confirmed by web search on 2026-12-01; for Secura, Beirlant et al. 2004). That these analyses used these thresholds is from general knowledge and is checked in P0 \\
 CS3 retention levels & Danish t ∈ \{10, 20, 50\} million DKK; Secura t ∈ \{2.5, 5, 7.5\} million EUR & the GPD threshold and two higher round values; for Secura the third level is kept below the largest claims as recalled by a reviewer (about 8 million EUR, unverified); a level with no exceedances prints "no exceedances" and no measure row \\
 CS3 matched tails & GPD with the fitted ξ̂ against lognormal with σ = 1, both matched at μ(20) & one light and one heavy tail \\
-CS3 treaties & r ∈ \{1, \ldots, 10\}; pairs (r, r′) ∈ \{(1, 2), (2, 3), (5, 6)\} & small and moderate orders; the simulation cost grows linearly in r \\
+CS3 treaties & r ∈ \{1, …, 10\}; pairs (r, r′) ∈ \{(1, 2), (2, 3), (5, 6)\} & small and moderate orders; the simulation cost grows linearly in r \\
 Gate & G1 and G2 at α = 0.05 with Holm; B = 9999 permutations & pre-registered; see §"Use Cases by Area" \\
 Bootstraps on data & B = 999 for Weibull and GEV refits; B = 199 for the r-largest GEV, the spacing test and premiums (both bootstraps); quick mode is exempt from the B ≥ 199 floor & the cost table of §"Case Studies" \\
 Root seeds & CS1 20261201, CS2 20261202, CS3 20261203, CS4 20261204 & fixed; each section\textquotesingle s stream from \texttt{SeedSequence(\allowbreak{}seed,\allowbreak{} spawn\_\allowbreak{}key=\allowbreak{}(\allowbreak{}stable\_\allowbreak{}hash(\allowbreak{}section),\allowbreak{}))} \\
@@ -1834,12 +1834,12 @@ Status
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{glass\_\allowbreak{}fibres} & breaking strengths of 1.5 cm glass fibres & CRAN package \texttt{ismev}, data set \texttt{glass}; Smith and Naylor (1987), \emph{Applied Statistics} 36, 358--369 (the \texttt{ismev} help page prints 358--396) & CRAN source tarball, member \texttt{ismev/\allowbreak{}data/\allowbreak{}glass.\allowbreak{}*} & 63 values (CRAN reference manual) & package \texttt{License} field, recorded from DESCRIPTION at fetch; the data were published in a journal article & cran.r-project.org & required \\
-\texttt{venice} & the ten largest sea levels per year (cm) & CRAN package \texttt{evd}, data set \texttt{venice2} (1887--2011; \texttt{venice}, 1931--1981, is its subset); Smith (1986), \emph{Journal of Hydrology} 86, 27--43; named in the user\textquotesingle s brief & CRAN source tarball, member \texttt{evd/\allowbreak{}data/\allowbreak{}venice2.\allowbreak{}*} & 125 × 10; 1935 has six values and 1922 only the maximum (CRAN reference manual) & DESCRIPTION \texttt{License}, recorded at fetch & cran.r-project.org & required \\
-\texttt{fort\_\allowbreak{}collins\_\allowbreak{}precip} & daily precipitation at one Fort Collins, Colorado gauge (inches) & CRAN package \texttt{extRemes}, data set \texttt{Fort}; Katz, Parlange and Naveau (2002), \emph{Advances in Water Resources} 25, 1287--1304 & CRAN source tarball, member \texttt{extRemes/\allowbreak{}data/\allowbreak{}Fort.\allowbreak{}*} & 36 524 rows; columns obs, tobs, month, day, year, Prec (CRAN reference manual) & GPL (≥ 2) as listed for the package; DESCRIPTION recorded at fetch & cran.r-project.org & required \\
-\texttt{danish\_\allowbreak{}fire} & dated fire losses above 1 million DKK, 1980--1990, inflation-adjusted to 1985 (million DKK) & CRAN package \texttt{fitdistrplus}, data set \texttt{danishuni}; collected at Copenhagen Reinsurance & CRAN source tarball, member \texttt{fitdistrplus/\allowbreak{}data/\allowbreak{}danishuni.\allowbreak{}*} & 2167 rows; columns Date, Loss (CRAN reference manual) & DESCRIPTION \texttt{License}, recorded at fetch; the help page names the reinsurer as the original source & cran.r-project.org & required \\
-\texttt{secura} & automobile claims above 1.2 million EUR, 1988--2001, inflation-corrected (EUR) & CRAN package \texttt{ReIns}, data set \texttt{secura}; Beirlant, Goegebeur, Segers and Teugels (2004), \emph{Statistics of Extremes}, Wiley & CRAN source tarball, member \texttt{ReIns/\allowbreak{}data/\allowbreak{}secura.\allowbreak{}*} & 371 rows; columns year, size (\texttt{man/\allowbreak{}secura.\allowbreak{}Rd}) & DESCRIPTION \texttt{License}, recorded at fetch & cran.r-project.org & required \\
-\texttt{ghcn\_\allowbreak{}daily} & daily TMAX (tenths of °C) at USC00053005 (Fort Collins, CO) and USW00094728 (New York Central Park), and daily PRCP (tenths of mm) at USW00094728, to 2025-12-31 & NOAA NCEI, GHCN-Daily version 3 (Menne et al. 2012, \emph{Journal of Atmospheric and Oceanic Technology} 29, 897--910) & \texttt{https:\allowbreak{}/\allowbreak{}/\allowbreak{}www.\allowbreak{}ncei.\allowbreak{}noaa.\allowbreak{}gov/\allowbreak{}pub/\allowbreak{}data/\allowbreak{}ghcn/\allowbreak{}daily/\allowbreak{}by\_\allowbreak{}station/\allowbreak{}<ID>.\allowbreak{}csv.\allowbreak{}gz}, with fields per \href{https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme-by_station.txt}{readme-by\_station.txt} (ID, date YYYYMMDD, element, value, M, Q and S flags, observation time); station metadata from \texttt{ghcnd-\allowbreak{}stations.\allowbreak{}txt} & known after fetch & US federal data, no copyright in the US (17 U.S.C. §105); US stations only, because the \href{https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt}{GHCN-Daily readme} notes redistribution limits on some non-US data & www.ncei.noaa.gov (needs a network grant) & optional (O4) \\
+\texttt{glass\_\allowbreak{}fibres} & breaking strengths of 1.5 cm glass fibres & CRAN package \texttt{ismev}, data set \texttt{glass}; Smith and Naylor (1987), \emph{Applied Statistics} 36, 358–369 (the \texttt{ismev} help page prints 358–396) & CRAN source tarball, member \texttt{ismev/\allowbreak{}data/\allowbreak{}glass.\allowbreak{}*} & 63 values (CRAN reference manual) & package \texttt{License} field, recorded from DESCRIPTION at fetch; the data were published in a journal article & cran.r-project.org & required \\
+\texttt{venice} & the ten largest sea levels per year (cm) & CRAN package \texttt{evd}, data set \texttt{venice2} (1887–2011; \texttt{venice}, 1931–1981, is its subset); Smith (1986), \emph{Journal of Hydrology} 86, 27–43; named in the user\textquotesingle s brief & CRAN source tarball, member \texttt{evd/\allowbreak{}data/\allowbreak{}venice2.\allowbreak{}*} & 125 × 10; 1935 has six values and 1922 only the maximum (CRAN reference manual) & DESCRIPTION \texttt{License}, recorded at fetch & cran.r-project.org & required \\
+\texttt{fort\_\allowbreak{}collins\_\allowbreak{}precip} & daily precipitation at one Fort Collins, Colorado gauge (inches) & CRAN package \texttt{extRemes}, data set \texttt{Fort}; Katz, Parlange and Naveau (2002), \emph{Advances in Water Resources} 25, 1287–1304 & CRAN source tarball, member \texttt{extRemes/\allowbreak{}data/\allowbreak{}Fort.\allowbreak{}*} & 36 524 rows; columns obs, tobs, month, day, year, Prec (CRAN reference manual) & GPL (≥ 2) as listed for the package; DESCRIPTION recorded at fetch & cran.r-project.org & required \\
+\texttt{danish\_\allowbreak{}fire} & dated fire losses above 1 million DKK, 1980–1990, inflation-adjusted to 1985 (million DKK) & CRAN package \texttt{fitdistrplus}, data set \texttt{danishuni}; collected at Copenhagen Reinsurance & CRAN source tarball, member \texttt{fitdistrplus/\allowbreak{}data/\allowbreak{}danishuni.\allowbreak{}*} & 2167 rows; columns Date, Loss (CRAN reference manual) & DESCRIPTION \texttt{License}, recorded at fetch; the help page names the reinsurer as the original source & cran.r-project.org & required \\
+\texttt{secura} & automobile claims above 1.2 million EUR, 1988–2001, inflation-corrected (EUR) & CRAN package \texttt{ReIns}, data set \texttt{secura}; Beirlant, Goegebeur, Segers and Teugels (2004), \emph{Statistics of Extremes}, Wiley & CRAN source tarball, member \texttt{ReIns/\allowbreak{}data/\allowbreak{}secura.\allowbreak{}*} & 371 rows; columns year, size (\texttt{man/\allowbreak{}secura.\allowbreak{}Rd}) & DESCRIPTION \texttt{License}, recorded at fetch & cran.r-project.org & required \\
+\texttt{ghcn\_\allowbreak{}daily} & daily TMAX (tenths of °C) at USC00053005 (Fort Collins, CO) and USW00094728 (New York Central Park), and daily PRCP (tenths of mm) at USW00094728, to 2025-12-31 & NOAA NCEI, GHCN-Daily version 3 (Menne et al. 2012, \emph{Journal of Atmospheric and Oceanic Technology} 29, 897–910) & \texttt{https:\allowbreak{}/\allowbreak{}/\allowbreak{}www.\allowbreak{}ncei.\allowbreak{}noaa.\allowbreak{}gov/\allowbreak{}pub/\allowbreak{}data/\allowbreak{}ghcn/\allowbreak{}daily/\allowbreak{}by\_\allowbreak{}station/\allowbreak{}<ID>.\allowbreak{}csv.\allowbreak{}gz}, with fields per \href{https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme-by_station.txt}{readme-by\_station.txt} (ID, date YYYYMMDD, element, value, M, Q and S flags, observation time); station metadata from \texttt{ghcnd-\allowbreak{}stations.\allowbreak{}txt} & known after fetch & US federal data, no copyright in the US (17 U.S.C. §105); US stations only, because the \href{https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt}{GHCN-Daily readme} notes redistribution limits on some non-US data & www.ncei.noaa.gov (needs a network grant) & optional (O4) \\
 \texttt{usgs\_\allowbreak{}daily} & daily mean discharge (ft³/s) at USGS-01646500 & USGS Water Data APIs, collection \texttt{daily}, parameter 00060, statistic 00003 & \texttt{https:\allowbreak{}/\allowbreak{}/\allowbreak{}api.\allowbreak{}waterdata.\allowbreak{}usgs.\allowbreak{}gov/\allowbreak{}ogcapi/\allowbreak{}v0/\allowbreak{}collections/\allowbreak{}daily/\allowbreak{}items?monitoring\_\allowbreak{}location\_\allowbreak{}id=\allowbreak{}USGS-\allowbreak{}01646500\&parameter\_\allowbreak{}code=\allowbreak{}00060\&statistic\_\allowbreak{}id=\allowbreak{}00003\&f=\allowbreak{}csv\&limit=\allowbreak{}50000}, paged & known after fetch & US federal data; provisional values may be revised & api.waterdata.usgs.gov (needs a network grant) & optional (O4) \\
 \end{longtable}
 }
@@ -1984,7 +1984,7 @@ Notes:
   \begin{itemize}
   \tightlist
   \item
-    The user runs \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps coord -\allowbreak{}-\allowbreak{}sample strengths.\allowbreak{}csv -\allowbreak{}-\allowbreak{}column x -\allowbreak{}-\allowbreak{}t 1.\allowbreak{}3 -\allowbreak{}-\allowbreak{}k 1 -\allowbreak{}-\allowbreak{}kind lower}. The output includes u, its interval and the method.
+    The user runs \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps coord -\allowbreak{}-\allowbreak{}sample strengths.\allowbreak{}csv -\allowbreak{}-\allowbreak{}column x -\allowbreak{}-\allowbreak{}t 1.3 -\allowbreak{}-\allowbreak{}k 1 -\allowbreak{}-\allowbreak{}kind lower}. The output includes u, its interval and the method.
   \item
     Adding \texttt{-\allowbreak{}-\allowbreak{}measure 2 1} to the same command also prints the measure for (n, m) = (2, 1).
   \end{itemize}
@@ -2033,7 +2033,7 @@ Notes:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{When:} the user runs \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps design radius -\allowbreak{}-\allowbreak{}n 2 -\allowbreak{}-\allowbreak{}m 1 -\allowbreak{}-\allowbreak{}eps 0.\allowbreak{}01}, \texttt{design threshold -\allowbreak{}-\allowbreak{}h 0.\allowbreak{}05 -\allowbreak{}-\allowbreak{}n 2 -\allowbreak{}-\allowbreak{}m 1 -\allowbreak{}-\allowbreak{}parent weibull:\allowbreak{}2} or \texttt{design return-\allowbreak{}period -\allowbreak{}-\allowbreak{}n 3 -\allowbreak{}-\allowbreak{}m 1 -\allowbreak{}-\allowbreak{}k 1 -\allowbreak{}-\allowbreak{}T 100}.
+  \textbf{When:} the user runs \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps design radius -\allowbreak{}-\allowbreak{}n 2 -\allowbreak{}-\allowbreak{}m 1 -\allowbreak{}-\allowbreak{}eps 0.01}, \texttt{design threshold -\allowbreak{}-\allowbreak{}h 0.05 -\allowbreak{}-\allowbreak{}n 2 -\allowbreak{}-\allowbreak{}m 1 -\allowbreak{}-\allowbreak{}parent weibull:\allowbreak{}2} or \texttt{design return-\allowbreak{}period -\allowbreak{}-\allowbreak{}n 3 -\allowbreak{}-\allowbreak{}m 1 -\allowbreak{}-\allowbreak{}k 1 -\allowbreak{}-\allowbreak{}T 100}.
 \item
   \textbf{Then:} each prints its values together with H\_tot and the conditioning probabilities of both indices. In addition:
 
@@ -2139,7 +2139,7 @@ Notes:
   \item
     Record values are simulated from the Poisson-process representation (R1), and the top claims from R6, step 4.
   \item
-    Observation-level simulation is used where whole series or loaded and destroyed counts are needed: designs T1--T5, the power study, spacing-test nulls and coverage studies.
+    Observation-level simulation is used where whole series or loaded and destroyed counts are needed: designs T1–T5, the power study, spacing-test nulls and coverage studies.
   \item
     Random numbers come from \texttt{numpy.\allowbreak{}random.\allowbreak{}Generator} objects made from \texttt{numpy.\allowbreak{}random.\allowbreak{}SeedSequence} children. Each case study has a fixed root seed (§"Fixed Choices"), and each named section derives its child from the root seed and a stable hash of the section name. Adding a section therefore does not change the streams of the others.
   \end{itemize}
@@ -2404,7 +2404,7 @@ Behaviour:
   \item
     Fits the GPD to x − u for x \textgreater{} u (scipy \texttt{genpareto}, location 0).
   \item
-    Returns a \texttt{SplicedGPD} parent. Below u it uses the knots v\_1 \textless{} \ldots{} \textless{} v\_K, the distinct observations below u, with counts n\_i and cumulative counts C\_i:
+    Returns a \texttt{SplicedGPD} parent. Below u it uses the knots v\_1 \textless{} … \textless{} v\_K, the distinct observations below u, with counts n\_i and cumulative counts C\_i:
 
     \begin{itemize}
     \tightlist
@@ -2429,7 +2429,7 @@ Behaviour:
 
   \begin{itemize}
   \item
-    Maximises the r-largest likelihood of Smith (1986). For year y with ordered values z₁ ≥ \ldots{} ≥ z\_\{J\_y\}, where J\_y = min(J, values available in year y), the log-likelihood is
+    Maximises the r-largest likelihood of Smith (1986). For year y with ordered values z₁ ≥ … ≥ z\_\{J\_y\}, where J\_y = min(J, values available in year y), the log-likelihood is
 
     ℓ\_y = −(1 + ξ(z\_\{J\_y\} − μ\_y)/σ)\^{}\{−1/ξ\} − J\_y ln σ − (1/ξ + 1) Σ\_\{j≤J\_y\} ln(1 + ξ(z\_j − μ\_y)/σ).
   \item
@@ -2437,11 +2437,11 @@ Behaviour:
   \item
     With \texttt{trend=\allowbreak{}True}, μ\_y = μ₀ + μ₁(y − ȳ).
   \item
-    The optimiser is Nelder--Mead started from the J = 1 GEV fit, then L-BFGS-B. Points outside the support return the finite penalty 10¹⁰. \texttt{converged} is the L-BFGS-B success flag together with the gradient rule above.
+    The optimiser is Nelder–Mead started from the J = 1 GEV fit, then L-BFGS-B. Points outside the support return the finite penalty 10¹⁰. \texttt{converged} is the L-BFGS-B success flag together with the gradient rule above.
   \item
     The returned parent is the GEV of the annual maximum in the reference year (the last year when \texttt{trend=\allowbreak{}True}).
   \item
-    \texttt{sample} draws the top J\_y values of each year from the fitted point process. With Λ\_y(z) = (1 + ξ(z − μ\_y)/σ)\^{}\{−1/ξ\}, the values Λ\_y(Z₁) \textless{} Λ\_y(Z₂) \textless{} \ldots{} are a unit-rate Poisson process, so Z\_j = Λ\_y⁻¹(G\_j), with G\_j the cumulative sums of Exp(1) draws; Z₁ has the fitted GEV law.
+    \texttt{sample} draws the top J\_y values of each year from the fitted point process. With Λ\_y(z) = (1 + ξ(z − μ\_y)/σ)\^{}\{−1/ξ\}, the values Λ\_y(Z₁) \textless{} Λ\_y(Z₂) \textless{} … are a unit-rate Poisson process, so Z\_j = Λ\_y⁻¹(G\_j), with G\_j the cumulative sums of Exp(1) draws; Z₁ has the fitted GEV law.
   \end{itemize}
 \item
   \textbf{\texttt{fit\_\allowbreak{}from\_\allowbreak{}records}.} Families: "exponential", "weibull" and "gumbel". It raises \texttt{ValueError} if fewer than 5 record values are given in total.
@@ -2560,7 +2560,7 @@ Behaviour:
   \begin{itemize}
   \tightlist
   \item
-    p̂ = \#\{x\_i \textgreater{} t\}/N (upper) or \#\{x\_i ≤ t\}/N (lower), with the Clopper--Pearson interval of \texttt{scipy.\allowbreak{}stats.\allowbreak{}binomtest(\allowbreak{}n,\allowbreak{} N).\allowbreak{}proportion\_\allowbreak{}ci(\allowbreak{}confidence\_\allowbreak{}level=\allowbreak{}level,\allowbreak{} method=\allowbreak{}"exact")}.
+    p̂ = \#\{x\_i \textgreater{} t\}/N (upper) or \#\{x\_i ≤ t\}/N (lower), with the Clopper–Pearson interval of \texttt{scipy.\allowbreak{}stats.\allowbreak{}binomtest(\allowbreak{}n,\allowbreak{} N).\allowbreak{}proportion\_\allowbreak{}ci(\allowbreak{}confidence\_\allowbreak{}level=\allowbreak{}level,\allowbreak{} method=\allowbreak{}"exact")}.
   \item
     The coordinate interval is {[}−k ln p\_hi, −k ln p\_lo{]}.
   \item
@@ -2606,7 +2606,7 @@ Behaviour:
   \item
     μ̂ = n/Y, with the Garwood interval divided by Y.
   \item
-    With \texttt{n\_\allowbreak{}total}, prob = n/n\_total with the Clopper--Pearson interval. Otherwise prob is NaN, and a note says that F̄(t) needs \texttt{n\_\allowbreak{}total}.
+    With \texttt{n\_\allowbreak{}total}, prob = n/n\_total with the Clopper–Pearson interval. Otherwise prob is NaN, and a note says that F̄(t) needs \texttt{n\_\allowbreak{}total}.
   \end{itemize}
 \item
   \textbf{\texttt{coord\_\allowbreak{}from\_\allowbreak{}fit}.}
@@ -2812,7 +2812,7 @@ Behaviour:
     Tied data get a fresh null per series, from the caller\textquotesingle s generator.
   \end{itemize}
 \item
-  \textbf{\texttt{mann\_\allowbreak{}kendall\_\allowbreak{}test}.} Kendall\textquotesingle s τ-b between x and \texttt{time} (default 1\ldots N), so tied times are allowed. For N \textgreater{} 500 it uses \texttt{scipy.\allowbreak{}stats.\allowbreak{}kendalltau}, with its asymptotic tie-corrected normal null (null "asymptotic").
+  \textbf{\texttt{mann\_\allowbreak{}kendall\_\allowbreak{}test}.} Kendall\textquotesingle s τ-b between x and \texttt{time} (default 1…N), so tied times are allowed. For N \textgreater{} 500 it uses \texttt{scipy.\allowbreak{}stats.\allowbreak{}kendalltau}, with its asymptotic tie-corrected normal null (null "asymptotic").
 \item
   \textbf{\texttt{lag1\_\allowbreak{}rank\_\allowbreak{}test}.} The Spearman correlation of (x\_i, x\_\{i+1\}). For N \textgreater{} 500 it uses a normal approximation whose mean and variance come from 999 permutations.
 \item
@@ -2833,7 +2833,7 @@ Behaviour:
   \begin{itemize}
   \tightlist
   \item
-    The statistic is the number of k-record values; \texttt{direction=\allowbreak{}"backward"} reverses x. Upper and lower kinds give the four Foster--Stuart counts.
+    The statistic is the number of k-record values; \texttt{direction=\allowbreak{}"backward"} reverses x. Upper and lower kinds give the four Foster–Stuart counts.
   \item
     For untied x, the null is \texttt{record\_\allowbreak{}count\_\allowbreak{}pmf(\allowbreak{}N,\allowbreak{} k)} (null "exact-untied"). For tied x, it is a permutation null with the same tie rule (null "permutation").
   \item
@@ -2865,7 +2865,7 @@ Behaviour:
   \begin{itemize}
   \tightlist
   \item
-    The Kolmogorov--Smirnov distance of the coordinate spacings from Exp(1).
+    The Kolmogorov–Smirnov distance of the coordinate spacings from Exp(1).
   \item
     Its null is a parametric bootstrap that simulates series of the same length from the fitted model, refits and recomputes the statistic.
   \end{itemize}
@@ -2901,7 +2901,7 @@ Behaviour:
   The result is a library parent (\texttt{Exponential}, \texttt{Weibull}) or \texttt{FromScipy}. A test checks the probabilities at t to 10⁻¹² relative. CS2 matches the GEV with the fitted ξ̂ and σ̂, the Gumbel with the fitted σ̂ and the lognormal with σ = 0.5, at a fixed level (§"Fixed Choices"). CS3 matches the GPD with ξ̂ and the lognormal with σ = 1.
 \end{itemize}
 
-\textbf{\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}design.\allowbreak{}py}: design calculations (R8--R10, Corollary C).}
+\textbf{\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}design.\allowbreak{}py}: design calculations (R8–R10, Corollary C).}
 
 \begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
 @dataclass(frozen=True)
@@ -3015,7 +3015,7 @@ Behaviour:
   \item
     Draws are made in chunks of at most \texttt{chunk} values, so memory stays bounded.
   \item
-    The smallest N whose Neyman--Pearson test at level α has power ≥ 1 − β is found by doubling, then bisection.
+    The smallest N whose Neyman–Pearson test at level α has power ≥ 1 − β is found by doubling, then bisection.
   \end{itemize}
 \end{itemize}
 
@@ -3083,7 +3083,7 @@ Behaviour:
   \begin{itemize}
   \tightlist
   \item
-    Draws E\_1, \ldots, E\_\{r+1\} \textasciitilde{} Exp(1) with cumulative sums G\_j.
+    Draws E\_1, …, E\_\{r+1\} \textasciitilde{} Exp(1) with cumulative sums G\_j.
   \item
     X₍ⱼ₎ = \texttt{parent.\allowbreak{}cumhaz\_\allowbreak{}inv(\allowbreak{}ln ν − ln G\_\allowbreak{}j)} where G\_j \textless{} ν, and NaN otherwise.
   \item
@@ -3519,7 +3519,7 @@ tests/apps/fixtures/        synthetic only: fixtures/*.csv, fixtures/*.csv.gz, f
 \item
   the platform, and the versions of Python, numpy, scipy, mpmath, pandas, matplotlib and rdata;
 \item
-  every dataset\_id with the SHA-256 of its authority file, or "missing: \textless reason\textgreater{}";
+  every dataset\_id with the SHA-256 of its authority file, or "missing: \textless reason\textgreater";
 \item
   the root seed;
 \item
@@ -3557,7 +3557,7 @@ Every report has these sections:
   Provenance.
 \end{enumerate}
 
-\subsection{\texorpdfstring{CS1 \texttt{reliability}: Glass-Fibre Strength, Proof Loads and Record-Breaking Tests}{CS1 : Glass-Fibre Strength, Proof Loads and Record-Breaking Tests}}\label{doc-docs-designs-applications-design--cs1-reliability-glass-fibre-strength-proof-loads-and-record-breaking-tests}
+\subsection{\texorpdfstring{CS1 \texttt{reliability}: Glass-Fibre Strength, Proof Loads and Record-Breaking Tests}{CS1 reliability: Glass-Fibre Strength, Proof Loads and Record-Breaking Tests}}\label{doc-docs-designs-applications-design--cs1-reliability-glass-fibre-strength-proof-loads-and-record-breaking-tests}
 
 \begin{itemize}
 \tightlist
@@ -3584,11 +3584,11 @@ Content
 \bottomrule\noalign{}
 \endlastfoot
 Table 1.1 \texttt{data\_\allowbreak{}card.\allowbreak{}csv} & n, minimum and maximum (declared summary statistics), \texttt{tie\_\allowbreak{}summary}, the absence of testing order, licence and source \\
-Table 1.2 \texttt{coordinates.\allowbreak{}csv} (Template F) & for each t, k and method (Clopper--Pearson; Weibull parametric bootstrap): F(t) with interval, u with interval, D̄\_\{n,m\}(u) with interval, \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n} and \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m}, κ \\
-Table 1.3 \texttt{designs.\allowbreak{}csv} & analytic rows (R9 for T2, T4 and T5; the Weibull Fisher information for T1; "simulation only" for T3) for every size of §"Fixed Choices", and simulated rows at the check sizes. Each row gives, for one design T1--T5, parent, load and size: mean fibres loaded and destroyed, relative RMSE of F̂(t), and the coverage with Monte Carlo SE and mean width of the design\textquotesingle s interval (Wald for T1 and parametric T3, §"Use Cases by Area", Area 1) \\
+Table 1.2 \texttt{coordinates.\allowbreak{}csv} (Template F) & for each t, k and method (Clopper–Pearson; Weibull parametric bootstrap): F(t) with interval, u with interval, D̄\_\{n,m\}(u) with interval, \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n} and \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m}, κ \\
+Table 1.3 \texttt{designs.\allowbreak{}csv} & analytic rows (R9 for T2, T4 and T5; the Weibull Fisher information for T1; "simulation only" for T3) for every size of §"Fixed Choices", and simulated rows at the check sizes. Each row gives, for one design T1–T5, parent, load and size: mean fibres loaded and destroyed, relative RMSE of F̂(t), and the coverage with Monte Carlo SE and mean width of the design\textquotesingle s interval (Wald for T1 and parametric T3, §"Use Cases by Area", Area 1) \\
 Table 1.4 \texttt{matched\_\allowbreak{}parents.\allowbreak{}csv} & Weibull, lognormal and gamma matched at F̂(1.0): parameters, D̄\_\{2,1\}(u) (identical), B1 and B10 lives (different) \\
 Table 1.5 \texttt{multiload.\allowbreak{}csv} (added later, D86) & F wanted at K = 2, 5, 10, 20 loads over {[}1.0, 1.3{]} to relative RMSE 0.1 or 0.2 at each: size, mean fibres loaded and destroyed for each design and testing scheme (separate tests at each load, one test to the highest load, record counts) under both fitted families, from the large-sample formulas of Table 1.3 \\
-Figure 1.1 \texttt{ecdf\_\allowbreak{}fits.\allowbreak{}png} & the empirical distribution function with its pointwise Clopper--Pearson band (CSV: band on a 200-point grid), fitted Weibull, lognormal and gamma, proof loads marked \\
+Figure 1.1 \texttt{ecdf\_\allowbreak{}fits.\allowbreak{}png} & the empirical distribution function with its pointwise Clopper–Pearson band (CSV: band on a 200-point grid), fitted Weibull, lognormal and gamma, proof loads marked \\
 Figure 1.2 \texttt{design\_\allowbreak{}efficiency.\allowbreak{}png} & relative RMSE of F̂(t) against fibres destroyed (panel a) and against fibres loaded (panel b): analytic curves with the simulated check points; five designs, two parent models \\
 Figure 1.3 \texttt{matched\_\allowbreak{}parents.\allowbreak{}png} & panel a: the three distribution functions crossing at t = 1.0; panel b: D̄\_\{2,1\} against t for the three, equal at 1.0; panel c: B1 lives \\
 \end{longtable}
@@ -3596,7 +3596,7 @@ Figure 1.3 \texttt{matched\_\allowbreak{}parents.\allowbreak{}png} & panel a: th
 
 }
 
-\subsection{\texorpdfstring{CS2 \texttt{climate}: Gates, Fixed-Level Probabilities, Return Levels and Record-Breaking Probabilities}{CS2 : Gates, Fixed-Level Probabilities, Return Levels and Record-Breaking Probabilities}}\label{doc-docs-designs-applications-design--cs2-climate-gates-fixed-level-probabilities-return-levels-and-record-breaking-probabilities}
+\subsection{\texorpdfstring{CS2 \texttt{climate}: Gates, Fixed-Level Probabilities, Return Levels and Record-Breaking Probabilities}{CS2 climate: Gates, Fixed-Level Probabilities, Return Levels and Record-Breaking Probabilities}}\label{doc-docs-designs-applications-design--cs2-climate-gates-fixed-level-probabilities-return-levels-and-record-breaking-probabilities}
 
 \begin{itemize}
 \tightlist
@@ -3642,13 +3642,13 @@ Content
 \endlastfoot
 Table 2.1 \texttt{data\_\allowbreak{}cards.\allowbreak{}csv} & per series: source, first and last year, dropped years, ties and resolution, licence \\
 Table 2.2 \texttt{gates.\allowbreak{}csv} & per series (and the Venice residuals): G1 and G2 statistics, raw and Holm-adjusted p-values, verdict; range of p-values over jitterings \\
-Table 2.3 \texttt{record\_\allowbreak{}statistics.\allowbreak{}csv} (descriptive) & per series and k: the four Foster--Stuart counts with their expectations (R2) and two-sided p-values (null "exact-untied" or "permutation"); record trend statistic and p-value; spacing test (k = 1) \\
-Table 2.4 \texttt{fixed\_\allowbreak{}levels.\allowbreak{}csv} (Template F) & per series whose gate is not rejected (a series whose gate rejects gets one row labelled "gate rejected"), and per fixed level: F̄(t) (Clopper--Pearson; GEV bootstrap), s for k = 1, 2, 3, D\_\{n,m\}(s) with interval, \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n} and \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m}; probability that the current record is broken above t within L = 10 and 30 years, with its approximate interval \\
+Table 2.3 \texttt{record\_\allowbreak{}statistics.\allowbreak{}csv} (descriptive) & per series and k: the four Foster–Stuart counts with their expectations (R2) and two-sided p-values (null "exact-untied" or "permutation"); record trend statistic and p-value; spacing test (k = 1) \\
+Table 2.4 \texttt{fixed\_\allowbreak{}levels.\allowbreak{}csv} (Template F) & per series whose gate is not rejected (a series whose gate rejects gets one row labelled "gate rejected"), and per fixed level: F̄(t) (Clopper–Pearson; GEV bootstrap), s for k = 1, 2, 3, D\_\{n,m\}(s) with interval, \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n} and \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m}; probability that the current record is broken above t within L = 10 and 30 years, with its approximate interval \\
 Table 2.5 \texttt{return\_\allowbreak{}levels.\allowbreak{}csv} (Template D) & per series whose gate is not rejected (a series whose gate rejects gets one row labelled "gate rejected"): t̂\_T with approximate interval for T = 10, 50, 100; the data-free D\_\{n,m\}(k ln T) as a constant; the 5 \%, 50 \% and 95 \% points of \texttt{true\_\allowbreak{}exceedance\_\allowbreak{}at\_\allowbreak{}estimate} \\
 Table 2.6 \texttt{venice\_\allowbreak{}rlargest.\allowbreak{}csv} & J = 1, 2, 3, with and without trend: parameters with standard errors, log-likelihood, t\_100 in 2011 with approximate interval and its width; gate on the standardised residuals \\
 Table 2.7 \texttt{records\_\allowbreak{}only\_\allowbreak{}fit.\allowbreak{}csv} & Gumbel fitted from the k = 1 records with times against the Gumbel fit to the full series: parameters with observed-information standard errors, and t\_100 for series whose gate is not rejected; a series whose gate rejects gets the parameters only, labelled "gate rejected: comparison of records-only and full-series fits only"; "skipped: fewer than 5 records" where it applies \\
 Figure 2.1 \texttt{record\_\allowbreak{}counts.\allowbreak{}png} & per series: cumulative upper record count against year, with the 95 \% null band (exact for untied series, permutation for tied), forward and backward \\
-Figure 2.2 \texttt{trend\_\allowbreak{}power.\allowbreak{}png} & power against trend slope of G1 (Mann--Kendall), the record-count test and the record trend test, k = 1, 2, 3 \\
+Figure 2.2 \texttt{trend\_\allowbreak{}power.\allowbreak{}png} & power against trend slope of G1 (Mann–Kendall), the record-count test and the record trend test, k = 1, 2, 3 \\
 Figure 2.3 \texttt{record\_\allowbreak{}break.\allowbreak{}png} & for series whose gate is not rejected (a series whose gate rejects gets a panel labelled "gate rejected"): P(record broken above t within L years) against t, with band, L = 10 and 30 \\
 Figure 2.4 \texttt{venice.\allowbreak{}png} & panel a: annual maxima with the fitted trend (observations in the PNG only); panel b: width of the t\_100 interval against J \\
 Figure 2.5 \texttt{matched\_\allowbreak{}parents.\allowbreak{}png} & GEV (fitted ξ̂ and σ̂), Gumbel (fitted σ̂) and lognormal (σ = 0.5) matched at the fixed Fort Collins level of §"Fixed Choices": equal D\_\{n,m\}(s) at that level, different 1000-year levels \\
@@ -3657,7 +3657,7 @@ Figure 2.5 \texttt{matched\_\allowbreak{}parents.\allowbreak{}png} & GEV (fitted
 
 }
 
-\subsection{\texorpdfstring{CS3 \texttt{insurance}: ECOMOR and Largest-Claims Treaties}{CS3 : ECOMOR and Largest-Claims Treaties}}\label{doc-docs-designs-applications-design--cs3-insurance-ecomor-and-largest-claims-treaties}
+\subsection{\texorpdfstring{CS3 \texttt{insurance}: ECOMOR and Largest-Claims Treaties}{CS3 insurance: ECOMOR and Largest-Claims Treaties}}\label{doc-docs-designs-applications-design--cs3-insurance-ecomor-and-largest-claims-treaties}
 
 \begin{itemize}
 \tightlist
@@ -3701,8 +3701,8 @@ Content
 \endlastfoot
 Table 3.1 \texttt{data\_\allowbreak{}cards.\allowbreak{}csv} & both portfolios: claims, periods, reporting threshold, inflation basis, ties in dates, licence \\
 Table 3.2 \texttt{gates.\allowbreak{}csv} & G1, G2 (largest p-value over within-day orders; Danish only) and the dispersion test at each level, with Holm-adjusted p-values and verdict; descriptive record counts for k = 1, 2, 5 \\
-Table 3.3 \texttt{retention.\allowbreak{}csv} (Template F) & per level t: claims above t ("no exceedances" where 0); μ̂ with the Garwood interval (Poisson model) and the year-block interval (approximate); F̄(t) with Clopper--Pearson interval; model μ; D̄\_\{r+1,r′+1\}(μ) with interval for the three treaty pairs; \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n} and \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m} \\
-Table 3.4 \texttt{premiums.\allowbreak{}csv} & r = 1--10, ECOMOR and LCR: mean (or "infinite"), sd (or "infinite variance"), median and q90 with standard errors, Monte Carlo SE of the mean where defined, the two bootstrap intervals of the median, P(N \textless{} r + 1), the mean of the empirical yearly payouts; ξ̂ with interval; fractions of replicates with ξ ≥ 0.5 and ξ ≥ 1; the threshold sensitivity runs \\
+Table 3.3 \texttt{retention.\allowbreak{}csv} (Template F) & per level t: claims above t ("no exceedances" where 0); μ̂ with the Garwood interval (Poisson model) and the year-block interval (approximate); F̄(t) with Clopper–Pearson interval; model μ; D̄\_\{r+1,r′+1\}(μ) with interval for the three treaty pairs; \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n} and \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m} \\
+Table 3.4 \texttt{premiums.\allowbreak{}csv} & r = 1–10, ECOMOR and LCR: mean (or "infinite"), sd (or "infinite variance"), median and q90 with standard errors, Monte Carlo SE of the mean where defined, the two bootstrap intervals of the median, P(N \textless{} r + 1), the mean of the empirical yearly payouts; ξ̂ with interval; fractions of replicates with ξ ≥ 0.5 and ξ ≥ 1; the threshold sensitivity runs \\
 Table 3.5 \texttt{matched\_\allowbreak{}tails.\allowbreak{}csv} & GPD (ξ̂) and lognormal (σ = 1) tails with equal μ(20): retention measure (identical) and ECOMOR premiums (different) \\
 Figure 3.1 \texttt{tail\_\allowbreak{}fit.\allowbreak{}png} & panel a: mean excess against threshold on a 50-point grid; panel b: GPD quantile plot above the threshold (observations in the PNG only) \\
 Figure 3.2 \texttt{premiums.\allowbreak{}png} & ECOMOR and LCR median and mean payout against r, with both bootstrap bands \\
@@ -3713,7 +3713,7 @@ Figure 3.4 \texttt{matched\_\allowbreak{}tails.\allowbreak{}png} & the two tails
 
 }
 
-\subsection{\texorpdfstring{CS4 \texttt{design}: Choosing n, m, k and t; Inversion; Calibration}{CS4 : Choosing n, m, k and t; Inversion; Calibration}}\label{doc-docs-designs-applications-design--cs4-design-choosing-n-m-k-and-t-inversion-calibration}
+\subsection{\texorpdfstring{CS4 \texttt{design}: Choosing n, m, k and t; Inversion; Calibration}{CS4 design: Choosing n, m, k and t; Inversion; Calibration}}\label{doc-docs-designs-applications-design--cs4-design-choosing-n-m-k-and-t-inversion-calibration}
 
 \begin{itemize}
 \tightlist
@@ -3756,7 +3756,7 @@ Content
 \bottomrule\noalign{}
 \endlastfoot
 Table 4.1 \texttt{radius.\allowbreak{}csv} (data-free) & one-sided rows of R10 for (n, m) ∈ \{(2, 1), (1, 2), (3, 1), (6, 1), (3, 2), (2, 3), (6, 5), (5, 6)\} and ε ∈ \{0.1, 0.01, 0.001\}, with H\_tot, \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n}, \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m} and asymptotes; two-sided radii for the unordered pairs \\
-Table 4.2 \texttt{replicates.\allowbreak{}csv} (data-free) & the three schemes of R8 for (n, m) ∈ \{(2, 1), (3, 1)\}, s ∈ \{0.5, 1, 2, 5\}, (α, β) ∈ \{(0.05, 0.05), (0.05, 0.2)\}; with O3, the simulated Neyman--Pearson size \\
+Table 4.2 \texttt{replicates.\allowbreak{}csv} (data-free) & the three schemes of R8 for (n, m) ∈ \{(2, 1), (3, 1)\}, s ∈ \{0.5, 1, 2, 5\}, (α, β) ∈ \{(0.05, 0.05), (0.05, 0.2)\}; with O3, the simulated Neyman–Pearson size \\
 Table 4.3 \texttt{readback.\allowbreak{}csv} & every reference value of quantity H(t) = D\_\{n,m\}(s) in \texttt{tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv} (28 rows in all, of several quantities), read back to F̄(t) by \texttt{recover\_\allowbreak{}survival} and compared with the true F̄(t) of its parent, with κ \\
 Table 4.4 \texttt{coverage.\allowbreak{}csv} & coverage with Monte Carlo SE and mean width for each route of \texttt{studies.\allowbreak{}ROUTES} and each cell \\
 Table 4.5 \texttt{index\_\allowbreak{}offset.\allowbreak{}csv} (data-free) & D\_\{n+j,n\}(s) for n ∈ \{1, 2, 5\}, j ∈ \{1, 2, 3\}, s ∈ \{1, 2, 5\}, with both conditioning probabilities \\
@@ -3774,7 +3774,7 @@ Figure 4.6 \texttt{tk\_\allowbreak{}isolines.\allowbreak{}png} & isolines s = k�
 
 \subsection{Cost Table}\label{doc-docs-designs-applications-design--cost-table}
 
-The counts follow from the fixed choices. The \texttt{D\_\allowbreak{}past} unit cost is the documented 1--8 ms per value (\texttt{docs/\allowbreak{}api.\allowbreak{}md}), taken at its upper end. Every other unit cost is an assumption made for planning, not a measurement. The GEV fit cost is the largest uncertainty, and task P1.0 measures all of them on the target host. The GEV unit cost covers one start; the second start runs only after a failed first fit (\texttt{fit\_\allowbreak{}parent}).
+The counts follow from the fixed choices. The \texttt{D\_\allowbreak{}past} unit cost is the documented 1–8 ms per value (\texttt{docs/\allowbreak{}api.\allowbreak{}md}), taken at its upper end. Every other unit cost is an assumption made for planning, not a measurement. The GEV fit cost is the largest uncertainty, and task P1.0 measures all of them on the target host. The GEV unit cost covers one start; the second start runs only after a failed first fit (\texttt{fit\_\allowbreak{}parent}).
 
 If a measured unit cost makes a case exceed its budget, sizes are reduced in this order, and each reduction is recorded in \texttt{provenance.\allowbreak{}csv}:
 
@@ -3833,7 +3833,7 @@ CS1 & T3 product-limit estimates: 2 parents × 2 loads × R ∈ \{5, 50\} × 100
 CS1 & Wald intervals of T1 and parametric T3 (Hessian by central differences): 4 000 + 4 000 & 8 000 & Hessian & 0.002 & assumed & 16.0 & 1/10 \\
 CS1 & record-breaking sequences simulated (T3, T4): 2 × 2 × (5 + 50) × 1000 & 220 000 & sequence & 5e-05 & assumed & 11.0 & 1/10 \\
 CS1 & T2 and T5 experiments (binomial and geometric draws): 2 × 2 × 2 sizes × 1000 each & 16 000 & experiment & 0.0001 & assumed & 1.6 & 1/10 \\
-CS1 & D̄ values: Table 1.2 end points (48) and Figure 1.3 curves (3 × 100) & 348 & D\_past value & 0.008 & docs/api.md (1--8 ms) & 2.8 & 1/2 \\
+CS1 & D̄ values: Table 1.2 end points (48) and Figure 1.3 curves (3 × 100) & 348 & D\_past value & 0.008 & docs/api.md (1–8 ms) & 2.8 & 1/2 \\
 CS2 & GEV bootstrap B = 999: 2 required series & 1 998 & GEV fit & 0.03 & assumed & 59.9 & 1/10 \\
 CS2 & GEV bootstrap B = 999: 4 optional series & 3 996 & GEV fit & 0.03 & assumed & 119.9 & 1/10 \\
 CS2 & spacing-test null B = 199 (k = 1): 6 series & 1 194 & GEV fit & 0.03 & assumed & 35.8 & 1/10 \\
@@ -3851,14 +3851,14 @@ CS3 & Secura G1, fresh permutation null (tied years): 9999 & 9 999 & statistic, 
 CS3 & dispersion tests: 3 levels × 2 portfolios × 9999 & 59 994 & statistic, one count per period & 5e-05 & assumed & 3.0 & 1/10 \\
 CS3 & threshold-sensitivity premiums: 4 × 200 000 periods × 11 claims (the 4 GPD refits are negligible) & 8 800 000 & cumhaz\_inv value & 2e-07 & assumed & 1.8 & 1/10 \\
 CS3 & matched-tails premiums (Table 3.5): 2 parents × 200 000 periods × 11 claims & 4 400 000 & cumhaz\_inv value & 2e-07 & assumed & 0.9 & 1/10 \\
-CS3 & D̄ values: 2 portfolios × 3 levels × 3 pairs × 3, and 3 curves × 100 points & 354 & D\_past value & 0.008 & docs/api.md (1--8 ms) & 2.8 & 1/2 \\
+CS3 & D̄ values: 2 portfolios × 3 levels × 3 pairs × 3, and 3 curves × 100 points & 354 & D\_past value & 0.008 & docs/api.md (1–8 ms) & 2.8 & 1/2 \\
 CS4 & Weibull parametric-bootstrap coverage: 500 repetitions × B = 199 (N = 50) & 99 500 & Weibull fit & 0.002 & assumed & 199.0 & 1/10 \\
 CS4 & GEV 100-year level rough check: 100 repetitions × B = 199 (N = 100) & 19 900 & GEV fit & 0.03 & assumed & 597.0 & 1/10 \\
 CS4 & exact routes: about 30 cells × 1000 repetitions & 30 000 & interval & 0.0005 & assumed & 15.0 & 1/10 \\
 CS4 & efficiency simulation (Q4.5): 3 designs × 4 cells × 1000 repetitions & 12 000 & experiment & 0.0005 & assumed & 6.0 & 1/10 \\
 CS4 & nonparametric bootstrap route: 6 cells × 1000 repetitions (B = 199 binomial redraws each) & 6 000 & repetition & 0.001 & assumed & 6.0 & 1/10 \\
 CS4 & product-limit route: 4 cells × 1000 repetitions, R = 50 sequences each & 200 000 & sequence and its share of the fit & 0.0001 & assumed & 20.0 & 1/10 \\
-CS4 & master curves and κ map: 4 pairs × 200 points of D̄, 600 points of D′ & 1 400 & D\_past value & 0.008 & docs/api.md (1--8 ms) & 11.2 & 1/2 \\
+CS4 & master curves and κ map: 4 pairs × 200 points of D̄, 600 points of D′ & 1 400 & D\_past value & 0.008 & docs/api.md (1–8 ms) & 11.2 & 1/2 \\
 \end{longtable}
 }
 
@@ -3932,11 +3932,11 @@ Tests
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{test\_\allowbreak{}contract.\allowbreak{}py} & every library name used by \texttt{apps} exists at its module path with the expected parameters, including \texttt{krecord\_\allowbreak{}kl.\allowbreak{}characterization\allowbreak{}.\allowbreak{}condition\_\allowbreak{}number} and \texttt{krecord\_\allowbreak{}kl.\allowbreak{}\_\allowbreak{}direct.\allowbreak{}H\_\allowbreak{}direct} and \texttt{Hpast\_\allowbreak{}direct}; the \texttt{Parent} hooks and attributes used by toolkit parents; in a subprocess, importing \texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps} does not import pandas, matplotlib or rdata \\
-\texttt{test\_\allowbreak{}sequences.\allowbreak{}py} & \texttt{extract\_\allowbreak{}k\_\allowbreak{}records} on hand-built sequences (k = 1, 2, 3; strict and weak ties; upper and lower; survivor counts, including the final 0 at a passing record); \texttt{simulate\_\allowbreak{}record\_\allowbreak{}values} spacings Exp(1) and counts Poisson(s) (seeded, Kolmogorov--Smirnov p \textgreater{} 0.001); the exactly-one-argument rules; \texttt{record\_\allowbreak{}count\_\allowbreak{}pmf} sums to 1 and has the mean and variance of R2; \texttt{count\_\allowbreak{}before\_\allowbreak{}passing} raises for ("fixed", None), for ("records", N) and for a pass level that does not cover t; the guard counterexample of R3 (mean count 1/3 among passing sequences of length 2, within 3 SE) \\
+\texttt{test\_\allowbreak{}sequences.\allowbreak{}py} & \texttt{extract\_\allowbreak{}k\_\allowbreak{}records} on hand-built sequences (k = 1, 2, 3; strict and weak ties; upper and lower; survivor counts, including the final 0 at a passing record); \texttt{simulate\_\allowbreak{}record\_\allowbreak{}values} spacings Exp(1) and counts Poisson(s) (seeded, Kolmogorov–Smirnov p \textgreater{} 0.001); the exactly-one-argument rules; \texttt{record\_\allowbreak{}count\_\allowbreak{}pmf} sums to 1 and has the mean and variance of R2; \texttt{count\_\allowbreak{}before\_\allowbreak{}passing} raises for ("fixed", None), for ("records", N) and for a pass level that does not cover t; the guard counterexample of R3 (mean count 1/3 among passing sequences of length 2, within 3 SE) \\
 \texttt{test\_\allowbreak{}coords.\allowbreak{}py} & \texttt{coord\_\allowbreak{}from\_\allowbreak{}sample} agrees with \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl} (value and interval through \texttt{D}) on random samples; the tie convention at t for both kinds; p̂ = 0 and p̂ = 1 for each kind; Garwood limits against \texttt{scipy.\allowbreak{}stats.\allowbreak{}poisson} sums; the negative-binomial interval of \texttt{coord\_\allowbreak{}from\_\allowbreak{}counts} against a direct root solution of its defining equations, and \texttt{coord\_\allowbreak{}from\_\allowbreak{}stopping\_\allowbreak{}counts} equal to it on sequences with the same counts; \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} ranks and the None case; \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} with a shared \texttt{BootstrapFits}, failure counting and the support-end rules per kind; slow: pass-t Garwood coverage ≥ 0.95 − 3 SE at R = 5 and 50, and fixed-length coverage \textless{} 0.8 at R = 50 \\
 \texttt{test\_\allowbreak{}transforms.\allowbreak{}py} & every orientation row against direct integration (\texttt{\_\allowbreak{}direct.\allowbreak{}H\_\allowbreak{}direct} for upper records; an mpmath quadrature in the test for lower records and claims) at three points to 10⁻¹⁰; end-point maps contain the \texttt{\_\allowbreak{}grid\_\allowbreak{}image} extremes and agree with them to grid tolerance for eight pairs, including the coordinate ∞; the R5 monotonicity grid; \texttt{retention\_\allowbreak{}from\_\allowbreak{}coord} equals \texttt{measure\_\allowbreak{}from\_\allowbreak{}coord} with ranks r + 1; \texttt{retention\_\allowbreak{}kl} and \texttt{return\_\allowbreak{}period\_\allowbreak{}measure} against \texttt{applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}csv} to 10⁻⁸ absolute (that script matches the repository\textquotesingle s reference values to 2.5 × 10⁻⁹ or better); κ and \texttt{threshold\_\allowbreak{}sensitivity} against numerical derivatives; κ is NaN at the coordinates 0 and ∞ for each kind \\
 \texttt{test\_\allowbreak{}checks.\allowbreak{}py} & \texttt{gate} size under i.i.d. Gumbel series (N = 100, 2000 series) and power \textgreater{} 0.9 against a trend of 0.02 SD per year; G2 power against AR(1) with φ = 0.5; Holm with extra tests; cached nulls are independent of call order and equal fresh nulls in distribution on untied data; no caching when x or time is tied; \texttt{record\_\allowbreak{}count\_\allowbreak{}test} exact p-values on small N by enumeration, and permutation p-values with correct size on tied data; \texttt{poisson\_\allowbreak{}dispersion\_\allowbreak{}test} size; slow: \texttt{spacing\_\allowbreak{}test} size; \texttt{matched\_\allowbreak{}parents} probabilities at t for every family of the table \\
-\texttt{test\_\allowbreak{}fitting.\allowbreak{}py} & \texttt{fit\_\allowbreak{}parent} recovers parameters from 10⁴ simulated values; the Weibull fit equals \texttt{scipy.\allowbreak{}stats.\allowbreak{}weibull\_\allowbreak{}min.\allowbreak{}fit(\allowbreak{}floc=\allowbreak{}0)} to 10⁻⁶ in log-likelihood; \texttt{cov} against the bootstrap covariance on a large sample (within 20 \%); \texttt{fit\_\allowbreak{}gpd\_\allowbreak{}tail} is continuous and strictly decreasing, and \texttt{cumhaz\_\allowbreak{}inv} inverts \texttt{cumhaz} to 10⁻¹⁰; \texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev} with J = 1 equals the GEV fit to 10⁻⁶ in log-likelihood, and its ξ → 0 branch is continuous; the \texttt{sample}/\texttt{refit} contract for each method; \texttt{fit\_\allowbreak{}from\_\allowbreak{}records}: the exponential closed form, agreement with numerical optimisation, \texttt{use\_\allowbreak{}times=\allowbreak{}True} against brute-force simulation of the record-breaking protocol (mean score within 3 SE of 0), refusal of values-only fits on fixed-length series and of fewer than 5 records; \texttt{product\_\allowbreak{}limit\_\allowbreak{}from\_\allowbreak{}records} equals Kaplan--Meier on the equivalent censored data, on the original scale for both kinds \\
+\texttt{test\_\allowbreak{}fitting.\allowbreak{}py} & \texttt{fit\_\allowbreak{}parent} recovers parameters from 10⁴ simulated values; the Weibull fit equals \texttt{scipy.\allowbreak{}stats.\allowbreak{}weibull\_\allowbreak{}min.\allowbreak{}fit(\allowbreak{}floc=\allowbreak{}0)} to 10⁻⁶ in log-likelihood; \texttt{cov} against the bootstrap covariance on a large sample (within 20 \%); \texttt{fit\_\allowbreak{}gpd\_\allowbreak{}tail} is continuous and strictly decreasing, and \texttt{cumhaz\_\allowbreak{}inv} inverts \texttt{cumhaz} to 10⁻¹⁰; \texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev} with J = 1 equals the GEV fit to 10⁻⁶ in log-likelihood, and its ξ → 0 branch is continuous; the \texttt{sample}/\texttt{refit} contract for each method; \texttt{fit\_\allowbreak{}from\_\allowbreak{}records}: the exponential closed form, agreement with numerical optimisation, \texttt{use\_\allowbreak{}times=\allowbreak{}True} against brute-force simulation of the record-breaking protocol (mean score within 3 SE of 0), refusal of values-only fits on fixed-length series and of fewer than 5 records; \texttt{product\_\allowbreak{}limit\_\allowbreak{}from\_\allowbreak{}records} equals Kaplan–Meier on the equivalent censored data, on the original scale for both kinds \\
 \texttt{test\_\allowbreak{}design.\allowbreak{}py} & the one-sided and two-sided radii against the check values, including s\_nm = 0 and s\_two\_sided = 1.001 for (6, 5) at ε = 0.1; the three R8 schemes against the check values; \texttt{binary\_\allowbreak{}kl}; \texttt{threshold\_\allowbreak{}for\_\allowbreak{}information} round trip and its \texttt{ConditioningWarn\allowbreak{}ing}; \texttt{index\_\allowbreak{}offset\_\allowbreak{}table} and \texttt{efficiency\_\allowbreak{}table} against the check values \\
 \texttt{test\_\allowbreak{}insurance.\allowbreak{}py} & payouts on a hand-built portfolio, including periods with fewer than r + 1 claims; \texttt{simulate\_\allowbreak{}top\_\allowbreak{}claims} against brute-force Poisson simulation (two-sample KS on X₍₂₎); the R7 oracle conditional on N ≥ r + 1 (mean r/a, variance r/a²) on two seeds; Proposition E by simulation, untruncated and on the conditioning event (KS against truncated Gamma(j)); Proposition E by direct integration of the residual KL of X₍₂₎ against X₍₃₎ for exponential and Pareto claims; one simulation gives all r ≤ r\_max; the heavy-tail rules (ξ ≥ 0.25, 0.5, 1), also for a \texttt{FromScipy} GPD with \texttt{xi} passed explicitly; \texttt{year\_\allowbreak{}block\_\allowbreak{}bootstrap} keeps whole periods \\
 \texttt{test\_\allowbreak{}extremes.\allowbreak{}py} & annual maxima with missing days, and water years with their labels; \texttt{record\_\allowbreak{}break\_\allowbreak{}probability} against simulation; \texttt{return\_\allowbreak{}level}; \texttt{true\_\allowbreak{}exceedance\_\allowbreak{}at\_\allowbreak{}estimate} on an exponential model with a known answer \\
@@ -3988,10 +3988,10 @@ M1 & 10 & \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\a
 M2 & 15 & Every function of the core API exists with its behaviour: every test of \texttt{test\_\allowbreak{}sequences.\allowbreak{}py}, \texttt{test\_\allowbreak{}coords.\allowbreak{}py}, \texttt{test\_\allowbreak{}transforms.\allowbreak{}py}, \texttt{test\_\allowbreak{}checks.\allowbreak{}py}, \texttt{test\_\allowbreak{}fitting.\allowbreak{}py}, \texttt{test\_\allowbreak{}design.\allowbreak{}py}, \texttt{test\_\allowbreak{}insurance.\allowbreak{}py}, \texttt{test\_\allowbreak{}extremes.\allowbreak{}py} and \texttt{test\_\allowbreak{}studies.\allowbreak{}py} passes, including the oracles (R2 law; R3 coverage and refusal; R5 grid; R6 by simulation and by integration; R7; the orientation table against direct integration; the R8 and R10 values). Precondition: the proofs of R5 (Proposition B′) and R6 (Proposition E) are written out in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §11 and checked by a reviewer independent of their author, with the review recorded & \texttt{pytest -\allowbreak{}q tests/\allowbreak{}apps}; \texttt{pytest -\allowbreak{}q -\allowbreak{}m "slow and not data" tests/\allowbreak{}apps}; the proof-review record \\
 M3 & 10 & Seven data specs. \texttt{data fetch -\allowbreak{}-\allowbreak{}all -\allowbreak{}-\allowbreak{}required-\allowbreak{}only} writes verified manifest rows for the five CRAN data sets. \texttt{data verify} passes. Data cards are complete, with the licence field read from DESCRIPTION. Readers and security rules are tested offline & \texttt{test\_\allowbreak{}data.\allowbreak{}py}; the manifest in the commit \\
 M4 & 10 & Every command of §"Command line", with its exit statuses and the reporting-rule fields & \texttt{test\_\allowbreak{}cli.\allowbreak{}py} \\
-M5 & 30 & Each share runs end to end on real data (\texttt{case run <id>}). It writes its outputs, with data CSVs, \texttt{provenance.\allowbreak{}csv} and \texttt{run\_\allowbreak{}log.\allowbreak{}txt}, within the budgets of the cost table. The shares and their outputs:\newline{}CS1 glass, 7.5: all CS1 outputs.\newline{}CS2 Fort Collins, 3.75: Tables 2.1--2.5 and 2.7 for Fort Collins, and Figures 2.1, 2.2, 2.3 and 2.5.\newline{}CS2 Venice, 3.75: the Venice rows of Tables 2.1--2.3 and 2.7, Table 2.6 and Figure 2.4.\newline{}CS3 Danish, 5: all CS3 outputs for the Danish data.\newline{}CS3 Secura, 2.5: the Secura rows of Tables 3.1--3.4.\newline{}CS4, 7.5: all CS4 outputs; it uses only repository files.\newline{}A series whose gate rejects contributes rows labelled "gate rejected" to Tables 2.4, 2.5 and 2.7 and a "gate rejected" panel to Figure 2.3, in place of stationary results; the share passes when those rows and panels are present.\newline{}A share whose required data set could not be fetched scores 0, and so does the Secura share if the fetched object has no year column; there is no synthetic fallback & \texttt{case run all}; \texttt{test\_\allowbreak{}cases\_\allowbreak{}quick.\allowbreak{}py}; \texttt{run\_\allowbreak{}log.\allowbreak{}txt} timings \\
+M5 & 30 & Each share runs end to end on real data (\texttt{case run <id>}). It writes its outputs, with data CSVs, \texttt{provenance.\allowbreak{}csv} and \texttt{run\_\allowbreak{}log.\allowbreak{}txt}, within the budgets of the cost table. The shares and their outputs:\newline{}CS1 glass, 7.5: all CS1 outputs.\newline{}CS2 Fort Collins, 3.75: Tables 2.1–2.5 and 2.7 for Fort Collins, and Figures 2.1, 2.2, 2.3 and 2.5.\newline{}CS2 Venice, 3.75: the Venice rows of Tables 2.1–2.3 and 2.7, Table 2.6 and Figure 2.4.\newline{}CS3 Danish, 5: all CS3 outputs for the Danish data.\newline{}CS3 Secura, 2.5: the Secura rows of Tables 3.1–3.4.\newline{}CS4, 7.5: all CS4 outputs; it uses only repository files.\newline{}A series whose gate rejects contributes rows labelled "gate rejected" to Tables 2.4, 2.5 and 2.7 and a "gate rejected" panel to Figure 2.3, in place of stationary results; the share passes when those rows and panels are present.\newline{}A share whose required data set could not be fetched scores 0, and so does the Secura share if the fetched object has no year column; there is no synthetic fallback & \texttt{case run all}; \texttt{test\_\allowbreak{}cases\_\allowbreak{}quick.\allowbreak{}py}; \texttt{run\_\allowbreak{}log.\allowbreak{}txt} timings \\
 M6 & 5 & \texttt{report lint results/\allowbreak{}apps} exits 0 & \texttt{test\_\allowbreak{}report.\allowbreak{}py}; the lint run \\
 M7 & 5 & The library is unchanged and free of regressions. \texttt{git diff} touches no file of \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}} outside \texttt{apps/\allowbreak{}}. \texttt{pyproject.\allowbreak{}toml} changes only in the extra \texttt{apps} (scipy ≥ 1.11, pandas ≥ 1.5, matplotlib ≥ 3.6, rdata ≥ 1.0), the console script, the markers and \texttt{addopts}. The existing 277 fast and 7 slow tests pass & \texttt{git diff -\allowbreak{}-\allowbreak{}stat}; \texttt{pytest -\allowbreak{}q}; \texttt{pytest -\allowbreak{}q -\allowbreak{}m slow} \\
-M8 & 5 & Documentation: \texttt{docs/\allowbreak{}apps.\allowbreak{}md} (user guide: the limits section of this design, the CUJs, the commands), \texttt{docs/\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}md} (every public function), \texttt{data/\allowbreak{}README.\allowbreak{}md}, \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §11 (R1--R10), and rows in \texttt{docs/\allowbreak{}index.\allowbreak{}md} and \texttt{README.\allowbreak{}md} & a drift report of the documents against the code \\
+M8 & 5 & Documentation: \texttt{docs/\allowbreak{}apps.\allowbreak{}md} (user guide: the limits section of this design, the CUJs, the commands), \texttt{docs/\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}md} (every public function), \texttt{data/\allowbreak{}README.\allowbreak{}md}, \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §11 (R1–R10), and rows in \texttt{docs/\allowbreak{}index.\allowbreak{}md} and \texttt{README.\allowbreak{}md} & a drift report of the documents against the code \\
 \end{longtable}
 }
 
@@ -4134,7 +4134,7 @@ A fitted GEV or GPD whose support does not reach t & the coordinate is at the en
 \texttt{FromScipy} parents are double precision only & no mp cross-check for fitted models & mp checks only for library parents; fitted models are checked by simulation \\
 Measured unit costs exceed the planning assumptions (the GEV fit above all) & budgets missed & the measurement task P1.0 and the reduction order of the cost table \\
 Excluding non-converged refits biases bootstrap intervals & intervals too narrow or shifted & the failure fraction printed beside every interval; "unreliable" above 5 \% \\
-Survivors weakened by proof loading (CS1) & design comparison optimistic for T2--T5 & assumption stated in the report; modelling it is out of scope \\
+Survivors weakened by proof loading (CS1) & design comparison optimistic for T2–T5 & assumption stated in the report; modelling it is out of scope \\
 Index convention of the record-breaking likelihood & biased estimates & fixed in \texttt{fit\_\allowbreak{}from\_\allowbreak{}records}; tested against brute-force simulation \\
 The cited GPD threshold for the Danish data is wrong & the "prior analyses" basis is misstated & the citation is checked in P0; the threshold stays fixed, and only its stated basis would change \\
 \end{longtable}
@@ -4278,7 +4278,7 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. Data are fetched, cached and checked by SHA-256, and tests use synthetic fixtures.
 \end{itemize}
 
-\subsection{\texorpdfstring{Alternative L: Read \texttt{.\allowbreak{}rda} Files through an R Installation or a Compiled Reader}{Alternative L: Read  Files through an R Installation or a Compiled Reader}}\label{doc-docs-designs-applications-design--alternative-l-read-rda-files-through-an-r-installation-or-a-compiled-reader}
+\subsection{\texorpdfstring{Alternative L: Read \texttt{.rda} Files through an R Installation or a Compiled Reader}{Alternative L: Read .rda Files through an R Installation or a Compiled Reader}}\label{doc-docs-designs-applications-design--alternative-l-read-rda-files-through-an-r-installation-or-a-compiled-reader}
 
 \begin{itemize}
 \tightlist
@@ -4302,7 +4302,7 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. The four case studies are kept, and each puts the domain quantity first and keeps the measure sections short where H only relabels F̄(t).
 \end{itemize}
 
-\subsection{\texorpdfstring{Alternative N: A Separate Distribution \texttt{krecord-\allowbreak{}kl-\allowbreak{}apps}}{Alternative N: A Separate Distribution }}\label{doc-docs-designs-applications-design--alternative-n-a-separate-distribution-krecord-kl-apps}
+\subsection{\texorpdfstring{Alternative N: A Separate Distribution \texttt{krecord-kl-apps}}{Alternative N: A Separate Distribution krecord-kl-apps}}\label{doc-docs-designs-applications-design--alternative-n-a-separate-distribution-krecord-kl-apps}
 
 \begin{itemize}
 \tightlist
@@ -4329,7 +4329,7 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \begin{itemize}
   \tightlist
   \item
-    Is the product-limit estimator for record-breaking data with survivor counts the nonparametric estimator of Samaniego and Whitaker (1988)? Until this is checked, it is described as the Kaplan--Meier estimator applied to the censored data.
+    Is the product-limit estimator for record-breaking data with survivor counts the nonparametric estimator of Samaniego and Whitaker (1988)? Until this is checked, it is described as the Kaplan–Meier estimator applied to the censored data.
   \item
     The Danish GPD threshold citation is to be checked in P0.
   \end{itemize}
@@ -4374,13 +4374,13 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   Arnold, B. C., Balakrishnan, N. and Nagaraja, H. N. (1998). \emph{Records}. Wiley.
 \item
-  Dziubdziela, W. and Kopociński, B. (1976). Limiting properties of the k-th record values. \emph{Zastosowania Matematyki} 15, 187--190.
+  Dziubdziela, W. and Kopociński, B. (1976). Limiting properties of the k-th record values. \emph{Zastosowania Matematyki} 15, 187–190.
 \item
-  Foster, F. G. and Stuart, A. (1954). Distribution-free tests in time-series based on the breaking of records. \emph{Journal of the Royal Statistical Society B} 16, 1--22.
+  Foster, F. G. and Stuart, A. (1954). Distribution-free tests in time-series based on the breaking of records. \emph{Journal of the Royal Statistical Society B} 16, 1–22.
 \item
-  Samaniego, F. J. and Whitaker, L. R. (1986). On estimating population characteristics from record-breaking observations. I. Parametric results. \emph{Naval Research Logistics Quarterly} 33, 531--543.
+  Samaniego, F. J. and Whitaker, L. R. (1986). On estimating population characteristics from record-breaking observations. I. Parametric results. \emph{Naval Research Logistics Quarterly} 33, 531–543.
 \item
-  Samaniego, F. J. and Whitaker, L. R. (1988). II. Nonparametric results. \emph{Naval Research Logistics} 35, 221--236.
+  Samaniego, F. J. and Whitaker, L. R. (1988). II. Nonparametric results. \emph{Naval Research Logistics} 35, 221–236.
 \item
   Gulati, S. and Padgett, W. J. (2003). \emph{Parametric and Nonparametric Inference from Record-Breaking Data}. Springer.
 \end{itemize}
@@ -4390,17 +4390,17 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \begin{itemize}
 \tightlist
 \item
-  Smith, R. L. (1986). Extreme value theory based on the r largest annual events. \emph{Journal of Hydrology} 86, 27--43.
+  Smith, R. L. (1986). Extreme value theory based on the r largest annual events. \emph{Journal of Hydrology} 86, 27–43.
 \item
-  Smith, R. L. and Naylor, J. C. (1987). A comparison of maximum likelihood and Bayesian estimators for the three-parameter Weibull distribution. \emph{Applied Statistics} 36, 358--369.
+  Smith, R. L. and Naylor, J. C. (1987). A comparison of maximum likelihood and Bayesian estimators for the three-parameter Weibull distribution. \emph{Applied Statistics} 36, 358–369.
 \item
   Coles, S. (2001). \emph{An Introduction to Statistical Modeling of Extreme Values}. Springer.
 \item
-  Katz, R. W., Parlange, M. B. and Naveau, P. (2002). Statistics of extremes in hydrology. \emph{Advances in Water Resources} 25, 1287--1304.
+  Katz, R. W., Parlange, M. B. and Naveau, P. (2002). Statistics of extremes in hydrology. \emph{Advances in Water Resources} 25, 1287–1304.
 \item
-  Menne, M. J. et al. (2012). An overview of the Global Historical Climatology Network-Daily database. \emph{Journal of Atmospheric and Oceanic Technology} 29, 897--910.
+  Menne, M. J. et al. (2012). An overview of the Global Historical Climatology Network-Daily database. \emph{Journal of Atmospheric and Oceanic Technology} 29, 897–910.
 \item
-  McNeil, A. J. (1997). Estimating the tails of loss severity distributions using extreme value theory. \emph{ASTIN Bulletin} 27, 117--137.
+  McNeil, A. J. (1997). Estimating the tails of loss severity distributions using extreme value theory. \emph{ASTIN Bulletin} 27, 117–137.
 \item
   Beirlant, J., Goegebeur, Y., Segers, J. and Teugels, J. (2004). \emph{Statistics of Extremes: Theory and Applications}. Wiley.
 \end{itemize}
@@ -4420,19 +4420,19 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \begin{itemize}
 \tightlist
 \item
-  Clopper, C. J. and Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. \emph{Biometrika} 26, 404--413.
+  Clopper, C. J. and Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. \emph{Biometrika} 26, 404–413.
 \item
-  Garwood, F. (1936). Fiducial limits for the Poisson distribution. \emph{Biometrika} 28, 437--442.
+  Garwood, F. (1936). Fiducial limits for the Poisson distribution. \emph{Biometrika} 28, 437–442.
 \item
-  Mann, H. B. (1945). Nonparametric tests against trend. \emph{Econometrica} 13, 245--259.
+  Mann, H. B. (1945). Nonparametric tests against trend. \emph{Econometrica} 13, 245–259.
 \item
-  Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics} 6, 65--70.
+  Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics} 6, 65–70.
 \item
-  Kaplan, E. L. and Meier, P. (1958). Nonparametric estimation from incomplete observations. \emph{Journal of the American Statistical Association} 53, 457--481.
+  Kaplan, E. L. and Meier, P. (1958). Nonparametric estimation from incomplete observations. \emph{Journal of the American Statistical Association} 53, 457–481.
 \item
   Cover, T. M. and Thomas, J. A. (2006). \emph{Elements of Information Theory}, 2nd edition. Wiley (data-processing and Pinsker inequalities).
 \item
-  Bagnoli, M. and Bergstrom, T. (2005). Log-concave probability and its applications. \emph{Economic Theory} 26, 445--469.
+  Bagnoli, M. and Bergstrom, T. (2005). Log-concave probability and its applications. \emph{Economic Theory} 26, 445–469.
 \item
   Shaked, M. and Shanthikumar, J. G. (2007). \emph{Stochastic Orders}. Springer (dispersive order).
 \end{itemize}
@@ -4499,7 +4499,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
 
 \subsection{Target Files to Create/Modify}\label{doc-docs-designs-applications-design--target-files-to-createmodify}
 
-\subsubsection{\texorpdfstring{1. \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}} core modules (Create)}{1.  core modules (Create)}}\label{doc-docs-designs-applications-design--1-srckrecord_klapps-core-modules-create}
+\subsubsection{\texorpdfstring{1. \texttt{src/krecord\_kl/apps/} core modules (Create)}{1. src/krecord\_kl/apps/ core modules (Create)}}\label{doc-docs-designs-applications-design--1-srckrecord_klapps-core-modules-create}
 
 \begin{itemize}
 \tightlist
@@ -4509,7 +4509,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} the classes and functions of §"Numerical core: package layout and public API", with the behaviour specified there.
 \end{itemize}
 
-\subsubsection{\texorpdfstring{2. \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}data/\allowbreak{}} (Create)}{2.  (Create)}}\label{doc-docs-designs-applications-design--2-srckrecord_klappsdata-create}
+\subsubsection{\texorpdfstring{2. \texttt{src/krecord\_kl/apps/data/} (Create)}{2. src/krecord\_kl/apps/data/ (Create)}}\label{doc-docs-designs-applications-design--2-srckrecord_klappsdata-create}
 
 \begin{itemize}
 \tightlist
@@ -4519,7 +4519,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} \texttt{DatasetSpec}, \texttt{DATASETS} (seven entries), \texttt{ManifestRow}, \texttt{DEFAULT\_\allowbreak{}CACHE}, \texttt{fetch}, \texttt{fetch\_\allowbreak{}all}, \texttt{verify}, \texttt{load}, the readers, the restricted redirect handler, the fixed-format writer, \texttt{DataMissing} and \texttt{DataDrift}.
 \end{itemize}
 
-\subsubsection{\texorpdfstring{3. \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}report/\allowbreak{}} (Create)}{3.  (Create)}}\label{doc-docs-designs-applications-design--3-srckrecord_klappsreport-create}
+\subsubsection{\texorpdfstring{3. \texttt{src/krecord\_kl/apps/report/} (Create)}{3. src/krecord\_kl/apps/report/ (Create)}}\label{doc-docs-designs-applications-design--3-srckrecord_klappsreport-create}
 
 \begin{itemize}
 \tightlist
@@ -4529,7 +4529,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} \texttt{apply\_\allowbreak{}style}, \texttt{save\_\allowbreak{}figure}, \texttt{write\_\allowbreak{}table}, \texttt{RawGuard}, \texttt{Report} and \texttt{lint}. The fixed sentences come from \texttt{transforms.\allowbreak{}FIXED\_\allowbreak{}SENTENCE}.
 \end{itemize}
 
-\subsubsection{\texorpdfstring{4. \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}cases/\allowbreak{}} (Create)}{4.  (Create)}}\label{doc-docs-designs-applications-design--4-srckrecord_klappscases-create}
+\subsubsection{\texorpdfstring{4. \texttt{src/krecord\_kl/apps/cases/} (Create)}{4. src/krecord\_kl/apps/cases/ (Create)}}\label{doc-docs-designs-applications-design--4-srckrecord_klappscases-create}
 
 \begin{itemize}
 \tightlist
@@ -4549,7 +4549,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \end{itemize}
 \end{itemize}
 
-\subsubsection{\texorpdfstring{5. \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}\_\allowbreak{}\_\allowbreak{}main\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py} and \texttt{cli.\allowbreak{}py} (Create)}{5.  and  (Create)}}\label{doc-docs-designs-applications-design--5-srckrecord_klapps__main__py-and-clipy-create}
+\subsubsection{\texorpdfstring{5. \texttt{src/krecord\_kl/apps/\_\_main\_\_.py} and \texttt{cli.py} (Create)}{5. src/krecord\_kl/apps/\_\_main\_\_.py and cli.py (Create)}}\label{doc-docs-designs-applications-design--5-srckrecord_klapps__main__py-and-clipy-create}
 
 \begin{itemize}
 \tightlist
@@ -4557,7 +4557,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} \texttt{main(\allowbreak{}argv) -\allowbreak{}> int} with the commands and exit statuses of §"Command line".
 \end{itemize}
 
-\subsubsection{\texorpdfstring{6. \texttt{tests/\allowbreak{}apps/\allowbreak{}} (Create)}{6.  (Create)}}\label{doc-docs-designs-applications-design--6-testsapps-create}
+\subsubsection{\texorpdfstring{6. \texttt{tests/apps/} (Create)}{6. tests/apps/ (Create)}}\label{doc-docs-designs-applications-design--6-testsapps-create}
 
 \begin{itemize}
 \tightlist
@@ -4565,7 +4565,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} the 14 test files of §"Tests", \texttt{conftest.\allowbreak{}py} (path set-up only), and \texttt{fixtures/\allowbreak{}make\_\allowbreak{}fixtures.\allowbreak{}py} with its committed synthetic fixtures (\texttt{fixtures/\allowbreak{}*.\allowbreak{}csv}, \texttt{fixtures/\allowbreak{}*.\allowbreak{}csv.\allowbreak{}gz}, \texttt{fixtures/\allowbreak{}tiny.\allowbreak{}rda}).
 \end{itemize}
 
-\subsubsection{\texorpdfstring{7. \texttt{data/\allowbreak{}README.\allowbreak{}md}, \texttt{data/\allowbreak{}manifest.\allowbreak{}csv}, \texttt{data/\allowbreak{}cards/\allowbreak{}<id>.\allowbreak{}md} (Create)}{7. , ,  (Create)}}\label{doc-docs-designs-applications-design--7-datareadmemd-datamanifestcsv-datacardsidmd-create}
+\subsubsection{\texorpdfstring{7. \texttt{data/README.md}, \texttt{data/manifest.csv}, \texttt{data/cards/\textless{}id\textgreater{}.md} (Create)}{7. data/README.md, data/manifest.csv, data/cards/\textless id\textgreater.md (Create)}}\label{doc-docs-designs-applications-design--7-datareadmemd-datamanifestcsv-datacardsidmd-create}
 
 \begin{itemize}
 \tightlist
@@ -4573,7 +4573,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} as in §"Data layout and provenance". The manifest is written by the first fetch and committed.
 \end{itemize}
 
-\subsubsection{\texorpdfstring{8. \texttt{results/\allowbreak{}apps/\allowbreak{}<case>/\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}} (Create, generated)}{8.  (Create, generated)}}\label{doc-docs-designs-applications-design--8-resultsappscase-create-generated}
+\subsubsection{\texorpdfstring{8. \texttt{results/apps/\textless{}case\textgreater{}/...} (Create, generated)}{8. results/apps/\textless case\textgreater/... (Create, generated)}}\label{doc-docs-designs-applications-design--8-resultsappscase-create-generated}
 
 \begin{itemize}
 \tightlist
@@ -4581,7 +4581,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} produced by \texttt{case run all} on real data and committed: reports, figures, figure CSVs, tables, provenance and run logs.
 \end{itemize}
 
-\subsubsection{\texorpdfstring{9. \texttt{.\allowbreak{}gitignore} and \texttt{pyproject.\allowbreak{}toml} (Modify)}{9.  and  (Modify)}}\label{doc-docs-designs-applications-design--9-gitignore-and-pyprojecttoml-modify}
+\subsubsection{\texorpdfstring{9. \texttt{.gitignore} and \texttt{pyproject.toml} (Modify)}{9. .gitignore and pyproject.toml (Modify)}}\label{doc-docs-designs-applications-design--9-gitignore-and-pyprojecttoml-modify}
 
 \begin{itemize}
 \tightlist
@@ -4598,7 +4598,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
     \begin{itemize}
     \tightlist
     \item
-      add \texttt{apps =\allowbreak{} ["scipy>=\allowbreak{}1.\allowbreak{}11",\allowbreak{} "pandas>=\allowbreak{}1.\allowbreak{}5",\allowbreak{} "matplotlib>=\allowbreak{}3.\allowbreak{}6",\allowbreak{} "rdata>=\allowbreak{}1.\allowbreak{}0"]} to \texttt{[project.\allowbreak{}optional-\allowbreak{}dependencies]};
+      add \texttt{apps =\allowbreak{} ["scipy>=\allowbreak{}1.11",\allowbreak{} "pandas>=\allowbreak{}1.5",\allowbreak{} "matplotlib>=\allowbreak{}3.6",\allowbreak{} "rdata>=\allowbreak{}1.0"]} to \texttt{[project.\allowbreak{}optional-\allowbreak{}dependencies]};
     \item
       add \texttt{krecord-\allowbreak{}kl-\allowbreak{}apps =\allowbreak{} "krecord\_\allowbreak{}kl.\allowbreak{}apps.\allowbreak{}cli:\allowbreak{}main"} to \texttt{[project.\allowbreak{}scripts]};
     \item
@@ -4621,7 +4621,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \item
     create \texttt{docs/\allowbreak{}apps.\allowbreak{}md} and \texttt{docs/\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}md};
   \item
-    add §11 "Record processes and applications" to \texttt{docs/\allowbreak{}theory.\allowbreak{}md}: R1--R10, with full proofs of R5 and R6 and their check identifiers;
+    add §11 "Record processes and applications" to \texttt{docs/\allowbreak{}theory.\allowbreak{}md}: R1–R10, with full proofs of R5 and R6 and their check identifiers;
   \item
     add rows to \texttt{docs/\allowbreak{}index.\allowbreak{}md};
   \item
@@ -4631,7 +4631,7 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \end{itemize}
 \end{itemize}
 
-\subsubsection{\texorpdfstring{11. \texttt{docs/\allowbreak{}designs/\allowbreak{}} (Create, this phase)}{11.  (Create, this phase)}}\label{doc-docs-designs-applications-design--11-docsdesigns-create-this-phase}
+\subsubsection{\texorpdfstring{11. \texttt{docs/designs/} (Create, this phase)}{11. docs/designs/ (Create, this phase)}}\label{doc-docs-designs-applications-design--11-docsdesigns-create-this-phase}
 
 \begin{itemize}
 \tightlist

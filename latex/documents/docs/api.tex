@@ -20,7 +20,7 @@ Everything listed here is importable from \texttt{krecord\_\allowbreak{}kl}, unl
   The mp functions never work below the caller\textquotesingle s current precision, so they can be differentiated with \texttt{mpmath.\allowbreak{}diff}.
 \end{itemize}
 
-\textbf{Exact decimal inputs.} A Python float such as \texttt{0.\allowbreak{}7} is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example \texttt{t=\allowbreak{}"0.\allowbreak{}7"}. Orders n, m, k, l and parent parameters are taken as binary doubles in both backends (record orders and k are integers, hence exact); a decimal order such as 0.2 is the double nearest 0.2.
+\textbf{Exact decimal inputs.} A Python float such as \texttt{0.7} is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example \texttt{t=\allowbreak{}"0.7"}. Orders n, m, k, l and parent parameters are taken as binary doubles in both backends (record orders and k are integers, hence exact); a decimal order such as 0.2 is the double nearest 0.2.
 
 \textbf{Errors and warnings.}
 
@@ -44,7 +44,7 @@ Everything listed here is importable from \texttt{krecord\_\allowbreak{}kl}, unl
   h\_a and ρ\_a are the hazard and reverse hazard of Gamma(a, 1).
 \end{itemize}
 
-\section{\texorpdfstring{Gamma-scale core (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}divergence})}{Gamma-scale core ()}}\label{doc-docs-api--gamma-scale-core-krecord_kldivergence}
+\section{\texorpdfstring{Gamma-scale core (\texttt{krecord\_kl.divergence})}{Gamma-scale core (krecord\_kl.divergence)}}\label{doc-docs-api--gamma-scale-core-krecord_kldivergence}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -67,14 +67,14 @@ Notes
 \endlastfoot
 \texttt{D(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & D\_\{n,m\}(s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) left-truncated at s & s may be an array or \texttt{inf}; D(n, n, ·) = 0 \\
 \texttt{D\_\allowbreak{}prime(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & dD/ds = h\_n{[}D − (r − 1 − ln r){]}, r = h\_m/h\_n & at s = 0, returns the right limit: 0 if n, m \textgreater{} 1, −1 if m = 1 \textless{} n, −inf otherwise \\
-\texttt{D\_\allowbreak{}past(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & D̄\_\{n,m\}(s) = ln{[}γ(m, s)/γ(n, s){]} + d L\_n(s)/γ(n, s) & s = 0 gives ln(n/m) + m/n − 1; s = inf gives H\_tot; centred form near the diagonal, at large orders and wherever the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, except where D̄ \textgreater{} \texttt{LARGE\_\allowbreak{}D} (1--8 ms per value; D34, D50) \\
+\texttt{D\_\allowbreak{}past(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & D̄\_\{n,m\}(s) = ln{[}γ(m, s)/γ(n, s){]} + d L\_n(s)/γ(n, s) & s = 0 gives ln(n/m) + m/n − 1; s = inf gives H\_tot; centred form near the diagonal, at large orders and wherever the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, except where D̄ \textgreater{} \texttt{LARGE\_\allowbreak{}D} (1–8 ms per value; D34, D50) \\
 \texttt{D\_\allowbreak{}past\_\allowbreak{}prime(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & dD̄/ds & s \textgreater{} 0 \\
-\texttt{D\_\allowbreak{}kvl(\allowbreak{}n,\allowbreak{} k,\allowbreak{} l,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & k-versus-l measure ln{[}Γ(n, ls/k)/Γ(n, s){]} + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) & s = −k ln F̄(t); centred form only where the closed or scaled form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, which happens near l/k = 1 (2--6 ms per value, against about 30--40 µs otherwise; D48) \\
+\texttt{D\_\allowbreak{}kvl(\allowbreak{}n,\allowbreak{} k,\allowbreak{} l,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & k-versus-l measure ln{[}Γ(n, ls/k)/Γ(n, s){]} + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s) & s = −k ln F̄(t); centred form only where the closed or scaled form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, which happens near l/k = 1 (2–6 ms per value, against about 30–40 µs otherwise; D48) \\
 \texttt{total\_\allowbreak{}kl(\allowbreak{}n,\allowbreak{} m,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & H\_tot = ln Γ(m) − ln Γ(n) + d ψ(n) & free of k and the parent; the float backend takes the mp value where the terms cancel by more than 100 \\
 \texttt{past\_\allowbreak{}kl\_\allowbreak{}limit\_\allowbreak{}at\_\allowbreak{}zero(\allowbreak{}n,\allowbreak{} m,\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{})} & ln(n/m) + m/n − 1 & \\
 \texttt{gamma\_\allowbreak{}hazard(\allowbreak{}a,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & h\_a(s) = 1/Z\_a(s) & \\
 \texttt{gamma\_\allowbreak{}reverse\_\allowbreak{}hazard(\allowbreak{}a,\allowbreak{} s,\allowbreak{} backend=\allowbreak{}"float",\allowbreak{} dps=\allowbreak{}30)} & ρ\_a(s) & \\
-\texttt{asymptotic\_\allowbreak{}coeffs(\allowbreak{}n,\allowbreak{} m,\allowbreak{} order=\allowbreak{}12)} & tuple of mpf c\_0 \ldots{} c\_order of D \textasciitilde{} Σ c\_j s\^{}\{−j\} & c₂ = d²/2, c₃ = d²(n − 3) − d³/3 \\
+\texttt{asymptotic\_\allowbreak{}coeffs(\allowbreak{}n,\allowbreak{} m,\allowbreak{} order=\allowbreak{}12)} & tuple of mpf c\_0 … c\_order of D \textasciitilde{} Σ c\_j s\^{}\{−j\} & c₂ = d²/2, c₃ = d²(n − 3) − d³/3 \\
 \texttt{asymptotic\_\allowbreak{}threshold(\allowbreak{}n,\allowbreak{} m,\allowbreak{} order=\allowbreak{}12,\allowbreak{} tol=\allowbreak{}1e-\allowbreak{}15)} & s from which the float backend uses the series & \\
 \texttt{asymptotic\_\allowbreak{}D(\allowbreak{}n,\allowbreak{} m,\allowbreak{} s,\allowbreak{} order=\allowbreak{}12)} & the truncated series (float) & \\
 \end{longtable}
@@ -87,22 +87,22 @@ Module constants:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{S\_\allowbreak{}SMALL =\allowbreak{} 1.\allowbreak{}0}: the upper end of the closed-form regime.
+  \texttt{S\_\allowbreak{}SMALL =\allowbreak{} 1.0}: the upper end of the closed-form regime.
 \item
-  \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER =\allowbreak{} 60}: the largest order handled by Gauss--Laguerre; larger orders use adaptive quadrature.
+  \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER =\allowbreak{} 60}: the largest order handled by Gauss–Laguerre; larger orders use adaptive quadrature.
 \item
-  \texttt{NEAR\_\allowbreak{}DIAGONAL =\allowbreak{} 0.\allowbreak{}25}: below this \textbar n − m\textbar, the small-s regime uses the centred Gauss--Legendre rule.
+  \texttt{NEAR\_\allowbreak{}DIAGONAL =\allowbreak{} 0.25}: below this \textbar n − m\textbar, the small-s regime uses the centred Gauss–Legendre rule.
 \item
   \texttt{ASYM\_\allowbreak{}ORDER =\allowbreak{} 12}, \texttt{ASYM\_\allowbreak{}TOL =\allowbreak{} 1e-\allowbreak{}15}.
 \item
-  \texttt{LARGE\_\allowbreak{}D =\allowbreak{} 50.\allowbreak{}0}: for orders above \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER}, where D exceeds this value the closed form built on the adaptive conditional log-mean replaces the centred form, which needs e\^{}D and overflows beyond about 709 (code review S2 and S5).
+  \texttt{LARGE\_\allowbreak{}D =\allowbreak{} 50.0}: for orders above \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER}, where D exceeds this value the closed form built on the adaptive conditional log-mean replaces the centred form, which needs e\^{}D and overflows beyond about 709 (code review S2 and S5).
 \item
   \texttt{PRIME\_\allowbreak{}SERIES\_\allowbreak{}TOL =\allowbreak{} 1e-\allowbreak{}12}: D′ uses the differentiated asymptotic series from the point where its last kept terms fall below this fraction of the leading term (about 0.5 s\_asym).
 \item
   \texttt{CANCEL\_\allowbreak{}MAX =\allowbreak{} 1e3}: the past measure uses its centred form where the closed form would cancel by more than this factor (and always for \textbar n − m\textbar{} \textless{} \texttt{NEAR\_\allowbreak{}DIAGONAL}), except where the closed value exceeds \texttt{LARGE\_\allowbreak{}D} (D50). The k-versus-l measure (D48) and the small-s closed form of D (D46) use the same factor.
 \end{itemize}
 
-\section{\texorpdfstring{Special functions (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}special})}{Special functions ()}}\label{doc-docs-api--special-functions-krecord_klspecial}
+\section{\texorpdfstring{Special functions (\texttt{krecord\_kl.special})}{Special functions (krecord\_kl.special)}}\label{doc-docs-api--special-functions-krecord_klspecial}
 
 These are scalar double-precision routines plus mpmath helpers.
 
@@ -115,7 +115,7 @@ These are scalar double-precision routines plus mpmath helpers.
 \item
   \texttt{scaled\_\allowbreak{}upper\_\allowbreak{}gamma\_\allowbreak{}minus\_\allowbreak{}one(\allowbreak{}a,\allowbreak{} x)}: Z\_a(x) − 1, without cancellation.
 \item
-  \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper(\allowbreak{}a,\allowbreak{} x)} = E{[}ln U \textbar{} U \textgreater{} x{]} and \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}lower(\allowbreak{}a,\allowbreak{} x)} = E{[}ln U \textbar{} U \textless{} x{]}, for U \textasciitilde{} Gamma(a, 1). For x \textgreater{} 2, \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses Gauss--Laguerre for a ≤ \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL} and adaptive quadrature above it.
+  \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper(\allowbreak{}a,\allowbreak{} x)} = E{[}ln U \textbar{} U \textgreater{} x{]} and \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}lower(\allowbreak{}a,\allowbreak{} x)} = E{[}ln U \textbar{} U \textless{} x{]}, for U \textasciitilde{} Gamma(a, 1). For x \textgreater{} 2, \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses Gauss–Laguerre for a ≤ \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL} and adaptive quadrature above it.
 \item
   \texttt{phi2(\allowbreak{}y)}: eʸ − 1 − y without cancellation (vectorised).
 \item
@@ -125,9 +125,9 @@ These are scalar double-precision routines plus mpmath helpers.
 \item
   \texttt{lower\_\allowbreak{}v\_\allowbreak{}quadrature(\allowbreak{}a,\allowbreak{} x)} and \texttt{upper\_\allowbreak{}v\_\allowbreak{}quadrature(\allowbreak{}a,\allowbreak{} x)}: adaptive quadrature for U \textasciitilde{} Gamma(a, 1) given U \textless{} x (in v = ln(x/U)) or U \textgreater{} x (in v = U − x). Each returns a function \texttt{E(\allowbreak{}g)} giving E{[}g(v){]}, with \texttt{E.\allowbreak{}phi2(\allowbreak{}yfun,\allowbreak{} mult=\allowbreak{}None)} for E{[}mult(v)(e\^{}Y − 1 − Y){]} formed in log space and \texttt{E.\allowbreak{}lnZ} for the log normaliser.
 \item
-  \texttt{gauss\_\allowbreak{}laguerre(\allowbreak{}N=\allowbreak{}80)}: Gauss--Laguerre nodes and log-weights (cached, read-only).
+  \texttt{gauss\_\allowbreak{}laguerre(\allowbreak{}N=\allowbreak{}80)}: Gauss–Laguerre nodes and log-weights (cached, read-only).
 \item
-  \texttt{gauss\_\allowbreak{}legendre(\allowbreak{}N=\allowbreak{}256)}: Gauss--Legendre nodes and weights (cached, read-only).
+  \texttt{gauss\_\allowbreak{}legendre(\allowbreak{}N=\allowbreak{}256)}: Gauss–Legendre nodes and weights (cached, read-only).
 \item
   \texttt{mp\_\allowbreak{}upper\_\allowbreak{}gamma}, \texttt{mp\_\allowbreak{}lower\_\allowbreak{}gamma}, \texttt{mp\_\allowbreak{}upper\_\allowbreak{}log\_\allowbreak{}moment} (J\_a), \texttt{mp\_\allowbreak{}lower\_\allowbreak{}log\_\allowbreak{}moment} (L\_a).
 \end{itemize}
@@ -137,12 +137,12 @@ Module constants:
 \begin{itemize}
 \tightlist
 \item
-  \texttt{GL\_\allowbreak{}NODES =\allowbreak{} 80}: the default number of Gauss--Laguerre nodes.
+  \texttt{GL\_\allowbreak{}NODES =\allowbreak{} 80}: the default number of Gauss–Laguerre nodes.
 \item
-  \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL =\allowbreak{} 60.\allowbreak{}0}: the largest order for which \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses the fixed Gauss--Laguerre rule. Above it the weight\textquotesingle s mass can lie beyond the largest node, 296.97 (code review S5).
+  \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL =\allowbreak{} 60.0}: the largest order for which \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses the fixed Gauss–Laguerre rule. Above it the weight\textquotesingle s mass can lie beyond the largest node, 296.97 (code review S5).
 \end{itemize}
 
-\section{\texorpdfstring{Parents (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}parents})}{Parents ()}}\label{doc-docs-api--parents-krecord_klparents}
+\section{\texorpdfstring{Parents (\texttt{krecord\_kl.parents})}{Parents (krecord\_kl.parents)}}\label{doc-docs-api--parents-krecord_klparents}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -166,12 +166,12 @@ F̄(x)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{Exponential(\allowbreak{}rate=\allowbreak{}1.\allowbreak{}0)} & rate \textgreater{} 0 & e\^{}\{−rate·x\} & decreasing \\
-\texttt{Weibull(\allowbreak{}c,\allowbreak{} scale=\allowbreak{}1.\allowbreak{}0)} & c, scale \textgreater{} 0 & exp(−(x/scale)\^{}c) & decreasing if c ≤ 1, else neither \\
+\texttt{Exponential(\allowbreak{}rate=\allowbreak{}1.0)} & rate \textgreater{} 0 & e\^{}\{−rate·x\} & decreasing \\
+\texttt{Weibull(\allowbreak{}c,\allowbreak{} scale=\allowbreak{}1.0)} & c, scale \textgreater{} 0 & exp(−(x/scale)\^{}c) & decreasing if c ≤ 1, else neither \\
 \texttt{FiniteRange(\allowbreak{}a,\allowbreak{} b)} & a, b \textgreater{} 0; support {[}0, b) & (1 − x/b)\^{}a & decreasing / constant / increasing for a \textgreater{} 1 / = 1 / \textless{} 1 \\
-\texttt{Uniform(\allowbreak{}b=\allowbreak{}1.\allowbreak{}0)} & = FiniteRange(1, b) & 1 − x/b & constant \\
-\texttt{PowerFunction(\allowbreak{}c,\allowbreak{} b=\allowbreak{}1.\allowbreak{}0)} & support {[}0, b) & 1 − (x/b)\^{}c & increasing / constant / decreasing for c \textgreater{} 1 / = 1 / \textless{} 1 \\
-\texttt{power2x(\allowbreak{})} & --- & PowerFunction(2, 1), i.e. f(x) = 2x & increasing \\
+\texttt{Uniform(\allowbreak{}b=\allowbreak{}1.0)} & = FiniteRange(1, b) & 1 − x/b & constant \\
+\texttt{PowerFunction(\allowbreak{}c,\allowbreak{} b=\allowbreak{}1.0)} & support {[}0, b) & 1 − (x/b)\^{}c & increasing / constant / decreasing for c \textgreater{} 1 / = 1 / \textless{} 1 \\
+\texttt{power2x(\allowbreak{})} & — & PowerFunction(2, 1), i.e. f(x) = 2x & increasing \\
 \texttt{FromScipy(\allowbreak{}frozen,\allowbreak{} density\_\allowbreak{}shape=\allowbreak{}"neither",\allowbreak{} name=\allowbreak{}None)} & a frozen scipy.stats law & its logsf & given; double precision only \\
 \end{longtable}
 }
@@ -214,7 +214,7 @@ F̄(x)
 
 Set \texttt{mp\_\allowbreak{}capable =\allowbreak{} False} if there is no mp implementation.
 
-\section{\texorpdfstring{Records (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}records})}{Records ()}}\label{doc-docs-api--records-krecord_klrecords}
+\section{\texorpdfstring{Records (\texttt{krecord\_kl.records})}{Records (krecord\_kl.records)}}\label{doc-docs-api--records-krecord_klrecords}
 
 \texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k=\allowbreak{}1,\allowbreak{} kind=\allowbreak{}"upper"|"lower")}: the nth upper or lower k-record.
 
@@ -234,7 +234,7 @@ Set \texttt{mp\_\allowbreak{}capable =\allowbreak{} False} if there is no mp imp
   \texttt{sample(\allowbreak{}size,\allowbreak{} rng=\allowbreak{}None)}: exact draws by the gamma representation.
 \end{itemize}
 
-\section{\texorpdfstring{Measures on the t-scale (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}measures}, upper records)}{Measures on the t-scale (, upper records)}}\label{doc-docs-api--measures-on-the-t-scale-krecord_klmeasures-upper-records}
+\section{\texorpdfstring{Measures on the t-scale (\texttt{krecord\_kl.measures}, upper records)}{Measures on the t-scale (krecord\_kl.measures, upper records)}}\label{doc-docs-api--measures-on-the-t-scale-krecord_klmeasures-upper-records}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -265,7 +265,7 @@ Value
 
 }
 
-\section{\texorpdfstring{Corrected bounds (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}bounds})}{Corrected bounds ()}}\label{doc-docs-api--corrected-bounds-krecord_klbounds}
+\section{\texorpdfstring{Corrected bounds (\texttt{krecord\_kl.bounds})}{Corrected bounds (krecord\_kl.bounds)}}\label{doc-docs-api--corrected-bounds-krecord_klbounds}
 
 Each function returns \texttt{Bound(\allowbreak{}statement,\allowbreak{} bound,\allowbreak{} value,\allowbreak{} holds,\allowbreak{} informative)}.
 
@@ -293,7 +293,7 @@ Statement
 
 }
 
-\section{\texorpdfstring{Characterisation (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}characterization\allowbreak{}})}{Characterisation ()}}\label{doc-docs-api--characterisation-krecord_klcharacterization}
+\section{\texorpdfstring{Characterisation (\texttt{krecord\_kl.characterization})}{Characterisation (krecord\_kl.characterization)}}\label{doc-docs-api--characterisation-krecord_klcharacterization}
 
 \begin{itemize}
 \tightlist
@@ -307,17 +307,17 @@ Statement
   \texttt{ConditioningWarn\allowbreak{}ing}.
 \end{itemize}
 
-\section{\texorpdfstring{Estimation (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}estimation})}{Estimation ()}}\label{doc-docs-api--estimation-krecord_klestimation}
+\section{\texorpdfstring{Estimation (\texttt{krecord\_kl.estimation})}{Estimation (krecord\_kl.estimation)}}\label{doc-docs-api--estimation-krecord_klestimation}
 
-\texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}sample,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} level=\allowbreak{}0.\allowbreak{}95)} returns \texttt{Estimate(\allowbreak{}value,\allowbreak{} ci\_\allowbreak{}low,\allowbreak{} ci\_\allowbreak{}high,\allowbreak{} level,\allowbreak{} se\_\allowbreak{}delta,\allowbreak{} s\_\allowbreak{}hat,\allowbreak{} sf\_\allowbreak{}hat,\allowbreak{} n\_\allowbreak{}exceed,\allowbreak{} n\_\allowbreak{}sample)}. A sample containing NaN raises \texttt{ValueError}.
+\texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}sample,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} level=\allowbreak{}0.95)} returns \texttt{Estimate(\allowbreak{}value,\allowbreak{} ci\_\allowbreak{}low,\allowbreak{} ci\_\allowbreak{}high,\allowbreak{} level,\allowbreak{} se\_\allowbreak{}delta,\allowbreak{} s\_\allowbreak{}hat,\allowbreak{} sf\_\allowbreak{}hat,\allowbreak{} n\_\allowbreak{}exceed,\allowbreak{} n\_\allowbreak{}sample)}. A sample containing NaN raises \texttt{ValueError}.
 
 \begin{itemize}
 \tightlist
 \item
-  The interval is the exact Clopper--Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
+  The interval is the exact Clopper–Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
 \end{itemize}
 
-\section{\texorpdfstring{Printed formulas (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}paper})}{Printed formulas ()}}\label{doc-docs-api--printed-formulas-krecord_klpaper}
+\section{\texorpdfstring{Printed formulas (\texttt{krecord\_kl.paper})}{Printed formulas (krecord\_kl.paper)}}\label{doc-docs-api--printed-formulas-krecord_klpaper}
 
 Every function returns \texttt{Claim(\allowbreak{}statement,\allowbreak{} claimed,\allowbreak{} true,\allowbreak{} holds,\allowbreak{} note,\allowbreak{} extra)}.
 
@@ -354,7 +354,7 @@ Printed item
 \texttt{eq\_\allowbreak{}4\_\allowbreak{}5(\allowbreak{}a,\allowbreak{} b,\allowbreak{} n,\allowbreak{} k,\allowbreak{} l,\allowbreak{} t)} & (4.5) \\
 \texttt{eq\_\allowbreak{}4\_\allowbreak{}6(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & (4.6) \\
 \texttt{eq\_\allowbreak{}5\_\allowbreak{}3\_\allowbreak{}rhs(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & right side of (5.3) \\
-\texttt{bound1\_\allowbreak{}claim}, \texttt{bound2\_\allowbreak{}claim}, \texttt{bound3\_\allowbreak{}claim(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & Bounds 1--3 with the paper\textquotesingle s f-monotonicity rules \\
+\texttt{bound1\_\allowbreak{}claim}, \texttt{bound2\_\allowbreak{}claim}, \texttt{bound3\_\allowbreak{}claim(\allowbreak{}P,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & Bounds 1–3 with the paper\textquotesingle s f-monotonicity rules \\
 \texttt{bound3\_\allowbreak{}threshold(\allowbreak{}n)} & e\^{}\{ψ(n)\} \\
 \texttt{example\_\allowbreak{}5\_\allowbreak{}1(\allowbreak{}n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} a,\allowbreak{} t)}, \texttt{example\_\allowbreak{}5\_\allowbreak{}2(\allowbreak{}n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)} & the two displays of each example \\
 \texttt{example\_\allowbreak{}thresholds(\allowbreak{}n=\allowbreak{}2,\allowbreak{} k=\allowbreak{}1,\allowbreak{} a=\allowbreak{}1)} & the exact failure thresholds \\
@@ -364,11 +364,11 @@ Printed item
 
 }
 
-\section{\texorpdfstring{Verification (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}verification})}{Verification ()}}\label{doc-docs-api--verification-krecord_klverification}
+\section{\texorpdfstring{Verification (\texttt{krecord\_kl.verification})}{Verification (krecord\_kl.verification)}}\label{doc-docs-api--verification-krecord_klverification}
 
-\texttt{run\_\allowbreak{}all(\allowbreak{}out\_\allowbreak{}dir=\allowbreak{}"results",\allowbreak{} quick=\allowbreak{}False,\allowbreak{} verbose=\allowbreak{}False)} runs checks C1--C24, writes \texttt{verification\_\allowbreak{}results.\allowbreak{}csv} and \texttt{verification\_\allowbreak{}log.\allowbreak{}txt}, and returns the rows. \texttt{FIELDS} lists the CSV columns.
+\texttt{run\_\allowbreak{}all(\allowbreak{}out\_\allowbreak{}dir=\allowbreak{}"results",\allowbreak{} quick=\allowbreak{}False,\allowbreak{} verbose=\allowbreak{}False)} runs checks C1–C24, writes \texttt{verification\_\allowbreak{}results.\allowbreak{}csv} and \texttt{verification\_\allowbreak{}log.\allowbreak{}txt}, and returns the rows. \texttt{FIELDS} lists the CSV columns.
 
-\section{\texorpdfstring{Plotting (\texttt{krecord\_\allowbreak{}kl.\allowbreak{}plotting}, needs matplotlib)}{Plotting (, needs matplotlib)}}\label{doc-docs-api--plotting-krecord_klplotting-needs-matplotlib}
+\section{\texorpdfstring{Plotting (\texttt{krecord\_kl.plotting}, needs matplotlib)}{Plotting (krecord\_kl.plotting, needs matplotlib)}}\label{doc-docs-api--plotting-krecord_klplotting-needs-matplotlib}
 
 \begin{itemize}
 \tightlist
@@ -389,7 +389,7 @@ python -m krecord_kl kl --parent SPEC --n N --m M [--k K] --t T [--mp DPS]
 
 SPEC is one of \texttt{exp:\allowbreak{}RATE}, \texttt{weibull:\allowbreak{}C[,\allowbreak{}SCALE]}, \texttt{finite:\allowbreak{}A,\allowbreak{}B}, \texttt{uniform:\allowbreak{}B} or \texttt{power:\allowbreak{}C[,\allowbreak{}B]}. The same commands are installed as the \texttt{krecord-\allowbreak{}kl} console script. In Python, \texttt{krecord\_\allowbreak{}kl.\allowbreak{}cli.\allowbreak{}main(\allowbreak{}argv=\allowbreak{}None)} runs the same commands (it returns the exit status), and \texttt{krecord\_\allowbreak{}kl.\allowbreak{}cli.\allowbreak{}parse\_\allowbreak{}parent(\allowbreak{}spec)} turns a SPEC string into a parent object. A domain error in \texttt{kl} (for example t outside the support) is printed as one line on stderr, with exit status 2.
 
-\section{\texorpdfstring{Scripts (\texttt{scripts/\allowbreak{}})}{Scripts ()}}\label{doc-docs-api--scripts-scripts}
+\section{\texorpdfstring{Scripts (\texttt{scripts/})}{Scripts (scripts/)}}\label{doc-docs-api--scripts-scripts}
 
 \begin{itemize}
 \tightlist

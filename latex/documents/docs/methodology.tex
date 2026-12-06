@@ -20,10 +20,10 @@ Who
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-R1--R7 & the seven independent single-pass reviewers of the paper \\
+R1–R7 & the seven independent single-pass reviewers of the paper \\
 A, B, C & the three members of the review panel of the paper \\
 Z, C, R & the three design reviewers \\
-code reviewer, rounds 1--2 & the iterative code review \\
+code reviewer, rounds 1–2 & the iterative code review \\
 panel A′, B′, C′ & the final multi-reviewer round on code and documentation \\
 \end{longtable}
 }
@@ -65,16 +65,16 @@ A verification script (\texttt{scripts/\allowbreak{}review\_\allowbreak{}verify\
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Checks C1--C19} were written in the first pass: simulation of the record definition, every lemma and example, the proof ingredients of Theorem 2.2, the monotonicity of D, and the bounds.
+  \textbf{Checks C1–C19} were written in the first pass: simulation of the record definition, every lemma and example, the proof ingredients of Theorem 2.2, the monotonicity of D, and the bounds.
 \item
-  \textbf{Checks C20--C23} were added after the reviews described below: the double-precision stable form, the distinct-index counterexample to Property 3, the limits of the past measure, and D′ near 0.
+  \textbf{Checks C20–C23} were added after the reviews described below: the double-precision stable form, the distinct-index counterexample to Property 3, the limits of the past measure, and D′ near 0.
 \item
   \textbf{Failure mode found.} A plain quadrature of J\_n(s) on {[}s, s + 1, s + 10, ∞) lost accuracy for s above about 50, and the first draft quoted wrong values of s²D(100). J\_n is now computed as ∂Γ(a, s)/∂a, which agrees with the exact integer recurrence to better than 10⁻²⁰ (C19).
 \end{itemize}
 
 The script produced a 241-row results table, \texttt{tests/\allowbreak{}data/\allowbreak{}review\_\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv}, which is now the regression fixture of this repository.
 
-\subsection{I.4 Independent reviewers (R1--R7)}\label{doc-docs-methodology--i4-independent-reviewers-r1r7}
+\subsection{I.4 Independent reviewers (R1–R7)}\label{doc-docs-methodology--i4-independent-reviewers-r1r7}
 
 Seven reviewers, each with a different brief, read the paper and the draft report independently. None saw the others\textquotesingle{} reports or the author\textquotesingle s conclusions. Each received the derivation standard. Their briefs and principal contributions:
 
@@ -277,9 +277,9 @@ Every finding was resolved by acceptance, partial acceptance or a reasoned rebut
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Small s.} The closed form was compared with Gauss--Laguerre on s ∈ {[}0.25, 2{]} for 42 pairs. They cross near s = 1, hence S\_SMALL = 1 (D13).
+  \textbf{Small s.} The closed form was compared with Gauss–Laguerre on s ∈ {[}0.25, 2{]} for 42 pairs. They cross near s = 1, hence S\_SMALL = 1 (D13).
 \item
-  \textbf{Mid-range.} Gauss--Laguerre on the centred form, at N = 80, 160 and 300, for s ∈ {[}2, s\_asym{]} and 18 pairs including (50, 1) and (1, 50). N = 80 gave ≤ 7 × 10⁻¹⁴; larger N was worse, because the weights underflow.
+  \textbf{Mid-range.} Gauss–Laguerre on the centred form, at N = 80, 160 and 300, for s ∈ {[}2, s\_asym{]} and 18 pairs including (50, 1) and (1, 50). N = 80 gave ≤ 7 × 10⁻¹⁴; larger N was worse, because the weights underflow.
 \item
   \textbf{Asymptotic series.} The symbolic derivation did not finish (development observation, not rerun). Exact per-pair arithmetic reproduced c₂ and c₃ and reached about 10⁻¹⁴ at s = 100 (D15).
 \item
@@ -287,7 +287,7 @@ Every finding was resolved by acceptance, partial acceptance or a reasoned rebut
 \item
   \textbf{D̄′.} At small s the direct form had an error of 1.4 × 10⁻⁴ for (20, 10) (2.5 × 10⁻⁶ with the conditional log-mean of code review fix S3; \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}); fixed by a covariance form (D18).
 \item
-  \textbf{Near the diagonal.} The closed form lost accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴; fixed by Gauss--Legendre on X = ln U (D17).
+  \textbf{Near the diagonal.} The closed form lost accuracy as ε/d², giving 1.8 × 10⁻⁸ at d = 10⁻⁴; fixed by Gauss–Legendre on X = ln U (D17).
 \item
   \textbf{Overflow.} Z\_a(s) overflowed for large a at small s; fixed with log-scaled forms.
 \end{enumerate}

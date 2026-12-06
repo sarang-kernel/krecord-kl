@@ -4,10 +4,10 @@
 \usepackage{fontspec}
 \usepackage{unicode-math}
 \directlua{luaotfload.add_fallback("krklfallback", {"Latin Modern Math:mode=node;"})}
-\defaultfontfeatures{Ligatures=TeXOff}
-\setmainfont{DejaVu Serif}[Scale=0.92,RawFeature={fallback=krklfallback}]
-\setsansfont{DejaVu Sans}[Scale=0.92,RawFeature={fallback=krklfallback}]
-\setmonofont{DejaVu Sans Mono}[Scale=0.85,RawFeature={fallback=krklfallback}]
+% TeX ligatures off on every font: a straight " or -- of the Markdown is printed as written
+\setmainfont{DejaVu Serif}[Scale=0.92,Ligatures=TeXOff,RawFeature={fallback=krklfallback}]
+\setsansfont{DejaVu Sans}[Scale=0.92,Ligatures=TeXOff,RawFeature={fallback=krklfallback}]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85,Ligatures=TeXOff,RawFeature={fallback=krklfallback}]
 \setmathfont{Latin Modern Math}
 \usepackage{xcolor}
 \usepackage{graphicx}
@@ -16,6 +16,7 @@
 \usepackage{pdflscape}
 \usepackage[skip=5pt plus 1pt]{parskip}
 \setlength{\emergencystretch}{3em}
+\tolerance=1000
 \usepackage{enumitem}
 \setlist{itemsep=1pt,topsep=3pt}
 \usepackage{caption}

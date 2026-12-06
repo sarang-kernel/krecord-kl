@@ -2,11 +2,11 @@
 \chapter{Review reports: applications toolkit design}\label{doc-docs-designs-applications-design-review-reports--review-reports-applications-toolkit-design}
 \label{doc-docs-designs-applications-design-review-reports}\docpath{docs/designs/applications\_design\_review\_reports.md}
 
-The complete reports of the ten reviewers, as returned. Line numbers refer to the version each reviewer read (version 1 for Reviewers A--F, version 1.1 for Reviewers G--J); those versions are not kept in the repository. The resolution of every finding is in \texttt{applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md}.
+The complete reports of the ten reviewers, as returned. Line numbers refer to the version each reviewer read (version 1 for Reviewers A–F, version 1.1 for Reviewers G–J); those versions are not kept in the repository. The resolution of every finding is in \texttt{applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md}.
 
 \section{Reviewer A (stage 5, zoom out, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-a-stage-5-zoom-out-on-version-1}
 
-\subsection{\texorpdfstring{REVIEW: \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md} (Zoom-Out audit)}{REVIEW:  (Zoom-Out audit)}}\label{doc-docs-designs-applications-design-review-reports--review-docsdesignsapplications_designmd-zoom-out-audit}
+\subsection{\texorpdfstring{REVIEW: \texttt{docs/designs/applications\_design.md} (Zoom-Out audit)}{REVIEW: docs/designs/applications\_design.md (Zoom-Out audit)}}\label{doc-docs-designs-applications-design-review-reports--review-docsdesignsapplications_designmd-zoom-out-audit}
 
 \textbf{Mode:} REVIEW. I have no tools, so the design was read against the pasted library docs and the checks CSV only. Every claim about code behaviour is marked \emph{reviewer inference}, and I could not run any code search for reuse.
 
@@ -19,7 +19,7 @@ The complete reports of the ten reviewers, as returned. Line numbers refer to th
 \item
   The R8 bound is correctly derived: data processing in both directions, with d(a‖b) symmetric under complement.
 \item
-  R1, R2, R3, R6 steps 1--4 and R9 are mathematically sound.
+  R1, R2, R3, R6 steps 1–4 and R9 are mathematically sound.
 \item
   The R5 proof sketch (reversed hazard, dispersive order, Chebyshev) is the correct mirror of Proposition B.
 \end{itemize}
@@ -33,7 +33,7 @@ The findings are about decision logic, scope, specification gaps and reuse, not 
 \paragraph{Z1. Gate verdict is undefined}\label{doc-docs-designs-applications-design-review-reports--z1-gate-verdict-is-undefined}
 
 \textbf{Severity:} Blocker
-\textbf{Lines:} 294, 341--345, 1033, 1130--1133, 82
+\textbf{Lines:} 294, 341–345, 1033, 1130–1133, 82
 
 CS2\textquotesingle s whole "decision supported" is "gate passes, so report return levels; gate fails, so report none". Table 2.2 has a "gate verdict" column. Nowhere is the rule stated.
 
@@ -44,31 +44,31 @@ Per series the design computes up to 3 k-values × upper/lower × forward/backwa
 \paragraph{Z2. N4 promises a serial-dependence test that does not exist, and the standard trend test is missing}\label{doc-docs-designs-applications-design-review-reports--z2-n4-promises-a-serial-dependence-test-that-does-not-exist-and-the-standard-trend-test-is-missing}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 82, 107, 704--720, 156
+\textbf{Lines:} 82, 107, 704–720, 156
 
 N4 says "the toolkit tests for the first three" (trends, serial dependence, ties). \texttt{checks.\allowbreak{}py} has no serial-dependence test. The design itself says record tests have "little power" (line 156), yet uses them as the primary admissibility gate.
 
-The standard hydrology gate is Mann--Kendall, which is Kendall\textquotesingle s τ against time (\texttt{scipy.\allowbreak{}stats.\allowbreak{}kendalltau}, reviewer inference on its adequacy). It is more powerful than record counts and is one line of code.
+The standard hydrology gate is Mann–Kendall, which is Kendall\textquotesingle s τ against time (\texttt{scipy.\allowbreak{}stats.\allowbreak{}kendalltau}, reviewer inference on its adequacy). It is more powerful than record counts and is one line of code.
 
 \textbf{Fix:} Add \texttt{kendalltau}-based trend and lag-1 autocorrelation gates. Keep the record counts as a diagnostic whose low power is shown (Fig 2.2). Correct line 82 to say what is actually tested.
 
 \paragraph{Z3. CS2 thresholds are data-driven, contradicting the design\textquotesingle s own exactness rules}\label{doc-docs-designs-applications-design-review-reports--z3-cs2-thresholds-are-data-driven-contradicting-the-designs-own-exactness-rules}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 83, 331, 1028, 1134, 66, 296--298
+\textbf{Lines:} 83, 331, 1028, 1134, 66, 296–298
 
 N5 and the risk row at 1134 say exact statements need t fixed before the data are seen. CS2\textquotesingle s t values are the T-year levels t\_T. These are estimated from the data, and no fixed absolute t is listed among the fixed parameters.
 
 At t\_T the coordinate is k ln T by construction (line 66). So the "coordinate with interval" in the reporting rule is degenerate there. The uncertainty belongs to t\_T, not to s.
 
-The nonparametric row "exact Clopper--Pearson inside the observed range" therefore has no defined t.
+The nonparametric row "exact Clopper–Pearson inside the observed range" therefore has no defined t.
 
 \textbf{Fix:} Either fix a small grid of absolute levels per series, or drop the exact-interval row from CS2. State plainly that return levels are model-based, and label them "chosen from the data".
 
 \paragraph{Z4. The binding "fixed sentence" is false for two of the three coordinate kinds}\label{doc-docs-designs-applications-design-review-reports--z4-the-binding-fixed-sentence-is-false-for-two-of-the-three-coordinate-kinds}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 93, 56--58, 1313
+\textbf{Lines:} 93, 56–58, 1313
 
 The sentence reads "the measure is a function of F̄(t) alone". That holds only for upper records at fixed k.
 
@@ -89,14 +89,14 @@ The sentence reads "the measure is a function of F̄(t) alone". That holds only 
 \paragraph{Z5. The replicate bound (R8) answers a question nobody has, and its probability division is inconsistent}\label{doc-docs-designs-applications-design-review-reports--z5-the-replicate-bound-r8-answers-a-question-nobody-has-and-its-probability-division-is-inconsistent}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 71, 207--217, 434, 817--831, 1067, 413 (Q4.2)
+\textbf{Lines:} 71, 207–217, 434, 817–831, 1067, 413 (Q4.2)
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{It measures a wasteful protocol.} The bound concerns a test that uses only residual observations above t. A real discrimination test would also use the exceedance count, whose rate Γ(n,s)/Γ(n) differs between indices. The "necessary N" is therefore for a protocol that discards information. The design concedes the scenario is rare (line 71: "this question arises only when early records are missing").
 \item
-  \textbf{It needs F.} The Neyman--Pearson statistic Σ ln U\_i uses U = kΛ(X). That requires F known, which contradicts the "distribution-free" framing.
+  \textbf{It needs F.} The Neyman–Pearson statistic Σ ln U\_i uses U = kΛ(X). That requires F known, which contradicts the "distribution-free" framing.
 \item
   \textbf{The division is inconsistent.} \texttt{cond\_\allowbreak{}prob} is Γ(n,s)/Γ(n) only (line 807). Under the m-direction of the max, the retention probability is Γ(m,s)/Γ(m).
 \item
@@ -108,7 +108,7 @@ The sentence reads "the measure is a function of F̄(t) alone". That holds only 
 \paragraph{Z6. The flagship safety guard has an unsafe default}\label{doc-docs-designs-applications-design-review-reports--z6-the-flagship-safety-guard-has-an-unsafe-default}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 587--588, 607, 502--505
+\textbf{Lines:} 587–588, 607, 502–505
 
 \texttt{coord\_\allowbreak{}from\_\allowbreak{}record\_\allowbreak{}counts(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{},\allowbreak{} all\_\allowbreak{}passed:\allowbreak{} bool =\allowbreak{} True)} raises \texttt{CensoredCountErr\allowbreak{}or} only if the caller passes False. The failure mode this prevents gave coverage 0.46 (R3), and the default bypasses it. CUJ 3 is only protected on the \texttt{coord\_\allowbreak{}from\_\allowbreak{}sequences} path.
 
@@ -157,12 +157,12 @@ The 30-minute-per-case criterion (M5) is unlikely to hold.
 \paragraph{Z9. Two case-study components are outside what the measure does}\label{doc-docs-designs-applications-design-review-reports--z9-two-case-study-components-are-outside-what-the-measure-does}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 246--250, 281, 299--302, 1019--1022, 1035, 1039, 121--122, 1152, 467
+\textbf{Lines:} 246–250, 281, 299–302, 1019–1022, 1035, 1039, 121–122, 1152, 467
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{CS1 Q1.2 (D1--D4 simulation).} It re-derives that the proof test beats record-breaking designs at a fixed load, which R9 already says. It does so with 80,000 simulations unrelated to the measure.
+  \textbf{CS1 Q1.2 (D1–D4 simulation).} It re-derives that the proof test beats record-breaking designs at a fixed load, which R9 already says. It does so with 80,000 simulations unrelated to the measure.
 \item
   \textbf{Venice r-largest with trend (Q2.4, Table 2.4, Fig 2.4).} This replicates Smith (1986) and Coles ch. 7. It contradicts the design\textquotesingle s own non-goal and out-of-scope lines ("one exception"), and it needs a hand-rolled optimiser (\texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev}).
 \item
@@ -184,7 +184,7 @@ The 30-minute-per-case criterion (M5) is unlikely to hold.
 \paragraph{Z10. The same demonstration is repeated and the reporting rule is heavy}\label{doc-docs-designs-applications-design-review-reports--z10-the-same-demonstration-is-repeated-and-the-reporting-rule-is-heavy}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 79, 85--91, 1020, 1023, 1040, 1053, 1057, 1074, 1068, 1066
+\textbf{Lines:} 79, 85–91, 1020, 1023, 1040, 1053, 1057, 1074, 1068, 1066
 
 \begin{itemize}
 \tightlist
@@ -224,7 +224,7 @@ These are specified but I cannot find them in any case, table, figure or CUJ:
 \paragraph{Z12. The architecture statement does not match the plan}\label{doc-docs-designs-applications-design-review-reports--z12-the-architecture-statement-does-not-match-the-plan}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 28, 546, 817--835, 704--720, 838, 858
+\textbf{Lines:} 28, 546, 817–835, 704–720, 838, 858
 
 Line 28 says all statistics live in one estimation layer. Rule 3 (line 546) says \texttt{transforms} and \texttt{design} never take data. But \texttt{design.\allowbreak{}threshold\_\allowbreak{}for\_\allowbreak{}information(\allowbreak{}sample=\allowbreak{}…)} takes a sample and builds quantile intervals. \texttt{np\_\allowbreak{}test\_\allowbreak{}size} simulates. \texttt{checks}, \texttt{insurance} and \texttt{extremes} all contain statistics.
 
@@ -233,18 +233,18 @@ Line 28 says all statistics live in one estimation layer. Rule 3 (line 546) says
 \paragraph{Z13. Hand-built infrastructure where standard tools exist}\label{doc-docs-designs-applications-design-review-reports--z13-hand-built-infrastructure-where-standard-tools-exist}
 
 \textbf{Severity:} Major (\emph{reviewer inference} on the exact scipy and pooch features)
-\textbf{Lines:} 886--898, 991, 790--791, 600, 1336
+\textbf{Lines:} 886–898, 991, 790–791, 600, 1336
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Data layer.} The manifest, SHA-256 verification, drift detection, \texttt{.\allowbreak{}prev} files and \texttt{-\allowbreak{}-\allowbreak{}accept-\allowbreak{}drift} re-implement what a download-cache package such as \texttt{pooch} provides (a 3-line hash table per file). Only the CRAN-tarball reader and the GHCN/USGS parsers are new.
 \item
-  \textbf{Kaplan--Meier and Greenwood.} The design computes Greenwood standard errors itself. \texttt{scipy.\allowbreak{}stats.\allowbreak{}ecdf(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}).\allowbreak{}sf.\allowbreak{}confidence\_\allowbreak{}interval(\allowbreak{})} should already give Greenwood-based bands.
+  \textbf{Kaplan–Meier and Greenwood.} The design computes Greenwood standard errors itself. \texttt{scipy.\allowbreak{}stats.\allowbreak{}ecdf(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}).\allowbreak{}sf.\allowbreak{}confidence\_\allowbreak{}interval(\allowbreak{})} should already give Greenwood-based bands.
 \item
-  \textbf{Clopper--Pearson.} \texttt{scipy.\allowbreak{}stats.\allowbreak{}binomtest(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}).\allowbreak{}proportion\_\allowbreak{}ci(\allowbreak{}method=\allowbreak{}'exact')} replaces the hand formula (line 600). The text also says "the same formula as \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}". Call the library path, not a copy.
+  \textbf{Clopper–Pearson.} \texttt{scipy.\allowbreak{}stats.\allowbreak{}binomtest(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}).\allowbreak{}proportion\_\allowbreak{}ci(\allowbreak{}method=\allowbreak{}'exact')} replaces the hand formula (line 600). The text also says "the same formula as \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}". Call the library path, not a copy.
 \item
-  \textbf{Dependency pin.} \texttt{rdata>=\allowbreak{}1.\allowbreak{}0} (line 1336) may not resolve; check it.
+  \textbf{Dependency pin.} \texttt{rdata>=\allowbreak{}1.0} (line 1336) may not resolve; check it.
 \end{itemize}
 
 \textbf{Fix:} Use the above, and check each pin before P1.
@@ -252,11 +252,11 @@ Line 28 says all statistics live in one estimation layer. Rule 3 (line 546) says
 \paragraph{Z14. CLI and report layer are larger than the journeys need}\label{doc-docs-designs-applications-design-review-reports--z14-cli-and-report-layer-are-larger-than-the-journeys-need}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 947--970, 904--925
+\textbf{Lines:} 947–970, 904–925
 
 There are 15 commands and 5 exit codes. \texttt{measure -\allowbreak{}-\allowbreak{}value C -\allowbreak{}-\allowbreak{}ci LO HI} asks a user to type a coordinate into a CLI. The report layer adds a \texttt{Report} class and a linter that checks headings and absolute paths.
 
-\textbf{Fix:} The reproduction journey (CUJ 1) needs \texttt{data fetch|verify}, \texttt{case run} and \texttt{report lint}. Put CUJ 2--4 in \texttt{docs/\allowbreak{}apps.\allowbreak{}md} as three-line Python snippets. Replace the Report class with templates and a \texttt{pytest} check of the required headings.
+\textbf{Fix:} The reproduction journey (CUJ 1) needs \texttt{data fetch|verify}, \texttt{case run} and \texttt{report lint}. Put CUJ 2–4 in \texttt{docs/\allowbreak{}apps.\allowbreak{}md} as three-line Python snippets. Replace the Report class with templates and a \texttt{pytest} check of the required headings.
 
 \paragraph{Z15. A synthetic stand-in for real data inside a "public data" case study}\label{doc-docs-designs-applications-design-review-reports--z15-a-synthetic-stand-in-for-real-data-inside-a-public-data-case-study}
 
@@ -270,7 +270,7 @@ If GHCN or USGS cannot be fetched, a report is generated from a model fitted to 
 \paragraph{Z16. Figure CSVs would republish the raw data}\label{doc-docs-designs-applications-design-review-reports--z16-figure-csvs-would-republish-the-raw-data}
 
 \textbf{Severity:} Major (\emph{reviewer inference} on the licence of the underlying data)
-\textbf{Lines:} 111, 908, 1008, 1020, 1039, 1329 vs 454, 1136, 1186--1189
+\textbf{Lines:} 111, 908, 1008, 1020, 1039, 1329 vs 454, 1136, 1186–1189
 
 Every figure ships with "the data behind it". For the empirical-CDF figure (1.1) and the annual-maxima panel (2.4) that is the raw glass-fibre strengths and Venice maxima. The risk row (line 1136) and Alternative F say no third-party data are committed.
 
@@ -279,7 +279,7 @@ Every figure ships with "the data behind it". For the empirical-CDF figure (1.1)
 \paragraph{Z17. No data-availability spike before the numerics}\label{doc-docs-designs-applications-design-review-reports--z17-no-data-availability-spike-before-the-numerics}
 
 \textbf{Severity:} Major
-\textbf{Lines:} 456, 1221, 1257--1258
+\textbf{Lines:} 456, 1221, 1257–1258
 
 No download was ever executed (line 456). The plan runs the first fetch in P2, after the whole numerical core. Dataset names, sizes and licences are all unconfirmed (kind (c), line 7). M5 is 30 of the 90 points.
 
@@ -297,7 +297,7 @@ By R1 the probability is (F̄(t\_T)/F̄(x))\^{}k. For ordinary i.i.d. records th
 \paragraph{Z19. R7\textquotesingle s check sits 2.5 standard errors off its target and is judged by an absolute tolerance}\label{doc-docs-designs-applications-design-review-reports--z19-r7s-check-sits-25-standard-errors-off-its-target-and-is-judged-by-an-absolute-tolerance}
 
 \textbf{Severity:} Nit (\emph{reviewer inference})
-\textbf{Lines:} 205, CSV rows 155--160
+\textbf{Lines:} 205, CSV rows 155–160
 
 The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) the SE of the mean is sqrt(3/20000) = 0.0122, so the deviation is about 2.5 SE. The script marks it "OK" because of an absolute tolerance, not an SE rule. It is probably chance, since P(N \textless{} 4) ≈ 0 at λ = 30. But the design quotes this check as the oracle (line 205, test at line 1090).
 
@@ -306,7 +306,7 @@ The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) th
 \paragraph{Z20. R5\textquotesingle s image interval is not as rigorous as stated, and "new" is overstated for Proposition E}\label{doc-docs-designs-applications-design-review-reports--z20-r5s-image-interval-is-not-as-rigorous-as-stated-and-new-is-overstated-for-proposition-e}
 
 \textbf{Severity:} Nit
-\textbf{Lines:} 181, 1135, 1184, 183--189
+\textbf{Lines:} 181, 1135, 1184, 183–189
 
 \begin{itemize}
 \tightlist
@@ -321,7 +321,7 @@ The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) th
 \paragraph{Z21. Bookkeeping slips}\label{doc-docs-designs-applications-design-review-reports--z21-bookkeeping-slips}
 
 \textbf{Severity:} Nit
-\textbf{Lines:} 603, 1319 vs 1081--1095, 1113 vs 1338, 1292, 738 vs 265, 615 vs 389, 856, 495
+\textbf{Lines:} 603, 1319 vs 1081–1095, 1113 vs 1338, 1292, 738 vs 265, 615 vs 389, 856, 495
 
 \begin{itemize}
 \tightlist
@@ -371,22 +371,22 @@ The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) th
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Make the CS2 decision rule defined and valid (Z1, Z2, Z3).} Write one pre-declared primary gate (Mann--Kendall plus autocorrelation, with α), fix the thresholds before data, and separate "fixed t, exact interval" from "model-based return level". CS2\textquotesingle s whole decision currently has no rule.
+  \textbf{Make the CS2 decision rule defined and valid (Z1, Z2, Z3).} Write one pre-declared primary gate (Mann–Kendall plus autocorrelation, with α), fix the thresholds before data, and separate "fixed t, exact interval" from "model-based return level". CS2\textquotesingle s whole decision currently has no rule.
 \item
-  \textbf{Shrink to what the measure supports (Z5, Z9--Z11, Z14, Z15).} Drop the R8 sample-size machinery, the CS1 design grid, the Venice r-largest and \texttt{carbon\_\allowbreak{}fibres}, the dead API, the repeated matched-parents panels, most of the CLI, and the synthetic fallback. Do a fetch spike first (Z17). This removes roughly a third of the specified surface.
+  \textbf{Shrink to what the measure supports (Z5, Z9–Z11, Z14, Z15).} Drop the R8 sample-size machinery, the CS1 design grid, the Venice r-largest and \texttt{carbon\_\allowbreak{}fibres}, the dead API, the repeated matched-parents panels, most of the CLI, and the synthetic fallback. Do a fetch spike first (Z17). This removes roughly a third of the specified surface.
 \item
   \textbf{Repair the guards and disclaimers that carry the design\textquotesingle s honesty claim (Z4, Z6, Z7, Z8).} Write the fixed sentence per coordinate kind, remove the \texttt{all\_\allowbreak{}passed=\allowbreak{}True} bypass, add the missing GEV bootstrap-coverage cell, and re-budget run times with the distribution-free trend-null shortcut.
 \end{enumerate}
 
 \section{Reviewer B (stage 5, inventive catalyst, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-b-stage-5-inventive-catalyst-on-version-1}
 
-\subsection{\texorpdfstring{Inventive Catalyst review: \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md}}{Inventive Catalyst review: }}\label{doc-docs-designs-applications-design-review-reports--inventive-catalyst-review-docsdesignsapplications_designmd}
+\subsection{\texorpdfstring{Inventive Catalyst review: \texttt{docs/designs/applications\_design.md}}{Inventive Catalyst review: docs/designs/applications\_design.md}}\label{doc-docs-designs-applications-design-review-reports--inventive-catalyst-review-docsdesignsapplications_designmd}
 
 \textbf{Mode:} REVIEW (strategic audit). \textbf{Standard:} Zoom Out.
 
-\textbf{Prerequisite check.} Passed. The objective is stated at lines 30--42: an applications toolkit that says plainly what the measure adds, estimates the one coordinate it depends on with correct uncertainty, and runs on public data with provenance.
+\textbf{Prerequisite check.} Passed. The objective is stated at lines 30–42: an applications toolkit that says plainly what the measure adds, estimates the one coordinate it depends on with correct uncertainty, and runs on public data with provenance.
 
-The central architectural move is sound. One estimation layer feeds one data-free transform layer (lines 28, 63, 543--547). This is a correct Segmentation that removes the main contradiction: featuring the measure versus misleading readers. The findings below are places where the design re-accepts a compromise its own structure already dissolves, or where a stated guarantee does not hold.
+The central architectural move is sound. One estimation layer feeds one data-free transform layer (lines 28, 63, 543–547). This is a correct Segmentation that removes the main contradiction: featuring the measure versus misleading readers. The findings below are places where the design re-accepts a compromise its own structure already dissolves, or where a stated guarantee does not hold.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -397,7 +397,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected Scope:} R5 (line 181); Goals (line 107); \texttt{interval\_\allowbreak{}image} (lines 638, 651--655); Alternative E (lines 1181--1184); Risk table (line 1135).
+  \textbf{Affected Scope:} R5 (line 181); Goals (line 107); \texttt{interval\_\allowbreak{}image} (lines 638, 651–655); Alternative E (lines 1181–1184); Risk table (line 1135).
 \item
   \textbf{False Compromise:} The design trades "rely on unproven monotonicity of D̄" against "evaluate D̄ on a 65-point grid". It then calls the grid image "valid without monotonicity". It is not.
 
@@ -418,7 +418,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \item
     Every D̄ interval for lower records and for retentions (CS1 and CS3) carries this unearned guarantee.
   \item
-    Each interval also costs about 65 \texttt{D\_\allowbreak{}past} calls at 1--8 ms each, which is roughly 0.5 s per interval.
+    Each interval also costs about 65 \texttt{D\_\allowbreak{}past} calls at 1–8 ms each, which is roughly 0.5 s per interval.
   \end{itemize}
 \item
   \textbf{Proposed Resolution:} Preliminary Action.
@@ -426,7 +426,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \begin{itemize}
   \tightlist
   \item
-    The sketch at lines 173--177 mirrors Proposition B step by step and is complete as far as I can check: log-concavity, then the quantile derivative 1/(p·r(Q\_b)), then dispersive order, then the Chebyshev step.
+    The sketch at lines 173–177 mirrors Proposition B step by step and is complete as far as I can check: log-concavity, then the quantile derivative 1/(p·r(Q\_b)), then dispersive order, then the Chebyshev step.
   \item
     Write the proof first, in P1, and map end points only, as \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl} already does.
   \item
@@ -454,7 +454,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \begin{itemize}
   \tightlist
   \item
-    It adds runtime to CS1--CS3 and pressure on the 30-minute and 2-minute budgets of M5.
+    It adds runtime to CS1–CS3 and pressure on the 30-minute and 2-minute budgets of M5.
   \item
     It also breaks the stated layering, because statistics leak into \texttt{transforms}, against Rule 3.
   \end{itemize}
@@ -481,7 +481,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected Scope:} \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} (line 615); \texttt{FittedModel.\allowbreak{}sample} (line 755); \texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev} (lines 777--781); Table 2.4 (line 1035); records fits (lines 332, 390).
+  \textbf{Affected Scope:} \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} (line 615); \texttt{FittedModel.\allowbreak{}sample} (line 755); \texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev} (lines 777–781); Table 2.4 (line 1035); records fits (lines 332, 390).
 \item
   \textbf{What is wrong:}
 
@@ -514,14 +514,14 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \textbf{Secondary Liabilities:} Every fit family must implement and test \texttt{sample}, including the trend and r-largest structure and declustering.
 \end{itemize}
 
-\subsubsection{F4: The Neyman--Pearson sample size and the replicate bound quietly assume a known parent, and condition only on index n}\label{doc-docs-designs-applications-design-review-reports--f4-the-neymanpearson-sample-size-and-the-replicate-bound-quietly-assume-a-known-parent-and-condition-only-on-index-n}
+\subsubsection{F4: The Neyman–Pearson sample size and the replicate bound quietly assume a known parent, and condition only on index n}\label{doc-docs-designs-applications-design-review-reports--f4-the-neymanpearson-sample-size-and-the-replicate-bound-quietly-assume-a-known-parent-and-condition-only-on-index-n}
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected Scope:} R8 (lines 207--211); \texttt{np\_\allowbreak{}test\_\allowbreak{}size} (lines 829--831); Q4.2 (line 414); Table 4.2 (line 1067).
+  \textbf{Affected Scope:} R8 (lines 207–211); \texttt{np\_\allowbreak{}test\_\allowbreak{}size} (lines 829–831); Q4.2 (line 414); Table 4.2 (line 1067).
 \item
   \textbf{What is wrong:}
 
@@ -557,7 +557,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Severity:} Major (reviewer inference)
 \item
-  \textbf{Affected Scope:} Line 332 (CS2 records-only cell); line 390 (CS3); \texttt{fit\_\allowbreak{}from\_\allowbreak{}records} (lines 783--785).
+  \textbf{Affected Scope:} Line 332 (CS2 records-only cell); line 390 (CS3); \texttt{fit\_\allowbreak{}from\_\allowbreak{}records} (lines 783–785).
 \item
   \textbf{What is wrong:}
 
@@ -593,7 +593,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Severity:} Major (YAGNI under the Zoom Out standard)
 \item
-  \textbf{Affected Scope:} Line 71 ("Record indices are usually observed by counting, so this question arises only when early records are missing"); Goals item 5 (line 109); lines 414, 816--818, 958; Table 4.2.
+  \textbf{Affected Scope:} Line 71 ("Record indices are usually observed by counting, so this question arises only when early records are missing"); Goals item 5 (line 109); lines 414, 816–818, 958; Table 4.2.
 \item
   \textbf{False Compromise:} The design accepts building and testing replicate bounds, NP simulation, CLI commands and a must-have table for a use case it itself calls marginal. The apparent reason is "four areas were requested" (Alternative H). But CS4 can satisfy that request with data-free tables.
 \item
@@ -627,7 +627,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected Scope:} Q2.1 (line 294); gate calls (lines 313--316); line 337; decision rule (lines 341--343); Table 2.2 "gate verdict" (line 1033); CS3 gates (lines 357--359).
+  \textbf{Affected Scope:} Q2.1 (line 294); gate calls (lines 313–316); line 337; decision rule (lines 341–343); Table 2.2 "gate verdict" (line 1033); CS3 gates (lines 357–359).
 \item
   \textbf{What is wrong:}
 
@@ -647,7 +647,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \def\labelenumi{\arabic{enumi}.}
   \tightlist
   \item
-    Pre-register one confirmatory statistic per series: \texttt{record\_\allowbreak{}trend\_\allowbreak{}test} at a fixed k, with a fixed α. It already combines the four Foster--Stuart counts.
+    Pre-register one confirmatory statistic per series: \texttt{record\_\allowbreak{}trend\_\allowbreak{}test} at a fixed k, with a fixed α. It already combines the four Foster–Stuart counts.
   \item
     Define how the jitter p-value range enters: for example, use the maximum p-value.
   \item
@@ -664,7 +664,7 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Severity:} Nit (Leverage Existing)
 \item
-  \textbf{Affected Scope:} Lines 454--485, 886--902 and 1309.
+  \textbf{Affected Scope:} Lines 454–485, 886–902 and 1309.
 \item
   \textbf{What is wrong:} A bespoke urllib-based fetcher with SHA-256 manifest, cache, drift detection and re-download is planned. The Python ecosystem has \texttt{pooch}, which provides registry-based fetch, a hash-verified cache and custom downloaders.
 \item
@@ -719,13 +719,13 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \begin{itemize}
   \tightlist
   \item
-    \textbf{Line 603 vs line 650:} "p̂ = 0 gives \ldots{} the measure 0" is wrong for the lower kind, where u = ∞ gives D̄ = H\_tot.
+    \textbf{Line 603 vs line 650:} "p̂ = 0 gives … the measure 0" is wrong for the lower kind, where u = ∞ gives D̄ = H\_tot.
   \item
     \textbf{Line 332 vs line 765:} \texttt{fit\_\allowbreak{}from\_\allowbreak{}records(\allowbreak{}seq,\allowbreak{} "gev",\allowbreak{} k)} is called, but the signature has no k argument.
   \item
     \textbf{Line 1040 vs line 738:} Figure 2.5 matches GEV and Gumbel, but \texttt{matched\_\allowbreak{}parents} offers neither family.
   \item
-    \textbf{Line 1319:} says "14 test files"; the table at lines 1081--1095 lists 13.
+    \textbf{Line 1319:} says "14 test files"; the table at lines 1081–1095 lists 13.
   \item
     \textbf{Line 60:} says V \textasciitilde{} Gamma(j, 1). It is Gamma(j) only on \{G\_j \textless{} λ\} (Proposition E step 4), which is the case on the conditioning event.
   \item
@@ -749,12 +749,12 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{F3:} Make every parametric bootstrap use \texttt{model.\allowbreak{}sample}/\texttt{model.\allowbreak{}refit} instead of \texttt{parent.\allowbreak{}rvs}. Otherwise the Venice r-largest comparison (Table 2.4) and the records-only fits are resampled from the wrong model.
 \item
-  \textbf{F7 (with F4--F6):} Give the stationarity gate one pre-registered confirmatory test and a stated verdict rule. In the same pass, label the NP sample size as known-F, report sequences under both hypotheses, and demote the replicate and NP machinery to nice-to-have.
+  \textbf{F7 (with F4–F6):} Give the stationarity gate one pre-registered confirmatory test and a stated verdict rule. In the same pass, label the NP sample size as known-F, report sequences under both hypotheses, and demote the replicate and NP machinery to nice-to-have.
 \end{enumerate}
 
 \section{Reviewer C (stage 6, comprehension, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-c-stage-6-comprehension-on-version-1}
 
-\subsection{\texorpdfstring{Comprehension review: \texttt{applications\_\allowbreak{}design.\allowbreak{}md} (lines 1--1362)}{Comprehension review:  (lines 1--1362)}}\label{doc-docs-designs-applications-design-review-reports--comprehension-review-applications_designmd-lines-11362}
+\subsection{\texorpdfstring{Comprehension review: \texttt{applications\_design.md} (lines 1–1362)}{Comprehension review: applications\_design.md (lines 1–1362)}}\label{doc-docs-designs-applications-design-review-reports--comprehension-review-applications_designmd-lines-11362}
 
 \subsubsection{What this proposes}\label{doc-docs-designs-applications-design-review-reports--what-this-proposes}
 
@@ -764,7 +764,7 @@ Every report must state what the measure adds, what it cannot do, and a fixed se
 
 \subsubsection{How the existing system works, per this document}\label{doc-docs-designs-applications-design-review-reports--how-the-existing-system-works-per-this-document}
 
-The library evaluates D\_\{n,m\}(s), the KL divergence between Gamma(n,1) and Gamma(m,1) both truncated to u \textgreater{} s (lines 13--17). Here s = −k ln F̄(t), and the result holds whatever the parent. Companion functions are \texttt{D\_\allowbreak{}past} (a "past" version, apparently truncated to u ≤ s; inferred from lines 171--179, never defined), \texttt{D\_\allowbreak{}kvl}, \texttt{invert\_\allowbreak{}D}, \texttt{recover\_\allowbreak{}survival}, \texttt{condition\_\allowbreak{}number} and \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl} (Clopper--Pearson). It also has \texttt{Parent} classes exposing hazard inverses and sampling.
+The library evaluates D\_\{n,m\}(s), the KL divergence between Gamma(n,1) and Gamma(m,1) both truncated to u \textgreater{} s (lines 13–17). Here s = −k ln F̄(t), and the result holds whatever the parent. Companion functions are \texttt{D\_\allowbreak{}past} (a "past" version, apparently truncated to u ≤ s; inferred from lines 171–179, never defined), \texttt{D\_\allowbreak{}kvl}, \texttt{invert\_\allowbreak{}D}, \texttt{recover\_\allowbreak{}survival}, \texttt{condition\_\allowbreak{}number} and \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl} (Clopper–Pearson). It also has \texttt{Parent} classes exposing hazard inverses and sampling.
 
 The document says the library\textquotesingle s t-scale measures cover upper records only. Lower records and claims are handled by wrappers that use the same curves. The document\textquotesingle s own new claims are Proposition B′ (D̄ increasing, a proof sketch) and Proposition E (order statistics of a Poisson number of claims). Everything else rests on repository documents the reader cannot see.
 
@@ -789,12 +789,12 @@ I recomputed these by hand and they agree with the document:
 \item
   The R1 and R6 mappings.
 \item
-  The Proposition B′ proof steps 1--3. Step 4 (convex order of centred variables) also holds, by a covariance (Chebyshev) argument.
+  The Proposition B′ proof steps 1–3. Step 4 (convex order of centred variables) also holds, by a covariance (Chebyshev) argument.
 \end{itemize}
 
 \subsubsection{Findings}\label{doc-docs-designs-applications-design-review-reports--findings_1}
 
-\textbf{F1 -- Major -- Core objects are not defined in the document (lines 13--17, 24, 48--60, 75, 134, 171, 417, 730, 1020).}
+\textbf{F1 – Major – Core objects are not defined in the document (lines 13–17, 24, 48–60, 75, 134, 171, 417, 730, 1020).}
 
 \begin{itemize}
 \tightlist
@@ -810,7 +810,7 @@ I recomputed these by hand and they agree with the document:
   \item
     Propositions A, A′, B and Corollaries C and D are cited by name, with only fragments of their content restated.
   \item
-    "Gate", "Foster--Stuart counts", "B10 life", "the review", "referee review", "Goel and Kumar" and "the lead" are undefined.
+    "Gate", "Foster–Stuart counts", "B10 life", "the review", "referee review", "Goel and Kumar" and "the lead" are undefined.
   \item
     The \texttt{Parent} interface (\texttt{cumhaz\_\allowbreak{}inv}, \texttt{neglogcdf\_\allowbreak{}inv}, \texttt{u\_\allowbreak{}of\_\allowbreak{}t}, \texttt{s\_\allowbreak{}of\_\allowbreak{}t}, \texttt{rvs}, \texttt{mp\_\allowbreak{}capable}) is used throughout but never described.
   \end{itemize}
@@ -832,7 +832,7 @@ I recomputed these by hand and they agree with the document:
   \end{itemize}
 \end{itemize}
 
-\textbf{F2 -- Major -- Key justification rests on unseen documents (lines 31--32, 1163, 6).}
+\textbf{F2 – Major – Key justification rests on unseen documents (lines 31–32, 1163, 6).}
 
 \begin{itemize}
 \tightlist
@@ -841,22 +841,22 @@ I recomputed these by hand and they agree with the document:
 \item
   \emph{Why it matters.} The document\textquotesingle s whole framing is that it replaced an earlier, wrong design. A reader cannot judge whether the replacement is complete.
 \item
-  \emph{Fix.} Add 3--4 bullets naming each discarded application and the one-line reason it reduces to F̄(t) inference.
+  \emph{Fix.} Add 3–4 bullets naming each discarded application and the one-line reason it reduces to F̄(t) inference.
 \end{itemize}
 
-\textbf{F3 -- Major -- Provenance of the numbers is contradictory (lines 7, 142, 456) (reviewer inference).}
+\textbf{F3 – Major – Provenance of the numbers is contradictory (lines 7, 142, 456) (reviewer inference).}
 
 \begin{itemize}
 \tightlist
 \item
   \emph{What is wrong.} Line 456 says every sandboxed kernel failed to start (7 attempts). Line 7 says all numbers come from a script whose output includes 20 000-sequence simulations and quadrature checks.
 \item
-  \emph{Why it matters.} The reader cannot tell where, when and with which Python, numpy, scipy and seed the checks ran. That undermines every "(checks: group \ldots)" citation.
+  \emph{Why it matters.} The reader cannot tell where, when and with which Python, numpy, scipy and seed the checks ran. That undermines every "(checks: group …)" citation.
 \item
   \emph{Fix.} State how the script was actually executed. Record versions, seed and the SHA-256 of \texttt{applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}csv}. If some numbers were not machine-produced, say so.
 \end{itemize}
 
-\textbf{F4 -- Major -- R8 and Q4.2 conflate truncation with a choice to condition (lines 69--71, 207--217, 807--809).}
+\textbf{F4 – Major – R8 and Q4.2 conflate truncation with a choice to condition (lines 69–71, 207–217, 807–809).}
 
 \begin{itemize}
 \tightlist
@@ -880,7 +880,7 @@ I recomputed these by hand and they agree with the document:
   \emph{Fix.} Define the scenario explicitly. If t truncates the data (records below t are unobserved), use the full per-sequence KL, indicator included. If not, bound with H\_tot. Rename the current quantity "sequences needed by a test that uses only conditioned records". Also say s is assumed known, which is not true in practice.
 \end{itemize}
 
-\textbf{F5 -- Major -- Radius conclusions are over-generalised (lines 173, 226, 236; own table lines 197--203) (reviewer inference).}
+\textbf{F5 – Major – Radius conclusions are over-generalised (lines 173, 226, 236; own table lines 197–203) (reviewer inference).}
 
 \begin{itemize}
 \tightlist
@@ -902,7 +902,7 @@ I recomputed these by hand and they agree with the document:
   \emph{Fix.} Restrict the claim to the tabulated pairs. Add the high-n adjacent case, which Table 4.1 can show with (6,5) or (7,6) and ε = 0.1. State that the radius can be 0 (the whole range is already within ε).
 \end{itemize}
 
-\textbf{F6 -- Major -- The reporting rule is vacuous or contradicted for return-level rows (lines 66, 83, 85--91, 298, 345, 1032--1035, 1134).}
+\textbf{F6 – Major – The reporting rule is vacuous or contradicted for return-level rows (lines 66, 83, 85–91, 298, 345, 1032–1035, 1134).}
 
 \begin{itemize}
 \tightlist
@@ -911,22 +911,22 @@ I recomputed these by hand and they agree with the document:
 \item
   \emph{Why it matters.} The uncertainty is entirely in t\_T. But t\_T is data-derived, and line 1134 says data-driven thresholds lose exact coverage.
 \item
-  \emph{Fix.} For return-period rows report t\_T with its interval and D(k ln T) labelled as a constant. Drop "s at t\_T" and say the rule\textquotesingle s items 2--4 do not apply there. Where t is fixed in advance (a proof load, a retention), keep the rule as written.
+  \emph{Fix.} For return-period rows report t\_T with its interval and D(k ln T) labelled as a constant. Drop "s at t\_T" and say the rule\textquotesingle s items 2–4 do not apply there. Where t is fixed in advance (a proof load, a retention), keep the rule as written.
 \end{itemize}
 
-\textbf{F7 -- Major -- The gate verdict rule is undefined, though CS2 hinges on it (lines 294, 341--343, 1033, 1133).}
+\textbf{F7 – Major – The gate verdict rule is undefined, though CS2 hinges on it (lines 294, 341–343, 1033, 1133).}
 
 \begin{itemize}
 \tightlist
 \item
-  \emph{What is wrong.} The α level is not stated. Nothing says how forward and backward tests are combined across k = 1--3, how the jitter p-value range (min, median, max) becomes pass or fail, or whether any multiplicity correction applies.
+  \emph{What is wrong.} The α level is not stated. Nothing says how forward and backward tests are combined across k = 1–3, how the jitter p-value range (min, median, max) becomes pass or fail, or whether any multiplicity correction applies.
 \item
   \emph{Why it matters.} "If the gate passes, report return levels; if it fails, do not" is the case study\textquotesingle s decision. With about 5 records per 100 values (line 156) a pass is mostly weakness. Line 1133 acknowledges this, yet the decision text still says "admissible".
 \item
   \emph{Fix.} Write the rule down: α, the combining rule, the jitter rule (for example use the maximum p-value). Report an overall "not rejected" statement, not "admissible", and state the power at the tested slopes from Figure 2.2.
 \end{itemize}
 
-\textbf{F8 -- Major -- The design metric and the R9 comparison break down at small counts (lines 222, 277, 1013, 1019, 1022, 1062, 1073) (reviewer inference).}
+\textbf{F8 – Major – The design metric and the R9 comparison break down at small counts (lines 222, 277, 1013, 1019, 1022, 1062, 1073) (reviewer inference).}
 
 \begin{itemize}
 \tightlist
@@ -936,7 +936,7 @@ I recomputed these by hand and they agree with the document:
   \begin{itemize}
   \tightlist
   \item
-    With F(1.0) of roughly 0.05--0.1 and N = 20, an empirical count of zero occurs with probability around 0.12--0.35, so ln F̂ = −∞ and the sd is undefined.
+    With F(1.0) of roughly 0.05–0.1 and N = 20, an empirical count of zero occurs with probability around 0.12–0.35, so ln F̂ = −∞ and the sd is undefined.
   \item
     CS4\textquotesingle s grid includes p = 0.01 with N = 50, so Np = 0.5 and most replications give ŝ = ∞. The R9 delta-method formula is asymptotic and needs Np ≫ 1.
   \item
@@ -946,12 +946,12 @@ I recomputed these by hand and they agree with the document:
   \emph{Fix.} Use a metric defined at zero counts: relative RMSE of F̂, or the mean width of the exact interval with its coverage. Choose (p, N) with Np ≥ about 20 for the formula-\allowbreak{}versus-\allowbreak{}simulation check, and define how N maps to R for the random-length designs.
 \end{itemize}
 
-\textbf{F9 -- Major -- Run-time and acceptance are likely unreachable as specified (lines 1013, 1028, 1062, 1084, 1111, 1216) (reviewer inference; I could not run code).}
+\textbf{F9 – Major – Run-time and acceptance are likely unreachable as specified (lines 1013, 1028, 1062, 1084, 1111, 1216) (reviewer inference; I could not run code).}
 
 \begin{itemize}
 \tightlist
 \item
-  \emph{What is wrong.} Coverage of the parametric bootstrap needs reps × B refits: 4000 × 999 ≈ 4×10⁶ fits per scenario. At 5--20 ms per scipy fit that is several hours to about a day per scenario, against a 30-minute cap for the whole case.
+  \emph{What is wrong.} Coverage of the parametric bootstrap needs reps × B refits: 4000 × 999 ≈ 4×10⁶ fits per scenario. At 5–20 ms per scipy fit that is several hours to about a day per scenario, against a 30-minute cap for the whole case.
 
   \begin{itemize}
   \tightlist
@@ -980,7 +980,7 @@ I recomputed these by hand and they agree with the document:
   \end{itemize}
 \end{itemize}
 
-\textbf{F10 -- Major -- Internal contradictions between layering rules, lint and acceptance (lines 28, 98, 546, 720, 819--835, 921--926, 1112, 1129).}
+\textbf{F10 – Major – Internal contradictions between layering rules, lint and acceptance (lines 28, 98, 546, 720, 819–835, 921–926, 1112, 1129).}
 
 \begin{itemize}
 \tightlist
@@ -1000,17 +1000,17 @@ I recomputed these by hand and they agree with the document:
   \emph{Fix.} Reword Rule 3 to the real split, for example "estimation of coordinates lives in \texttt{coords}, \texttt{fitting} and \texttt{checks}". Either add the reporting-rule and matched-panel checks to \texttt{lint} (for example required column names in the CSVs) or remove the claims from M6 and the Risks table.
 \end{itemize}
 
-\textbf{F11 -- Major -- A specified test will fail by construction (line 1087).}
+\textbf{F11 – Major – A specified test will fail by construction (line 1087).}
 
 \begin{itemize}
 \tightlist
 \item
-  \emph{What is wrong.} "\texttt{record\_\allowbreak{}count\_\allowbreak{}test} size under the null \ldots{} rejection rate within 3 MC SE of α." The test is exact and discrete, with about 5--15 records. Its attainable sizes jump, so the realised rate is ≤ α and can be far below it.
+  \emph{What is wrong.} "\texttt{record\_\allowbreak{}count\_\allowbreak{}test} size under the null … rejection rate within 3 MC SE of α." The test is exact and discrete, with about 5–15 records. Its attainable sizes jump, so the realised rate is ≤ α and can be far below it.
 \item
   \emph{Fix.} Test that the rate is ≤ α + 3 SE, and separately that p-values are super-uniform (P(p ≤ x) ≤ x at the atoms).
 \end{itemize}
 
-\textbf{F12 -- Major -- No use case where the information reading is operationally needed (lines 71, 189, 363--364, 399).}
+\textbf{F12 – Major – No use case where the information reading is operationally needed (lines 71, 189, 363–364, 399).}
 
 \begin{itemize}
 \tightlist
@@ -1022,7 +1022,7 @@ I recomputed these by hand and they agree with the document:
   \emph{Fix.} Add one use case in which the first records of a long climate or reliability series are unobserved, so the index n is unknown. Alternatively, shrink CS3\textquotesingle s retention-KL part to a documented table and state plainly that the quantity has no decision use.
 \end{itemize}
 
-\textbf{F13 -- Major -- \texttt{matched\_\allowbreak{}parents} cannot build the parents the case studies need (lines 427, 738, 1040, 1074).}
+\textbf{F13 – Major – \texttt{matched\_\allowbreak{}parents} cannot build the parents the case studies need (lines 427, 738, 1040, 1074).}
 
 \begin{itemize}
 \tightlist
@@ -1032,7 +1032,7 @@ I recomputed these by hand and they agree with the document:
   \emph{Fix.} Add "gev" and "gumbel", with the equations that fix the extra parameters. Give the lower-kind and Poisson-kind formulas explicitly.
 \end{itemize}
 
-\textbf{F14 -- Major -- The bootstrap specification is inconsistent (lines 615, 755, 389, 777--781) (reviewer inference).}
+\textbf{F14 – Major – The bootstrap specification is inconsistent (lines 615, 755, 389, 777–781) (reviewer inference).}
 
 \begin{itemize}
 \tightlist
@@ -1042,11 +1042,11 @@ I recomputed these by hand and they agree with the document:
   \emph{Fix.} Specify that \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} uses \texttt{model.\allowbreak{}sample}, and describe each family\textquotesingle s sampler (including random N for the spliced model). Report the CS4 coverage of the 100-year-level bootstrap in CS2\textquotesingle s text.
 \end{itemize}
 
-\textbf{N1 -- Nit -- R7 misstates a classical fact (line 205).} "The r largest claims minus the (r+1)th are i.i.d. Exp(a)" is wrong. They are the order statistics of r i.i.d. Exp(a) variables. Their sum is Gamma(r, a), so the conclusion holds. Fix the wording before it is copied into \texttt{docs/\allowbreak{}theory.\allowbreak{}md}.
+\textbf{N1 – Nit – R7 misstates a classical fact (line 205).} "The r largest claims minus the (r+1)th are i.i.d. Exp(a)" is wrong. They are the order statistics of r i.i.d. Exp(a) variables. Their sum is Gamma(r, a), so the conclusion holds. Fix the wording before it is copied into \texttt{docs/\allowbreak{}theory.\allowbreak{}md}.
 
-\textbf{N2 -- Nit -- "Valid without monotonicity" is overstated (lines 181, 651--655, 1184).} A 65-point grid minimum and maximum is an approximation. An interior extremum between grid points can be missed. The end-point test is a good safeguard. Say "valid up to grid resolution unless monotonicity is proved".
+\textbf{N2 – Nit – "Valid without monotonicity" is overstated (lines 181, 651–655, 1184).} A 65-point grid minimum and maximum is an approximation. An interior extremum between grid points can be missed. The end-point test is a good safeguard. Say "valid up to grid resolution unless monotonicity is proved".
 
-\textbf{N3 -- Nit -- Misuse-prone defaults and signatures (lines 587--588, 603, 767).}
+\textbf{N3 – Nit – Misuse-prone defaults and signatures (lines 587–588, 603, 767).}
 
 \begin{itemize}
 \tightlist
@@ -1058,27 +1058,27 @@ I recomputed these by hand and they agree with the document:
   \texttt{nelson\_\allowbreak{}aalen\_\allowbreak{}from\_\allowbreak{}record\_\allowbreak{}values} takes \texttt{k} but not the record kind.
 \end{itemize}
 
-\textbf{N4 -- Nit -- Simulation checks lack tolerances (lines 142, 191--193, 205).} Only R3 gives an MC SE. R7\textquotesingle s mean of 2.969 is about 2.5 SE below 3 (SE ≈ 0.012 at 20 000 periods), and the text calls it agreement. State a tolerance rule for every simulated check.
+\textbf{N4 – Nit – Simulation checks lack tolerances (lines 142, 191–193, 205).} Only R3 gives an MC SE. R7\textquotesingle s mean of 2.969 is about 2.5 SE below 3 (SE ≈ 0.012 at 20 000 periods), and the text calls it agreement. State a tolerance rule for every simulated check.
 
-\textbf{N5 -- Nit -- Pytest markers conflict (lines 514, 1079, 1338, 1355).} \texttt{addopts =\allowbreak{} "-\allowbreak{}m 'not slow and not network and not data'"} deselects those tests, but CUJ5 says they are skipped with reason "network". \texttt{-\allowbreak{}-\allowbreak{}run-\allowbreak{}network} duplicates the marker mechanism. A command-line \texttt{-\allowbreak{}m} replaces \texttt{addopts}, so \texttt{-\allowbreak{}m slow} could pull in data-dependent slow tests. Choose one mechanism and spell out the combined expression.
+\textbf{N5 – Nit – Pytest markers conflict (lines 514, 1079, 1338, 1355).} \texttt{addopts =\allowbreak{} "-\allowbreak{}m 'not slow and not network and not data'"} deselects those tests, but CUJ5 says they are skipped with reason "network". \texttt{-\allowbreak{}-\allowbreak{}run-\allowbreak{}network} duplicates the marker mechanism. A command-line \texttt{-\allowbreak{}m} replaces \texttt{addopts}, so \texttt{-\allowbreak{}m slow} could pull in data-dependent slow tests. Choose one mechanism and spell out the combined expression.
 
-\textbf{N6 -- Nit -- κ is not always a probability sensitivity (lines 75, 633, 657).} For the Poisson kind κ is taken against μ, which is not a probability. The comment on line 633 says "the probability". Say "against F̄(t) (via μ = λF̄(t))".
+\textbf{N6 – Nit – κ is not always a probability sensitivity (lines 75, 633, 657).} For the Poisson kind κ is taken against μ, which is not a probability. The comment on line 633 says "the probability". Say "against F̄(t) (via μ = λF̄(t))".
 
-\textbf{N7 -- Nit -- Non-integer indices are silently allowed (lines 577, 587, 637, 669).} \texttt{n}, \texttt{m} and \texttt{k} are floats in the API, but record order is integer in \texttt{RecordSequence} and in R1 and R2. State the allowed domain and say what a fractional k means.
+\textbf{N7 – Nit – Non-integer indices are silently allowed (lines 577, 587, 637, 669).} \texttt{n}, \texttt{m} and \texttt{k} are floats in the API, but record order is integer in \texttt{RecordSequence} and in R1 and R2. State the allowed domain and say what a fractional k means.
 
-\textbf{N8 -- Nit -- Data-set facts depend on documentation never fetched (lines 7, 307, 461, 780).}
+\textbf{N8 – Nit – Data-set facts depend on documentation never fetched (lines 7, 307, 461, 780).}
 
 \begin{itemize}
 \tightlist
 \item
-  CS2 uses 1887--2011 (the \texttt{venice2} data set), but the 1935 six-value year belongs to \texttt{venice}.
+  CS2 uses 1887–2011 (the \texttt{venice2} data set), but the 1935 six-value year belongs to \texttt{venice}.
 \item
   From my recollection \texttt{evd} and \texttt{ismev} differ in which Venice object has 10 columns. This is unverified, so check at fetch time.
 \item
   Several sizes are "kind (c)", as line 7 itself says.
 \end{itemize}
 
-\textbf{N9 -- Nit -- \texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev} implementation hazards (lines 777--779).}
+\textbf{N9 – Nit – \texttt{fit\_\allowbreak{}rlargest\_\allowbreak{}gev} implementation hazards (lines 777–779).}
 
 \begin{itemize}
 \tightlist
@@ -1090,13 +1090,13 @@ I recomputed these by hand and they agree with the document:
   scipy\textquotesingle s genextreme shape is c = −ξ. Note the convention.
 \end{itemize}
 
-\textbf{N10 -- Nit -- The trend test is one-sided with no \texttt{alternative} parameter (lines 731--735).} It cannot detect a downward trend. Add \texttt{alternative}, or state the limitation in CS2.
+\textbf{N10 – Nit – The trend test is one-sided with no \texttt{alternative} parameter (lines 731–735).} It cannot detect a downward trend. Add \texttt{alternative}, or state the limitation in CS2.
 
-\textbf{N11 -- Nit -- Partial scoring for M5 is undefined (line 1111).} CS2 has four data sets but "7.5 per case". "Scores 0 for that data set\textquotesingle s sections" has no allocation.
+\textbf{N11 – Nit – Partial scoring for M5 is undefined (line 1111).} CS2 has four data sets but "7.5 per case". "Scores 0 for that data set\textquotesingle s sections" has no allocation.
 
-\textbf{N12 -- Nit -- CUJ2 needs manual copy-paste (lines 498--499).} The user must copy the printed coordinate and interval into a second \texttt{measure} call. Add \texttt{-\allowbreak{}-\allowbreak{}measure N M} to \texttt{coord}, or let \texttt{measure} read the coordinate output.
+\textbf{N12 – Nit – CUJ2 needs manual copy-paste (lines 498–499).} The user must copy the printed coordinate and interval into a second \texttt{measure} call. Add \texttt{-\allowbreak{}-\allowbreak{}measure N M} to \texttt{coord}, or let \texttt{measure} read the coordinate output.
 
-\textbf{N13 -- Nit -- D1 and D2 are equivalent for nonparametric F̂(t) (lines 246--250, 281).} Full destructive testing and a proof test give the same binomial estimate per fibre loaded. D2 dominates on fibres destroyed. This is analytic, so simulate only the parametric and records-based designs.
+\textbf{N13 – Nit – D1 and D2 are equivalent for nonparametric F̂(t) (lines 246–250, 281).} Full destructive testing and a proof test give the same binomial estimate per fibre loaded. D2 dominates on fibres destroyed. This is analytic, so simulate only the parametric and records-based designs.
 
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_1}
 
@@ -1139,13 +1139,13 @@ I recomputed these by hand and they agree with the document:
 
 \section{Reviewer D (stage 7, design critic, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-d-stage-7-design-critic-on-version-1}
 
-\subsection{\texorpdfstring{Design Critic review: \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md} (lines 1--1250)}{Design Critic review:  (lines 1--1250)}}\label{doc-docs-designs-applications-design-review-reports--design-critic-review-docsdesignsapplications_designmd-lines-11250}
+\subsection{\texorpdfstring{Design Critic review: \texttt{docs/designs/applications\_design.md} (lines 1–1250)}{Design Critic review: docs/designs/applications\_design.md (lines 1–1250)}}\label{doc-docs-designs-applications-design-review-reports--design-critic-review-docsdesignsapplications_designmd-lines-11250}
 
 Mode: REVIEW. Standards applied: Feature Specification Standard to the whole document, and the Derivation standard to "Mathematical basis". Nothing was executed; items marked \emph{reviewer inference} depend on hand calculation, on code I could not run, or on my recollection of the public data sets.
 
 \textbf{Overall:} not ready. One stated result (the sequence-count bound in R8) is false, the enforcement of the R3 hypothesis is unsound, and the 30-minute acceptance budget is contradicted by the document\textquotesingle s own Monte Carlo sizes. The Proposition A framing is honest in most places, but the binding "fixed sentence" is wrong for two of the three coordinate kinds.
 
-\subsubsection{1. Verdicts on R0--R10}\label{doc-docs-designs-applications-design-review-reports--1-verdicts-on-r0r10}
+\subsubsection{1. Verdicts on R0–R10}\label{doc-docs-designs-applications-design-review-reports--1-verdicts-on-r0r10}
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -1166,7 +1166,7 @@ Note
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-R0 & True (repository) & Consistent with \texttt{theory.\allowbreak{}md} §2--6, §10. κ is the conditioning of h ↦ F̄, not of h ↦ t* (see F14). \\
+R0 & True (repository) & Consistent with \texttt{theory.\allowbreak{}md} §2–6, §10. κ is the conditioning of h ↦ F̄, not of h ↦ t* (see F14). \\
 R1 & True & Poisson-process representation, the Poisson count under pass-t and the Markov property all follow from Lemma 2.1 applied to F̄\^{}k. \\
 R2 & True & Indicators are independent Bernoulli(k/i); mean and variance are right. \\
 R3 & True as stated; enforcement unsound & The hypothesis is a stopping rule, but the code checks a data condition (F2). "New" is generous for a one-line corollary of R1. \\
@@ -1184,7 +1184,7 @@ R10 & Table true; general remark \textbf{false} & For (n, m) = (51, 50), H\_tot 
 
 \subsubsection{2. Quoted numbers against the check CSV}\label{doc-docs-designs-applications-design-review-reports--2-quoted-numbers-against-the-check-csv}
 
-All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 205, 214--217, 222, 230--234, 345, 1132, 1173 and 1178 match the CSV to the printed digits. Three exceptions:
+All quoted values in lines 66, 74, 142, 150–154, 164–165, 192–193, 199–203, 205, 214–217, 222, 230–234, 345, 1132, 1173 and 1178 match the CSV to the printed digits. Three exceptions:
 
 \begin{itemize}
 \tightlist
@@ -1200,7 +1200,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
 
 \paragraph{Blocker}\label{doc-docs-designs-applications-design-review-reports--blocker}
 
-\textbf{F1. Blocker. Lines 71, 211, 215--217, 414, 804--808, 1067.}
+\textbf{F1. Blocker. Lines 71, 211, 215–217, 414, 804–808, 1067.}
 
 \begin{itemize}
 \tightlist
@@ -1218,7 +1218,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
 
 \paragraph{Major}\label{doc-docs-designs-applications-design-review-reports--major}
 
-\textbf{F2. Major. Lines 138, 158, 167, 502--505, 587--588, 607--611, 676, 683.}
+\textbf{F2. Major. Lines 138, 158, 167, 502–505, 587–588, 607–611, 676, 683.}
 
 \begin{itemize}
 \tightlist
@@ -1232,7 +1232,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} carry the stopping rule as a declared attribute of the design, with no default. Refuse sequences from \texttt{extract\_\allowbreak{}k\_\allowbreak{}records} on fixed-length data. Document that discarding non-passing sequences is invalid. Add the counterexample as a test.
 \end{itemize}
 
-\textbf{F3. Major. Lines 93, 401, 612, 85--91, 922.}
+\textbf{F3. Major. Lines 93, 401, 612, 85–91, 922.}
 
 \begin{itemize}
 \tightlist
@@ -1244,7 +1244,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} one sentence per kind, selected by \texttt{Coordinate.\allowbreak{}kind} and linted per kind. State the Poisson and independence assumptions wherever "distribution-free" appears.
 \end{itemize}
 
-\textbf{F4. Major. Lines 66, 298, 319--325, 1034.}
+\textbf{F4. Major. Lines 66, 298, 319–325, 1034.}
 
 \begin{itemize}
 \tightlist
@@ -1254,7 +1254,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} print D(k ln T) once as a constant with no interval. Separately report the bootstrap distribution of the true exceedance probability at t̂\_T, labelled "threshold chosen from the data".
 \end{itemize}
 
-\textbf{F5. Major. Lines 418--423, 1028, 1062, 1101, 1111, 1216.}
+\textbf{F5. Major. Lines 418–423, 1028, 1062, 1101, 1111, 1216.}
 
 \begin{itemize}
 \tightlist
@@ -1286,7 +1286,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} restrict the claim to pairs with H\_tot \textgreater{} ε. Add a table row where H\_tot ≤ ε and say what the radius means there.
 \end{itemize}
 
-\textbf{F7. Major. Lines 294, 313--314, 341--343, 728--734, 1033.}
+\textbf{F7. Major. Lines 294, 313–314, 341–343, 728–734, 1033.}
 
 \begin{itemize}
 \tightlist
@@ -1295,10 +1295,10 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
 \item
   \textbf{Why it matters:} "gate verdict" decides whether return levels are reported at all.
 \item
-  \textbf{Fix:} define one pre-registered statistic per series (the two-sided Foster--Stuart trend statistic by permutation) and a level. Report the other counts as descriptive only.
+  \textbf{Fix:} define one pre-registered statistic per series (the two-sided Foster–Stuart trend statistic by permutation) and a level. Report the other counts as descriptive only.
 \end{itemize}
 
-\textbf{F8. Major. Lines 332, 390, 765, 783--785.}
+\textbf{F8. Major. Lines 332, 390, 765, 783–785.}
 
 \begin{itemize}
 \tightlist
@@ -1308,7 +1308,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} for fixed-length series use the likelihood with record times, or drop the comparison. Reconcile the signature. State a minimum record count for a fit.
 \end{itemize}
 
-\textbf{F9. Major. Lines 246--250, 262--264, 281, 219--224.}
+\textbf{F9. Major. Lines 246–250, 262–264, 281, 219–224.}
 
 \begin{itemize}
 \tightlist
@@ -1318,7 +1318,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} add the stopping-count estimator as a fifth design, or state that D4 assumes the count is unavailable and explain when that happens.
 \end{itemize}
 
-\textbf{F10. Major. Lines 357--360, 377, 380, 394--395, 738.}
+\textbf{F10. Major. Lines 357–360, 377, 380, 394–395, 738.}
 
 \begin{itemize}
 \tightlist
@@ -1330,7 +1330,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} specify what CS3 reports when the gate fails. Report a finiteness check on the fitted shape and switch to quantile summaries when the shape is ≥ 0.5.
 \end{itemize}
 
-\textbf{F11. Major. Lines 107, 181, 638, 651--655, 1184.}
+\textbf{F11. Major. Lines 107, 181, 638, 651–655, 1184.}
 
 \begin{itemize}
 \tightlist
@@ -1342,7 +1342,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} write out the R5 proof (it holds), map end points, and delete the grid. Otherwise bound the image with a derivative bound from \texttt{D\_\allowbreak{}past\_\allowbreak{}prime}.
 \end{itemize}
 
-\textbf{F12. Major. Lines 471--473, 483, 896--898, 991, 1215.}
+\textbf{F12. Major. Lines 471–473, 483, 896–898, 991, 1215.}
 
 \begin{itemize}
 \tightlist
@@ -1362,7 +1362,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \textbf{Fix:} send the key as a header only and redact URLs before writing them. Verify the CRAN \texttt{MD5sum} from \texttt{PACKAGES}. Read tar members in memory with a name allowlist and a size cap.
 \end{itemize}
 
-\textbf{F13. Major. Lines 1159--1209, 30--42.}
+\textbf{F13. Major. Lines 1159–1209, 30–42.}
 
 \begin{itemize}
 \tightlist
@@ -1374,7 +1374,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
   \item
     a small transform-and-design layer with one case study, given that the document itself says the measure adds nothing in three of four areas;
   \item
-    using existing packages for Kaplan--Meier, GEV and GPD fitting instead of re-implementing them in a KL library.
+    using existing packages for Kaplan–Meier, GEV and GPD fitting instead of re-implementing them in a KL library.
   \end{itemize}
 \item
   \textbf{Why it matters:} \texttt{fitting}, \texttt{insurance} and \texttt{extremes} are unrelated to the measure, and each is a correctness liability.
@@ -1397,11 +1397,11 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
 \item
   Line 205: state the Monte Carlo SE and rerun with a second seed.
 \item
-  Lines 215--217: N should be an integer.
+  Lines 215–217: N should be an integer.
 \item
-  Lines 621--625 and 956: \texttt{-\allowbreak{}-\allowbreak{}kind poisson -\allowbreak{}-\allowbreak{}side past} has no orientation entry.
+  Lines 621–625 and 956: \texttt{-\allowbreak{}-\allowbreak{}kind poisson -\allowbreak{}-\allowbreak{}side past} has no orientation entry.
 \item
-  Line 762: the \texttt{floc=\allowbreak{}0.\allowbreak{}0} default conflicts with the GEV case.
+  Line 762: the \texttt{floc=\allowbreak{}0.0} default conflicts with the GEV case.
 \end{itemize}
 
 \textbf{F15. Nit, notation (standard §2).} Several symbols carry more than one meaning:
@@ -1423,7 +1423,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
 \item
   λ: claim rate and hazard (line 783).
 \item
-  N1--N5: limits (lines 79--83) and nice-to-have items (lines 1120--1123).
+  N1–N5: limits (lines 79–83) and nice-to-have items (lines 1120–1123).
 \end{itemize}
 
 \textbf{F16. Nit, references (standard §6).}
@@ -1433,9 +1433,9 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
 \item
   Goel and Kumar, the paper the toolkit exists for, is not in the list.
 \item
-  Foster--Stuart, Garwood, Clopper--Pearson, Pinsker and arXiv:1905.05527 are used but not listed.
+  Foster–Stuart, Garwood, Clopper–Pearson, Pinsker and arXiv:1905.05527 are used but not listed.
 \item
-  The 1988 Samaniego--Whitaker paper appeared in \emph{Naval Research Logistics}, not the \emph{Quarterly}.
+  The 1988 Samaniego–Whitaker paper appeared in \emph{Naval Research Logistics}, not the \emph{Quarterly}.
 \item
   Proposition E should cite the classical Poisson-process treatment of largest claims and state the difference.
 \end{itemize}
@@ -1449,7 +1449,7 @@ All quoted values in lines 66, 74, 142, 150--154, 164--165, 192--193, 199--203, 
 \item
   \textbf{Next-record probability (lines 297, 342):} it has no time horizon and equals 1 once the current record exceeds t. Say so, and report the L-year exceedance probability beside it.
 \item
-  \textbf{Duplicate series (lines 304--305):} the Fort Collins gauge appears twice.
+  \textbf{Duplicate series (lines 304–305):} the Fort Collins gauge appears twice.
 \item
   \textbf{"Audit" (lines 417, 1068):} this is a numerical round trip.
 \item
@@ -1483,7 +1483,7 @@ Verdict
 
 }
 
-Sections A1--A5 and N1--N5 are otherwise accurate statements of Proposition A and its limits.
+Sections A1–A5 and N1–N5 are otherwise accurate statements of Proposition A and its limits.
 
 \subsubsection{5. Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--5-three-most-important-fixes}
 
@@ -1500,7 +1500,7 @@ Sections A1--A5 and N1--N5 are otherwise accurate statements of Proposition A an
 
 \section{Reviewer E (stage 7, structural, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-e-stage-7-structural-on-version-1}
 
-\subsection{\texorpdfstring{Structural review: \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md} (lines 1--1250)}{Structural review:  (lines 1--1250)}}\label{doc-docs-designs-applications-design-review-reports--structural-review-docsdesignsapplications_designmd-lines-11250}
+\subsection{\texorpdfstring{Structural review: \texttt{docs/designs/applications\_design.md} (lines 1–1250)}{Structural review: docs/designs/applications\_design.md (lines 1–1250)}}\label{doc-docs-designs-applications-design-review-reports--structural-review-docsdesignsapplications_designmd-lines-11250}
 
 \textbf{Mode:} REVIEW. \textbf{Target Standard:} Feature Specification Standard. Rendering-dependent findings are marked \emph{reviewer inference}, because no Markdown renderer was run.
 
@@ -1567,7 +1567,7 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Lines:} 1194 (G), 1198--1199 (H), 1203--1204 (I), 1208--1210 (J)
+  \textbf{Lines:} 1194 (G), 1198–1199 (H), 1203–1204 (I), 1208–1210 (J)
 \item
   \textbf{What is wrong:}
 
@@ -1576,7 +1576,7 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \item
     G\textquotesingle s rejection restates the chosen option rather than weighing the stated con (toolchain cost) against the lost "complete support."
   \item
-    H and I rest on "the user asked for\ldots", an unlinked request, not a technical or scope trade-off.
+    H and I rest on "the user asked for…", an unlinked request, not a technical or scope trade-off.
   \item
     J is not a viable alternative at all, since the service is being retired. It belongs in Risks, which already covers it at line 1138.
   \end{itemize}
@@ -1605,9 +1605,9 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Lines:} 28, 63, 543--555 (the architecture); 1159--1210 (the alternatives)
+  \textbf{Lines:} 28, 63, 543–555 (the architecture); 1159–1210 (the alternatives)
 \item
-  \textbf{What is wrong:} The defining design choice is unexamined. That choice is one estimation layer feeding one data-free transform layer, with a numpy/scipy-only core. The same is true of the interval methods (Clopper--Pearson, Garwood, percentile bootstrap against profile likelihood, which is deferred to N2 at line 1121). The listed alternatives cover framing, data handling and one interval detail (E), but not the architecture.
+  \textbf{What is wrong:} The defining design choice is unexamined. That choice is one estimation layer feeding one data-free transform layer, with a numpy/scipy-only core. The same is true of the interval methods (Clopper–Pearson, Garwood, percentile bootstrap against profile likelihood, which is deferred to N2 at line 1121). The listed alternatives cover framing, data handling and one interval detail (E), but not the architecture.
 \item
   \textbf{Why it matters:} The standard fails a specification that "proposes a single path" for its proposed architecture.
 \item
@@ -1647,7 +1647,7 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Lines:} 116--126 (\texttt{\#\# Non-\allowbreak{}Goals}), 1149--1157 (\texttt{\#\# Out of scope})
+  \textbf{Lines:} 116–126 (\texttt{\#\# Non-\allowbreak{}Goals}), 1149–1157 (\texttt{\#\# Out of scope})
 \item
   \textbf{What is wrong:} The two lists overlap heavily but are not identical:
 
@@ -1703,14 +1703,14 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Lines:} 921--925 (\texttt{lint} checks), 1112 (M6), 79 (N1), 1053 and 1057 (CS3 \texttt{matched\_\allowbreak{}tails})
+  \textbf{Lines:} 921–925 (\texttt{lint} checks), 1112 (M6), 79 (N1), 1053 and 1057 (CS3 \texttt{matched\_\allowbreak{}tails})
 \item
   \textbf{What is wrong:}
 
   \begin{itemize}
   \tightlist
   \item
-    M6 says \texttt{lint} verifies the "matched-parents panel", but the \texttt{lint} specification at 921--925 has no such check.
+    M6 says \texttt{lint} verifies the "matched-parents panel", but the \texttt{lint} specification at 921–925 has no such check.
   \item
     CS3 names its panel \texttt{matched\_\allowbreak{}tails}, so a name-based check would fail CS3.
   \item
@@ -1737,14 +1737,14 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Lines:} 242--289 (Area 1), 291--352 (Area 2), 354--408 (Area 3), 410--450 (Area 4)
+  \textbf{Lines:} 242–289 (Area 1), 291–352 (Area 2), 354–408 (Area 3), 410–450 (Area 4)
 \item
   \textbf{What is wrong:}
 
   \begin{itemize}
   \tightlist
   \item
-    Areas 1--3 share the sub-sections Questions, Inputs, Computation, Estimation table, Uncertainty, Outputs, Decision supported, What the measure adds here, and Caveats.
+    Areas 1–3 share the sub-sections Questions, Inputs, Computation, Estimation table, Uncertainty, Outputs, Decision supported, What the measure adds here, and Caveats.
   \item
     Area 4 omits "What the measure adds here" and "Caveats".
   \item
@@ -1782,7 +1782,7 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \item
     "USGS notices" is cited without a URL or date, and the retirement window is inconsistent: "by February 2027" (466) against "between November 2026 and February 2027" (1208).
   \item
-    \texttt{arXiv:\allowbreak{}1905.\allowbreak{}05527} (856) is an unlinked bare identifier.
+    \texttt{arXiv:\allowbreak{}1905.05527} (856) is an unlinked bare identifier.
   \item
     The document contains no Markdown links at all. Every repository reference is inline code only (for example lines 6, 13, 1230).
   \end{itemize}
@@ -1809,21 +1809,21 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Severity:} Nit (\emph{reviewer inference})
 \item
-  \textbf{Lines:} 101--102
+  \textbf{Lines:} 101–102
 \item
   \textbf{What is wrong:} "The library outside \texttt{apps/\allowbreak{}} is not changed." is indented 3 spaces, less than the nested bullet\textquotesingle s content column. CommonMark will render it as a continuation of "a command line."
 \item
   \textbf{Fix:} Indent it to align with the item text of Goal 1, preceded by a blank line, or make it its own bullet.
 \end{itemize}
 
-\paragraph{\texorpdfstring{S12: Signatures in \texttt{python} blocks are not valid Python}{S12: Signatures in  blocks are not valid Python}}\label{doc-docs-designs-applications-design-review-reports--s12-signatures-in-python-blocks-are-not-valid-python}
+\paragraph{\texorpdfstring{S12: Signatures in \texttt{python} blocks are not valid Python}{S12: Signatures in python blocks are not valid Python}}\label{doc-docs-designs-applications-design-review-reports--s12-signatures-in-python-blocks-are-not-valid-python}
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Severity:} Nit
 \item
-  \textbf{Lines:} 586--595, 637--646, 678--687, 712--723, 762--767, 815--824, 841--851, 861--865, 886--891, 907--918
+  \textbf{Lines:} 586–595, 637–646, 678–687, 712–723, 762–767, 815–824, 841–851, 861–865, 886–891, 907–918
 \item
   \textbf{What is wrong:} The \texttt{def … -\allowbreak{}> T} lines have no trailing \texttt{:\allowbreak{}}/\texttt{.\allowbreak{}.\allowbreak{}.\allowbreak{}}. Line 842 also has an indented comment under a bodiless \texttt{def}.
 \item
@@ -1907,7 +1907,7 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 
 \section{Reviewer F (stage 7, style, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-f-stage-7-style-on-version-1}
 
-\subsection{\texorpdfstring{Review of \texttt{applications\_\allowbreak{}design.\allowbreak{}md}: residual-KL toolkit and case studies}{Review of : residual-KL toolkit and case studies}}\label{doc-docs-designs-applications-design-review-reports--review-of-applications_designmd-residual-kl-toolkit-and-case-studies}
+\subsection{\texorpdfstring{Review of \texttt{applications\_design.md}: residual-KL toolkit and case studies}{Review of applications\_design.md: residual-KL toolkit and case studies}}\label{doc-docs-designs-applications-design-review-reports--review-of-applications_designmd-residual-kl-toolkit-and-case-studies}
 
 The mathematical core holds up on re-derivation. This covers Proposition E, the R1 and R2 record-process facts, R8 (the data-processing bound), R9 (efficiency), the R10 radius table, and the κ formulas for all three coordinate kinds. I also re-checked every table value I could against \texttt{applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}csv}, and each one matches. Most problems are in the statistical protocol around the math: validity claims, undefined estimators, compute budgets, and acceptance logic. Items marked \textbf{{[}reviewer inference{]}} depend on code, data, or timings I could not run or see.
 
@@ -1931,7 +1931,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
   \item
     CS4 (line 1062) fixes 4000 coverage repetitions but gives no B for the "parametric bootstrap" route in Q4.4 (line 423). With B = 999 that is 4 × 10⁶ refits per configuration. At about 5 ms per Weibull maximum-likelihood fit, that is more than 5 hours per configuration.
   \item
-    Line 554 budgets only one bootstrap of one D̄ value (8 s). It does not cover the 65-point \texttt{interval\_\allowbreak{}image} grid (line 638), which costs 67 D̄ evaluations per repetition in the centred regime at 1--8 ms each.
+    Line 554 budgets only one bootstrap of one D̄ value (8 s). It does not cover the 65-point \texttt{interval\_\allowbreak{}image} grid (line 638), which costs 67 D̄ evaluations per repetition in the centred regime at 1–8 ms each.
   \item
     The CS3 premium bootstrap (B = 999 × 200 000 periods × 3 threshold models) is plausible but unestimated.
   \end{itemize}
@@ -1974,7 +1974,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 82, 706--721, 1130.
+  \textbf{Lines:} 82, 706–721, 1130.
 \item
   \textbf{What:} N4 says the toolkit "tests for the first three" breakers (trends, serial dependence, ties). \texttt{checks.\allowbreak{}py} has tie, count, trend, dispersion and spacing tests, but nothing for serial dependence. The record-count tests have little power against serial dependence.
 \item
@@ -1988,9 +1988,9 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 294, 341--343, 1033, 1133.
+  \textbf{Lines:} 294, 341–343, 1033, 1133.
 \item
-  \textbf{What:} Table 2.2 reports record-count tests for 3 values of k × upper/lower × forward/backward, plus a trend test and a jitter range. The text never says how these become "gate passes" or "gate fails". Yet the verdict decides whether return levels are reported (lines 341--343).
+  \textbf{What:} Table 2.2 reports record-count tests for 3 values of k × upper/lower × forward/backward, plus a trend test and a jitter range. The text never says how these become "gate passes" or "gate fails". Yet the verdict decides whether return levels are reported (lines 341–343).
 \item
   \textbf{Why:} These tests are strongly correlated across k and have low power (about 5 records per 100 values, line 156). Without a rule the verdict is a free choice after seeing the data.
 \item
@@ -2002,14 +2002,14 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 298, 320--324, 1033, 83, 1134.
+  \textbf{Lines:} 298, 320–324, 1033, 83, 1134.
 \item
   \textbf{What:}
 
   \begin{itemize}
   \tightlist
   \item
-    \texttt{coord\_\allowbreak{}from\_\allowbreak{}sample} is used "exactly" at t\_T. If t\_T comes from the data or the fitted GEV, the Clopper--Pearson coverage statement is lost. N5 itself requires t fixed before the data are seen.
+    \texttt{coord\_\allowbreak{}from\_\allowbreak{}sample} is used "exactly" at t\_T. If t\_T comes from the data or the fitted GEV, the Clopper–Pearson coverage statement is lost. N5 itself requires t fixed before the data are seen.
   \item
     At an empirical t\_T the point estimate is exactly 1/T by construction.
   \item
@@ -2040,7 +2040,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 211, 807--809, 71.
+  \textbf{Lines:} 211, 807–809, 71.
 \item
   \textbf{What:}
 
@@ -2064,14 +2064,14 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 277, 1013, 1019, 246--250.
+  \textbf{Lines:} 277, 1013, 1019, 246–250.
 \item
   \textbf{What:}
 
   \begin{itemize}
   \tightlist
   \item
-    The metric is "sd of ln F̂(t)". For D1 and D2 at N = 20, F̂(1.0) = 0 occurs with probability about 0.12--0.18, since F(1.0) ≈ 0.1. At N = 50 it is about 1--2\%. Then ln F̂ = −∞ and the sd is undefined.
+    The metric is "sd of ln F̂(t)". For D1 and D2 at N = 20, F̂(1.0) = 0 occurs with probability about 0.12–0.18, since F(1.0) ≈ 0.1. At N = 50 it is about 1–2\%. Then ln F̂ = −∞ and the sd is undefined.
   \item
     "Total size N" is given for all four designs, but D3 and D4 are parametrised by R sequences and have random cost. The mapping of N to R is unstated.
   \item
@@ -2080,7 +2080,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \item
   \textbf{Why:} This is the case study\textquotesingle s central output (Fig 1.2).
 \item
-  \textbf{Fix:} Use a finite-sample metric such as RMSE of F̂ relative to F, or sd of ln F̂ conditional on a non-zero count with the zero-count rate reported alongside. Parametrise D3 and D4 by R and plot against realised mean cost. Name the interval per design: Clopper--Pearson (D1, D2), Greenwood on a log scale (D3), Garwood (D4).
+  \textbf{Fix:} Use a finite-sample metric such as RMSE of F̂ relative to F, or sd of ln F̂ conditional on a non-zero count with the zero-count rate reported alongside. Parametrise D3 and D4 by R and plot against realised mean cost. Name the interval per design: Clopper–Pearson (D1, D2), Greenwood on a log scale (D3), Garwood (D4).
 \end{itemize}
 
 \textbf{E9. \texttt{matched\_\allowbreak{}parents} has no families for Figure 2.5.}
@@ -2138,7 +2138,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 42, 1101--1114, 1111, 1135, 1222.
+  \textbf{Lines:} 42, 1101–1114, 1111, 1135, 1222.
 \item
   \textbf{What:}
 
@@ -2170,7 +2170,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 368--369, 408, 464, 1045.
+  \textbf{Lines:} 368–369, 408, 464, 1045.
 \item
   \textbf{What:} The design assumes \texttt{ReIns:\allowbreak{}:\allowbreak{}secura} has columns year and size. My recollection, which I could not check, is that the object holds claim sizes only. CS3\textquotesingle s replication, the Secura thresholds and the "years only" period statistics all depend on a year column.
 \item
@@ -2182,7 +2182,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 144, 313, 314, 731--735, 1131.
+  \textbf{Lines:} 144, 313, 314, 731–735, 1131.
 \item
   \textbf{What:} R2 says ties invalidate the Poisson-binomial law, so the design reruns tests under 200 jitterings. But the permutation null of the same statistics is exact under exchangeability even with ties (with the strict rule), because it conditions on the observed values.
 \item
@@ -2202,7 +2202,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 \item
   R7\textquotesingle s mean is 2.969 against 3 with 20 000 periods. The standard error is about 0.012, so the deviation is 2.6 SE. That may be chance, but a 1-in-100 deviation in one of about 14 checks deserves a second seed.
 \item
-  Add z-scores to the CSV, and say where the script was run. Lines 456--457 report that all 7 sandbox starts failed, so the origin of the CSV is not stated.
+  Add z-scores to the CSV, and say where the script was run. Lines 456–457 report that all 7 sandbox starts failed, so the origin of the CSV is not stated.
 \end{itemize}
 
 \textbf{E18. A test is mis-specified.} Line 1087 requires the null rejection rate of \texttt{record\_\allowbreak{}count\_\allowbreak{}test} to be "within 3 MC SE of α". The test is discrete and conservative, so its achieved size is below α. Assert "rate ≤ α + 3 SE" and that the p-values are stochastically no smaller than uniform.
@@ -2229,7 +2229,7 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
   The r-largest log-likelihood at line 777 uses r. It should use r\_y per year, because of the 1935 and 1922 cases handled at line 780.
 \end{itemize}
 
-\textbf{E21. Reporting rule item 3 cannot be satisfied for claims.} \texttt{coord\_\allowbreak{}from\_\allowbreak{}exceedances} leaves \texttt{prob} as NaN (line 612). Table 3.3 then cannot show "F̄(t) with its interval". Derive F̄(t) from the exceedance fraction among all claims, with its own Clopper--Pearson interval.
+\textbf{E21. Reporting rule item 3 cannot be satisfied for claims.} \texttt{coord\_\allowbreak{}from\_\allowbreak{}exceedances} leaves \texttt{prob} as NaN (line 612). Table 3.3 then cannot show "F̄(t) with its interval". Derive F̄(t) from the exceedance fraction among all claims, with its own Clopper–Pearson interval.
 
 \textbf{E22. "New" status needs hedging.} R3, R5, R6 and R9 are labelled "new". The Poisson-process view of top order statistics and the Garwood interval for a Poisson count are close to classical. Write "not located in the literature checked" unless a search was done.
 
@@ -2274,9 +2274,9 @@ S5 & Nit & 156 & "a result to report, not a defect to hide" is rhetoric. The pre
 S6 & Nit & 42 & "about 90 \% of a complete system" is unmeasurable (see E12). & CALIBRATE \\
 S7 & Nit & 7 & "Every number in this document comes from one of three sources." Design parameters (B, thresholds, seeds) and the "277 + 7 tests" count (line 1097) have no cited source. & CALIBRATE \\
 S8 & Nit & 3 & "each choice with more than one defensible answer is listed". The GPD thresholds, k sets, B and the strict-tie rule are not. & CALIBRATE \\
-S9 & Nit & 116--126, 1149--1157 & Non-Goals and Out of scope largely duplicate each other. Merge, or keep one and cross-reference. & DROP \\
-S10 & Nit & 348--351, 405 & Caveat fragments with no reader decision: "Station moves and inhomogeneities", "River regulation", "Provisional USGS values", "Inflation adjustment". Say what the operator does: keep or drop provisional values (\texttt{approval\_\allowbreak{}status} is already retained, line 481) and which inflation index applies. & RELOCATE to the data card or the step that filters. \\
-S11 & Nit & 1161--1209 & "Rejected by author:" repeats ten times and adds no information. Delete the prefix and keep the reason. & DROP \\
+S9 & Nit & 116–126, 1149–1157 & Non-Goals and Out of scope largely duplicate each other. Merge, or keep one and cross-reference. & DROP \\
+S10 & Nit & 348–351, 405 & Caveat fragments with no reader decision: "Station moves and inhomogeneities", "River regulation", "Provisional USGS values", "Inflation adjustment". Say what the operator does: keep or drop provisional values (\texttt{approval\_\allowbreak{}status} is already retained, line 481) and which inflation index applies. & RELOCATE to the data card or the step that filters. \\
+S11 & Nit & 1161–1209 & "Rejected by author:" repeats ten times and adds no information. Delete the prefix and keep the reason. & DROP \\
 \end{longtable}
 }
 
@@ -2311,11 +2311,11 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 
 \section{Reviewer G (stage 8, zoom out, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-g-stage-8-zoom-out-on-version-11}
 
-\subsection{\texorpdfstring{Zoom-Out re-review of \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md} v1.1}{Zoom-Out re-review of  v1.1}}\label{doc-docs-designs-applications-design-review-reports--zoom-out-re-review-of-docsdesignsapplications_designmd-v11}
+\subsection{\texorpdfstring{Zoom-Out re-review of \texttt{docs/designs/applications\_design.md} v1.1}{Zoom-Out re-review of docs/designs/applications\_design.md v1.1}}\label{doc-docs-designs-applications-design-review-reports--zoom-out-re-review-of-docsdesignsapplications_designmd-v11}
 
 \textbf{Mode:} REVIEW. I had no tools, so I ran no code and no code search. Findings that depend on data values, scipy internals or run-time behaviour are marked \emph{reviewer inference}.
 
-\textbf{Context sufficiency:} passes. The objective and its motivation are stated at lines 89--118.
+\textbf{Context sufficiency:} passes. The objective and its motivation are stated at lines 89–118.
 
 \subsubsection{Status of first-round findings}\label{doc-docs-designs-applications-design-review-reports--status-of-first-round-findings}
 
@@ -2374,7 +2374,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major (new in v1.1)
 \item
-  \textbf{Lines:} 1022, 1036--1047, 1105, 1126, 1433
+  \textbf{Lines:} 1022, 1036–1047, 1105, 1126, 1433
 \item
   \textbf{What is wrong:}
 
@@ -2395,14 +2395,14 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Remove \texttt{template} from \texttt{Coordinate} and \texttt{MeasureEstimate}. Keep it only where the caller knows it: the table or report call, with no default. Alternatively, add a required \texttt{threshold\_\allowbreak{}source} argument, with no default, to every \texttt{coord\_\allowbreak{}*} function. Do one, not both.
 \end{itemize}
 
-\paragraph{\texorpdfstring{N2. \texttt{RawGuard} matches values, which will reject legitimate tables and miss real leaks}{N2.  matches values, which will reject legitimate tables and miss real leaks}}\label{doc-docs-designs-applications-design-review-reports--n2-rawguard-matches-values-which-will-reject-legitimate-tables-and-miss-real-leaks}
+\paragraph{\texorpdfstring{N2. \texttt{RawGuard} matches values, which will reject legitimate tables and miss real leaks}{N2. RawGuard matches values, which will reject legitimate tables and miss real leaks}}\label{doc-docs-designs-applications-design-review-reports--n2-rawguard-matches-values-which-will-reject-legitimate-tables-and-miss-real-leaks}
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{Severity:} Major (new; \emph{reviewer inference} on the data values)
 \item
-  \textbf{Lines:} 860, 1419--1426, 1444--1446
+  \textbf{Lines:} 860, 1419–1426, 1444–1446
 \item
   \textbf{What is wrong:}
 
@@ -2444,14 +2444,14 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major (carried over from Z9 and made worse)
 \item
-  \textbf{Lines:} 441--446, 460--465, 490--497, 1585, 1588, 1685--1686
+  \textbf{Lines:} 441–446, 460–465, 490–497, 1585, 1588, 1685–1686
 \item
   \textbf{What is wrong:}
 
   \begin{itemize}
   \tightlist
   \item
-    Lines 490--497 state the result in advance, from R1 and R9. The simulation only confirms it.
+    Lines 490–497 state the result in advance, from R1 and R9. The simulation only confirms it.
   \item
     The largest CS1 cost item, 20 000 record-likelihood fits (400 s), feeds only one RMSE column. T3\textquotesingle s interval is Greenwood.
   \item
@@ -2482,7 +2482,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major (carried over from Z5 and F6; partly resolved)
 \item
-  \textbf{Lines:} 150, 216--218, 378--396, 658, 1237--1249, 1266, 1504, 1659, 1747
+  \textbf{Lines:} 150, 216–218, 378–396, 658, 1237–1249, 1266, 1504, 1659, 1747
 \item
   \textbf{What is wrong:}
 
@@ -2508,7 +2508,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major (carried over from Z14)
 \item
-  \textbf{Lines:} 795--797, 1492--1511, 1749
+  \textbf{Lines:} 795–797, 1492–1511, 1749
 \item
   \textbf{What is wrong:}
 
@@ -2546,7 +2546,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major (YAGNI; partly new)
 \item
-  \textbf{Lines:} 1084--1087, 1107--1112, 1501--1502, 988--992, 1725
+  \textbf{Lines:} 1084–1087, 1107–1112, 1501–1502, 988–992, 1725
 \item
   \textbf{What is wrong:}
 
@@ -2594,7 +2594,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Nit (new)
 \item
-  \textbf{Lines:} 405, 418--419, 1265, 1281, 1726, 814
+  \textbf{Lines:} 405, 418–419, 1265, 1281, 1726, 814
 \item
   \textbf{What is wrong:}
 
@@ -2605,7 +2605,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \item
     Yet the R10 table row and \texttt{test\_\allowbreak{}design.\allowbreak{}py} expect "radius 0 for (6, 5) at ε = 0.1".
   \item
-    Separately, the H\_tot cell for (6, 1) is "---". By my arithmetic it is −ln 120 + 5ψ(6) ≈ 3.743.
+    Separately, the H\_tot cell for (6, 1) is "—". By my arithmetic it is −ln 120 + 5ψ(6) ≈ 3.743.
   \end{itemize}
 \item
   \textbf{Fix:} Label the R10 rows "one-sided" and call the test with \texttt{two\_\allowbreak{}sided=\allowbreak{}False}, or change the expected value to 1.001. Fill in the missing H\_tot.
@@ -2640,9 +2640,9 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Nit (new; \emph{reviewer inference}, back-of-envelope)
 \item
-  \textbf{Lines:} 1601--1605, 1617
+  \textbf{Lines:} 1601–1605, 1617
 \item
-  \textbf{What is wrong:} With N = 100, a slope of 0.01 SD per year is already 1 SD over the series. My estimate puts Mann--Kendall power near 0.75 at 0.01 and near 1 from 0.02 upward. Four of the five non-zero steps then show nothing for G1.
+  \textbf{What is wrong:} With N = 100, a slope of 0.01 SD per year is already 1 SD over the series. My estimate puts Mann–Kendall power near 0.75 at 0.01 and near 1 from 0.02 upward. Four of the five non-zero steps then show nothing for G1.
 \item
   \textbf{Fix:} Use slopes from 0 to 0.02 SD per year.
 \end{itemize}
@@ -2715,7 +2715,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \item
     block size 4096, and 50 000-period chunks of 4.4 MB;
   \item
-    Nelder--Mead followed by L-BFGS-B, with a 10¹⁰ penalty;
+    Nelder–Mead followed by L-BFGS-B, with a 10¹⁰ penalty;
   \item
     200 dpi and \texttt{\%.\allowbreak{}6g};
   \item
@@ -2739,15 +2739,15 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \begin{itemize}
   \tightlist
   \item
-    \textbf{Test-file count, still unfixed.} Line 1986 says 14 test files; the table at lines 1718--1732 lists 13.
+    \textbf{Test-file count, still unfixed.} Line 1986 says 14 test files; the table at lines 1718–1732 lists 13.
   \item
-    \textbf{\texttt{SplicedGPD} attributes, still unfixed.} Lines 946--953 omit \texttt{name}, \texttt{lower}, \texttt{upper} and \texttt{density\_\allowbreak{}shape}, which \texttt{docs/\allowbreak{}api.\allowbreak{}md} ("Adding a parent") requires.
+    \textbf{\texttt{SplicedGPD} attributes, still unfixed.} Lines 946–953 omit \texttt{name}, \texttt{lower}, \texttt{upper} and \texttt{density\_\allowbreak{}shape}, which \texttt{docs/\allowbreak{}api.\allowbreak{}md} ("Adding a parent") requires.
   \item
-    \textbf{Overview claim.} Line 30 says "all statistics \ldots{} happen in one estimation step". Gates, fits, return levels and premiums are also statistics. It should say that every \emph{measure} is a transform of one estimated coordinate.
+    \textbf{Overview claim.} Line 30 says "all statistics … happen in one estimation step". Gates, fits, return levels and premiums are also statistics. It should say that every \emph{measure} is a transform of one estimated coordinate.
   \item
     \textbf{Premium simulation count.} Line 1695 counts the 200 000-period point estimate once, but there are two portfolios. The correct total is about 92 M values, not 89.8 M, which is negligible.
   \item
-    \textbf{Premium API granularity.} \texttt{ecomor\_\allowbreak{}premium} takes a single r (line 1316), but the cost row assumes one shared simulation for r = 1--10 and both treaties. Have it take \texttt{r\_\allowbreak{}max} and return all orders and both treaties from one simulation.
+    \textbf{Premium API granularity.} \texttt{ecomor\_\allowbreak{}premium} takes a single r (line 1316), but the cost row assumes one shared simulation for r = 1–10 and both treaties. Have it take \texttt{r\_\allowbreak{}max} and return all orders and both treaties from one simulation.
   \end{itemize}
 \end{itemize}
 
@@ -2768,7 +2768,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 
 \section{Reviewer H (stage 9, implementation readiness, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-h-stage-9-implementation-readiness-on-version-11}
 
-\subsection{\texorpdfstring{Implementation Readiness Review: \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md} v1.1, lines 824--2027}{Implementation Readiness Review:  v1.1, lines 824--2027}}\label{doc-docs-designs-applications-design-review-reports--implementation-readiness-review-docsdesignsapplications_designmd-v11-lines-8242027}
+\subsection{\texorpdfstring{Implementation Readiness Review: \texttt{docs/designs/applications\_design.md} v1.1, lines 824–2027}{Implementation Readiness Review: docs/designs/applications\_design.md v1.1, lines 824–2027}}\label{doc-docs-designs-applications-design-review-reports--implementation-readiness-review-docsdesignsapplications_designmd-v11-lines-8242027}
 
 \textbf{Mode:} REVIEW
 
@@ -2823,7 +2823,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 946--953, 972 (\texttt{SplicedGPD} body), 1725 ("continuous and strictly decreasing").
+  \textbf{Affected scope:} Lines 946–953, 972 (\texttt{SplicedGPD} body), 1725 ("continuous and strictly decreasing").
 \item
   \textbf{What is wrong:} The body definition is internally inconsistent.
 
@@ -2852,7 +2852,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 933--934 (\texttt{FittedModel.\allowbreak{}refit}/\texttt{sample} typed \texttt{Any}), 968, 976, 986, 1072.
+  \textbf{Affected scope:} Lines 933–934 (\texttt{FittedModel.\allowbreak{}refit}/\texttt{sample} typed \texttt{Any}), 968, 976, 986, 1072.
 \item
   \textbf{What is wrong:} The data shape that \texttt{sample} returns and \texttt{refit} accepts is not specified for each method.
 
@@ -2868,7 +2868,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
     "mle-records": a list of \texttt{RecordSequence}?
   \end{itemize}
 \item
-  \textbf{Why it matters:} \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} (and therefore every parametric bootstrap in CS1--CS4) calls \texttt{model.\allowbreak{}refit(\allowbreak{}model.\allowbreak{}sample(\allowbreak{}rng))}. Without a fixed contract each fitter invents its own shape, and the generic bootstrap cannot be tested.
+  \textbf{Why it matters:} \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} (and therefore every parametric bootstrap in CS1–CS4) calls \texttt{model.\allowbreak{}refit(\allowbreak{}model.\allowbreak{}sample(\allowbreak{}rng))}. Without a fixed contract each fitter invents its own shape, and the generic bootstrap cannot be tested.
 \item
   \textbf{Fix:} Add a table giving, for each \texttt{method}, the exact Python type of the \texttt{sample} output and the \texttt{refit} input. Examples: \texttt{np.\allowbreak{}ndarray} shape (N,); \texttt{tuple[np.\allowbreak{}ndarray,\allowbreak{} np.\allowbreak{}ndarray]}; \texttt{list[np.\allowbreak{}ndarray]} plus \texttt{np.\allowbreak{}ndarray} of years; \texttt{list[RecordSequence]}. Also state which fixed settings \texttt{refit} carries over: \texttt{threshold}, \texttt{floc}, \texttt{J}, \texttt{trend}, \texttt{use\_\allowbreak{}times}, the stopping rule.
 \end{itemize}
@@ -2880,7 +2880,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1612--1615 (Tables 2.4--2.7), 1585 (Table 1.3), 1637--1638 (Tables 3.3, 3.4), 1661 (Table 4.4), 1787.
+  \textbf{Affected scope:} Lines 1612–1615 (Tables 2.4–2.7), 1585 (Table 1.3), 1637–1638 (Tables 3.3, 3.4), 1661 (Table 4.4), 1787.
 \item
   \textbf{What is wrong:} Several mandated outputs need computations for which no function, signature or method is specified:
 
@@ -2897,7 +2897,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \item
     \textbf{Bootstrap interval of the median premium and "threshold sensitivity"} (Table 3.4). Undefined.
   \item
-    \textbf{Design simulations T1--T5} (Table 1.3) and \textbf{"every interval route of Q4.4"} (Table 4.4). No core function and no list of routes or cells within this scope.
+    \textbf{Design simulations T1–T5} (Table 1.3) and \textbf{"every interval route of Q4.4"} (Table 4.4). No core function and no list of routes or cells within this scope.
   \end{itemize}
 \item
   \textbf{Why it matters:} These carry M5 (30 points). Under the Zero-Decision Rule the implementer would be designing statistical procedures in the case modules.
@@ -2911,7 +2911,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \item
     Add an SE method on \texttt{FittedModel}.
   \item
-    Add an explicit list of the T1--T5 and Q4.4 routes, or cite exact line numbers where they are defined.
+    Add an explicit list of the T1–T5 and Q4.4 routes, or cite exact line numbers where they are defined.
   \end{itemize}
 \end{itemize}
 
@@ -2922,7 +2922,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1044--1045, 1072 (\texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} per (t, k)), 1316 (\texttt{ecomor\_\allowbreak{}premium} per (r, treaty)), cost table lines 1684, 1688--1690, 1695.
+  \textbf{Affected scope:} Lines 1044–1045, 1072 (\texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} per (t, k)), 1316 (\texttt{ecomor\_\allowbreak{}premium} per (r, treaty)), cost table lines 1684, 1688–1690, 1695.
 \item
   \textbf{What is wrong:} The API performs B fresh refits for each call. The tables need many (t, k) combinations, and the cost table counts one bootstrap per series. Examples:
 
@@ -2933,7 +2933,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \item
     \textbf{Spacing test} (Table 2.3) runs per series \emph{and k}; it is costed for 7 series only.
   \item
-    \textbf{Table 3.4} needs r = 1--10 × 2 treaties. Separate \texttt{ecomor\_\allowbreak{}premium} calls multiply the 18 s line by 20.
+    \textbf{Table 3.4} needs r = 1–10 × 2 treaties. Separate \texttt{ecomor\_\allowbreak{}premium} calls multiply the 18 s line by 20.
   \end{itemize}
 \item
   \textbf{Why it matters:} Either the implementer silently restructures the API to share replicates (a design decision), or the CS2 budget estimate is wrong by a multiple. CS2 is then near or over 1800 s at the assumed 0.03 s per GEV fit.
@@ -2956,7 +2956,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1191--1194 (\texttt{record\_\allowbreak{}count\_\allowbreak{}test} exact null), 1166 (no \texttt{rng}/\texttt{B}), 1611 (Table 2.3 "exact two-sided p-values"), 1788 (risk mitigation "permutation nulls, which are exact with ties").
+  \textbf{Affected scope:} Lines 1191–1194 (\texttt{record\_\allowbreak{}count\_\allowbreak{}test} exact null), 1166 (no \texttt{rng}/\texttt{B}), 1611 (Table 2.3 "exact two-sided p-values"), 1788 (risk mitigation "permutation nulls, which are exact with ties").
 \item
   \textbf{What is wrong:} \texttt{record\_\allowbreak{}count\_\allowbreak{}pmf} is the continuous-data Poisson-binomial law. CS2 series are rounded and tied (line 1610). Under ties with the strict rule, record indicators are no longer independent with probability k/i, so the "exact" p-value is not exact. The risk table claims tie handling by permutation, but this test has no permutation path and no \texttt{rng}.
 \item
@@ -2982,7 +2982,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1158, 1181--1185 (\texttt{NullCache} keyed by (statistic, N, k), "untied data only"), 1161 (\texttt{time} argument).
+  \textbf{Affected scope:} Lines 1158, 1181–1185 (\texttt{NullCache} keyed by (statistic, N, k), "untied data only"), 1161 (\texttt{time} argument).
 \item
   \textbf{What is wrong:} The null of Kendall\textquotesingle s τ-b between x and \texttt{time} also depends on the tie pattern of \texttt{time}, not only on ties in x. Secura has tied years, N ≈ hundreds and is therefore under 500, so it takes the permutation path. A cache keyed only by (statistic, N, k) and gated only on untied x would reuse a null computed for untied times.
 \item
@@ -2998,7 +2998,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1175--1176, 1207--1217 (\texttt{matched\_\allowbreak{}parents}), 1620 (Figure 2.5).
+  \textbf{Affected scope:} Lines 1175–1176, 1207–1217 (\texttt{matched\_\allowbreak{}parents}), 1620 (Figure 2.5).
 \item
   \textbf{What is wrong:} "The free scale or location is solved." For ("gev", \{"xi"\}) and ("gumbel", \{\}), two parameters (location and scale) remain free and there is only one constraint, F̄(t) = p. The same applies to "genpareto" if its location is not fixed. The fixed parameter is not specified.
 \item
@@ -3014,7 +3014,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1267--1268, 1284--1288 (\texttt{threshold\_\allowbreak{}for\_\allowbreak{}information(\allowbreak{}kind=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}).
+  \textbf{Affected scope:} Lines 1267–1268, 1284–1288 (\texttt{threshold\_\allowbreak{}for\_\allowbreak{}information(\allowbreak{}kind=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}).
 \item
   \textbf{What is wrong:} \texttt{kind=\allowbreak{}"lower"} is accepted, but s* is always \texttt{invert\_\allowbreak{}D(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}. Under \texttt{ORIENTATION}, a lower \emph{residual} measure is D̄, which needs a D̄ inverse. The library has no \texttt{invert\_\allowbreak{}D\_\allowbreak{}past} in the attached \texttt{characterization\allowbreak{}.\allowbreak{}py}. The \texttt{side} parameter is missing. \texttt{kappa\_\allowbreak{}t(\allowbreak{}κ,\allowbreak{} t*,\allowbreak{} parent)} on line 1286 omits \texttt{kind}, so the lower case falls to the upper default.
 \item
@@ -3039,7 +3039,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1428--1439 (\texttt{Report}, \texttt{lint(\allowbreak{}report\_\allowbreak{}dir)}), 1447--1456.
+  \textbf{Affected scope:} Lines 1428–1439 (\texttt{Report}, \texttt{lint(\allowbreak{}report\_\allowbreak{}dir)}), 1447–1456.
 \item
   \textbf{What is wrong:} \texttt{lint} reads \texttt{report.\allowbreak{}md} files from disk. The checks depend on information held only in the \texttt{Report} object:
 
@@ -3069,7 +3069,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1422--1425, 1445 (\texttt{RawGuard}), 1583 (Table 1.1 "n, range"), 1609 (Table 2.1 "years").
+  \textbf{Affected scope:} Lines 1422–1425, 1445 (\texttt{RawGuard}), 1583 (Table 1.1 "n, range"), 1609 (Table 2.1 "years").
 \item
   \textbf{What is wrong:} Several mandated tables cannot be written as specified.
 
@@ -3105,7 +3105,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Major
 \item
-  \textbf{Affected scope:} Lines 1498, 1515--1520 (exit status 3), 1435, 1750, 1762.
+  \textbf{Affected scope:} Lines 1498, 1515–1520 (exit status 3), 1435, 1750, 1762.
 \item
   \textbf{What is wrong:} It is undefined whether \texttt{case run} exits 3 when a data set is missing, or exits 0 after writing a \texttt{missing} section. Optional data sets (O4) are expected to be absent in normal runs.
 \item
@@ -3149,7 +3149,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Nit
 \item
-  \textbf{Affected scope:} Lines 843--844, 854, 1285 (\texttt{condition\_\allowbreak{}number}).
+  \textbf{Affected scope:} Lines 843–844, 854, 1285 (\texttt{condition\_\allowbreak{}number}).
 \item
   \textbf{What is wrong:} \texttt{condition\_\allowbreak{}number} is not exported from \texttt{krecord\_\allowbreak{}kl}. The attached \texttt{\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py} imports only \texttt{ConditioningWarn\allowbreak{}ing}, \texttt{invert\_\allowbreak{}D} and \texttt{recover\_\allowbreak{}survival} from \texttt{characterization\allowbreak{}}. It must be imported from \texttt{krecord\_\allowbreak{}kl.\allowbreak{}characterization\allowbreak{}}.
 \item
@@ -3215,7 +3215,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Nit
 \item
-  \textbf{Affected scope:} Lines 890--892, 911.
+  \textbf{Affected scope:} Lines 890–892, 911.
 \item
   \textbf{What is wrong:} For \texttt{simulate\_\allowbreak{}sequences}, the "exactly one of \texttt{n\_\allowbreak{}obs} and \texttt{until\_\allowbreak{}passing}" rule is not stated (it is stated only for \texttt{simulate\_\allowbreak{}record\_\allowbreak{}values}). The value of the last \texttt{survivors} entry when stopping at a passing record is also unspecified.
 \item
@@ -3242,7 +3242,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Nit
 \item
-  \textbf{Affected scope:} Lines 965, 984, 987--995.
+  \textbf{Affected scope:} Lines 965, 984, 987–995.
 \item
   \textbf{What is wrong:} Several numerical settings are unspecified:
 
@@ -3268,7 +3268,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Nit
 \item
-  \textbf{Affected scope:} Lines 999--1000, 1039.
+  \textbf{Affected scope:} Lines 999–1000, 1039.
 \item
   \textbf{What is wrong:} For upper records the product-limit estimate is built on −x. Converting the result back, and which \texttt{kind} to pass to \texttt{coord\_\allowbreak{}from\_\allowbreak{}product\_\allowbreak{}limit}, are not stated.
 \item
@@ -3305,7 +3305,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \item
     \textbf{Rule 3} places data statistics only in \texttt{sequences}, \texttt{fitting}, \texttt{coords} and \texttt{checks}, yet \texttt{insurance.\allowbreak{}period\_\allowbreak{}order\_\allowbreak{}statistics} and \texttt{extremes.\allowbreak{}annual\_\allowbreak{}maxima} take data.
   \item
-    \textbf{Rule 6} restricts observation-level simulation to T1--T5, yet \texttt{spacing\_\allowbreak{}test} (line 1203), the power study (line 1601) and CS4 coverage simulate full series.
+    \textbf{Rule 6} restricts observation-level simulation to T1–T5, yet \texttt{spacing\_\allowbreak{}test} (line 1203), the power study (line 1601) and CS4 coverage simulate full series.
   \end{itemize}
 \item
   \textbf{Fix:} Amend both rules.
@@ -3320,7 +3320,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Affected scope:} Line 1986.
 \item
-  \textbf{What is wrong:} "The 14 test files of §Tests". The table on lines 1720--1732 lists 13. The committed fixture filenames are also not listed, which the file-boundary standard requires.
+  \textbf{What is wrong:} "The 14 test files of §Tests". The table on lines 1720–1732 lists 13. The committed fixture filenames are also not listed, which the file-boundary standard requires.
 \item
   \textbf{Fix:} Correct the count to 13 and list the fixture paths, or declare a glob under \texttt{tests/\allowbreak{}apps/\allowbreak{}fixtures/\allowbreak{}}.
 \end{itemize}
@@ -3332,7 +3332,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Severity:} Nit
 \item
-  \textbf{Affected scope:} Lines 1492--1514.
+  \textbf{Affected scope:} Lines 1492–1514.
 \item
   \textbf{What is wrong:} Several command-line details are missing:
 
@@ -3390,7 +3390,7 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \begin{itemize}
   \tightlist
   \item
-    Add signatures and methods for parameter standard errors, return-level and record-break bootstraps, the "true F̄ at t̂\_T" distribution, the year-block bootstrap, the T1--T5 design simulation and the Q4.4 coverage routes.
+    Add signatures and methods for parameter standard errors, return-level and record-break bootstraps, the "true F̄ at t̂\_T" distribution, the year-block bootstrap, the T1–T5 design simulation and the Q4.4 coverage routes.
   \item
     Restructure \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} and \texttt{ecomor\_\allowbreak{}premium} to reuse replicates, then recompute the cost table.
   \end{itemize}
@@ -3422,11 +3422,11 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 
 \section{Reviewer I (stage 9, codebase details, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-i-stage-9-codebase-details-on-version-11}
 
-\subsection{\texorpdfstring{Codebase Details audit: \texttt{applications\_\allowbreak{}design.\allowbreak{}md} v1.1, lines 824--2027}{Codebase Details audit:  v1.1, lines 824--2027}}\label{doc-docs-designs-applications-design-review-reports--codebase-details-audit-applications_designmd-v11-lines-8242027}
+\subsection{\texorpdfstring{Codebase Details audit: \texttt{applications\_design.md} v1.1, lines 824–2027}{Codebase Details audit: applications\_design.md v1.1, lines 824–2027}}\label{doc-docs-designs-applications-design-review-reports--codebase-details-audit-applications_designmd-v11-lines-8242027}
 
 \textbf{Scope and limits.} I have no tools, so I could not run or open anything. Findings that rest on code I could not run, or on library files not attached (\texttt{\_\allowbreak{}direct}, \texttt{tests/\allowbreak{}data/\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}}), are marked \emph{reviewer inference}. No first-round report was attached, so I cannot say which earlier points the revision resolved. I list only what is wrong in the text as it stands.
 
-No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 weights (30) all recompute correctly. The negative-binomial interval (1065), Garwood interval (1061), order-statistic interval (1078), exponential closed form (1725), r-largest likelihood (980--986) and top-claims simulation (1330) are correct as stated.
+No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 weights (30) all recompute correctly. The negative-binomial interval (1065), Garwood interval (1061), order-statistic interval (1078), exponential closed form (1725), r-largest likelihood (980–986) and top-claims simulation (1330) are correct as stated.
 
 \subsubsection{Major}\label{doc-docs-designs-applications-design-review-reports--major_2}
 
@@ -3435,7 +3435,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1191--1194, 1611, 1616 against 1788 and 1181--1182.
+  \textbf{Lines:} 1191–1194, 1611, 1616 against 1788 and 1181–1182.
 \item
   \textbf{Problem:} \texttt{record\_\allowbreak{}count\_\allowbreak{}test} is specified with the exact null \texttt{record\_\allowbreak{}count\_\allowbreak{}pmf(\allowbreak{}N,\allowbreak{} k)}, and Tables 2.3 and Fig 2.1 call the p-values and band "exact". The R2 law fails with ties, which the Risk table (1788) says is mitigated by permutation nulls. Only \texttt{record\_\allowbreak{}trend\_\allowbreak{}test} and the mean-based tests get a permutation null; \texttt{record\_\allowbreak{}count\_\allowbreak{}test} has a \texttt{ties} argument but no tie-aware null. Fort Collins, Venice (integer cm) and GHCN data are rounded, so ties are certain.
 \item
@@ -3575,7 +3575,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1175--1217, 1620, 1639, 1668.
+  \textbf{Lines:} 1175–1217, 1620, 1639, 1668.
 \item
   \textbf{Problem:} One constraint (probability p at t) fixes one free parameter. The GEV \texttt{\{"xi":\allowbreak{} ξ\}} and Gumbel \texttt{\{\}} entries have two free parameters (μ and σ), so a second parameter must be fixed. This is not stated. The "different 1000-year levels" in Fig 2.5 depend entirely on that choice.
 \item
@@ -3633,7 +3633,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 943--944, 999, 1039, 1066.
+  \textbf{Lines:} 943–944, 999, 1039, 1066.
 \item
   \textbf{Problem:} For upper records the data are reflected (x ↦ −x) before \texttt{scipy.\allowbreak{}stats.\allowbreak{}ecdf}, which only handles right-censoring (\emph{reviewer inference}, from memory of the scipy docs). \texttt{StepSurvival} has no \texttt{reflected} flag. \texttt{coord\_\allowbreak{}from\_\allowbreak{}product\_\allowbreak{}limit(\allowbreak{}sf,\allowbreak{} t,\allowbreak{} k,\allowbreak{} kind=\allowbreak{}"lower")} computes F(t) = 1 − sf(t), which would be wrong for a reflected object. It also does not say whether the left-limit or right-limit convention applies at t (P(−X \textless{} −t) against P(−X ≤ −t)).
 \item
@@ -3669,7 +3669,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1187--1190, 1636--1637, 1198--1200.
+  \textbf{Lines:} 1187–1190, 1636–1637, 1198–1200.
 \item
   \textbf{Problem:}
 
@@ -3707,7 +3707,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 925--935; Table 2.7 (1615), Table 3.4 (1638).
+  \textbf{Lines:} 925–935; Table 2.7 (1615), Table 3.4 (1638).
 \item
   \textbf{Problem:} The tables need "parameters with standard errors" and "ξ̂ with interval". No source is named (bootstrap, observed information).
 \item
@@ -3719,7 +3719,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1022, 1036--1047.
+  \textbf{Lines:} 1022, 1036–1047.
 \item
   \textbf{Problem:} \texttt{Coordinate.\allowbreak{}template} is mandatory, and lint requires it. Each constructor must guess "F" or "D". Return levels (Template D) built through \texttt{coord\_\allowbreak{}from\_\allowbreak{}fit} could be silently labelled "F".
 \item
@@ -3731,7 +3731,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1083--1087, 1267, 1285--1286.
+  \textbf{Lines:} 1083–1087, 1267, 1285–1286.
 \item
   \textbf{Problem:} The function uses \texttt{invert\_\allowbreak{}D} for both kinds. In the table, the lower-residual row is D̄, and the library has no \texttt{invert\_\allowbreak{}D\_\allowbreak{}past}. \texttt{kind=\allowbreak{}"lower"} here silently means the lower-past row.
 \item
@@ -3755,7 +3755,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1101, 1110, 1127, 1232--1233.
+  \textbf{Lines:} 1101, 1110, 1127, 1232–1233.
 \item
   \textbf{Problem:} \texttt{Radius} carries \texttt{cond\_\allowbreak{}prob\_\allowbreak{}n} and \texttt{cond\_\allowbreak{}prob\_\allowbreak{}m}; \texttt{MeasureEstimate} carries one. P(U\_n \textgreater{} c) and P(U\_m \textgreater{} c) differ. The lint column is singular (1451).
 \item
@@ -3815,7 +3815,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 946--975.
+  \textbf{Lines:} 946–975.
 \item
   \textbf{Problem:} Only \texttt{\_\allowbreak{}cumhaz\_\allowbreak{}inv} and \texttt{\_\allowbreak{}neglogcdf\_\allowbreak{}inv} are specified. The library\textquotesingle s \texttt{Parent} also needs \texttt{\_\allowbreak{}log\_\allowbreak{}sf}, \texttt{\_\allowbreak{}log\_\allowbreak{}cdf}, \texttt{\_\allowbreak{}pdf}, \texttt{name}, \texttt{lower}, \texttt{upper} and \texttt{density\_\allowbreak{}shape} (\texttt{parents.\allowbreak{}py}; \texttt{api.\allowbreak{}md} "Adding a parent"). \texttt{hazard} and \texttt{reverse\_\allowbreak{}hazard}, used by \texttt{kappa\_\allowbreak{}t}, fall back to \texttt{\_\allowbreak{}logpdf} via \texttt{np.\allowbreak{}log(\allowbreak{}\_\allowbreak{}pdf)} (\emph{reviewer inference}).
 \item
@@ -3879,7 +3879,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \item
   \textbf{Problem:} It takes \texttt{-\allowbreak{}-\allowbreak{}value}, \texttt{-\allowbreak{}-\allowbreak{}ci}, \texttt{-\allowbreak{}-\allowbreak{}n}, \texttt{-\allowbreak{}-\allowbreak{}m} but no template, t or \texttt{-\allowbreak{}-\allowbreak{}level}. The output rule demands a Template F or D label. \texttt{-\allowbreak{}-\allowbreak{}csv} (1514) is not in the grammar.
 \item
-  \textbf{Fix:} Add \texttt{-\allowbreak{}-\allowbreak{}template F|D} (required) and \texttt{-\allowbreak{}-\allowbreak{}level}, and add \texttt{-\allowbreak{}-\allowbreak{}csv} to the grammar. \texttt{measure\_\allowbreak{}from\_\allowbreak{}coord} with \texttt{kind=\allowbreak{}"poisson",\allowbreak{} side=\allowbreak{}"past"} is not in \texttt{ORIENTATION} (1083--1087), so it should raise \texttt{ValueError}, not \texttt{KeyError}.
+  \textbf{Fix:} Add \texttt{-\allowbreak{}-\allowbreak{}template F|D} (required) and \texttt{-\allowbreak{}-\allowbreak{}level}, and add \texttt{-\allowbreak{}-\allowbreak{}csv} to the grammar. \texttt{measure\_\allowbreak{}from\_\allowbreak{}coord} with \texttt{kind=\allowbreak{}"poisson",\allowbreak{} side=\allowbreak{}"past"} is not in \texttt{ORIENTATION} (1083–1087), so it should raise \texttt{ValueError}, not \texttt{KeyError}.
 \end{itemize}
 
 \textbf{F29. The processed-file hash can drift without the data changing.}
@@ -3887,7 +3887,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1407--1408, 1555.
+  \textbf{Lines:} 1407–1408, 1555.
 \item
   \textbf{Problem:} SHA-256 of the processed CSV depends on pandas and float formatting. \texttt{DataDrift} (exit 4) would fire on a library upgrade.
 \item
@@ -3899,14 +3899,14 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1409, 1768, 1799--1802.
+  \textbf{Lines:} 1409, 1768, 1799–1802.
 \item
   \textbf{Problem:} CRAN moves superseded versions to \texttt{Archive/\allowbreak{}}, where the PACKAGES MD5 does not apply. The Risk table covers GHCN and USGS but not this case.
 \item
   \textbf{Fix:} Pin to the Archive path, or record the MD5 at first fetch.
 \end{itemize}
 
-\textbf{F31. The \texttt{rdata>=\allowbreak{}1.\allowbreak{}0} pin may not exist.} \emph{(reviewer inference)}
+\textbf{F31. The \texttt{rdata>=\allowbreak{}1.0} pin may not exist.} \emph{(reviewer inference)}
 
 \begin{itemize}
 \tightlist
@@ -3918,7 +3918,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
   \textbf{Fix:} Check PyPI and pin to a real minimum.
 \end{itemize}
 
-\textbf{F32. The \texttt{arXiv:\allowbreak{}1905.\allowbreak{}05527} citation is unverified.} \emph{(reviewer inference)}
+\textbf{F32. The \texttt{arXiv:\allowbreak{}1905.05527} citation is unverified.} \emph{(reviewer inference)}
 
 \begin{itemize}
 \tightlist
@@ -3941,15 +3941,15 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \item
   \textbf{F35.} \texttt{fetch} default \texttt{cache=\allowbreak{}Path(\allowbreak{}"data/\allowbreak{}cache")} (1392, 1394) is relative to the working directory. Say "repository root" or resolve it.
 \item
-  \textbf{F36.} CLI exit status for a \texttt{data fetch} that fails on the network (not 3 "missing"?) and for optional data missing in \texttt{case run} is unspecified (1516--1520).
+  \textbf{F36.} CLI exit status for a \texttt{data fetch} that fails on the network (not 3 "missing"?) and for optional data missing in \texttt{case run} is unspecified (1516–1520).
 \item
-  \textbf{F37.} \texttt{annual\_\allowbreak{}maxima} (1339--1345): the year label for water years (October start) is unspecified.
+  \textbf{F37.} \texttt{annual\_\allowbreak{}maxima} (1339–1345): the year label for water years (October start) is unspecified.
 \item
-  \textbf{F38.} Cost table (1682--1701): items for designs T2, T4 and T5 in Table 1.3, and the observation-level simulation itself, are not costed (\emph{reviewer inference}; the 4× slack to the 1800 s budget makes it low risk). The GEV fit at 0.03 s is optimistic if \texttt{scipy.\allowbreak{}stats.\allowbreak{}genextreme.\allowbreak{}fit} is used (often tens to 100+ ms), which would affect CS2 and CS4.
+  \textbf{F38.} Cost table (1682–1701): items for designs T2, T4 and T5 in Table 1.3, and the observation-level simulation itself, are not costed (\emph{reviewer inference}; the 4× slack to the 1800 s budget makes it low risk). The GEV fit at 0.03 s is optimistic if \texttt{scipy.\allowbreak{}stats.\allowbreak{}genextreme.\allowbreak{}fit} is used (often tens to 100+ ms), which would affect CS2 and CS4.
 \item
   \textbf{F39.} \texttt{fit\_\allowbreak{}parent(\allowbreak{}"genpareto")} is in \texttt{FAMILIES} (922) but its \texttt{floc} behaviour is not stated (964).
 \item
-  \textbf{F40.} \texttt{scipy>=\allowbreak{}1.\allowbreak{}11} (\texttt{ecdf}, \texttt{CensoredData}) is declared only in the extra. The core modules do not guard against scipy 1.10 (library minimum, \texttt{pyproject.\allowbreak{}toml}), and \texttt{fitting} fails late (999--1000).
+  \textbf{F40.} \texttt{scipy>=\allowbreak{}1.11} (\texttt{ecdf}, \texttt{CensoredData}) is declared only in the extra. The core modules do not guard against scipy 1.10 (library minimum, \texttt{pyproject.\allowbreak{}toml}), and \texttt{fitting} fails late (999–1000).
 \end{itemize}
 
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_6}
@@ -3967,9 +3967,9 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 
 \section{Reviewer J (stage 9, style, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-j-stage-9-style-on-version-11}
 
-\subsection{\texorpdfstring{Style review: \texttt{applications\_\allowbreak{}design.\allowbreak{}md} v1.1, lines 824--2027}{Style review:  v1.1, lines 824--2027}}\label{doc-docs-designs-applications-design-review-reports--style-review-applications_designmd-v11-lines-8242027}
+\subsection{\texorpdfstring{Style review: \texttt{applications\_design.md} v1.1, lines 824–2027}{Style review: applications\_design.md v1.1, lines 824–2027}}\label{doc-docs-designs-applications-design-review-reports--style-review-applications_designmd-v11-lines-8242027}
 
-\textbf{Scope.} I reviewed only the pasted lines. No first-round report was attached, so I cannot confirm which round-1 points were resolved. Every finding below is new relative to this text. The "Mathematical basis" section (R1--R10, Propositions B′ and E) is outside my lines, so claims that depend on it are marked \emph{reviewer inference}. I could not run code, so library behaviour and scipy behaviour are also inference.
+\textbf{Scope.} I reviewed only the pasted lines. No first-round report was attached, so I cannot confirm which round-1 points were resolved. Every finding below is new relative to this text. The "Mathematical basis" section (R1–R10, Propositions B′ and E) is outside my lines, so claims that depend on it are marked \emph{reviewer inference}. I could not run code, so library behaviour and scipy behaviour are also inference.
 
 \subsubsection{Blocker}\label{doc-docs-designs-applications-design-review-reports--blocker_2}
 
@@ -3978,7 +3978,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 860, 1422--1446, 1583 (Table 1.1 "range"), 1616 (Fig 2.1 year axis), 1078 (order-statistic interval), 1778.
+  \textbf{Lines:} 860, 1422–1446, 1583 (Table 1.1 "range"), 1616 (Fig 2.1 year axis), 1078 (order-statistic interval), 1778.
 \item
   \textbf{Wrong:} \texttt{check} raises when more than 5 \% of a column\textquotesingle s values equal an observation exactly. Several specified outputs match observations exactly:
 
@@ -4048,7 +4048,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1285--1286, 1086, 1123, 1111--1113, 1113 (\texttt{kappa\_\allowbreak{}t} signature).
+  \textbf{Lines:} 1285–1286, 1086, 1123, 1111–1113, 1113 (\texttt{kappa\_\allowbreak{}t} signature).
 \item
   \textbf{Wrong:}
 
@@ -4082,7 +4082,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1207--1216, 1620 (Fig 2.5).
+  \textbf{Lines:} 1207–1216, 1620 (Fig 2.5).
 \item
   \textbf{Wrong:} One probability constraint fixes only one of location and scale. Shape is given for GEV, but Gumbel has two free parameters. The text says "the free scale or location", and the second constraint is not stated.
 \item
@@ -4096,7 +4096,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1682--1701, 1579, 1649--1650, 1186, 1589.
+  \textbf{Lines:} 1682–1701, 1579, 1649–1650, 1186, 1589.
 \item
   \textbf{Omitted:}
 
@@ -4126,7 +4126,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1774, 1732, 1705--1708.
+  \textbf{Lines:} 1774, 1732, 1705–1708.
 \item
   \textbf{Wrong:} \texttt{test\_\allowbreak{}cases\_\allowbreak{}quick.\allowbreak{}py} runs four cases with \texttt{quick=\allowbreak{}True,\allowbreak{} synthetic=\allowbreak{}True}. By the design\textquotesingle s own table that is about 43 + 36 + 4 + 57 ≈ 140 s, before any other test. The requirement is that the whole fast suite runs within 3 minutes. Only the \texttt{data}-marked variant is deselected.
 \item
@@ -4138,7 +4138,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1738, 1750, 1954--1959.
+  \textbf{Lines:} 1738, 1750, 1954–1959.
 \item
   \textbf{Wrong:}
 
@@ -4164,7 +4164,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1451, 1514, 1662--1663, 1100--1104, 1127.
+  \textbf{Lines:} 1451, 1514, 1662–1663, 1100–1104, 1127.
 \item
   \textbf{Wrong:}
 
@@ -4173,7 +4173,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
   \item
     \texttt{lint} requires a template label and a conditioning-probability column on "every measure table". Tables 4.5 and 4.6 (and \texttt{design return-\allowbreak{}period}, \texttt{index-\allowbreak{}offset}, \texttt{efficiency}) are data-free and have neither.
   \item
-    \texttt{MeasureEstimate.\allowbreak{}cond\_\allowbreak{}prob} is the n-side probability only. For (2, 1) at s ≈ 5.8, P(U₂\textgreater s) ≈ 0.021 while P(U₁\textgreater s) ≈ 0.003. The m-side is the rarer event and is not shown. \texttt{Radius} has both (lines 1230--1231).
+    \texttt{MeasureEstimate.\allowbreak{}cond\_\allowbreak{}prob} is the n-side probability only. For (2, 1) at s ≈ 5.8, P(U₂\textgreater s) ≈ 0.021 while P(U₁\textgreater s) ≈ 0.003. The m-side is the rarer event and is not shown. \texttt{Radius} has both (lines 1230–1231).
   \end{itemize}
 \item
   \textbf{Fix:} Define "measure table" (for example, a table with \texttt{source =\allowbreak{} data}). Give data-free tables \texttt{template =\allowbreak{} "data-\allowbreak{}free"} and the fields that apply. Report both cond\_prob\_n and cond\_prob\_m in \texttt{MeasureEstimate}.
@@ -4184,7 +4184,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1406, 1399--1400, 1773, 1373.
+  \textbf{Lines:} 1406, 1399–1400, 1773, 1373.
 \item
   \textbf{Wrong:}
 
@@ -4254,7 +4254,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1727, 1326--1327.
+  \textbf{Lines:} 1727, 1326–1327.
 \item
   \textbf{Wrong:} "Mean r/a, variance r/a²" holds for the ECOMOR payout of exponential claims given N ≥ r+1. The stated convention pays all claims when N \textless{} r+1, so the unconditional mean is lower by a computable amount.
 \item
@@ -4266,7 +4266,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 931, 964--965, 1073.
+  \textbf{Lines:} 931, 964–965, 1073.
 \item
   \textbf{Wrong:} \texttt{scipy.\allowbreak{}stats.\allowbreak{}<dist>.\allowbreak{}fit} returns no convergence flag, and \texttt{genextreme.\allowbreak{}fit} can land on poor optima. Dropping non-converged replicates truncates one tail of the percentile interval.
 \item
@@ -4292,7 +4292,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \item
   \textbf{Lines:} 997, 1000, 1725, 1889.
 \item
-  \textbf{Wrong:} Line 997 calls the times likelihood "exact for every stopping rule". It is a correct likelihood, not an exact inference. The test only compares with Kaplan--Meier output (equality, not coverage). Greenwood/log-log intervals assume independent censoring, and record-breaking censoring depends on past values.
+  \textbf{Wrong:} Line 997 calls the times likelihood "exact for every stopping rule". It is a correct likelihood, not an exact inference. The test only compares with Kaplan–Meier output (equality, not coverage). Greenwood/log-log intervals assume independent censoring, and record-breaking censoring depends on past values.
 \item
   \textbf{Action (CALIBRATE):} Replace "exact" with "uses the correct likelihood". Add a coverage simulation, or label the interval approximate in output.
 \end{itemize}
@@ -4302,7 +4302,7 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Lines:} 1158, 1181--1182, 1185.
+  \textbf{Lines:} 1158, 1181–1182, 1185.
 \item
   \textbf{Wrong:} The cache key (statistic, N, k) omits B, the seed and the time-tie structure. The first caller\textquotesingle s random stream fixes the null for every later series of the same N (Fort Collins and the power study share N = 100). Adding or removing optional series (O4) changes required results. Tied times (claims on one date) change the null, but "untied data" refers ambiguously to x or to time.
 \item
@@ -4362,13 +4362,13 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \item
   \textbf{F28. Rule 4 versus line 1123.} The ∞ and 0 coordinate values of D and D̄ are computed in toolkit code. Rule 4 says every measure is a library call. Delegate to the library, or test against it.
 \item
-  \textbf{F29. Rollback is incomplete.} Line 1779 omits \texttt{tests/\allowbreak{}apps/\allowbreak{}}, \texttt{.\allowbreak{}gitignore}, the docs, the README and the CHANGELOG, all of which are in item list \#9--\#10.
+  \textbf{F29. Rollback is incomplete.} Line 1779 omits \texttt{tests/\allowbreak{}apps/\allowbreak{}}, \texttt{.\allowbreak{}gitignore}, the docs, the README and the CHANGELOG, all of which are in item list \#9–\#10.
 \item
   \textbf{F30. Heavy-tail rule.} Line 1333 keys \texttt{sd} and \texttt{mean} to the point estimate of ξ. The Monte Carlo SE of the mean is unreliable when ξ is just below 0.5 (infinite fourth moment). Flag it there.
 \item
   \textbf{F31. Unverifiable citation.} The arXiv:1905.05527 convention reference (line 1327) is beyond what I could check. Label it as the design\textquotesingle s convention if the content is not confirmed.
 \item
-  \textbf{F32. Version pins.} \texttt{rdata>=\allowbreak{}1.\allowbreak{}0} (line 1998) and Python 3.10+ type syntax (\texttt{np.\allowbreak{}ndarray | None}, lines 875--884) need checking against the released versions and \texttt{requires-\allowbreak{}python}.
+  \textbf{F32. Version pins.} \texttt{rdata>=\allowbreak{}1.0} (line 1998) and Python 3.10+ type syntax (\texttt{np.\allowbreak{}ndarray | None}, lines 875–884) need checking against the released versions and \texttt{requires-\allowbreak{}python}.
 \item
   \textbf{F33. Vague test wording.} "mean score ≈ 0" (line 1725) and "recovers parameters" (line 1725) need numeric tolerances. "to 10⁻¹²" at line 1724 should be relative for small p.
 \item
@@ -4403,7 +4403,7 @@ Action
 1857 & "full control of the security rules" overclaims. & CALIBRATE: "keeps the allowlist and redaction code in the project". \\
 1865 & "GPL for some" is stated as fact before P0 reads the DESCRIPTION fields. & CALIBRATE: "as known at design time; confirmed in P0". \\
 1738 & "90 \% complete" is a score label, not a measurable state. & See F9. \\
-1827 & "Simplicity was traded for the fact that \ldots" is awkward. & Rewrite: "adopted a table instead of a rule because \ldots". \\
+1827 & "Simplicity was traded for the fact that …" is awkward. & Rewrite: "adopted a table instead of a rule because …". \\
 \end{longtable}
 }
 

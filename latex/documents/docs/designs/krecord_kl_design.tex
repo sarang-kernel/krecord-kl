@@ -1,5 +1,5 @@
 % docs/designs/krecord_kl_design.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
-\chapter{krecord-kl: a library for the residual Kullback--Leibler measure of k-record values}\label{doc-docs-designs-krecord-kl-design--krecord-kl-a-library-for-the-residual-kullbackleibler-measure-of-k-record-values}
+\chapter{krecord-kl: a library for the residual Kullback–Leibler measure of k-record values}\label{doc-docs-designs-krecord-kl-design--krecord-kl-a-library-for-the-residual-kullbackleibler-measure-of-k-record-values}
 \label{doc-docs-designs-krecord-kl-design}\docpath{docs/designs/krecord\_kl\_design.md}
 
 \begin{itemize}
@@ -109,7 +109,7 @@ The user will be questioned on the paper. They need a reference implementation t
 \item
   Faithful transcriptions of the paper\textquotesingle s printed formulas, each quoting its source line, so that tests can show how each fails.
 \item
-  A verification suite. It ports checks C1--C23 of the review and adds C24 (double-precision accuracy). It writes a results table and a log from one command.
+  A verification suite. It ports checks C1–C23 of the review and adds C24 (double-precision accuracy). It writes a results table and a log from one command.
 \item
   Documentation:
 
@@ -159,9 +159,9 @@ The user will be questioned on the paper. They need a reference implementation t
 \begin{itemize}
 \tightlist
 \item
-  Call: \texttt{residual\_\allowbreak{}kl(\allowbreak{}Exponential(\allowbreak{}1.\allowbreak{}5),\allowbreak{} n=\allowbreak{}3,\allowbreak{} m=\allowbreak{}1,\allowbreak{} k=\allowbreak{}2,\allowbreak{} t=\allowbreak{}0.\allowbreak{}7)}.
+  Call: \texttt{residual\_\allowbreak{}kl(\allowbreak{}Exponential(\allowbreak{}1.5),\allowbreak{} n=\allowbreak{}3,\allowbreak{} m=\allowbreak{}1,\allowbreak{} k=\allowbreak{}2,\allowbreak{} t=\allowbreak{}0.7)}.
 \item
-  Result: 0.214630405436\ldots{} (the review\textquotesingle s test value).
+  Result: 0.214630405436… (the review\textquotesingle s test value).
 \item
   With \texttt{backend=\allowbreak{}"mp",\allowbreak{} dps=\allowbreak{}55}, the same call returns the value correct to at least 50 digits.
 \end{itemize}
@@ -183,7 +183,7 @@ The user will be questioned on the paper. They need a reference implementation t
 \begin{itemize}
 \tightlist
 \item
-  Call: \texttt{paper.\allowbreak{}bound3\_\allowbreak{}claim(\allowbreak{}power2x(\allowbreak{}),\allowbreak{} n=\allowbreak{}3,\allowbreak{} m=\allowbreak{}1,\allowbreak{} k=\allowbreak{}2,\allowbreak{} t=\allowbreak{}0.\allowbreak{}3)}.
+  Call: \texttt{paper.\allowbreak{}bound3\_\allowbreak{}claim(\allowbreak{}power2x(\allowbreak{}),\allowbreak{} n=\allowbreak{}3,\allowbreak{} m=\allowbreak{}1,\allowbreak{} k=\allowbreak{}2,\allowbreak{} t=\allowbreak{}0.3)}.
 \item
   Result: a \texttt{Claim} carrying the claimed inequality, the true value and \texttt{holds=\allowbreak{}False}.
 \item
@@ -209,7 +209,7 @@ The user will be questioned on the paper. They need a reference implementation t
 \item
   Call: \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}sample,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t)}.
 \item
-  Result: Ĥ(t), the exact Clopper--Pearson interval for F̄(t) mapped through p ↦ D(−k ln p), which is increasing in p, and an auxiliary delta-method SE.
+  Result: Ĥ(t), the exact Clopper–Pearson interval for F̄(t) mapped through p ↦ D(−k ln p), which is increasing in p, and an auxiliary delta-method SE.
 \end{itemize}
 
 \section{Technical Plan (Architecture)}\label{doc-docs-designs-krecord-kl-design--technical-plan-architecture}
@@ -259,7 +259,7 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
       The working precision is raised internally by about 2 log₁₀ s + 10 digits, to absorb the cancellation at large s.
     \end{itemize}
   \item
-    \textbf{Float backend.} Regimes were fixed by measurement against the mp backend (\texttt{docs/\allowbreak{}numerics.\allowbreak{}md}). In the table, s\_asym(n, m) is the point where the last two kept terms of the 12-term series fall below 10⁻¹⁵ of the leading term. The table records the regimes as revised after the reviews (decisions D34--D52); \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §3--6 is the authoritative description, and the error column comes from \texttt{results/\allowbreak{}calibration/\allowbreak{}}.
+    \textbf{Float backend.} Regimes were fixed by measurement against the mp backend (\texttt{docs/\allowbreak{}numerics.\allowbreak{}md}). In the table, s\_asym(n, m) is the point where the last two kept terms of the 12-term series fall below 10⁻¹⁵ of the leading term. The table records the regimes as revised after the reviews (decisions D34–D52); \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} §3–6 is the authoritative description, and the error column comes from \texttt{results/\allowbreak{}calibration/\allowbreak{}}.
   \end{itemize}
 \end{enumerate}
 
@@ -286,16 +286,16 @@ Measured worst rel. error
 \bottomrule\noalign{}
 \endlastfoot
 D & s = 0, s = ∞ & exact H\_tot, limit 0 & exact \\
-D & 0 \textless{} s ≤ 1 & closed form; L\_n by convergent series; near the diagonal (\textbar d\textbar{} \textless{} 0.25) or where the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX} (D46), centred Gauss--Legendre (N = 256) on X = ln U & 1.25 × 10⁻¹²; near-diagonal 4.7 × 10⁻¹⁵ \\
-D & 1 \textless{} s \textless{} s\_asym & centred form log1p(E\_w{[}e\^{}Y − 1 − Y{]}), Gauss--Laguerre N = 80, e\^{}Y − 1 − Y by Taylor series for \textbar Y\textbar{} \textless{} 0.1; adaptive quadrature if max(n, m) \textgreater{} 60 (also at s ≤ 1, with geometric break points for orders ≤ 2, D52) & 7 × 10⁻¹⁴ \\
+D & 0 \textless{} s ≤ 1 & closed form; L\_n by convergent series; near the diagonal (\textbar d\textbar{} \textless{} 0.25) or where the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX} (D46), centred Gauss–Legendre (N = 256) on X = ln U & 1.25 × 10⁻¹²; near-diagonal 4.7 × 10⁻¹⁵ \\
+D & 1 \textless{} s \textless{} s\_asym & centred form log1p(E\_w{[}e\^{}Y − 1 − Y{]}), Gauss–Laguerre N = 80, e\^{}Y − 1 − Y by Taylor series for \textbar Y\textbar{} \textless{} 0.1; adaptive quadrature if max(n, m) \textgreater{} 60 (also at s ≤ 1, with geometric break points for orders ≤ 2, D52) & 7 × 10⁻¹⁴ \\
 D & s ≥ s\_asym (102 to 444 on the calibration grid) & asymptotic series, coefficients exact per (n, m) & 3.7 × 10⁻¹⁶ \\
 D′ & below the series switch & the closed-form derivative h\_n − h\_m + d h\_n(μ − ln s) or the centred derivative h\_n{[}D − (eˣ − 1 − x){]}, x = d μ′ − D, chosen by the estimated rounding error (D36) & 1.2 × 10⁻¹¹ (all regimes) \\
 D′ & from about 0.5 s\_asym (D37) & differentiated series & 4 × 10⁻¹⁶ \\
 D̄ & s \textgreater{} 0 & ln γ(m, s) − ln γ(n, s) + d E{[}ln U \textbar{} U \textless{} s{]}, series / complement / scaled quadrature; centred form log1p(A + B) − B near the diagonal and where the closed form would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX}, except where D̄ \textgreater{} \texttt{LARGE\_\allowbreak{}D} (D34, D50) & 1.2 × 10⁻¹³ \\
 D̄′ & s ≤ max(n, m, 1) & covariance form −(E\_m W − E\_n W) − d E\_n W (E\_\{n+1\} ln W − E\_n ln W); centred covariance form where D̄ uses its centred form (D35) & 3.3 × 10⁻¹³ (both regimes) \\
-D̄′ & beyond & reverse-hazard form; centred reverse-hazard form where D̄ uses its centred form (D35) & --- \\
+D̄′ & beyond & reverse-hazard form; centred reverse-hazard form where D̄ uses its centred form (D35) & — \\
 D\_kvl & s ≤ max(1, n + 1) & closed form with log-gammas; centred form where it would cancel by more than \texttt{CANCEL\_\allowbreak{}MAX} (D38, D48) & 6.0 × 10⁻¹³ (2.1 × 10⁻¹¹ near l/k = 1 before the centred form) \\
-D\_kvl & beyond & scaled form, Z\_n − 1 = (n − 1)/x · Z\_\{n−1\} without cancellation; the same centred-form switch & --- \\
+D\_kvl & beyond & scaled form, Z\_n − 1 = (n − 1)/x · Z\_\{n−1\} without cancellation; the same centred-form switch & — \\
 \end{longtable}
 }
 
@@ -406,7 +406,7 @@ density\_shape
   \item
     Point estimate: Ĥ = D(−k ln F̂̄(t)), with F̂̄ = \#\{x\_i \textgreater{} t\}/N.
   \item
-    Interval: the Clopper--Pearson interval {[}p\_lo, p\_hi{]} for F̄(t) mapped through p ↦ D(−k ln p). D is decreasing in s and s = −k ln p is decreasing in p, so the map is increasing: {[}p\_lo, p\_hi{]} maps to {[}Ĥ\_lo, Ĥ\_hi{]}. (Version 2 of this document stated the reverse; corrected after the panel review, C′-F7. The code was always right.)
+    Interval: the Clopper–Pearson interval {[}p\_lo, p\_hi{]} for F̄(t) mapped through p ↦ D(−k ln p). D is decreasing in s and s = −k ln p is decreasing in p, so the map is increasing: {[}p\_lo, p\_hi{]} maps to {[}Ĥ\_lo, Ĥ\_hi{]}. (Version 2 of this document stated the reverse; corrected after the panel review, C′-F7. The code was always right.)
   \item
     An auxiliary delta-method SE is also reported.
   \end{itemize}
@@ -417,11 +417,11 @@ density\_shape
 \begin{itemize}
 \tightlist
 \item
-  Float D: 12--16 µs per value (30 µs near the diagonal). Float D′: 28--33 µs per value (57 µs near the diagonal). Both are vectorised over 10⁴ values of s (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv}, latest run; timings vary about twofold with machine load).
+  Float D: 12–16 µs per value (30 µs near the diagonal). Float D′: 28–33 µs per value (57 µs near the diagonal). Both are vectorised over 10⁴ values of s (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv}, latest run; timings vary about twofold with machine load).
 \item
-  mp D at dps = 30: 0.9--15 ms per value.
+  mp D at dps = 30: 0.9–15 ms per value.
 \item
-  An earlier run under machine load gave 31--50 µs, 58--142 µs and 2--37 ms.
+  An earlier run under machine load gave 31–50 µs, 58–142 µs and 2–37 ms.
 \item
   The run time of the verification suite is recorded in \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}.
 \end{itemize}
@@ -447,7 +447,7 @@ Mitigation
 Cancellation in D at large s (D ≈ d²/(2s²) as a difference of O(ln s) terms) & Centred form with stable e\^{}Y − 1 − Y; asymptotic series beyond s\_asym \\
 Cancellation in D′ (difference of two O(s⁻²) terms) & Regime split; differentiated series at large s \\
 Underflow of Γ(a, s) beyond s ≈ 745 & Log and scaled forms (\texttt{log\_\allowbreak{}upper\_\allowbreak{}gamma}, \texttt{log\_\allowbreak{}scaled\_\allowbreak{}upper\_\allowbreak{}gamma}) throughout \\
-Near-diagonal pairs (closed form loses ε/d²) & Centred Gauss--Legendre on X = ln U for s ≤ 1; centred derivative near the diagonal \\
+Near-diagonal pairs (closed form loses ε/d²) & Centred Gauss–Legendre on X = ln U for s ≤ 1; centred derivative near the diagonal \\
 Integrable singularity of L\_n at 0 for n \textless{} 1 & Convergent series instead of quadrature \\
 Untrusted high-order asymptotic coefficients & Exact c₂, c₃ tests; series against mp above s\_asym for corner pairs; seam tests \\
 Regime seams producing jumps & Seam tests on bands around s₁ and s\_asym, for D and D′ \\
@@ -482,7 +482,7 @@ Parents from scipy are only double precision & \texttt{backend=\allowbreak{}"mp"
 \item
   Pros: one code path.
 \item
-  Cons: 0.9--15 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
+  Cons: 0.9–15 ms per value and no vectorisation, which is too slow for grids, inversion and simulation.
 \item
   Outcome: kept as the reference backend.
 \end{itemize}

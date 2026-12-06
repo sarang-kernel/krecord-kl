@@ -7,7 +7,7 @@ This document describes how each function of the gamma-scale core is evaluated, 
 \begin{itemize}
 \tightlist
 \item
-  Every accuracy figure is a relative error against the mp backend at 25--30 significant digits. The figures come from the files in \texttt{results/\allowbreak{}calibration/\allowbreak{}} and from check C24 (\texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv}).
+  Every accuracy figure is a relative error against the mp backend at 25–30 significant digits. The figures come from the files in \texttt{results/\allowbreak{}calibration/\allowbreak{}} and from check C24 (\texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv}).
 \item
   The calibration grid is n, m ∈ \{0.5, 1, 2, 3, 5, 10, 20\} with n ≠ m (42 pairs), and the 16 values s ∈ \{10⁻⁶, 10⁻³, 0.1, 0.5, 1, 1.9, 2.1, 5, 20, 100, 500, 2000, 10⁴, 10⁵, 10⁶, 10⁸\}.
 \item
@@ -78,11 +78,11 @@ s & D & D′ & D̄ & D̄′ & D\_kvl \\
 20 & 1.5e-14 & 2.9e-12 & 1.7e-14 & 2.0e-13 & 9.7e-15 \\
 100 & 1.6e-15 & 1.2e-11 & 8.4e-16 & 1.2e-14 & 4.4e-14 \\
 500 & 2.1e-16 & 2.1e-16 & 8.4e-16 & 3.7e-14 & 2.3e-14 \\
-2000 & 2.1e-16 & 2.1e-16 & 8.4e-16 & --- & 1.4e-14 \\
-10⁴ & 2.6e-16 & 4.0e-16 & 8.4e-16 & --- & 1.5e-14 \\
-10⁵ & 3.7e-16 & 4.2e-16 & 8.4e-16 & --- & 1.9e-14 \\
-10⁶ & 2.3e-16 & 3.9e-16 & 8.4e-16 & --- & 3.1e-14 \\
-10⁸ & 2.2e-16 & 1.8e-16 & --- & --- & 1.5e-14 \\
+2000 & 2.1e-16 & 2.1e-16 & 8.4e-16 & — & 1.4e-14 \\
+10⁴ & 2.6e-16 & 4.0e-16 & 8.4e-16 & — & 1.5e-14 \\
+10⁵ & 3.7e-16 & 4.2e-16 & 8.4e-16 & — & 1.9e-14 \\
+10⁶ & 2.3e-16 & 3.9e-16 & 8.4e-16 & — & 3.1e-14 \\
+10⁸ & 2.2e-16 & 1.8e-16 & — & — & 1.5e-14 \\
 \end{longtable}
 }
 
@@ -118,7 +118,7 @@ D′
 
 }
 
-\textbf{Regimes added after the panel review.} \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} (546 points, 30--40-digit references) covers the cases the reviews found outside the grid. The table gives the worst relative error per group.
+\textbf{Regimes added after the panel review.} \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} (546 points, 30–40-digit references) covers the cases the reviews found outside the grid. The table gives the worst relative error per group.
 
 {\small\setlength{\tabcolsep}{6pt}
 
@@ -141,15 +141,15 @@ Worst relative error
 \endlastfoot
 past measure near the diagonal, 11 pairs from (2.0001, 2) to (1000, 999), s from 10⁻³⁰⁰ to 10⁶ & D̄ & 4.2 × 10⁻¹⁴ \\
 & D̄′ & 2.4 × 10⁻¹³ \\
-past measure for large orders near the bulk, orders 200--1000 & D̄ & 1.4 × 10⁻¹⁴ \\
+past measure for large orders near the bulk, orders 200–1000 & D̄ & 1.4 × 10⁻¹⁴ \\
 & D̄′ & 1.5 × 10⁻¹² \\
 past measure at extreme order ratios, from (1, 1000) at s = 10⁻³⁰⁰ to (50, 40000) at s = 10⁻⁸ (D50) & D̄ & 1.6 × 10⁻¹³ \\
 & D̄′ & 1.9 × 10⁻¹⁵ \\
 k-versus-l measure with l/k near 1, down to l/k = 1 + 10⁻⁷ & D\_kvl & 2.9 × 10⁻¹⁴ \\
-k-versus-l measure for orders 0.05--0.9 at s from 10⁻³⁰⁰ to 10⁻⁹ (D45) & D\_kvl & 4.2 × 10⁻¹³ \\
+k-versus-l measure for orders 0.05–0.9 at s from 10⁻³⁰⁰ to 10⁻⁹ (D45) & D\_kvl & 4.2 × 10⁻¹³ \\
 D′ in the bulk of large near-diagonal orders, up to (2000, 1999) & D′ & 6.6 × 10⁻¹⁴ \\
 D′ just below s\_asym, orders up to 60, s from 0.3 to 0.999 s\_asym & D′ & 7.6 × 10⁻¹¹ \\
-orders 0.05--1 paired with orders 65--1000 (both orderings), s from 10⁻³⁰⁰ to 10⁻² (D52) & D & 4.5 × 10⁻¹³ \\
+orders 0.05–1 paired with orders 65–1000 (both orderings), s from 10⁻³⁰⁰ to 10⁻² (D52) & D & 4.5 × 10⁻¹³ \\
 & D′ & 3.7 × 10⁻¹⁴ \\
 unconditional value near the diagonal, up to (1000, 1000.01) & H\_tot, D(n, m, 0) & 0 (to the printed digits) \\
 \end{longtable}
@@ -164,7 +164,7 @@ unconditional value near the diagonal, up to (1000, 1000.01) & H\_tot, D(n, m, 0
 \begin{itemize}
 \tightlist
 \item
-  D′ for orders 45--60 just below s\_asym reached 1.1--1.7 × 10⁻¹⁰ (1.7 × 10⁻¹⁰ for (60, 59.75) at 0.999 s\_asym, re-created in \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). It is now at most 7.6 × 10⁻¹¹ (D37).
+  D′ for orders 45–60 just below s\_asym reached 1.1–1.7 × 10⁻¹⁰ (1.7 × 10⁻¹⁰ for (60, 59.75) at 0.999 s\_asym, re-created in \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). It is now at most 7.6 × 10⁻¹¹ (D37).
 \item
   The past measure near the diagonal had no centred form. The closed form lost up to 6.3 × 10⁻⁵, at (3, 3.00001) and s = 2, and 8.2 × 10⁻⁵ for (1000, 999) at s = 10⁻³⁰⁰ (D34).
 \end{itemize}
@@ -173,7 +173,7 @@ One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻�
 
 The Arb cross-check (\texttt{crosscheck/\allowbreak{}julia/\allowbreak{}REPORT.\allowbreak{}md}) found a second point of the same kind: D′ at (240, 239), s = 1, is −5.05 × 10⁻⁴⁶⁵, below the smallest subnormal double. The float backend returns −0.0, the correctly rounded double with the correct sign. The relative criterion cannot be met there, and the report lists the point as a failure with this explanation.
 
-\textbf{Speed.} These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in {[}10⁻⁴, 10⁸{]} (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv} and \texttt{timing\_\allowbreak{}mp.\allowbreak{}csv}). Timings vary with machine load; an earlier run under load gave 31--50 µs for D. They come from \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}, run after the panel-review fixes (the change in D′ comes from the error-estimate choice of form, D36). The centred forms of the past measure and the k-versus-l measure take about 1--8 ms per value (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, single runs over 1000 values of s).
+\textbf{Speed.} These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in {[}10⁻⁴, 10⁸{]} (\texttt{results/\allowbreak{}calibration/\allowbreak{}timing\_\allowbreak{}float.\allowbreak{}csv} and \texttt{timing\_\allowbreak{}mp.\allowbreak{}csv}). Timings vary with machine load; an earlier run under load gave 31–50 µs for D. They come from \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}, run after the panel-review fixes (the change in D′ comes from the error-estimate choice of form, D36). The centred forms of the past measure and the k-versus-l measure take about 1–8 ms per value (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, single runs over 1000 values of s).
 
 \begin{itemize}
 \tightlist
@@ -195,12 +195,12 @@ The Arb cross-check (\texttt{crosscheck/\allowbreak{}julia/\allowbreak{}REPORT.\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-float D, pairs (3, 1), (2, 5), (10, 3) & 12--16 µs \\
+float D, pairs (3, 1), (2, 5), (10, 3) & 12–16 µs \\
 float D, near-diagonal (2, 2.01) & 30 µs \\
-float D′, pairs (3, 1), (2, 5), (10, 3) & 28--33 µs \\
+float D′, pairs (3, 1), (2, 5), (10, 3) & 28–33 µs \\
 float D′, near-diagonal (2, 2.01) & 57 µs \\
-mp D at 30 digits, (3, 1) & 0.9--15 ms (slowest near s = 100) \\
-mp D′ at 30 digits, (3, 1) & 1.7--35 ms \\
+mp D at 30 digits, (3, 1) & 0.9–15 ms (slowest near s = 100) \\
+mp D′ at 30 digits, (3, 1) & 1.7–35 ms \\
 \end{longtable}
 }
 
@@ -284,8 +284,8 @@ Method
 unconditional value & s = 0 & D = H\_tot = ln Γ(m) − ln Γ(n) + d ψ(n), in double precision unless its terms cancel by more than a factor of 100 (near the diagonal or at large orders), then from the mp backend at 20 digits (D39) \\
 exact & s = ∞ & D = 0 \\
 closed form & 0 \textless{} s ≤ S\_SMALL = 1, \textbar d\textbar{} ≥ 0.25, max(n, m) ≤ 60, cancellation factor ≤ \texttt{CANCEL\_\allowbreak{}MAX} & ln Γ(m, s) − ln Γ(n, s) + d E{[}ln U \textbar{} U \textgreater{} s{]} (below) \\
-near-diagonal & 0 \textless{} s ≤ 1, max(n, m) ≤ 60, and \textbar d\textbar{} \textless{} 0.25 or a closed-form cancellation factor above \texttt{CANCEL\_\allowbreak{}MAX} = 10³ (D46) & centred Gauss--Legendre on X = ln U (below) \\
-centred Gauss--Laguerre & 1 \textless{} s \textless{} s\_asym(n, m), max(n, m) ≤ 60 & log1p(E\_w{[}e\^{}Y − 1 − Y{]}) with N = 80 nodes \\
+near-diagonal & 0 \textless{} s ≤ 1, max(n, m) ≤ 60, and \textbar d\textbar{} \textless{} 0.25 or a closed-form cancellation factor above \texttt{CANCEL\_\allowbreak{}MAX} = 10³ (D46) & centred Gauss–Legendre on X = ln U (below) \\
+centred Gauss–Laguerre & 1 \textless{} s \textless{} s\_asym(n, m), max(n, m) ≤ 60 & log1p(E\_w{[}e\^{}Y − 1 − Y{]}) with N = 80 nodes \\
 centred adaptive & 0 \textless{} s \textless{} s\_asym(n, m), max(n, m) \textgreater{} 60 & same integrand, \texttt{scipy.\allowbreak{}integrate.\allowbreak{}quad}; closed form where D \textgreater{} 50 \\
 asymptotic & s ≥ s\_asym(n, m) & Σ{\_}\^{}\{12\} c\_j s\^{}\{−j\} \\
 \end{longtable}
@@ -306,9 +306,9 @@ asymptotic & s ≥ s\_asym(n, m) & Σ{\_}\^{}\{12\} c\_j s\^{}\{−j\} \\
   which follows from integrating ∫₀¹ w\^{}\{n−1+j\} ln w dw = −1/(n + j)² term by term. The series avoids the integrable singularity of the integrand at 0 when n \textless{} 1, which a quadrature would meet (design reviewer C, F5). It is used for s ≤ 2, where its alternating terms stay below e\^{}s in size. Code: \texttt{special.\allowbreak{}\_\allowbreak{}series\_\allowbreak{}L\_\allowbreak{}over\_\allowbreak{}gamma} and \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper}.
 \end{itemize}
 
-\textbf{Why S\_SMALL = 1.} At s = 0.25, Gauss--Laguerre has error 2.9 × 10⁻⁷ against 6.1 × 10⁻¹⁵ for the closed form. At s = 1 they are 1.6 × 10⁻¹³ and 1.3 × 10⁻¹². At s = 2 they are 7.1 × 10⁻¹⁴ and 1.1 × 10⁻¹². The crossover is near 1. (Worst over the 42 grid pairs; \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}, \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}.)
+\textbf{Why S\_SMALL = 1.} At s = 0.25, Gauss–Laguerre has error 2.9 × 10⁻⁷ against 6.1 × 10⁻¹⁵ for the closed form. At s = 1 they are 1.6 × 10⁻¹³ and 1.3 × 10⁻¹². At s = 2 they are 7.1 × 10⁻¹⁴ and 1.1 × 10⁻¹². The crossover is near 1. (Worst over the 42 grid pairs; \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}, \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}.)
 
-\subsection{3.2 Centred Gauss--Laguerre (mid-range)}\label{doc-docs-numerics--32-centred-gausslaguerre-mid-range}
+\subsection{3.2 Centred Gauss–Laguerre (mid-range)}\label{doc-docs-numerics--32-centred-gausslaguerre-mid-range}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -319,7 +319,7 @@ asymptotic & s ≥ s\_asym(n, m) & Σ{\_}\^{}\{12\} c\_j s\^{}\{−j\} \\
 
   because E\_w Y = 0. The integrand e\^{}Y − 1 − Y is non-negative and of size Y²/2, so nothing cancels.
 \item
-  \textbf{Quadrature.} E\_w is computed with the N-point Gauss--Laguerre rule for the weight e\^{}\{−v\}. The remaining factor (1 + x\_i/s)\^{}\{n−1\} is folded into normalised weights, in log space with the maximum subtracted.
+  \textbf{Quadrature.} E\_w is computed with the N-point Gauss–Laguerre rule for the weight e\^{}\{−v\}. The remaining factor (1 + x\_i/s)\^{}\{n−1\} is folded into normalised weights, in log space with the maximum subtracted.
 \item
   \textbf{N = 80.} Measured over 18 pairs including (50, 1), (1, 50), (60, 59) and non-integer orders, at 8 points of s ∈ {[}2, 0.99 s\_asym{]} each: N = 80 gives ≤ 7.1 × 10⁻¹⁴, and N = 160 gives ≤ 1.1 × 10⁻¹². Larger rules are worse because numpy\textquotesingle s Laguerre weights underflow; weights that underflow to 0 are dropped (\texttt{special.\allowbreak{}gauss\_\allowbreak{}laguerre}). At N = 300 no weight is representable (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}).
 \item
@@ -349,7 +349,7 @@ asymptotic & s ≥ s\_asym(n, m) & Σ{\_}\^{}\{12\} c\_j s\^{}\{−j\} \\
 \item
   \textbf{Problem.} For \textbar d\textbar{} small, D = O(d²) but the closed form\textquotesingle s terms are O(d), so its relative error is of order ε/d². Measured: 1.8 × 10⁻⁸ at d = 10⁻⁴ ((2.0001, 2) at s = 0.5; \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}).
 \item
-  \textbf{Method.} On the scale X = ln U, the truncated density is proportional to exp(nx − eˣ) on (ln s, ∞). It is entire and decays doubly exponentially to the right and like e\^{}\{nx\} to the left. An N = 256 Gauss--Legendre rule on the window
+  \textbf{Method.} On the scale X = ln U, the truncated density is proportional to exp(nx − eˣ) on (ln s, ∞). It is entire and decays doubly exponentially to the right and like e\^{}\{nx\} to the left. An N = 256 Gauss–Legendre rule on the window
 
   {[}max(ln s, ln max(n, 1) − 45/min(n, m) − 5), ln(n + 40√n + 60){]}
 
@@ -362,7 +362,7 @@ asymptotic & s ≥ s\_asym(n, m) & Σ{\_}\^{}\{12\} c\_j s\^{}\{−j\} \\
 
 \subsection{3.5 Large orders}\label{doc-docs-numerics--35-large-orders}
 
-For max(n, m) \textgreater{} 60 the centred form is integrated with \texttt{scipy.\allowbreak{}integrate.\allowbreak{}quad}, for s ≤ 1 as well as in the mid-range. At small s, the closed form cancels as ε ln Γ(n)/D for large orders, giving about 1.6 × 10⁻¹⁰ for (150, 149.7) at s = 0.5. The near-diagonal Gauss--Legendre rule degrades for orders of about 10³, giving 1.9 × 10⁻⁷ for (2000, 2000.05) at s = 0.5 (both re-created in \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). Where D exceeds 50 (\texttt{LARGE\_\allowbreak{}D}), the closed form is used instead: the centred form needs e\^{}D, which overflows beyond about 709. A code review found D = inf for (1, 200) at s = 1.01; the closed form is accurate there because D ≫ 1. The closed form must be built on an accurate conditional log-mean. The first version of the fallback took it from the fixed 80-node Gauss--Laguerre rule, which is wrong for n above about 220: 120 \% error for (1000, 1) (code review round 2, S5). The fallback now uses the adaptive μ = E{[}ln(U/s) \textbar{} U \textgreater{} s{]} that the centred quadrature has already computed. \texttt{special.\allowbreak{}cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} likewise uses adaptive quadrature for orders above 60 (\texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL}), which also covers the D′ bulk path.
+For max(n, m) \textgreater{} 60 the centred form is integrated with \texttt{scipy.\allowbreak{}integrate.\allowbreak{}quad}, for s ≤ 1 as well as in the mid-range. At small s, the closed form cancels as ε ln Γ(n)/D for large orders, giving about 1.6 × 10⁻¹⁰ for (150, 149.7) at s = 0.5. The near-diagonal Gauss–Legendre rule degrades for orders of about 10³, giving 1.9 × 10⁻⁷ for (2000, 2000.05) at s = 0.5 (both re-created in \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). Where D exceeds 50 (\texttt{LARGE\_\allowbreak{}D}), the closed form is used instead: the centred form needs e\^{}D, which overflows beyond about 709. A code review found D = inf for (1, 200) at s = 1.01; the closed form is accurate there because D ≫ 1. The closed form must be built on an accurate conditional log-mean. The first version of the fallback took it from the fixed 80-node Gauss–Laguerre rule, which is wrong for n above about 220: 120 \% error for (1000, 1) (code review round 2, S5). The fallback now uses the adaptive μ = E{[}ln(U/s) \textbar{} U \textgreater{} s{]} that the centred quadrature has already computed. \texttt{special.\allowbreak{}cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} likewise uses adaptive quadrature for orders above 60 (\texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL}), which also covers the D′ bulk path.
 
 \begin{itemize}
 \tightlist
@@ -403,7 +403,7 @@ Reason
 \endlastfoot
 s = 0 & right limit: 0 (n, m \textgreater{} 1), −1 (m = 1 \textless{} n), −∞ otherwise & theory §4 \\
 s ≤ 1, \textbar d\textbar{} ≥ 0.25, max(n, m) ≤ 60 & closed form h\_n − h\_m + d h\_n(μ − ln s) & no cancellation, since D = O(1) \\
-s ≤ 1, \textbar d\textbar{} \textless{} 0.25, max(n, m) ≤ 60 & h\_n{[}D − (eˣ − 1 − x){]}, x = d(μ − ln s) − D, from the Gauss--Legendre rule; closed form if \textbar x\textbar{} ≥ 30 & the closed form cancels as ε/\textbar d\textbar{} \\
+s ≤ 1, \textbar d\textbar{} \textless{} 0.25, max(n, m) ≤ 60 & h\_n{[}D − (eˣ − 1 − x){]}, x = d(μ − ln s) − D, from the Gauss–Legendre rule; closed form if \textbar x\textbar{} ≥ 30 & the closed form cancels as ε/\textbar d\textbar{} \\
 the centred regimes (1 \textless{} s below the series switch; any s ≤ 1 for max(n, m) \textgreater{} 60) & the form with the smaller estimated rounding error: centred h\_n{[}D − (eˣ − 1 − x){]}, about ε h\_n {[}D + φ₂(x) + \textbar eˣ − 1\textbar(\textbar d μ\textbar{} + D){]}, or closed h\_n − h\_m + d h\_n μ with μ = E\_w L, about ε(h\_n + h\_m + \textbar d h\_n μ\textbar); closed if \textbar x\textbar{} ≥ 30 & the forms are algebraically equal and cancel in different places: the closed form inside the bulk of near-diagonal orders, the centred one where eˣ is large (D36) \\
 s ≥ the series switch (last kept terms below 10⁻¹² of the leading term, about 0.5 s\_asym) & −Σ j c\_j s\^{}\{−j−1\} & both other forms cancel by a factor of order s there; the series is accurate to about 10⁻¹² (D37) \\
 \end{longtable}
@@ -454,7 +454,7 @@ with the expectations by the same adaptive quadrature. The e\^{}Y − 1 − Y in
 \item
   \textbf{Accuracy.} On the grid, D̄ ≤ 1.2 × 10⁻¹³ (1.4 × 10⁻¹² before code review fix S3). Near the diagonal ≤ 4.2 × 10⁻¹⁴, and for large orders near the bulk ≤ 1.4 × 10⁻¹⁴ (\texttt{extended\_\allowbreak{}cases.\allowbreak{}csv}).
 \item
-  \textbf{Cost.} About 1--8 ms per value, against about 40 µs for the closed form (D34 lists which inputs take it).
+  \textbf{Cost.} About 1–8 ms per value, against about 40 µs for the closed form (D34 lists which inputs take it).
 \item
   \textbf{Extreme order ratios} (D50). Where D̄ exceeds \texttt{LARGE\_\allowbreak{}D} = 50 the closed value is kept: the centred form overflows once D̄ exceeds about 709, for example for (1, 1000) at s = 10⁻³⁰⁰. At five such points the worst error is 1.6 × 10⁻¹³ (D̄) and 1.9 × 10⁻¹⁵ (D̄′).
 \end{itemize}
@@ -495,7 +495,7 @@ With r = l/k:
 \item
   \textbf{Constant case:} for n = 1 the value r − 1 − ln r is returned, computed as e\^{}y − 1 − y with y = log1p(r − 1) so that it does not cancel near r = 1.
 \item
-  \textbf{Near r = 1} (D38, D48): both forms above cancel as ε/(r − 1)². Each is evaluated together with its cancellation factor Σ\textbar terms\textbar/\textbar value\textbar, and where that exceeds \texttt{CANCEL\_\allowbreak{}MAX} = 10³ the centred form below is used. On 2464 points the closed or scaled form\textquotesingle s error stayed below 49 × (factor) × ε; it is 2.5 × 10⁻¹² at worst where the factor is ≤ 10³ (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). Until D48 the switch was \textbar r − 1\textbar{} \textless{} 0.25, which sent accurate pairs such as l/k = 1.2 to the quadrature. Under the k-law U = kΛ(X) \textasciitilde{} Gamma(n, 1) given U \textgreater{} s, and the log density ratio is linear in U, so D\_kvl = ln E{[}e\^{}\{c(U − E U)\}{]} with c = 1 − r. It is evaluated as log1p(E{[}e\^{}Y − 1 − Y{]} + E{[}Y{]}) − E{[}Y{]}, Y = c(V − E V), by adaptive quadrature in V = U − s (\texttt{special.\allowbreak{}upper\_\allowbreak{}v\_\allowbreak{}quadrature}), in about 2--6 ms per value. For n \textless{} 1 and s \textless{} 1 the quadrature works on the scale z = ln V, where the integrand is smooth (D45; before, n = 0.1 at s = 10⁻¹² was wrong by 7.5 × 10⁻², as measured in the panel review). The closed form had 1.6 × 10⁻⁵ at (n, k, l, s) = (1.023, 0.929, 0.929011, 1.44) and 8 × 10⁻² at l/k = 1 + 10⁻⁷ (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}).
+  \textbf{Near r = 1} (D38, D48): both forms above cancel as ε/(r − 1)². Each is evaluated together with its cancellation factor Σ\textbar terms\textbar/\textbar value\textbar, and where that exceeds \texttt{CANCEL\_\allowbreak{}MAX} = 10³ the centred form below is used. On 2464 points the closed or scaled form\textquotesingle s error stayed below 49 × (factor) × ε; it is 2.5 × 10⁻¹² at worst where the factor is ≤ 10³ (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). Until D48 the switch was \textbar r − 1\textbar{} \textless{} 0.25, which sent accurate pairs such as l/k = 1.2 to the quadrature. Under the k-law U = kΛ(X) \textasciitilde{} Gamma(n, 1) given U \textgreater{} s, and the log density ratio is linear in U, so D\_kvl = ln E{[}e\^{}\{c(U − E U)\}{]} with c = 1 − r. It is evaluated as log1p(E{[}e\^{}Y − 1 − Y{]} + E{[}Y{]}) − E{[}Y{]}, Y = c(V − E V), by adaptive quadrature in V = U − s (\texttt{special.\allowbreak{}upper\_\allowbreak{}v\_\allowbreak{}quadrature}), in about 2–6 ms per value. For n \textless{} 1 and s \textless{} 1 the quadrature works on the scale z = ln V, where the integrand is smooth (D45; before, n = 0.1 at s = 10⁻¹² was wrong by 7.5 × 10⁻², as measured in the panel review). The closed form had 1.6 × 10⁻⁵ at (n, k, l, s) = (1.023, 0.929, 0.929011, 1.44) and 8 × 10⁻² at l/k = 1 + 10⁻⁷ (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}).
 \item
   \textbf{Measured:} ≤ 6.0 × 10⁻¹³ on the grid (2.5 × 10⁻¹³ under the switch rule of D38, which used the quadrature at more points); ≤ 2.9 × 10⁻¹⁴ for l/k near 1 and ≤ 4.2 × 10⁻¹³ for orders below 1 at s from 10⁻³⁰⁰ to 10⁻⁹ (\texttt{extended\_\allowbreak{}cases.\allowbreak{}csv}). Before the centred form the grid maximum was 2.15 × 10⁻¹¹, at l/k = 1.01. Check C24 measures the k-versus-l measure on four (k, l) pairs (448 points; it omits l/k = 1.01), the calibration grid on five (560 points).
 \end{itemize}
@@ -509,7 +509,7 @@ With r = l/k:
 \item
   \textbf{Working precision.} It is max(dps, current precision) plus 2 log₁₀ s + 10 digits, and twice that extra for D′, to absorb the cancellation at large s. The rule "never below the current precision" matters: an earlier version worked at a fixed dps, and \texttt{mpmath.\allowbreak{}diff} of the measures (used by \texttt{paper.\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}proof\_\allowbreak{}checks}) then returned 0 or about 10⁴², because the perturbed argument was rounded back.
 \item
-  \textbf{Output precision.} Results are rounded to max(dps, current precision) on return. An earlier version rounded them to the caller\textquotesingle s current precision, so a script at mpmath\textquotesingle s default 15 digits received a 53-bit value whatever \texttt{dps} it requested. The internal working precision was right; only the result was truncated. The example script exposed it: its "55-digit" value ended in the binary expansion of a double. Now the 55-digit value of CUJ 1, 0.\allowbreak{}2146304054363382\allowbreak{}5130202384572124\allowbreak{}4191983849655105\allowbreak{}18545443…,\allowbreak{} matches an independent evaluation through the exact integer recurrence for J₃ to 57 digits. \texttt{tests/\allowbreak{}test\_\allowbreak{}measures.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}mp\_\allowbreak{}results\_\allowbreak{}carry\_\allowbreak{}requested\_\allowbreak{}precision} guards this at the default context precision.
+  \textbf{Output precision.} Results are rounded to max(dps, current precision) on return. An earlier version rounded them to the caller\textquotesingle s current precision, so a script at mpmath\textquotesingle s default 15 digits received a 53-bit value whatever \texttt{dps} it requested. The internal working precision was right; only the result was truncated. The example script exposed it: its "55-digit" value ended in the binary expansion of a double. Now the 55-digit value of CUJ 1, 0.2146304054363382\allowbreak{}5130202384572124\allowbreak{}4191983849655105\allowbreak{}18545443…,\allowbreak{} matches an independent evaluation through the exact integer recurrence for J₃ to 57 digits. \texttt{tests/\allowbreak{}test\_\allowbreak{}measures.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}mp\_\allowbreak{}results\_\allowbreak{}carry\_\allowbreak{}requested\_\allowbreak{}precision} guards this at the default context precision.
 \item
   \textbf{Near the diagonal.} The closed forms cancel as ε/d² in mp as well. 2⌈−log₁₀\textbar n − m\textbar⌉ guard digits are added for D, D̄, D̄′ and H\_tot (and 2⌈−log₁₀\textbar l/k − 1\textbar⌉ for D\_kvl; panel review B′-N1, A′-N3). Before, D(2, 2 + 10⁻¹², 0.5) at 30 digits had 17 correct digits. H\_tot also gets ⌈log₁₀(max(n, m) + 1)⌉ digits for the size of ln Γ at large orders.
 \item
@@ -555,7 +555,7 @@ float against mp on the full grid, for D, D′, D̄ and D̄′ & \texttt{tests/\
 fast subset of the same & \texttt{test\_\allowbreak{}float\_\allowbreak{}backend\_\allowbreak{}calibration\_\allowbreak{}fast} \\
 k-versus-l and the hazards & \texttt{test\_\allowbreak{}k\_\allowbreak{}vs\_\allowbreak{}l\_\allowbreak{}and\_\allowbreak{}hazards\_\allowbreak{}calibration} (slow) \\
 near-diagonal and large orders & \texttt{test\_\allowbreak{}near\_\allowbreak{}diagonal}, \texttt{test\_\allowbreak{}large\_\allowbreak{}orders} \\
-seams: closed form or near-diagonal rule against Gauss--Laguerre at s = 1; Gauss--Laguerre against the series at s\_asym, for D and D′ & \texttt{test\_\allowbreak{}regime\_\allowbreak{}seams} \\
+seams: closed form or near-diagonal rule against Gauss–Laguerre at s = 1; Gauss–Laguerre against the series at s\_asym, for D and D′ & \texttt{test\_\allowbreak{}regime\_\allowbreak{}seams} \\
 exact c₂, c₃; series against mp above s\_asym & \texttt{test\_\allowbreak{}asymptotic\_\allowbreak{}coefficients\_\allowbreak{}exact}, \texttt{test\_\allowbreak{}asymptotic\_\allowbreak{}series\_\allowbreak{}against\_\allowbreak{}mp} \\
 D′ against finite differences & \texttt{test\_\allowbreak{}derivative\_\allowbreak{}against\_\allowbreak{}finite\_\allowbreak{}difference} \\
 monotonicity on a dense grid, with D′ \textless{} 0 everywhere & \texttt{test\_\allowbreak{}monotone\_\allowbreak{}decreasing\_\allowbreak{}dense\_\allowbreak{}grid} \\
@@ -565,7 +565,7 @@ past measure near the diagonal, and for large orders near the bulk & \texttt{tes
 D′ in the bulk of large near-diagonal orders, and just below s\_asym & \texttt{test\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}bulk\_\allowbreak{}large\_\allowbreak{}near\_\allowbreak{}diagonal}, \texttt{test\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}bulk\_\allowbreak{}very\_\allowbreak{}large\_\allowbreak{}orders}, \texttt{test\_\allowbreak{}D\_\allowbreak{}prime\_\allowbreak{}mid\_\allowbreak{}range\_\allowbreak{}below\_\allowbreak{}s\_\allowbreak{}asym} \\
 k-versus-l measure near l/k = 1, orders below 1 at small s, and the closed-form path for moderate l/k & \texttt{test\_\allowbreak{}D\_\allowbreak{}kvl\_\allowbreak{}near\_\allowbreak{}one}, \texttt{test\_\allowbreak{}D\_\allowbreak{}kvl\_\allowbreak{}fractional\_\allowbreak{}orders\_\allowbreak{}tiny\_\allowbreak{}s}, \texttt{test\_\allowbreak{}D\_\allowbreak{}kvl\_\allowbreak{}moderate\_\allowbreak{}ratio\_\allowbreak{}stays\_\allowbreak{}on\_\allowbreak{}closed\_\allowbreak{}form} \\
 past measure at extreme order ratios (above \texttt{LARGE\_\allowbreak{}D}) & \texttt{test\_\allowbreak{}D\_\allowbreak{}past\_\allowbreak{}extreme\_\allowbreak{}order\_\allowbreak{}ratio\_\allowbreak{}no\_\allowbreak{}overflow} \\
-inversion for adjacent and nearby orders 18--30 & \texttt{tests/\allowbreak{}test\_\allowbreak{}bounds\_\allowbreak{}inversion\_\allowbreak{}estimation.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}invert\_\allowbreak{}D\_\allowbreak{}adjacent\_\allowbreak{}and\_\allowbreak{}nearby\_\allowbreak{}orders\_\allowbreak{}grid} \\
+inversion for adjacent and nearby orders 18–30 & \texttt{tests/\allowbreak{}test\_\allowbreak{}bounds\_\allowbreak{}inversion\_\allowbreak{}estimation.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}invert\_\allowbreak{}D\_\allowbreak{}adjacent\_\allowbreak{}and\_\allowbreak{}nearby\_\allowbreak{}orders\_\allowbreak{}grid} \\
 log hazard ratios of the bounds without cancellation & \texttt{test\_\allowbreak{}log\_\allowbreak{}hazard\_\allowbreak{}ratios\_\allowbreak{}without\_\allowbreak{}cancellation} \\
 mp digits near the diagonal & \texttt{test\_\allowbreak{}mp\_\allowbreak{}precision\_\allowbreak{}near\_\allowbreak{}diagonal}, \texttt{test\_\allowbreak{}mp\_\allowbreak{}digits\_\allowbreak{}very\_\allowbreak{}near\_\allowbreak{}diagonal} \\
 hazards in the far tail and at the lower end; bounds and hazard ratio at large s & \texttt{tests/\allowbreak{}test\_\allowbreak{}parents\_\allowbreak{}records.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}hazards\_\allowbreak{}far\_\allowbreak{}tail\_\allowbreak{}and\_\allowbreak{}lower\_\allowbreak{}end}, \texttt{test\_\allowbreak{}hazards\_\allowbreak{}against\_\allowbreak{}mp}; \texttt{test\_\allowbreak{}bounds\_\allowbreak{}far\_\allowbreak{}tail}; \texttt{tests/\allowbreak{}test\_\allowbreak{}measures.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}hazard\_\allowbreak{}ratio\_\allowbreak{}far\_\allowbreak{}tail} \\

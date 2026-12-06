@@ -15,7 +15,7 @@ Build an applications toolkit, as a subpackage of an existing Python library (\t
 \item
   k-records (Dziubdziela and Kopociński): X\_\{n,k\} is the nth value taken by the running kth largest observation of an i.i.d. sequence from a continuous F. Density f\_\{n,k\}(x) = kⁿ/Γ(n) Λ(x)\^{}\{n−1\} F̄(x)\^{}\{k−1\} f(x), Λ = −ln F̄.
 \item
-  The paper\textquotesingle s measure is the residual Kullback--Leibler divergence H(t) between the laws of X\_\{n,k\} and X\_\{m,k\} given that both exceed t.
+  The paper\textquotesingle s measure is the residual Kullback–Leibler divergence H(t) between the laws of X\_\{n,k\} and X\_\{m,k\} given that both exceed t.
 \item
   \textbf{Proposition A.} With s = −k ln F̄(t), H(t) = D\_\{n,m\}(s) = ln{[}Γ(m, s)/Γ(n, s){]} + (n − m) J\_n(s)/Γ(n, s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) both left-truncated at s. This holds for every continuous F.
 \item
@@ -29,9 +29,9 @@ Build an applications toolkit, as a subpackage of an existing Python library (\t
 \item
   k-versus-l measure (Lemma 4.2): residual KL between the nth k-record and the nth l-record; for n = 1 it is the constant ln(k/l) + l/k − 1, whatever F and t.
 \item
-  Existing estimator: from an i.i.d. sample of size N, Ĥ = D(−k ln p̂) with p̂ = \#\{x\_i \textgreater{} t\}/N, and an exact interval: the Clopper--Pearson interval for p mapped through the increasing map p ↦ D(−k ln p). Coverage is at least nominal.
+  Existing estimator: from an i.i.d. sample of size N, Ĥ = D(−k ln p̂) with p̂ = \#\{x\_i \textgreater{} t\}/N, and an exact interval: the Clopper–Pearson interval for p mapped through the increasing map p ↦ D(−k ln p). Coverage is at least nominal.
 \item
-  Library functions (docs/api.md): \texttt{D}, \texttt{D\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}past}, \texttt{D\_\allowbreak{}past\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}kvl}, \texttt{total\_\allowbreak{}kl}, \texttt{gamma\_\allowbreak{}hazard}; parents \texttt{Exponential}, \texttt{Weibull}, \texttt{FiniteRange}, \texttt{Uniform}, \texttt{PowerFunction}, \texttt{FromScipy}; \texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k,\allowbreak{} kind)} with \texttt{sample}; \texttt{residual\_\allowbreak{}kl}, \texttt{past\_\allowbreak{}kl}, \texttt{k\_\allowbreak{}vs\_\allowbreak{}l\_\allowbreak{}kl}, \texttt{residual\_\allowbreak{}kl\_\allowbreak{}derivative}, \texttt{hazard\_\allowbreak{}ratio}, \texttt{reverse\_\allowbreak{}hazard\_\allowbreak{}ratio}, \texttt{gamma\_\allowbreak{}scale\_\allowbreak{}point}; bounds \texttt{residual\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{past\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{residual\_\allowbreak{}derivative\_\allowbreak{}bound}; \texttt{invert\_\allowbreak{}D}, \texttt{recover\_\allowbreak{}survival}, \texttt{condition\_\allowbreak{}number}; \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}. Double-precision accuracy about 10⁻¹² relative on orders 0.5--20. Runtime deps: numpy, scipy, mpmath.
+  Library functions (docs/api.md): \texttt{D}, \texttt{D\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}past}, \texttt{D\_\allowbreak{}past\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}kvl}, \texttt{total\_\allowbreak{}kl}, \texttt{gamma\_\allowbreak{}hazard}; parents \texttt{Exponential}, \texttt{Weibull}, \texttt{FiniteRange}, \texttt{Uniform}, \texttt{PowerFunction}, \texttt{FromScipy}; \texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k,\allowbreak{} kind)} with \texttt{sample}; \texttt{residual\_\allowbreak{}kl}, \texttt{past\_\allowbreak{}kl}, \texttt{k\_\allowbreak{}vs\_\allowbreak{}l\_\allowbreak{}kl}, \texttt{residual\_\allowbreak{}kl\_\allowbreak{}derivative}, \texttt{hazard\_\allowbreak{}ratio}, \texttt{reverse\_\allowbreak{}hazard\_\allowbreak{}ratio}, \texttt{gamma\_\allowbreak{}scale\_\allowbreak{}point}; bounds \texttt{residual\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{past\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{residual\_\allowbreak{}derivative\_\allowbreak{}bound}; \texttt{invert\_\allowbreak{}D}, \texttt{recover\_\allowbreak{}survival}, \texttt{condition\_\allowbreak{}number}; \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}. Double-precision accuracy about 10⁻¹² relative on orders 0.5–20. Runtime deps: numpy, scipy, mpmath.
 \end{itemize}
 
 \section{3. Facts about record processes (classical, to be checked in the design)}\label{doc-docs-designs-applications-brainstorm-input--3-facts-about-record-processes-classical-to-be-checked-in-the-design}
@@ -39,7 +39,7 @@ Build an applications toolkit, as a subpackage of an existing Python library (\t
 \begin{itemize}
 \tightlist
 \item
-  The k-record values of F have the same joint law as the ordinary record values of the law with survival function F̄\^{}k. Hence the points kΛ(X\_\{1,k\}) \textless{} kΛ(X\_\{2,k\}) \textless{} \ldots{} form a unit-rate Poisson process. Consequences: (a) the spacings kΛ(X\_\{n,k\}) − kΛ(X\_\{n−1,k\}) are i.i.d. Exp(1); (b) the number N(t) of k-record values at or below t is Poisson with mean s(t) = kΛ(t). So s(t) is the expected number of k-records at or below t.
+  The k-record values of F have the same joint law as the ordinary record values of the law with survival function F̄\^{}k. Hence the points kΛ(X\_\{1,k\}) \textless{} kΛ(X\_\{2,k\}) \textless{} … form a unit-rate Poisson process. Consequences: (a) the spacings kΛ(X\_\{n,k\}) − kΛ(X\_\{n−1,k\}) are i.i.d. Exp(1); (b) the number N(t) of k-record values at or below t is Poisson with mean s(t) = kΛ(t). So s(t) is the expected number of k-records at or below t.
 \item
   Under i.i.d. sampling, observation i (i \textgreater{} k) produces a new k-record with probability k/i, independently across i. The record count is therefore distribution-free under the i.i.d. hypothesis.
 \item
