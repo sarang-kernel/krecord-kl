@@ -88,7 +88,7 @@ The full proofs are in the revised paper and in `docs/theory.md`. The newest res
 1. **Every formula against direct computation.** Each formula, example and inequality of the original draft was evaluated by numerical integration at 30-digit precision, for five parent distributions; the record densities were also checked by simulation. The verification table has 249 rows (checks C1–C24, `docs/verification.md`).
 2. **Three independent implementations**, which share no code with the project's own:
    - R with MPFR (high-precision arithmetic): at all 926 test points the project's 30-digit values agree to at least 33 digits, and its fast double-precision values to within 10^−10;
-   - Julia with Arb (ball arithmetic, which proves its own error bounds): certified enclosures of 301 values; all 163 high-precision values agree with them to at least 40.98 digits, and the double-precision values to within 10^−10 at 298 of 299 points (the exception is a value too small for double precision);
+   - Julia with Arb (ball arithmetic, which proves its own error bounds): certified enclosures of 301 values; all 163 high-precision values agree with them to better than 10^−35 relative error (the enclosures themselves are certified to at least 40.98 digits), and the double-precision values to within 10^−10 at 298 of 299 points (the exception is a value too small for double precision);
    - Lean 4 (a proof assistant): 66 theorems on the algebra behind the corrections, machine-checked with no unproved steps.
 
    A planned fourth check in Maple was cancelled because no licence could be obtained.
