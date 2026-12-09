@@ -1,8 +1,26 @@
 % CHANGELOG.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Changelog}\label{doc-changelog--changelog}
 \label{doc-changelog}\docpath{CHANGELOG.md}
 
-\section{Unreleased (2026-12-06)}\label{doc-changelog--unreleased-2026-12-06}
+\needspace{12\baselineskip}
+
+\section{1.0.0 (2026-12-09)}\label{doc-changelog--100-2026-12-09}
+
+The version submitted with the paper. The library core is unchanged since the case-study runs (a57b947).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Publication round (2026-12-08 and 2026-12-09):} Sarang Vehale joins Ritu Goel and Vikas Kumar as third and corresponding author (placeholders for affiliation, e-mail, ORCID and funding), and the revised paper gains author contributions, competing interests and funding statements. \texttt{GUIDE.\allowbreak{}md} is a non-technical guide to the corrections and the proofs. \texttt{scripts/\allowbreak{}make\_\allowbreak{}overleaf.\allowbreak{}py} writes the Overleaf bundle of the paper. A layout review of every PDF led to: the revised paper\textquotesingle s figures redrawn at text width with 8–9 pt serif type, Figure 3 relabelled to the paper\textquotesingle s numbering, method names in Figure 4(d), one rounding for the matched-parent measure (0.320), the bibliography order, line-break and spelling fixes; layout and typographical fixes in the corrected manuscript (CHANGES rows 80–86); in the referee report, formulas set as mathematics, a broken list and a garbled formula repaired. The LaTeX builder keeps headings and table lead-ins with their text (D98).
+\item
+  \textbf{Tests} (2026-12-09, on the Windows host): 518 tests: 480 fast (295 under \texttt{tests/\allowbreak{}}, 17 of them for the documentation builders and the Overleaf bundle, and 185 under \texttt{tests/\allowbreak{}apps/\allowbreak{}}), 21 slow, 14 data (4 of them also slow) and 7 network; the three new tests are builder tests. The 517 tests other than the LaTeX check pass (1978 s, with other builds running on the machine; one builder test, updated for the spacing block now placed before each heading, was rerun on its own afterwards), and the LaTeX check passes at the delivered commit.
+\end{itemize}
+
+\needspace{7\baselineskip}
+
+\subsection{Earlier entries of 1.0.0 (2026-12-06)}\label{doc-changelog--earlier-entries-of-100-2026-12-06}
 
 Closing the points left open on 2 December 2026 (decisions D75–D96). The library core is unchanged.
 
@@ -32,6 +50,8 @@ Closing the points left open on 2 December 2026 (decisions D75–D96). The libra
 \item
   \textbf{Tests} (2026-12-06, after the round-4 fixes, on the Windows host): 515 tests: 477 fast (292 under \texttt{tests/\allowbreak{}}, 14 of them for the documentation builders, and 185 under \texttt{tests/\allowbreak{}apps/\allowbreak{}}; 73 s alone), 21 slow (8 library, including the check that the committed LaTeX files are current; 13 toolkit), 14 data (4 of them also slow; 3 of them check the Secura data against the book) and 7 network. The 514 tests other than the LaTeX check pass together in 629 s, and the LaTeX check passes at the delivered commit. Earlier: at the run commit 6911342, 494 tests passed in 768 s; on 3 December, at 055b027 on the Linux machine, 449 fast tests passed in 27 s and the 20 slow, 7 data and 7 network tests in 217 s.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{2026-12-02}\label{doc-changelog--2026-12-02}
 
@@ -96,6 +116,8 @@ The library (\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}} ou
 \item
   \textbf{Tests} (2026-12-02, on the source and tests of the current head): 442 fast tests pass (278 under \texttt{tests/\allowbreak{}}, 164 under \texttt{tests/\allowbreak{}apps/\allowbreak{}}) in 212 s; the 27 slow and data tests (20 slow: 7 library, 13 toolkit; 7 data) pass in 1310 s. The two runs were concurrent with each other and with other work, so their times are longer than the 72 s and 677 s of the run before the second review round. The 7 network tests were not rerun (the data were fetched on 2026-12-01). Before the first review round of 2 December the counts were 422 fast and 26 slow and data tests; before the second, 431 and 27.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{1.0.0 (2026-11-27)}\label{doc-changelog--100-2026-11-27}
 

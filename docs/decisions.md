@@ -476,3 +476,13 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 **D97. The Maple cross-check is cancelled** (user decision, 6 December 2026).
 - **Problem.** No licensed Maple could be obtained (D83).
 - **Rule.** The check is cancelled, not deferred. `crosscheck/maple/` stays in the repository as written and dry-run (D83), marked as never run in Maple; the library's values are cross-checked independently by R with MPFR, Julia with Arb and the Lean proofs (`docs/verification.md` §6). No other item is open.
+
+**D98. Publication round: authors, guide, Overleaf bundle and layout review** (decisions of the authors and a layout review, 8–9 December 2026).
+- **Problem.** The paper was to be made ready for submission. Sarang Vehale joins the authors; a non-technical account of the corrections was requested; the paper should open in Overleaf; and a layout review of every PDF (the two manuscripts, the marked-up diff and the referee report) found 4 must-fix and 25 should-fix items, with many minor ones.
+- **Rule.**
+  - Authors: Ritu Goel, Vikas Kumar and Sarang Vehale, the corresponding author. His affiliation, e-mail and ORCID, and the funding statement, are placeholders for the authors to fill in. The revised paper gains author contributions, competing interests (none) and funding. The repository is to be made public on publication.
+  - `GUIDE.md` explains in plain language what was wrong in the original draft, how each calculation was corrected and how the proofs were checked, with each claim cross-checked against the draft's line numbers.
+  - `scripts/make_overleaf.py` writes `manuscript/revised/krecord-kl-paper-overleaf.zip`, the seven files the paper reads; a test checks that it is current.
+  - The figures of the revised paper are drawn at the text width with 8–9 pt serif type. Figures 1 and 3 are drawn by `scripts/revision_figures.py` itself, so that their labels follow the paper's numbering (Figure 3 named "Corollary D", a label of an earlier draft), while `src/` stays as it was when the case studies were run. The measure of the matched parents is printed to three decimals, like the estimate (0.320).
+  - The corrected manuscript keeps its minimal-correction policy: only layout and typographical slips are fixed (`manuscript/corrected/CHANGES.md`, rows 80–86).
+  - The LaTeX builder keeps headings and table lead-ins with their text, and can set plain-text TeX notation such as D_{n,m}(s) as mathematics (`--math-tokens`, used for the referee report).

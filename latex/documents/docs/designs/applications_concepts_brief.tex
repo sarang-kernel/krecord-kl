@@ -1,4 +1,6 @@
 % docs/designs/applications_concepts_brief.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Applications toolkit and case studies for the residual KL measure of k-records (krecord\_kl.apps)}\label{doc-docs-designs-applications-concepts-brief--applications-toolkit-and-case-studies-for-the-residual-kl-measure-of-k-records-krecord_klapps}
 \label{doc-docs-designs-applications-concepts-brief}\docpath{docs/designs/applications\_concepts\_brief.md}
 
@@ -12,11 +14,15 @@
   \textbf{Status:} brainstorm output; input to \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md}
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Overview}\label{doc-docs-designs-applications-concepts-brief--overview}
 
 The user wants applications of the paper\textquotesingle s methods in four areas (reliability and destructive stress testing; climate and hydrology record extremes; insurance large claims with ECOMOR-type treaties; domain-neutral model checking and record design), built as a toolkit inside \texttt{krecord\_\allowbreak{}kl} with four reproducible case studies. The toolkit is a package, a command line, tests and generated reports; there is no dashboard and no service.
 
 The concept was stress-tested by seven fresh-context brainstorm reviewers, one per EGM lens: Design Critic, Codebase Details, Skeptical Architect, Comprehension, Implementation Readiness, Structural and Inventive Catalyst. Each received the same input (\texttt{brainstorm\_\allowbreak{}input.\allowbreak{}md}); the Codebase Details and Implementation Readiness reviewers also received \texttt{docs/\allowbreak{}api.\allowbreak{}md}. The first replies of four reviewers were cut off at the length limit; those four were run again once with a larger limit and returned complete reports. All seven reports are kept beside this brief (\texttt{brainstorm\_\allowbreak{}reports.\allowbreak{}md}).
+
+\needspace{12\baselineskip}
 
 \section{Analysis}\label{doc-docs-designs-applications-concepts-brief--analysis}
 
@@ -66,6 +72,8 @@ The concept was stress-tested by seven fresh-context brainstorm reviewers, one p
 
 \textbf{6. Ideal final result (Inventive Catalyst).} Adding H costs no extra statistics: a single coordinate-estimate object feeds every transform, and intervals propagate by taking images.
 
+\needspace{12\baselineskip}
+
 \section{Goals vs. Non-Goals}\label{doc-docs-designs-applications-concepts-brief--goals-vs-non-goals}
 
 \begin{itemize}
@@ -100,6 +108,8 @@ The concept was stress-tested by seven fresh-context brainstorm reviewers, one p
   \end{itemize}
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Alternatives Weighed}\label{doc-docs-designs-applications-concepts-brief--alternatives-weighed}
 
 \begin{itemize}
@@ -123,6 +133,8 @@ The concept was stress-tested by seven fresh-context brainstorm reviewers, one p
 \item
   \textbf{A separate distribution for the toolkit.} Rejected by author: the user asked for a subpackage; optional extras keep the core light.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Key Decisions \& Staging for Next Steps}\label{doc-docs-designs-applications-concepts-brief--key-decisions-staging-for-next-steps}
 

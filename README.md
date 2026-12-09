@@ -1,6 +1,10 @@
 # krecord-kl
 
-This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the referee review of that paper and its full verification.
+This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel, Kumar and Vehale, and its complete verification.
+
+**New to the project?** Start with [`GUIDE.md`](GUIDE.md): a plain-language account of what was wrong in the paper, how it was corrected, why the corrections are right and how everything was checked.
+
+**Authors.** The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel, Vikas Kumar and Sarang Vehale. See `CITATION.cff` for how to cite the software.
 
 ## The idea in one line
 
@@ -87,4 +91,4 @@ The double-precision backend agrees with the 25-digit backend to within 1.3 × 1
 
 ## Licence
 
-MIT (see `LICENSE`). The paper's source in `reference/` belongs to its authors and is not covered by this licence. Remove it before publishing this repository unless they agree.
+MIT (see `LICENSE`). The source of the submitted paper in `reference/` belongs to its authors and is not covered by this licence; it is included with their agreement.

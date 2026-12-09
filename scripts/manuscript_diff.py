@@ -11,7 +11,8 @@ bundles Algorithm::Diff) on ``reference/paper_source.tex`` and
 same directory as ``corrected.tex`` (it reads ``numbers.tex`` and ``fig_bounds.pdf``)
 with pdflatex, three runs.
 
-Three post-processing steps make the diff compile with natbib (author-year):
+Three post-processing steps make the diff compile with natbib (author-year), and a fourth
+keeps marked-up text inside the margins:
 
 1. ``\DeclareUnicodeCharacter{FFFD}{\fbox{?}}`` is added before ``\begin{document}``.
    The original source contains damaged characters (U+FFFD at its lines 543, 551 and
@@ -23,6 +24,9 @@ Three post-processing steps make the diff compile with natbib (author-year):
    as deleted text.
 3. A line that latexdiff starts with ``%DIFDELCMD <`` but continues with added text
    (the first bibliography entry) is split, so the added entry is not commented out.
+4. ``\\sloppy`` with an emergency stretch of 3em is set before ``\\begin{document}``, so that
+   underlined and struck-out text, which cannot stretch, breaks between words instead of
+   running into the margin.
 """
 from __future__ import annotations
 
@@ -33,7 +37,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKER = "\\DeclareUnicodeCharacter{FFFD}{\\fbox{?}}% damaged character of the original source\n"
+MARKER = ("\\DeclareUnicodeCharacter{FFFD}{\\fbox{?}}% damaged character of the original source\n"
+          "\\sloppy\\setlength{\\emergencystretch}{3em}% let marked-up text break between words\n")
 NOTE = ("% Post-processed: one added \\bibitem moved off a %DIFDELCMD comment line; deleted keyless "
         "\\bibitem{} commands of the original removed from the bibliography (natbib author-year).\n")
 

@@ -1,6 +1,10 @@
 % docs/corrections.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Corrections: every item of the paper, its status, and replacement text}\label{doc-docs-corrections--corrections-every-item-of-the-paper-its-status-and-replacement-text}
 \label{doc-docs-corrections}\docpath{docs/corrections.md}
+
+\needspace{8\baselineskip}
 
 This document goes through the paper in order. Each item gets a status:
 
@@ -31,7 +35,11 @@ Meaning
 
 For each item the document gives the reason, the check that settles it, the library function that evaluates the printed form (where there is one), and LaTeX replacement text. Line numbers refer to \texttt{reference/\allowbreak{}paper\_\allowbreak{}source.\allowbreak{}tex}; the line-numbered copy is \texttt{reference/\allowbreak{}paper\_\allowbreak{}source\_\allowbreak{}numbered.\allowbreak{}txt}. Proofs of every replacement are in \texttt{docs/\allowbreak{}theory.\allowbreak{}md}. Checks C1–C24 are catalogued in \texttt{docs/\allowbreak{}verification.\allowbreak{}md}.
 
+\needspace{12\baselineskip}
+
 \section{0. Printed numbers and source labels}\label{doc-docs-corrections--0-printed-numbers-and-source-labels}
+
+\needspace{8\baselineskip}
 
 The LaTeX labels do not match the printed numbers. This repository uses the printed numbers throughout.
 
@@ -125,6 +133,8 @@ Example 5.2 & first display vacuous; \textbf{second false} for t \textless{} 0.8
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{1. Introduction, motivation and references}\label{doc-docs-corrections--1-introduction-motivation-and-references}
 
 \begin{enumerate}
@@ -182,6 +192,8 @@ past-lifetime measure of \cite{DiCrescenzoLongobardi2004}, and corrected bounds.
 \end{Verbatim}
 
 Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here: the expression is right (it is H\_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m (checked against the paper\textquotesingle s text on 3 December 2026; D5).
+
+\needspace{12\baselineskip}
 
 \section{2. Theorem 2.1, Lemma 2.1 and Theorem 2.2 (lines 155–234)}\label{doc-docs-corrections--2-theorem-21-lemma-21-and-theorem-22-lines-155234}
 
@@ -320,6 +332,8 @@ $\bar F(t)=\exp\{-D_{n,m}^{-1}(H(f_{n,k}/f_{m,k};t))/k\}$, so $H$ determines $F$
 \end{corollary}
 \end{Verbatim}
 
+\needspace{12\baselineskip}
+
 \section{3. Property 1 (line 240)}\label{doc-docs-corrections--3-property-1-line-240}
 
 \begin{itemize}
@@ -337,6 +351,8 @@ $\bar F(t)=\exp\{-D_{n,m}^{-1}(H(f_{n,k}/f_{m,k};t))/k\}$, so $H$ determines $F$
 if $n=m$. Indeed $H$ is a Kullback–Leibler divergence, and $f_{n,k}/f_{m,k}\propto
 (-\ln\bar F)^{\,n-m}$ is not constant on $(t,\infty)$ when $n\neq m$.
 \end{Verbatim}
+
+\needspace{12\baselineskip}
 
 \section{4. Property 2, (3.1) (lines 241–270)}\label{doc-docs-corrections--4-property-2-31-lines-241270}
 
@@ -359,6 +375,8 @@ Since $\bar G(y)=\bar F(\varphi^{-1}(y))$, we have $-k\ln\bar G(t)=-k\ln\bar F(\
 and the result follows from Proposition~\ref{prop:A}.
 \end{proof}
 \end{Verbatim}
+
+\needspace{12\baselineskip}
 
 \section{5. Property 3 (lines 271–308)}\label{doc-docs-corrections--5-property-3-lines-271308}
 
@@ -387,6 +405,8 @@ holds if and only if $n_1\ge n_3$, and (b) if and only if $n_2\ge n_1$; the prop
 states that $D_{n,n_3}(s)$ is non-decreasing in $n\ge n_3$.
 \end{Verbatim}
 
+\needspace{12\baselineskip}
+
 \section{6. Section 4: Lemma 4.1, Remark 4.1, Lemma 4.2, Examples 4.1 and 4.2, Remark 4.2}\label{doc-docs-corrections--6-section-4-lemma-41-remark-41-lemma-42-examples-41-and-42-remark-42}
 
 \textbf{Lemma 4.1 (lines 313–317).}
@@ -400,6 +420,8 @@ states that $D_{n,n_3}(s)$ is non-decreasing in $n\ge n_3$.
 \item
   The displayed equation has no label.
 \end{itemize}
+
+\needspace{8\baselineskip}
 
 \textbf{Remark 4.1, (4.2), and Example 4.1, (4.4).} These cannot both hold with one definition of E(ln ν*), and "ν* \textasciitilde{} Γ(n; −k ln F̄(t))" (line 348) does not define a distribution. The test case is a finite-range parent with a = 2 and b = 3, n = 3, m = 1, k = 2 and t = 0.7, where the true H is 0.4442937083 (C3):
 
@@ -478,6 +500,8 @@ followed by: "that is, \(E[\ln V\mid V>s]\) is the mean of \(\ln V\) for a stand
 \end{itemize}
 
 \textbf{Remark 4.2, (4.6) (lines 409–414).} Correct (C11: 1.15242148964 on both sides, two parents). It is the chain rule for KL divergence; say so.
+
+\needspace{12\baselineskip}
 
 \section{7. Section 5: Bounds 1–3}\label{doc-docs-corrections--7-section-5-bounds-13}
 
@@ -574,6 +598,8 @@ which for $n=m+1$ reduces to $\psi(m+1)-\ln m$ \cite{AhmadiBorzadaran2013}.
 
 Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here: the expression is right (it is H\_tot with n = m + 1), and the 2013 paper gives it on p. 7 for consecutive upper k-records, K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m (checked against the paper\textquotesingle s text on 3 December 2026; D5).
 
+\needspace{12\baselineskip}
+
 \section{8. Examples 5.1 and 5.2 (lines 508–534)}\label{doc-docs-corrections--8-examples-51-and-52-lines-508534}
 
 \textbf{Example 5.1 (exponential).}
@@ -606,6 +632,8 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
 
 \textbf{Replacement.} Present the examples as the table of s(t) in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §9, with one figure of H(t) and the corrected bounds (see \texttt{results/\allowbreak{}figures/\allowbreak{}fig\_\allowbreak{}bounds.\allowbreak{}png}).
 
+\needspace{12\baselineskip}
+
 \section{9. Notation (major for readability)}\label{doc-docs-corrections--9-notation-major-for-readability}
 
 \begin{itemize}
@@ -625,6 +653,8 @@ Note on \texttt{\textbackslash{}cite\{AhmadiBorzadaran\allowbreak{}2013\}} here:
 \item
   \textbf{The abstract\textquotesingle s "keeping the record times fixed"} should read "keeping the record index n fixed".
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{10. Minor comments}\label{doc-docs-corrections--10-minor-comments}
 

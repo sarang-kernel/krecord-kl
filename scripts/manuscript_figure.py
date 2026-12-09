@@ -36,7 +36,7 @@ from manuscript_numbers import EX_A  # noqa: E402
 
 # Okabe-Ito colours: one colour per quantity, the same in both panels.
 COL = {"H": "#000000", "hazard": "#E69F00", "rho": "#009E73"}
-SIZES = (9, 8, 7)  # base (titles, axis labels, series labels), annotation, ticks
+SIZES = (9, 8, 8)  # base (titles, axis labels, series labels), annotation, ticks
 
 
 def curves(P, n, m, k, t):
@@ -83,7 +83,7 @@ def draw(out_dir):
         "font.size": SIZES[0], "axes.titlesize": SIZES[0], "axes.labelsize": SIZES[0],
         "xtick.labelsize": SIZES[2], "ytick.labelsize": SIZES[2], "legend.fontsize": SIZES[1],
         "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
-        "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
+        "font.family": "serif", "font.serif": ["DejaVu Serif"], "mathtext.fontset": "dejavuserif",
         "svg.hashsalt": "krecord-kl", "path.simplify": False,
     })
     a, k = float(EX_A["a"]), EX_A["k"]
@@ -101,12 +101,12 @@ def draw(out_dir):
         ax.plot(t, L, color=COL["hazard"], lw=1.3, ls="--", label=r"$\ln(\lambda_{F_{n,k}}/\lambda_{F_{m,k}})$, (5.1)")
         ax.plot(t, R, color=COL["rho"], lw=1.3, ls="-.", label=r"$\rho-1-\ln\rho$")
         ax.plot(t, H, color=COL["H"], lw=1.8, label=r"$H(f_{n,k}/f_{m,k};t)$")
-        ax.set_xlabel("t")
+        ax.set_xlabel("$t$")
+        ax.set_ylabel("measure and bounds (nats)")
         ax.set_title(title, loc="left")
         ax.set_xlim(0, 2.6)
         if n < m:
             ax.set_ylim(-0.3, 1.04 * float(L[0]))
-            ax.set_ylabel("measure and bounds (nats)")
             handles, labels = ax.get_legend_handles_labels()
             order = [2, 0, 1]
             ax.legend([handles[i] for i in order], [labels[i] for i in order],

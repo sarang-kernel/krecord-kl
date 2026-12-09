@@ -1,12 +1,20 @@
 % results/apps/insurance/report.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Case study 3: ECOMOR and largest-claims treaties}\label{doc-results-apps-insurance-report--case-study-3-ecomor-and-largest-claims-treaties}
 \label{doc-results-apps-insurance-report}\docpath{results/apps/insurance/report.md \textperiodcentered{} case\_id = insurance; kinds = poisson; synthetic = false}
+
+\needspace{12\baselineskip}
 
 \section{Decision}\label{doc-results-apps-insurance-report--decision}
 
 The treaty order r through its expected annual cost and spread, and ECOMOR against LCR (Table 3.4). Danish fire: xi-hat = 0.497 (95 \% Wald interval 0.23 to 0.764) above 10 million DKK; gate rejected. Secura Re: xi-hat = 0.221 (95 \% Wald interval -0.0343 to 0.477) above 2.5 million EUR; gate rejected. Because the gate rejects for Danish fire and Secura Re, the premiums are reported only as a sensitivity analysis.
 
+\needspace{12\baselineskip}
+
 \section{Domain results}\label{doc-results-apps-insurance-report--domain-results}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}data\_\allowbreak{}cards.\allowbreak{}csv}.} Data cards of the two portfolios: claims, periods, reporting threshold, inflation basis, ties in time and in size, licence.
 
@@ -76,6 +84,8 @@ Secura Re & 371 & 14 & 1988 & 2001 & 1.2 & million EUR & inflation-corrected by 
   \textbf{Secura Re} (371 claims in 14 years, nu-hat = 26.5 per year). ECOMOR r = 1: median 0.7999 million EUR, mean 1.401; r = 5: median 4.549. Empirical mean yearly ECOMOR payout for r = 1: 0.8537. fourth moment may be infinite (upper limit of xi \textgreater= 0.25).
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Gates}\label{doc-results-apps-insurance-report--gates}
 
 One Holm family per portfolio at alpha = 0.05: G1 (Kendall\textquotesingle s tau between claim size and time), G2 (lag-1 rank autocorrelation; Danish only, the largest p-value over random orders of claims that share a date) and the dispersion test of the yearly counts above each level.
@@ -114,6 +124,8 @@ Verdict (Secura Re): rejected
 \item
   note: G2 omitted: no observation has a time of its own
 \end{itemize}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}gates.\allowbreak{}csv}.} Gate tests with raw and Holm-adjusted p-values, whether each test rejects at the Holm-adjusted level (test\_rejects) and the verdict of the portfolio\textquotesingle s family (verdict), followed by the descriptive record counts (k = 1, 2, 5; forward and backward), which do not enter the verdict.
 
@@ -186,6 +198,8 @@ Secura Re & records upper backward k=5 (random within-time orders) & 27 & 0.885 
 }\end{landscape}
 
 \section{Coordinate}\label{doc-results-apps-insurance-report--coordinate}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}retention.\allowbreak{}csv}.} At each retention level t (fixed in advance): claims above t, the expected number of claims above t per year mu with its Garwood interval (Poisson model) and year-block interval (approximate), F-bar(t) among the claims with its Clopper-Pearson interval, the model mu, and the retention measure D-bar\_\{r+1,r\textquotesingle+1\}(mu) of treaties r and r\textquotesingle{} (Proposition E) with its end-point interval and the conditioning probabilities P(G\_\{r+1\} \textless{} mu) and P(G\_\{r\textquotesingle+1\} \textless{} mu). (Template F: threshold fixed in advance)
 
@@ -315,6 +329,8 @@ Secura Re & 0.01358 & 1.735e-10 & 1.768e-12 & \\
 
 Retention levels with no exceedances print \textquotesingle no exceedances\textquotesingle{} and no measure.
 
+\needspace{12\baselineskip}
+
 \section{What the measure adds}\label{doc-results-apps-insurance-report--what-the-measure-adds}
 
 At a retention level defined by its expected exceedance count mu, the retention measure of treaties r and r\textquotesingle{} is D-bar\_\{r+1,r\textquotesingle+1\}(mu) for every claim-size law (Proposition E): an exact, distribution-free reading under Poisson claim counts independent of the sizes (Table 3.3, Figure 3.3).
@@ -323,11 +339,17 @@ At a retention level defined by its expected exceedance count mu, the retention 
 For fixed treaty orders, the retention measure at a fixed level t is a function of μ(t) = νF̄(t) alone, the expected number of claims above t per period; it carries no information about the claim-size law beyond μ(t), and it assumes Poisson claim counts independent of the claim sizes.
 \end{quote}
 
+\needspace{12\baselineskip}
+
 \section{What it cannot do}\label{doc-results-apps-insurance-report--what-it-cannot-do}
 
 Two tails with the same mu(20) have identical retention measures but different ECOMOR premiums (Table 3.5, Figure 3.4): the measure says nothing about the size of the payouts. Claims from one fire may be dependent, which the Poisson model ignores; the year-block intervals are printed beside the Poisson-model ones for that reason.
 
+\needspace{12\baselineskip}
+
 \section{sensitivity: stationarity or Poisson counts rejected}\label{doc-results-apps-insurance-report--sensitivity-stationarity-or-poisson-counts-rejected}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}premiums.\allowbreak{}csv}.} Expected annual payout (none where xi or the upper 95 \% Wald limit of xi, column xi\_upper\_rule, reaches 1), standard deviation (none where xi or that limit reaches 0.5), median and 90 \% quantile with standard errors, the parametric and year-block bootstrap intervals of the median, P(N \textless{} r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR treaties of order r = 1-10; then the threshold-sensitivity runs. The main rows give the number B of bootstrap replicates and how many parametric and year-block refits failed or did not converge; those are excluded from the intervals.
 
@@ -572,6 +594,8 @@ Danish fire & & & & & & & & & & & & \\
 
 \emph{60 further rows in the CSV.}
 
+\needspace{8\baselineskip}
+
 \textbf{Table \texttt{tables/\allowbreak{}matched\_\allowbreak{}tails.\allowbreak{}csv}.} A GPD tail (xi = 0.497) and a lognormal tail (sigma = 1) matched to the Danish mu(20) = 3.273 claims per year: identical retention measures (Proposition E), different ECOMOR premiums. The conditioning probabilities are those of the pair (1, 2). (Template F: threshold fixed in advance)
 
 \begin{landscape}{\footnotesize\setlength{\tabcolsep}{3pt}
@@ -660,6 +684,8 @@ lognormal & 0 & 3.273 & 10 & 72.77 & 79.1 & & 0.1967 & 0.09986 & 0.02465 & 0.838
 \end{figure}
 
 \emph{Figure \texttt{figures/\allowbreak{}matched\_\allowbreak{}tails.\allowbreak{}png}.} A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b).
+
+\needspace{12\baselineskip}
 
 \section{Provenance}\label{doc-results-apps-insurance-report--provenance}
 

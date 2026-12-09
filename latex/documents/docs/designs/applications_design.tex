@@ -1,4 +1,6 @@
 % docs/designs/applications_design.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Applications toolkit and case studies for the residual KL measure of k-record values}\label{doc-docs-designs-applications-design--applications-toolkit-and-case-studies-for-the-residual-kl-measure-of-k-record-values}
 \label{doc-docs-designs-applications-design}\docpath{docs/designs/applications\_design.md}
 
@@ -40,6 +42,8 @@
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{Overview}\label{doc-docs-designs-applications-design--overview}
 
 \texttt{krecord\_\allowbreak{}kl} computes the residual Kullback–Leibler (KL) measure of Goel and Kumar between the nth and the mth upper k-record values of a parent distribution F, with the corrections of the referee review (\texttt{docs/\allowbreak{}corrections.\allowbreak{}md}). Its central fact is Proposition A (\texttt{docs/\allowbreak{}theory.\allowbreak{}md} §2): for every continuous F, the measure H(t) equals a fixed function D\_\{n,m\} of s = −k ln F̄(t). Section "Definitions and Notation" below restates every object this design uses.
@@ -63,7 +67,11 @@ The toolkit is a Python package with a command line, tests and generated reports
 
 The design rests on one consequence of Proposition A. \textbf{For fixed (n, m, k), H(t) is a known monotone function of the single number F̄(t).} Every measure, bound, threshold and inversion is therefore a data-free transform of one estimated gamma-scale coordinate. The statistics (coordinate estimates, gates, model fits, domain quantities) are standard methods. Each case study leads with the quantity a practitioner decides on, then the coordinate, and only then the measure, with a fixed statement of what the measure adds and what it does not.
 
+\needspace{12\baselineskip}
+
 \section{Definitions and Notation}\label{doc-docs-designs-applications-design--definitions-and-notation}
+
+\needspace{8\baselineskip}
 
 \textbf{The measures} (repository: \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §1–2, \texttt{docs/\allowbreak{}api.\allowbreak{}md}).
 
@@ -130,6 +138,8 @@ KL direction & every D\_\{n,m\} is KL(law of index n ‖ law of index m); D\_\{n
   the attributes \texttt{name}, \texttt{lower}, \texttt{upper}, \texttt{density\_\allowbreak{}shape} and \texttt{mp\_\allowbreak{}capable}.
 \end{itemize}
 
+\needspace{8\baselineskip}
+
 \textbf{Symbols of this design.}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -186,7 +196,11 @@ O1–O4 & optional items of §"Acceptance Criteria" \\
   \textbf{Foster–Stuart counts:} the numbers of upper and lower records of a series and of its time reversal.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{The Problem}\label{doc-docs-designs-applications-design--the-problem}
+
+\needspace{8\baselineskip}
 
 The paper and the review give formulas, and the library evaluates them accurately, but there is no account of what the measure is for. The brainstorm (seven fresh-context reviewers, \texttt{applications\_\allowbreak{}brainstorm\_\allowbreak{}reports.\allowbreak{}md}) found that the obvious applications do not survive Proposition A. Each of the following estimates F̄(t) and reports it in nats:
 
@@ -252,6 +266,8 @@ The design therefore has five aims:
   (e) be about 90 \% of a complete, testable system, as defined in §"Acceptance Criteria".
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{What the Measure Adds and What It Does Not}\label{doc-docs-designs-applications-design--what-the-measure-adds-and-what-it-does-not}
 
 This section is binding on every use case, report and command-line output.
@@ -266,6 +282,8 @@ This section is binding on every use case, report and command-line output.
 \item
   As a curve over t, H determines F̄ (Corollary C). This is the same information as F̄ itself.
 \end{enumerate}
+
+\needspace{8\baselineskip}
 
 \textbf{The coordinates.} The argument of the fixed curve is called the \emph{coordinate}. There are three kinds. Each is an expected count, so it can be read without the measure.
 
@@ -429,6 +447,8 @@ Template D rows carry no conditioning probabilities, because the measure there i
   \emph{poisson:} "For fixed treaty orders, the retention measure at a fixed level t is a function of μ(t) = νF̄(t) alone, the expected number of claims above t per period; it carries no information about the claim-size law beyond μ(t), and it assumes Poisson claim counts independent of the claim sizes."
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Goals}\label{doc-docs-designs-applications-design--goals}
 
 \begin{enumerate}
@@ -545,6 +565,8 @@ Template D rows carry no conditioning probabilities, because the measure there i
   \textbf{Acceptance:} all must-have items of §"Acceptance Criteria" pass.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Non-Goals}\label{doc-docs-designs-applications-design--non-goals}
 
 \begin{itemize}
@@ -590,6 +612,8 @@ Template D rows carry no conditioning probabilities, because the measure there i
 \item
   \textbf{Verification:} the new functions are not cross-verified in R, Julia or Lean in this phase; that is a separate track.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Mathematical Basis Used by the Toolkit}\label{doc-docs-designs-applications-design--mathematical-basis-used-by-the-toolkit}
 
@@ -637,6 +661,8 @@ Status: classical (Arnold, Balakrishnan and Nagaraja, \emph{Records}, Wiley 1998
   The law is distribution-free under i.i.d. continuous sampling; ties invalidate it.
 \end{itemize}
 
+\needspace{8\baselineskip}
+
 Status: classical (Arnold, Balakrishnan and Nagaraja 1998). Expected counts (checks: group \texttt{record\_\allowbreak{}count}):
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -674,6 +700,8 @@ The hypothesis is a property of the experiment, not of the data.
 \end{itemize}
 
 Status: derived here, from R1.
+
+\needspace{8\baselineskip}
 
 Check (k = 2, s = 2; checks: group \texttt{simulation}):
 
@@ -829,6 +857,8 @@ Checks (checks: group \texttt{simulation}):
   \end{itemize}
 \end{itemize}
 
+\needspace{8\baselineskip}
+
 Values of D̄\_\{r+1,r′+1\}(μ) (checks: group \texttt{retention\_\allowbreak{}kl}):
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
@@ -878,6 +908,8 @@ where K is the KL divergence of the law of one unit (Cover and Thomas, \emph{Ele
 \item
   \textbf{(c) One sequence per unit, recording its record value in full.} Then K = H\_tot.
 \end{itemize}
+
+\needspace{8\baselineskip}
 
 All three assume s known, that is, F and k known. Values for α = β = 0.05, where b(0.05‖0.95) = 2.650 nats (checks: group \texttt{replicate\_\allowbreak{}bound}):
 
@@ -935,6 +967,8 @@ Status: derived here, asymptotic, and valid for Np and R·s large; case study 4 
 
 \textbf{R10. Indistinguishability radius.} For one direction (n, m), the radius is 0 if H\_tot(n, m) ≤ ε: the residual laws are then within ε at every threshold. Otherwise it is the s\_ε that solves D\_\{n,m\}(s) = ε (\texttt{invert\_\allowbreak{}D}). The two-sided radius is the larger of the two one-sided radii; a direction whose H\_tot is at most ε contributes 0, and \texttt{invert\_\allowbreak{}D} is not called for it.
 
+\needspace{8\baselineskip}
+
 The asymptote \textbar n − m\textbar/√(2ε) is not accurate at moderate ε: for (2, 1) and ε = 0.01 the radius is 5.802, against an asymptote of 7.071. One-sided values (checks: group \texttt{radius}):
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
@@ -986,6 +1020,8 @@ Two-sided radii from the same group: 5.802 for \{1, 2\} at ε = 0.01, 6.479 for 
 
 For small indices (n, m ≤ 3) and for large gaps, the radius lies where the conditioning events are improbable: at most 0.044 for index n and 0.052 for index m in the table. Adjacent large indices behave differently. H\_tot(51, 50) = 0.009967 and H\_tot(50, 51) = 0.01003 (checks: group \texttt{radius}), so for ε = 0.01 their residual laws are within ε, or nearly so, at every threshold. The radius is therefore never printed without H\_tot and both conditioning probabilities.
 
+\needspace{12\baselineskip}
+
 \section{Use Cases by Area}\label{doc-docs-designs-applications-design--use-cases-by-area}
 
 Library function names are those of \texttt{docs/\allowbreak{}api.\allowbreak{}md}. Toolkit names, prefixed \texttt{apps.\allowbreak{}}, are specified in §"Technical Plan (Architecture)". Every area uses the same subsections.
@@ -1014,7 +1050,11 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
   \textbf{Long series.} For series longer than 500 values (the Danish claim stream), G1 uses the tie-corrected normal approximation of \texttt{scipy.\allowbreak{}stats.\allowbreak{}kendalltau}. G2 uses a normal approximation whose mean and variance are estimated from 999 permutations; these are shared across within-day orders, because the multiset of values does not change.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Area 1: Reliability and Destructive Stress Testing}\label{doc-docs-designs-applications-design--area-1-reliability-and-destructive-stress-testing}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Questions}\label{doc-docs-designs-applications-design--questions}
 
@@ -1042,6 +1082,8 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
   \textbf{Q1.3 (measure, reported only).} The residual measure of lower records, D̄\_\{n,m\}(u) with u = −k ln F(t), for (n, m) ∈ \{(2, 1), (3, 1)\} and k ∈ \{1, 2\}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Inputs}\label{doc-docs-designs-applications-design--inputs}
 
 \begin{itemize}
@@ -1051,6 +1093,8 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
 \item
   Fitted Weibull (two parameters, location 0), lognormal and gamma models.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Computation}\label{doc-docs-designs-applications-design--computation}
 
@@ -1095,6 +1139,8 @@ For series of at most 500 values, both use randomisation p-values from B = 9999 
 \item
   \textbf{Matched parents.} \texttt{apps.\allowbreak{}checks.\allowbreak{}matched\_\allowbreak{}parents(\allowbreak{}t=\allowbreak{}1.0,\allowbreak{} p=\allowbreak{}F̂(\allowbreak{}1.0),\allowbreak{} families=\allowbreak{}[(\allowbreak{}"weibull",\allowbreak{} \{"c":\allowbreak{} 2\}),\allowbreak{} (\allowbreak{}"lognormal",\allowbreak{} \{"sigma":\allowbreak{} 1\}),\allowbreak{} (\allowbreak{}"gamma",\allowbreak{} \{"a":\allowbreak{} 2\})],\allowbreak{} kind=\allowbreak{}"lower")}, with the B1 and B10 lives of each.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Estimation of F(t) and u}\label{doc-docs-designs-applications-design--estimation-of-ft-and-u}
 
@@ -1147,9 +1193,13 @@ records only & T3: product limit (Kaplan–Meier) on breaks and survivors, Green
   Design comparison: the relative root-mean-square error of F̂(t), and the coverage and mean width of each design\textquotesingle s interval. Both metrics are defined when F̂(t) = 0.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs}
 
 Tables 1.1–1.4 and Figures 1.1–1.3 (§"Case Studies").
+
+\needspace{7\baselineskip}
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported}
 
@@ -1167,6 +1217,8 @@ Which design to use, and how many fibres, to estimate F(t) at a proof load. With
 
 At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore the design to use. The record-breaking designs T3 and T4 are worth their extra destroyed fibres only when F is wanted at several loads, since one sequence measures F at every load it passes. (Computed later, D86: record counts (T4) beat only separate tests at many loads, and never one proof test to the highest load with the breaking loads recorded; the designs that record the values of the records (T3, T3/ML) cost about as much as that test or less.) The simulation checks these expectations at two sizes per design; it is not the source of the conclusion.
 
+\needspace{7\baselineskip}
+
 \subsubsection{What the measure adds here}\label{doc-docs-designs-applications-design--what-the-measure-adds-here}
 
 \begin{itemize}
@@ -1178,6 +1230,8 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
 \item
   The matched-parents panel shows that equal D̄ goes with different B1 lives, and Table 1.4 reports by how much.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Caveats}\label{doc-docs-designs-applications-design--caveats}
 
@@ -1193,7 +1247,11 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
   With 63 values, the design comparison rests on fitted models; results are shown for two families.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Area 2: Climate and Hydrology Record Extremes}\label{doc-docs-designs-applications-design--area-2-climate-and-hydrology-record-extremes}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Questions}\label{doc-docs-designs-applications-design--questions_1}
 
@@ -1229,6 +1287,8 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Inputs}\label{doc-docs-designs-applications-design--inputs_1}
 
 \begin{itemize}
@@ -1256,6 +1316,8 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
     If an optional set cannot be fetched, its sections are skipped, and the report and \texttt{run\_\allowbreak{}log.\allowbreak{}txt} say so.
   \end{itemize}
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Computation}\label{doc-docs-designs-applications-design--computation_1}
 
@@ -1309,6 +1371,8 @@ At a single proof load, the inverse-sampling proof test T5 (or T2) is therefore 
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Estimation of F̄(t) and s}\label{doc-docs-designs-applications-design--estimation-of-ft-and-s}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -1350,9 +1414,13 @@ records only & not possible: there is one sequence per series (R = 1), and the p
   Return-level and record-breaking intervals are always labelled "approximate (parametric percentile bootstrap)". CS4 gives a rough coverage check of the 100-year GEV level from 100 values (Table 4.4), with its Monte Carlo standard error.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs_1}
 
 Tables 2.1–2.7 and Figures 2.1–2.5 (§"Case Studies").
+
+\needspace{7\baselineskip}
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported_1}
 
@@ -1376,6 +1444,8 @@ For each series, whether a stationary analysis can be reported. The verdict foll
   \textbf{"Rejected":} non-stationarity is the finding. No stationary return levels are reported for that series. For Venice, the trend-in-location model is reported if its residual gate is not rejected.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{What the measure adds here}\label{doc-docs-designs-applications-design--what-the-measure-adds-here_1}
 
 \begin{itemize}
@@ -1387,6 +1457,8 @@ For each series, whether a stationary analysis can be reported. The verdict foll
 \item
   Trend detection comes from G1, not from H or from record counts.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Caveats}\label{doc-docs-designs-applications-design--caveats_1}
 
@@ -1410,7 +1482,11 @@ For each series, whether a stationary analysis can be reported. The verdict foll
   \textbf{Low power.} One sequence gives about five records per 100 years (R2), so record statistics have low power (Figure 2.2).
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Area 3: Insurance Large Claims (LCR and ECOMOR Treaties)}\label{doc-docs-designs-applications-design--area-3-insurance-large-claims-lcr-and-ecomor-treaties}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Questions}\label{doc-docs-designs-applications-design--questions_2}
 
@@ -1457,6 +1533,8 @@ For each series, whether a stationary analysis can be reported. The verdict foll
   \textbf{Q3.4 (what it cannot do).} A generalised Pareto (GPD) tail and a lognormal tail matched at μ(20) have the same retention measure but different ECOMOR premiums.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Inputs}\label{doc-docs-designs-applications-design--inputs_2}
 
 \begin{itemize}
@@ -1466,6 +1544,8 @@ For each series, whether a stationary analysis can be reported. The verdict foll
 \item
   \texttt{secura}: 371 automobile claims above 1.2 million EUR, 1988–2001, with year (replication).
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Computation}\label{doc-docs-designs-applications-design--computation_2}
 
@@ -1521,6 +1601,8 @@ For each series, whether a stationary analysis can be reported. The verdict foll
   \textbf{Matched tails.} \texttt{apps.\allowbreak{}checks.\allowbreak{}matched\_\allowbreak{}parents(\allowbreak{}t=\allowbreak{}20,\allowbreak{} p=\allowbreak{}μ̂(\allowbreak{}20),\allowbreak{} families=\allowbreak{}[(\allowbreak{}"genpareto",\allowbreak{} \{"xi":\allowbreak{} ξ̂\}),\allowbreak{} (\allowbreak{}"lognormal",\allowbreak{} \{"sigma":\allowbreak{} 1.0\})],\allowbreak{} kind=\allowbreak{}"poisson",\allowbreak{} nu=\allowbreak{}ν̂)}. Their premiums are computed with \texttt{xi=\allowbreak{}ξ̂} (GPD) and \texttt{xi=\allowbreak{}0} (lognormal).
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Estimation of F̄(t) and μ}\label{doc-docs-designs-applications-design--estimation-of-ft-and-ux3bc}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -1558,9 +1640,13 @@ records only & not used for inference (one sequence); time-ordered record counts
   For premiums: both bootstraps with B = 199, and the Monte Carlo standard error of each simulated mean where the variance is finite.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs_2}
 
 Tables 3.1–3.5 and Figures 3.1–3.4 (§"Case Studies").
+
+\needspace{7\baselineskip}
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported_2}
 
@@ -1590,9 +1676,13 @@ The treaty order r through its expected annual cost and spread, and ECOMOR compa
 
 The retention measure only says how distinguishable two treaties\textquotesingle{} random retentions are above a level. The treaty order is set by contract, so no decision rests on it. It does not price a treaty, as the matched-tails panel shows.
 
+\needspace{7\baselineskip}
+
 \subsubsection{What the measure adds here}\label{doc-docs-designs-applications-design--what-the-measure-adds-here_2}
 
 An exact, distribution-free reading at a retention level defined by its expected exceedance count μ, under Poisson counts independent of sizes. At the same μ, the retention measure is the same for every claim-size law (R6).
+
+\needspace{7\baselineskip}
 
 \subsubsection{Caveats}\label{doc-docs-designs-applications-design--caveats_2}
 
@@ -1604,7 +1694,11 @@ An exact, distribution-free reading at a retention level defined by its expected
   \textbf{Secura.} The package documentation (ReIns 1.0.16, consulted on 2026-12-01) describes a data frame of 371 observations with two variables, year and size. If the fetched object has no year column, the Secura sections are limited to marginal tail fits and exceedance fractions, and the data card says so. The Secura share of M5 then scores 0, with the reason recorded.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Area 4: Domain-Neutral Record Design and Model Checking}\label{doc-docs-designs-applications-design--area-4-domain-neutral-record-design-and-model-checking}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Questions}\label{doc-docs-designs-applications-design--questions_3}
 
@@ -1672,6 +1766,8 @@ An exact, distribution-free reading at a retention level defined by its expected
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Inputs}\label{doc-docs-designs-applications-design--inputs_3}
 
 \begin{itemize}
@@ -1681,6 +1777,8 @@ An exact, distribution-free reading at a retention level defined by its expected
 \item
   \texttt{tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv}.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Computation}\label{doc-docs-designs-applications-design--computation_3}
 
@@ -1700,17 +1798,25 @@ An exact, distribution-free reading at a retention level defined by its expected
   \texttt{apps.\allowbreak{}checks.\allowbreak{}matched\_\allowbreak{}parents}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Estimation}\label{doc-docs-designs-applications-design--estimation}
 
 Every route of the estimation tables of Areas 1–3 is run on synthetic data with known truth. Bias, interval coverage and interval width are compared.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Uncertainty}\label{doc-docs-designs-applications-design--uncertainty_3}
 
 Each estimated coverage is printed with its Monte Carlo standard error, sqrt(p(1 − p)/reps).
 
+\needspace{7\baselineskip}
+
 \subsubsection{Outputs}\label{doc-docs-designs-applications-design--outputs_3}
 
 Tables 4.1–4.6 and Figures 4.1–4.6.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Decision supported}\label{doc-docs-designs-applications-design--decision-supported_3}
 
@@ -1726,6 +1832,8 @@ Whether the measure can answer a given question at all; if it can, which (n, m, 
   no distribution-free interval for t* exists.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{What the measure adds here}\label{doc-docs-designs-applications-design--what-the-measure-adds-here_3}
 
 \begin{itemize}
@@ -1735,6 +1843,8 @@ Whether the measure can answer a given question at all; if it can, which (n, m, 
 \item
   These are functions of the coordinate and of (n, m, k), computed without data.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Caveats}\label{doc-docs-designs-applications-design--caveats_3}
 
@@ -1748,7 +1858,11 @@ Whether the measure can answer a given question at all; if it can, which (n, m, 
   The read-back is a numerical round trip of the library\textquotesingle s own reference values, not an audit of independent publications.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Fixed Choices}\label{doc-docs-designs-applications-design--fixed-choices}
+
+\needspace{8\baselineskip}
 
 Every threshold, order and resampling size below is fixed in this design, before any data are fetched. Each is a module constant of its case study and is listed in its \texttt{provenance.\allowbreak{}csv}. A threshold not in this table, or one computed from the data, is reported under Template D.
 
@@ -1797,6 +1911,8 @@ Interval level & 0.95 throughout & convention \\
 No third-party data are committed to the repository. The fetcher downloads each data set into \texttt{data/\allowbreak{}cache/\allowbreak{}} (ignored by git) and records a manifest row with its SHA-256. It also writes a data card. The data cards and the manifest are committed.
 
 Committed result files contain derived quantities only, never individual observations (§"Technical Plan (Architecture)", report layer).
+
+\needspace{8\baselineskip}
 
 \textbf{Obtainability in this session.} Every sandboxed kernel of this design session failed to start, with a sandbox start-up error on each of 7 attempts, so no download could be executed. Each source below was checked against its own documentation by web search on 2026-12-01. The first implementation task (phase P0) is \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps data fetch -\allowbreak{}-\allowbreak{}all}. It records the outcome per data set in the manifest, including the CRAN package versions and \texttt{License} fields. A case is re-scoped before any code is written for it if its data cannot be fetched.
 
@@ -1926,7 +2042,11 @@ Notes:
   \textbf{No synthetic stand-ins.} A data set that cannot be fetched is listed as missing; its sections are skipped, and the reason is written to the report and to \texttt{run\_\allowbreak{}log.\allowbreak{}txt}. Synthetic data are used only by the tests and by \texttt{case run -\allowbreak{}-\allowbreak{}synthetic}, whose reports are labelled as such.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Critical User Journeys (CUJs)}\label{doc-docs-designs-applications-design--critical-user-journeys-cujs}
+
+\needspace{7\baselineskip}
 
 \subsection{CUJ 1: Reproduce the four case studies}\label{doc-docs-designs-applications-design--cuj-1-reproduce-the-four-case-studies}
 
@@ -1972,6 +2092,8 @@ Notes:
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{CUJ 2: An analyst\textquotesingle s own sample}\label{doc-docs-designs-applications-design--cuj-2-an-analysts-own-sample}
 
 \begin{itemize}
@@ -2006,6 +2128,8 @@ Notes:
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{CUJ 3: A records-only interval is refused when it would be wrong}\label{doc-docs-designs-applications-design--cuj-3-a-records-only-interval-is-refused-when-it-would-be-wrong}
 
 \begin{itemize}
@@ -2028,6 +2152,8 @@ Notes:
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{CUJ 4: Design questions without data}\label{doc-docs-designs-applications-design--cuj-4-design-questions-without-data}
 
 \begin{itemize}
@@ -2048,6 +2174,8 @@ Notes:
   The replicate bounds, the index-offset table and the efficiency table are Python calls (\texttt{apps.\allowbreak{}design.\allowbreak{}replicates\_\allowbreak{}lower\_\allowbreak{}bound}, \texttt{index\_\allowbreak{}offset\_\allowbreak{}table}, \texttt{efficiency\_\allowbreak{}table}), shown in \texttt{docs/\allowbreak{}apps.\allowbreak{}md}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{CUJ 5: Offline tests}\label{doc-docs-designs-applications-design--cuj-5-offline-tests}
 
 \begin{itemize}
@@ -2060,7 +2188,11 @@ Notes:
   \textbf{Then:} every selected test runs on synthetic fixtures and passes within 3 minutes. Tests marked \texttt{network}, \texttt{data} or \texttt{slow} (including the quick-mode case runs) are deselected by the default \texttt{addopts}; \texttt{-\allowbreak{}m network}, \texttt{-\allowbreak{}m data} and \texttt{-\allowbreak{}m slow} run them.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Technical Plan (Architecture)}\label{doc-docs-designs-applications-design--technical-plan-architecture}
+
+\needspace{7\baselineskip}
 
 \subsection{Layers}\label{doc-docs-designs-applications-design--layers}
 
@@ -2156,6 +2288,8 @@ Notes:
     A guard in \texttt{save\_\allowbreak{}figure} and \texttt{write\_\allowbreak{}table} catches accidental inclusion of observations; it is a tripwire, not a proof.
   \end{itemize}
 \end{enumerate}
+
+\needspace{7\baselineskip}
 
 \subsection{Numerical core: package layout and public API}\label{doc-docs-designs-applications-design--numerical-core-package-layout-and-public-api}
 
@@ -2327,6 +2461,8 @@ def product_limit_from_records(seqs: Sequence[RecordSequence], level: float = 0.
 ↪ val: ...
 \end{Verbatim}
 
+\needspace{8\baselineskip}
+
 \textbf{Contract of \texttt{sample} and \texttt{refit}} (every bootstrap calls \texttt{model.\allowbreak{}refit(\allowbreak{}model.\allowbreak{}sample(\allowbreak{}rng))}):
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -2362,6 +2498,8 @@ Behaviour:
 
 \begin{itemize}
 \item
+  \needspace{8\baselineskip}
+
   \textbf{\texttt{fit\_\allowbreak{}parent}.} \texttt{floc=\allowbreak{}"auto"} means:
 
   {\small\setlength{\tabcolsep}{6pt}
@@ -2874,6 +3012,8 @@ Behaviour:
 \item
   \textbf{\texttt{tie\_\allowbreak{}sensitivity}.} Adds uniform noise on ±resolution/2 and reruns the test. It reports the minimum, median and maximum p-value. Jittered data are untied, so the test callables of the case studies share one \texttt{NullCache}: the null of each (statistic, N) is computed once and serves every jittering.
 \item
+  \needspace{8\baselineskip}
+
   \textbf{\texttt{matched\_\allowbreak{}parents}.} Builds one parent per (family, settings) with F̄(t) = p (upper), F(t) = p (lower), or νF̄(t) = p (poisson: here p is μ, and \texttt{nu} is required). The settings dict fixes every parameter but one, and that one is solved:
 
   {\small\setlength{\tabcolsep}{6pt}
@@ -3183,6 +3323,8 @@ def power_study(N: int, slopes: Sequence[float], reps: int, k_values: Sequence[i
   \textbf{\texttt{power\_\allowbreak{}study}.} Simulates Gumbel noise plus a linear trend, and records the rejection rates of G1, of the record-count test and of the record trend test, for k ∈ \texttt{k\_\allowbreak{}values}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Data layer}\label{doc-docs-designs-applications-design--data-layer}
 
 \textbf{\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}data/\allowbreak{}}}: \texttt{registry.\allowbreak{}py}, \texttt{fetch.\allowbreak{}py}, \texttt{readers.\allowbreak{}py}, \texttt{provenance.\allowbreak{}py}.
@@ -3264,6 +3406,8 @@ Behaviour of \texttt{fetch}:
 \end{itemize}
 
 \texttt{read\_\allowbreak{}rda\_\allowbreak{}object} writes the member to a temporary file in \texttt{workdir} for \texttt{rdata.\allowbreak{}read\_\allowbreak{}rda} and deletes it after parsing (rdata 1.0.0 was released on PyPI on 15 August 2025, and 1.1.0 on 11 June 2026). It converts R data frames and numeric vectors only.
+
+\needspace{7\baselineskip}
 
 \subsection{Report layer}\label{doc-docs-designs-applications-design--report-layer}
 
@@ -3362,6 +3506,8 @@ Behaviour:
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Case studies module}\label{doc-docs-designs-applications-design--case-studies-module}
 
 \textbf{\texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}cases/\allowbreak{}}}: \texttt{common.\allowbreak{}py}, \texttt{cs1\_\allowbreak{}reliability.\allowbreak{}py}, \texttt{cs2\_\allowbreak{}climate.\allowbreak{}py}, \texttt{cs3\_\allowbreak{}insurance.\allowbreak{}py}, \texttt{cs4\_\allowbreak{}design.\allowbreak{}py}.
@@ -3400,6 +3546,8 @@ CASES: dict[str, Callable[[CaseContext], CaseResult]]   # "reliability", "climat
 \item
   \texttt{stable\_\allowbreak{}hash} is the first 8 bytes of the SHA-256 of the section name, read as an integer.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Command line}\label{doc-docs-designs-applications-design--command-line}
 
@@ -3462,6 +3610,8 @@ python -m krecord_kl.apps design return-period --n N --m M --k K --T T [T ...] [
     5: \texttt{report lint} found problems.
   \end{itemize}
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Data layout and provenance}\label{doc-docs-designs-applications-design--data-layout-and-provenance}
 
@@ -3532,6 +3682,8 @@ tests/apps/fixtures/        synthetic only: fixtures/*.csv, fixtures/*.csv.gz, f
 
 \textbf{Reproducibility.} Byte-identical tables are expected only for a second run in the same environment (platform and package versions as in \texttt{provenance.\allowbreak{}csv}). Across environments, the full-precision CSV values are compared: closed forms to 10⁻⁹ relative, and simulated quantities to 3 Monte Carlo standard errors.
 
+\needspace{12\baselineskip}
+
 \section{Case Studies}\label{doc-docs-designs-applications-design--case-studies}
 
 Each case study is one module in \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}cases/\allowbreak{}}. It writes to \texttt{results/\allowbreak{}apps/\allowbreak{}<case>/\allowbreak{}}, and its report follows the reporting rule and the gate rule. The figure and table names below are fixed, and \texttt{lint} and the tests check for them.
@@ -3556,6 +3708,8 @@ Every report has these sections:
 \item
   Provenance.
 \end{enumerate}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{CS1 \texttt{reliability}: Glass-Fibre Strength, Proof Loads and Record-Breaking Tests}{CS1 reliability: Glass-Fibre Strength, Proof Loads and Record-Breaking Tests}}\label{doc-docs-designs-applications-design--cs1-reliability-glass-fibre-strength-proof-loads-and-record-breaking-tests}
 
@@ -3789,6 +3943,8 @@ If a measured unit cost makes a case exceed its budget, sizes are reduced in thi
   bootstrap B, keeping B ≥ 199 for data bootstraps in full mode.
 \end{enumerate}
 
+\needspace{8\baselineskip}
+
 The budgets are 30 minutes (1800 s) in full mode and 2 minutes in quick mode, per case, on one process.
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
@@ -3952,6 +4108,8 @@ Tests
 
 The existing 277 fast and 7 slow tests are unchanged and must still pass.
 
+\needspace{12\baselineskip}
+
 \section{Acceptance Criteria}\label{doc-docs-designs-applications-design--acceptance-criteria}
 
 \textbf{Definition of "90 \%".} The score is the sum of the points of the items that pass. An item scores only if it passes completely, except M5, which is scored per share.
@@ -3959,6 +4117,8 @@ The existing 277 fast and 7 slow tests are unchanged and must still pass.
 The must-have items carry 90 of 100 points, and the optional items the other 10, which may be deferred. "90 \% complete" means a score of at least 90 from the must-have items alone. That requires every must-have item, and every share of M5, to pass. A missing required data set therefore keeps the toolkit below 90 \%, even if all other work is done.
 
 Run times refer to the target host class: Windows, 8 logical cores shared, one process under 1.5 GiB.
+
+\needspace{8\baselineskip}
 
 \textbf{Must-have (90 points).}
 
@@ -4087,6 +4247,8 @@ O4 & 4 & The optional data sets: the GHCN-Daily (three series: TMAX at both stat
   \end{itemize}
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Risks and Mitigations}\label{doc-docs-designs-applications-design--risks-and-mitigations}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -4146,6 +4308,8 @@ The cited GPD threshold for the Danish data is wrong & the "prior analyses" basi
 
 Each alternative is followed by the decision and the trade-off that decided it.
 
+\needspace{7\baselineskip}
+
 \subsection{Alternative A: Report H as the Headline Statistic of Every Case Study}\label{doc-docs-designs-applications-design--alternative-a-report-h-as-the-headline-statistic-of-every-case-study}
 
 \begin{itemize}
@@ -4157,6 +4321,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Decision:} not adopted. The coordinate is the primary estimand (an expected count, readable without the measure), and H is derived from it. A uniform headline was given up in order to report plainly that H adds nothing beyond F̄(t).
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Alternative B: The Fixed-Index k-Record Model of the ECOMOR Retention, Comparing Treaties with the k-versus-l Measure}\label{doc-docs-designs-applications-design--alternative-b-the-fixed-index-k-record-model-of-the-ecomor-retention-comparing-treaties-with-the-k-versus-l-measure}
 
@@ -4170,6 +4336,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. Proposition E applies the same gamma-scale method to the right object, at the cost of a new proof to review.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Alternative C: A Pooling Rule for Excess-of-Loss Layers Where D \textless{} ε}\label{doc-docs-designs-applications-design--alternative-c-a-pooling-rule-for-excess-of-loss-layers-where-d-ux3b5}
 
 \begin{itemize}
@@ -4181,6 +4349,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Decision:} not adopted. A table (the radius with both conditioning probabilities and H\_tot) is used instead of a rule, because the rule would not control layer prices.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Alternative D: Records-Only Intervals on Public Series, Using Permutations of One Sample as Replicates}\label{doc-docs-designs-applications-design--alternative-d-records-only-intervals-on-public-series-using-permutations-of-one-sample-as-replicates}
 
@@ -4194,6 +4364,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. Records-only inference is restricted to designs with a declared stopping rule. For observed series, the times likelihood is the correct likelihood.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Alternative E: The Grid Image Interval without Proposition B′}\label{doc-docs-designs-applications-design--alternative-e-the-grid-image-interval-without-proposition-b}
 
 \begin{itemize}
@@ -4205,6 +4377,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Decision:} not adopted. Proposition B′ is proved (R5), intervals are mapped by their end points, and the grid is kept only as a regression test.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Alternative F: Bootstrap H Directly instead of the Coordinate}\label{doc-docs-designs-applications-design--alternative-f-bootstrap-h-directly-instead-of-the-coordinate}
 
@@ -4218,6 +4392,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. Coordinates are bootstrapped and end points mapped.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Alternative G: A pandas-Based Numerical Core}\label{doc-docs-designs-applications-design--alternative-g-a-pandas-based-numerical-core}
 
 \begin{itemize}
@@ -4229,6 +4405,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Decision:} not adopted. pandas is used only in the data and report layers, imported lazily.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Alternative H: Profile Likelihood as the Primary Interval for Return Levels and Premiums}\label{doc-docs-designs-applications-design--alternative-h-profile-likelihood-as-the-primary-interval-for-return-levels-and-premiums}
 
@@ -4242,6 +4420,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} kept as optional item O2. CS4 measures the bootstrap\textquotesingle s coverage, and CS2 labels return levels "approximate" if it undercovers.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Alternative I: pooch, or Another Download Manager}\label{doc-docs-designs-applications-design--alternative-i-pooch-or-another-download-manager}
 
 \begin{itemize}
@@ -4253,6 +4433,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Decision:} not adopted. This trades convenience for one dependency fewer, and keeps the allowlist, redirect and redaction code in the project, where it is tested.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Alternative J: An External Extreme-Value Package for GEV, GPD and r-Largest Fits}\label{doc-docs-designs-applications-design--alternative-j-an-external-extreme-value-package-for-gev-gpd-and-r-largest-fits}
 
@@ -4266,6 +4448,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. scipy distributions and toolkit likelihoods are used, with tests against scipy fits.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Alternative K: Commit the Data Sets to the Repository}\label{doc-docs-designs-applications-design--alternative-k-commit-the-data-sets-to-the-repository}
 
 \begin{itemize}
@@ -4277,6 +4461,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Decision:} not adopted. Data are fetched, cached and checked by SHA-256, and tests use synthetic fixtures.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Alternative L: Read \texttt{.rda} Files through an R Installation or a Compiled Reader}{Alternative L: Read .rda Files through an R Installation or a Compiled Reader}}\label{doc-docs-designs-applications-design--alternative-l-read-rda-files-through-an-r-installation-or-a-compiled-reader}
 
@@ -4290,6 +4476,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. \texttt{rdata} (pure Python, MIT) is used at fetch time only.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Alternative M: A Minimal Toolkit (Transform Layer and One Case Study)}\label{doc-docs-designs-applications-design--alternative-m-a-minimal-toolkit-transform-layer-and-one-case-study}
 
 \begin{itemize}
@@ -4302,6 +4490,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   \textbf{Decision:} not adopted. The four case studies are kept, and each puts the domain quantity first and keeps the measure sections short where H only relabels F̄(t).
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{\texorpdfstring{Alternative N: A Separate Distribution \texttt{krecord-kl-apps}}{Alternative N: A Separate Distribution krecord-kl-apps}}\label{doc-docs-designs-applications-design--alternative-n-a-separate-distribution-krecord-kl-apps}
 
 \begin{itemize}
@@ -4313,6 +4503,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Decision:} not adopted. The layering, the optional extra and the contract test give most of the isolation.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Open Questions}\label{doc-docs-designs-applications-design--open-questions}
 
@@ -4340,6 +4532,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
 \item
   \textbf{Secura levels.} Is the largest Secura claim above 7.5 million EUR? If it is not, the third level prints "no exceedances".
 \end{enumerate}
+
+\needspace{12\baselineskip}
 
 \section{Additional Resources}\label{doc-docs-designs-applications-design--additional-resources}
 
@@ -4447,6 +4641,8 @@ Each alternative is followed by the decision and the trade-off that decided it.
   USGS Water Data APIs documentation and the \href{https://waterdata.usgs.gov/blog/api-waterservices-decom/}{WaterServices decommissioning notice}.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Future Improvements}\label{doc-docs-designs-applications-design--future-improvements}
 
 \begin{itemize}
@@ -4463,7 +4659,11 @@ Each alternative is followed by the decision and the trade-off that decided it.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{Detailed Implementation Plan}\label{doc-docs-designs-applications-design--detailed-implementation-plan}
+
+\needspace{8\baselineskip}
 
 The work is split into phases with pass gates. No file outside the list below changes.
 
@@ -4499,6 +4699,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
 
 \subsection{Target Files to Create/Modify}\label{doc-docs-designs-applications-design--target-files-to-createmodify}
 
+\needspace{7\baselineskip}
+
 \subsubsection{\texorpdfstring{1. \texttt{src/krecord\_kl/apps/} core modules (Create)}{1. src/krecord\_kl/apps/ core modules (Create)}}\label{doc-docs-designs-applications-design--1-srckrecord_klapps-core-modules-create}
 
 \begin{itemize}
@@ -4508,6 +4710,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
 \item
   \textbf{Proposed Changes:} the classes and functions of §"Numerical core: package layout and public API", with the behaviour specified there.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{\texorpdfstring{2. \texttt{src/krecord\_kl/apps/data/} (Create)}{2. src/krecord\_kl/apps/data/ (Create)}}\label{doc-docs-designs-applications-design--2-srckrecord_klappsdata-create}
 
@@ -4519,6 +4723,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} \texttt{DatasetSpec}, \texttt{DATASETS} (seven entries), \texttt{ManifestRow}, \texttt{DEFAULT\_\allowbreak{}CACHE}, \texttt{fetch}, \texttt{fetch\_\allowbreak{}all}, \texttt{verify}, \texttt{load}, the readers, the restricted redirect handler, the fixed-format writer, \texttt{DataMissing} and \texttt{DataDrift}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{\texorpdfstring{3. \texttt{src/krecord\_kl/apps/report/} (Create)}{3. src/krecord\_kl/apps/report/ (Create)}}\label{doc-docs-designs-applications-design--3-srckrecord_klappsreport-create}
 
 \begin{itemize}
@@ -4528,6 +4734,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
 \item
   \textbf{Proposed Changes:} \texttt{apply\_\allowbreak{}style}, \texttt{save\_\allowbreak{}figure}, \texttt{write\_\allowbreak{}table}, \texttt{RawGuard}, \texttt{Report} and \texttt{lint}. The fixed sentences come from \texttt{transforms.\allowbreak{}FIXED\_\allowbreak{}SENTENCE}.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{\texorpdfstring{4. \texttt{src/krecord\_kl/apps/cases/} (Create)}{4. src/krecord\_kl/apps/cases/ (Create)}}\label{doc-docs-designs-applications-design--4-srckrecord_klappscases-create}
 
@@ -4549,6 +4757,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{\texorpdfstring{5. \texttt{src/krecord\_kl/apps/\_\_main\_\_.py} and \texttt{cli.py} (Create)}{5. src/krecord\_kl/apps/\_\_main\_\_.py and cli.py (Create)}}\label{doc-docs-designs-applications-design--5-srckrecord_klapps__main__py-and-clipy-create}
 
 \begin{itemize}
@@ -4556,6 +4766,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
 \item
   \textbf{Proposed Changes:} \texttt{main(\allowbreak{}argv) -\allowbreak{}> int} with the commands and exit statuses of §"Command line".
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{\texorpdfstring{6. \texttt{tests/apps/} (Create)}{6. tests/apps/ (Create)}}\label{doc-docs-designs-applications-design--6-testsapps-create}
 
@@ -4565,6 +4777,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} the 14 test files of §"Tests", \texttt{conftest.\allowbreak{}py} (path set-up only), and \texttt{fixtures/\allowbreak{}make\_\allowbreak{}fixtures.\allowbreak{}py} with its committed synthetic fixtures (\texttt{fixtures/\allowbreak{}*.\allowbreak{}csv}, \texttt{fixtures/\allowbreak{}*.\allowbreak{}csv.\allowbreak{}gz}, \texttt{fixtures/\allowbreak{}tiny.\allowbreak{}rda}).
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{\texorpdfstring{7. \texttt{data/README.md}, \texttt{data/manifest.csv}, \texttt{data/cards/\textless{}id\textgreater{}.md} (Create)}{7. data/README.md, data/manifest.csv, data/cards/\textless id\textgreater.md (Create)}}\label{doc-docs-designs-applications-design--7-datareadmemd-datamanifestcsv-datacardsidmd-create}
 
 \begin{itemize}
@@ -4573,6 +4787,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \textbf{Proposed Changes:} as in §"Data layout and provenance". The manifest is written by the first fetch and committed.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{\texorpdfstring{8. \texttt{results/apps/\textless{}case\textgreater{}/...} (Create, generated)}{8. results/apps/\textless case\textgreater/... (Create, generated)}}\label{doc-docs-designs-applications-design--8-resultsappscase-create-generated}
 
 \begin{itemize}
@@ -4580,6 +4796,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
 \item
   \textbf{Proposed Changes:} produced by \texttt{case run all} on real data and committed: reports, figures, figure CSVs, tables, provenance and run logs.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{\texorpdfstring{9. \texttt{.gitignore} and \texttt{pyproject.toml} (Modify)}{9. .gitignore and pyproject.toml (Modify)}}\label{doc-docs-designs-applications-design--9-gitignore-and-pyprojecttoml-modify}
 
@@ -4609,6 +4827,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{10. Documentation (Create or Modify)}\label{doc-docs-designs-applications-design--10-documentation-create-or-modify}
 
 \begin{itemize}
@@ -4631,6 +4851,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{\texorpdfstring{11. \texttt{docs/designs/} (Create, this phase)}{11. docs/designs/ (Create, this phase)}}\label{doc-docs-designs-applications-design--11-docsdesigns-create-this-phase}
 
 \begin{itemize}
@@ -4638,6 +4860,8 @@ P5 & review: one code reviewer in an iterative loop, then three reviewers workin
 \item
   \textbf{Proposed Changes:} \texttt{applications\_\allowbreak{}design.\allowbreak{}md} (this document), \texttt{applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md} (the review record), and \texttt{applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}py} with its output \texttt{applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}csv}.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Verification Plan}\label{doc-docs-designs-applications-design--verification-plan}
 

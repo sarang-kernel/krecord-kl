@@ -1,8 +1,12 @@
 % docs/reviews.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Reviews of the codebase}\label{doc-docs-reviews--reviews-of-the-codebase}
 \label{doc-docs-reviews}\docpath{docs/reviews.md}
 
 This document records the iterative code review, the drift check of the documentation against the code, and the panel review of code and documentation. Reviewers carry neutral labels. Finding ids are those the reviewers assigned.
+
+\needspace{12\baselineskip}
 
 \section{Code review}\label{doc-docs-reviews--code-review}
 
@@ -27,6 +31,8 @@ Severity scale:
 \item
   \textbf{nit:} everything else.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Round 1 (2026-11-27, verdict CHANGES, 0 blockers, 4 should, 8 nits)}\label{doc-docs-reviews--round-1-2026-11-27-verdict-changes-0-blockers-4-should-8-nits}
 
@@ -93,6 +99,8 @@ N8 & nit & The delta-method SE was 0 or nan without meaning when p̂ = 1. & \tex
   The commit also normalised all files to LF line endings. Ignoring end-of-line characters, the behaviour diff is 144 insertions and 43 deletions.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Code review, round 2 (commit 4ec00e5)}\label{doc-docs-reviews--code-review-round-2-commit-4ec00e5}
 
 \begin{itemize}
@@ -155,6 +163,8 @@ N9 & nit & \texttt{test\_\allowbreak{}mp\_\allowbreak{}non\_\allowbreak{}integer
 
 \textbf{After round 2.} Fast tests: 155 passed.
 
+\needspace{12\baselineskip}
+
 \section{Drift check of the documentation against the code (2026-11-28, on 35b985b)}\label{doc-docs-reviews--drift-check-of-the-documentation-against-the-code-2026-11-28-on-35b985b}
 
 \textbf{Method.}
@@ -193,6 +203,8 @@ N9 & nit & \texttt{test\_\allowbreak{}mp\_\allowbreak{}non\_\allowbreak{}integer
 
 Only divergences are listed. Every item was fixed in the same commit.
 
+\needspace{7\baselineskip}
+
 \subsection{docs/api.md}\label{doc-docs-reviews--docsapimd}
 
 \begin{itemize}
@@ -206,6 +218,8 @@ Only divergences are listed. Every item was fixed in the same commit.
 \item
   All 80 signature references matched the code.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{docs/numerics.md}\label{doc-docs-reviews--docsnumericsmd}
 
@@ -235,6 +249,8 @@ Only divergences are listed. Every item was fixed in the same commit.
   The speed paragraph did not say on which code version the timings were measured.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{docs/designs/krecord\_kl\_design.md}\label{doc-docs-reviews--docsdesignskrecord_kl_designmd}
 
 \begin{itemize}
@@ -249,6 +265,8 @@ Only divergences are listed. Every item was fixed in the same commit.
   The risk table said that orders above 60 were tested to n = 200; they are tested to 1000, and the conditional log-mean is now adaptive there.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{docs/designs/design\_review\_resolution.md}\label{doc-docs-reviews--docsdesignsdesign_review_resolutionmd}
 
 \begin{itemize}
@@ -259,6 +277,8 @@ Only divergences are listed. Every item was fixed in the same commit.
   The tested order range was also stale (n = 200).
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{docs/decisions.md}\label{doc-docs-reviews--docsdecisionsmd}
 
 \begin{itemize}
@@ -266,6 +286,8 @@ Only divergences are listed. Every item was fixed in the same commit.
 \item
   D12 (timings), D17 (near-diagonal accuracy), D18 (D̄′ accuracy) and D19 (large orders) quoted superseded measurements. The first measurement is kept where it explains the decision.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{docs/verification.md, docs/methodology.md, docs/reproducibility.md, README.md}\label{doc-docs-reviews--docsverificationmd-docsmethodologymd-docsreproducibilitymd-readmemd}
 
@@ -281,6 +303,8 @@ Only divergences are listed. Every item was fixed in the same commit.
   The README quoted 1.4 × 10⁻¹² for the past measure.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{docs/index.md, docs/theory.md, docs/corrections.md, CHANGELOG.md}\label{doc-docs-reviews--docsindexmd-docstheorymd-docscorrectionsmd-changelogmd}
 
 \begin{itemize}
@@ -289,7 +313,11 @@ Only divergences are listed. Every item was fixed in the same commit.
   No drift detected. The figures that \texttt{theory.\allowbreak{}md} and \texttt{corrections.\allowbreak{}md} quote are asserted by tests (\texttt{tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv}, \texttt{test\_\allowbreak{}paper.\allowbreak{}py}, \texttt{test\_\allowbreak{}bounds\_\allowbreak{}inversion\_\allowbreak{}estimation.\allowbreak{}py}), and the full suite reproduces them.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Panel review, round 1 (commit 25516a5)}\label{doc-docs-reviews--panel-review-round-1-commit-25516a5}
+
+\needspace{8\baselineskip}
 
 Three independent reviewers, A′, B′ and C′, each received the archive and a git bundle of commit 25516a5, the referee report and the same brief: review the code and the documentation together, hold every figure to its source, and check that the documentation meets the user\textquotesingle s request (the corrected parts, how each decision was made, what was done, the code used, how each result was computed). They worked in parallel and did not see each other\textquotesingle s reports. Reviewer A′ numbered its findings B-S1 … B-N9; they are cited here as A′-S1 … A′-N9.
 
@@ -326,6 +354,8 @@ No blocker was found. All three re-derived the mathematics of \texttt{theory.\al
 \end{itemize}
 
 Their probing was sampled, not exhaustive: an absence of findings in an area is not evidence of correctness there.
+
+\needspace{8\baselineskip}
 
 \textbf{Findings, merged by topic.}
 
@@ -374,6 +404,8 @@ stale or unclear statements & B′-N2, B′-N3, B′-N4, B′-N5, A′-N6, A′-
 }
 
 \section{Panel review, round 2 (commit a21f001)}\label{doc-docs-reviews--panel-review-round-2-commit-a21f001}
+
+\needspace{8\baselineskip}
 
 The same three members received the archive, a git bundle and the diff 25516a5..a21f001 (the round-1 fixes), with the same rules as in round 1. Each was asked to mark every one of its round-1 findings resolved or open, with evidence, to probe the new code for regressions (in particular the new fallbacks, thresholds and regime switches), and to run the fast tests if it could. Each member continued from its own round-1 review and did not see the others\textquotesingle{} reports. Ids: A′ numbered its findings B2-B1 … B2-N5, cited here as A′-R2-B1 … A′-R2-N5; B′ and C′ numbered theirs R2-S1 …, cited as B′-R2-… and C′-R2-….
 
@@ -469,6 +501,8 @@ C′ & 9/10 & changes requested & 2 should, 3 nits \\
 
 As in round 1, the probing was sampled: an absence of findings in an area is not evidence of correctness there.
 
+\needspace{8\baselineskip}
+
 \textbf{Findings, merged by topic.}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -533,11 +567,15 @@ wording & A′-R2-N5 & two phrases described the tooling rather than the work & 
   \end{itemize}
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Proof review of theory.md §11 (2026-12-02)}\label{doc-docs-reviews--proof-review-of-theorymd-11-2026-12-02}
 
 \textbf{Scope.} Propositions B′ (R5) and E (R6), which the applications design marks "derived here", and the statements R1–R4 and R7–R10, before any case study was scored on them (acceptance item M2 of \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design.\allowbreak{}md}).
 
 \textbf{Reviewer.} Reviewer L, independent of the author and of the earlier design reviewers; read-only (the section and the full \texttt{theory.\allowbreak{}md}), no code run.
+
+\needspace{8\baselineskip}
 
 \textbf{Verdict.} accept with minor revisions. No proof step is wrong; two steps of Proposition E had gaps; references, definitions and status labels were missing in places.
 
@@ -622,7 +660,11 @@ F10 & nit & 11.9 (R9) & efficiency restoration shown for k = 1 only & \textbf{Ap
 
 \textbf{Checks after the revision.} The numbers quoted in the new text were recomputed with the library: D\_\{1,2\}(5.802015) = 0.00938, H\_tot(50, 51) = 0.010033, H\_tot(51, 50) = 0.009967, and H\_tot(2, 3), H\_tot(3, 4), H\_tot(6, 7) = 0.270363, 0.175828, 0.085642, equal to the retention measures at μ = 50 for treaties (1, 2), (2, 3), (5, 6).
 
+\needspace{12\baselineskip}
+
 \section{Council review of the revision, round 1 (2026-12-02, commit 8a8e351)}\label{doc-docs-reviews--council-review-of-the-revision-round-1-2026-12-02-commit-8a8e351}
+
+\needspace{8\baselineskip}
 
 Three reviewers, M, N and O, read the corrected and revised manuscripts, the toolkit code and its documentation, with the results of the case studies, independently. Reviewer M also executed the library and toolkit code; reviewers N and O checked numbers with their own independent code.
 
@@ -748,6 +790,8 @@ O22 & nit & Corrected manuscript: formulas checked and correct (Property 3 with 
 
 \section{Council review of the revision, round 2 (2026-12-02, commit 6be8d47)}\label{doc-docs-reviews--council-review-of-the-revision-round-2-2026-12-02-commit-6be8d47}
 
+\needspace{8\baselineskip}
+
 The same three reviewers received the dispositions above, the diff from 8a8e351 and the revised files, and checked each round-1 finding. Reviewer M executed the library and toolkit code (the library core of commit 0109696, with synthetic Venice-like samples); reviewers N and O checked numbers with their own code. All three worked read-only and none rendered the PDF pages.
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -853,7 +897,11 @@ The documents were checked against the code after the fixes D69–D74 and the re
   \textbf{Terms}: no local path, user name or session identifier in any file or commit message of the history (see \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}, Repository history).
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Review of the closing round, round 1 (2026-12-03, commit aa64b60)}\label{doc-docs-reviews--review-of-the-closing-round-round-1-2026-12-03-commit-aa64b60}
+
+\needspace{8\baselineskip}
 
 Three reviewers, P, Q and S, read the changes since bf039ba (decisions D75–D84) on a frozen copy. All three ran the fast tests or parts of them and probed the new functions in their own copies; none could run Maple, and the case studies on data could not run (no data cache). Q also read the two cited papers\textquotesingle{} texts.
 
@@ -923,7 +971,11 @@ S9 & nit & An HTML entity and two registry author fields in the bibliography tab
 
 Reviewer Q read the two papers through the publishers\textquotesingle{} PDFs: Ahmadi and Mohtashami Borzadaran (2013) gives (4.8) on p. 6 and K(f\_\{m+1,k\} ‖ f\_\{m,k\}) = ψ(m + 1) − log m with Remark 2 on p. 7; McNeil (1997) gives the straightening above 10 "and perhaps again above 20" on p. 128, Table I on p. 133 and "between four and ten" on p. 132.
 
+\needspace{12\baselineskip}
+
 \section{Review of the closing round, round 2 (2026-12-03, commit 481182f)}\label{doc-docs-reviews--review-of-the-closing-round-round-2-2026-12-03-commit-481182f}
+
+\needspace{8\baselineskip}
 
 The same reviewers received the dispositions above and the diff from aa64b60, and checked each finding; each ran the fast tests (449 passed) or the affected test files in its own copy, P the four quick synthetic case runs, and Q and P reran parts of the dry run.
 
@@ -993,7 +1045,11 @@ S10 & nit & Maple\textquotesingle s \texttt{ln(\allowbreak{}1 − z)} and the dr
 
 All three approve; no finding is open.
 
+\needspace{12\baselineskip}
+
 \section{Follow-up after the closing round (2026-12-03, commit c01a9a6)}\label{doc-docs-reviews--follow-up-after-the-closing-round-2026-12-03-commit-c01a9a6}
+
+\needspace{8\baselineskip}
 
 Two items that the second council round had accepted as stated limits were closed after all, and one record was corrected. No reviewer was involved; the council\textquotesingle s third round (below) reviewed them.
 
@@ -1028,6 +1084,8 @@ M27 & nit & One tie convention at t. & \textbf{Applied further} (D75): the conve
 }
 
 \section{Council review of the revision, round 3 (2026-12-06, commit 1749353)}\label{doc-docs-reviews--council-review-of-the-revision-round-3-2026-12-06-commit-1749353}
+
+\needspace{8\baselineskip}
 
 The three council reviewers of rounds 1 and 2 (M, N and O) read the changes since their round-2 snapshot (57f29d3, renamed 6be8d47 by the history rebuild): the round-2 fixes, the closing round with its own reviewers (P, Q, S) and the follow-up (D69 to D86). For the first time each received the whole repository and the data cache, so each ran the fast tests (452 passed) and case studies on the real data: M three quick runs (reliability, climate, insurance) and the full climate case (all 8 tables and the report identical to the committed ones), N three quick runs, O four quick runs. None ran the slow, data or network tests or Maple (no licence); M and O could not view the PDF pages (text extraction only), and N viewed one page. Every reviewer recomputed numbers independently: the four profile-likelihood intervals of Table 4 against an independent constrained profile (deviance 3.8415 at every end), the simulated Neyman-Pearson size (power 0.949 at 53 and 0.952 at 54 residual values, 100 000 experiments), every number of the multi-load table, and the tie convention on rounded data.
 
@@ -1104,7 +1162,11 @@ O27 & nit & Without git history the source could not be tied to the run commit. 
 
 The code fixes are commits 861eefd and 6911342; the four cases were rerun from 6911342 and the revision regenerated (280 numbers; against the reviewed snapshot only the two new keys and the run commit differ). The dead statement in the data fetcher noted during the follow-up was removed in the same commit. The fixes of this round were verified here (tests, reviewers\textquotesingle{} samples, reruns); they were not sent back to the reviewers.
 
+\needspace{12\baselineskip}
+
 \section{Council review of the revision, round 4 (2026-12-06, commit 2fbf4c6)}\label{doc-docs-reviews--council-review-of-the-revision-round-4-2026-12-06-commit-2fbf4c6}
+
+\needspace{8\baselineskip}
 
 The same three council reviewers (M, N and O) read the round-3 fixes, which they had not seen (861eefd, 6911342), and the work of 6 December: the LaTeX editions (D95), the Secura knot checked against Beirlant et al. (2004) (D94) and the record fixes. Each received the repository, the data cache, the changes bundle, the two LaTeX books, the revised manuscript and the referee report with its PDF. Each ran the fast tests (467 passed, with the documentation builders and pandoc) and recomputed the Secura order statistic from the data (X\_\{n−95,n\} = 2 580 026 EUR, as in D94). M ran the reliability case in full mode (all six tables and the report identical to the committed ones), the four quick real-data case tests, and compared every word and decimal number of the 44 documents with the PDF text; N ran the climate case in quick mode, regenerated the LaTeX files (identical to the committed ones) and compared the PDF text with the sources; O ran the four cases in quick mode, \texttt{report lint} and \texttt{data verify}, and checked the PDFs by text extraction and page geometry. None could compile LuaLaTeX, so the PDFs were checked as delivered; none ran the slow, data (apart from M\textquotesingle s four quick case tests) or network tests or Maple (no licence). One of O\textquotesingle s comparisons was blocked by a safety check and not retried.
 

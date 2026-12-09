@@ -45,8 +45,8 @@ The package needs no network access at run time.
 | `python scripts/build_docs_html.py` | `docs_html/krecord-kl-documentation.html`: the README, `docs/index.md` and the 16 documents it lists in one file, with the 10 figures embedded and the links between documents working offline | about 10 s |
 | `python scripts/calibrate.py` | the six files in `results/calibration/` | about 40 s (33 s of computation in the latest run) |
 | `python scripts/dev_measurements.py` | `results/dev_measurements.csv`: 64 development measurements, each with the document that quotes it | about 15 s |
-| `pytest -q` | 477 fast tests (292 under `tests/`, 185 under `tests/apps/`) | 73 s on the Windows host above (6 December 2026); 27 s for the 449 tests of 3 December on the Linux machine below |
-| `pytest -q -m slow` | 21 slow tests (8 library, including a full suite run against the review table and the check that the committed LaTeX files are current; 13 toolkit) | the 514 tests other than the LaTeX check (`-m "slow or data or network or not slow"`) in 629 s on the Windows host above (6 December 2026); 217 s for the slow, data and network tests on the Linux machine of 3 December |
+| `pytest -q` | 480 fast tests (295 under `tests/`, 185 under `tests/apps/`) | 73 s for the 477 fast tests of 6 December 2026 on the Windows host above; 27 s for the 449 tests of 3 December on the Linux machine below |
+| `pytest -q -m slow` | 21 slow tests (8 library, including a full suite run against the review table and the check that the committed LaTeX files are current; 13 toolkit) | the 517 tests other than the LaTeX check (`-m "slow or data or network or not slow"`) in 1978 s on the Windows host above with other builds running (9 December 2026; 629 s for 514 tests on the idle machine on 6 December); 217 s for the slow, data and network tests on the Linux machine of 3 December |
 
 The calibration tables in `results/calibration/` are written by `scripts/calibrate.py` (panel review B′-F4, C′-F6; until then they had been written by hand, without a kept script, and this paragraph wrongly attributed them to the calibration tests, which only assert maxima):
 - `calibration_grid.csv`: every point of the calibration grid;
@@ -96,7 +96,7 @@ C1b and C1c reproduce the review's statistics digit for digit: they used the sam
 | `python -m krecord_kl.apps case run <case> --quick` | 20–135 s per case |
 | `python scripts/build_reports_html.py` (writes `docs_html/krecord-kl-case-studies.html`, the four reports in one file with the figures embedded; optional item O1) | a few seconds |
 | `python scripts/build_docs_latex.py` (writes `latex/documents/`, one LaTeX file per Markdown document, and compiles `latex/documentation.pdf` and `latex/case-studies.pdf`, with up to three LuaLaTeX passes each; D95, D96) | about 100 s; about 15 s with `--no-pdf` or `--check` |
-| `pytest -q tests/apps` (fast) | about 85 s (182 tests) |
+| `pytest -q tests/apps` (fast) | about 85 s (185 tests) |
 | `pytest -q -m "slow and not data" tests/apps` | about 3 minutes |
 
 **LaTeX editions.** pandoc and LuaLaTeX are found through `--pandoc` and `--lualatex`, the variables `PANDOC` and `LUALATEX`, or the PATH. LuaLaTeX keeps its font cache in `TEXMFCACHE`. Where that folder lies outside the working directory and TeX may write only below it, LuaTeX's `io.open` returns nothing for the cache file and the font loader stops with "no writeable cache path"; setting `openout_any=a` for the build lifts that restriction (this was needed in the sandbox of the Windows host). The build exits with status 1 if a link points to a missing section, a character is missing from the fonts or a reference is undefined.

@@ -1,12 +1,20 @@
 % results/apps/design/report.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Case study 4: choosing n, m, k and t; inversion; calibration}\label{doc-results-apps-design-report--case-study-4-choosing-n-m-k-and-t-inversion-calibration}
 \label{doc-results-apps-design-report}\docpath{results/apps/design/report.md \textperiodcentered{} case\_id = design; kinds = upper,lower,poisson; synthetic = false}
+
+\needspace{12\baselineskip}
 
 \section{Decision}\label{doc-results-apps-design-report--decision}
 
 Whether the measure can answer a design question at all, and with which (n, m, k, t) and how many replicates. The tables give the indistinguishability radius with the conditioning probabilities at it (Table 4.1), the necessary numbers of replicates (Table 4.2) and the data-free reference values (Tables 4.5 and 4.6). Where a conditioning probability at the radius is below 1e-3, the radius lies where the residual laws are seldom observed, and the table says so.
 
+\needspace{12\baselineskip}
+
 \section{Domain results}\label{doc-results-apps-design-report--domain-results}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}radius.\allowbreak{}csv}.} Indistinguishability radius s\_eps beyond which D\_\{n,m\}(s) \textless{} eps (R10), with H\_tot and the conditioning probabilities at the radius; one-sided rows for each ordered pair, two-sided rows for each unordered pair. (data-free)
 
@@ -272,11 +280,17 @@ n & m & k & T & s & measure & h\_tot & cond\_prob\_n & cond\_prob\_m & label \\
 
 This case study has no domain data; its results are design numbers and calibration checks.
 
+\needspace{12\baselineskip}
+
 \section{Gates}\label{doc-results-apps-design-report--gates}
 
 No time-ordered data are used, so the gates do not apply.
 
+\needspace{12\baselineskip}
+
 \section{Coordinate}\label{doc-results-apps-design-report--coordinate}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}readback.\allowbreak{}csv}.} Read-back of the repository\textquotesingle s reference values of H(t) = D\_\{n,m\}(s) (\allowbreak{}tests/\allowbreak{}data/\allowbreak{}appendix\_\allowbreak{}a\_\allowbreak{}values.\allowbreak{}csv) to the survival probability by Corollary C (recover\_survival), against the true Fbar(t) of each parent; a numerical round trip of the library\textquotesingle s own values, not an audit of independent publications. (Template F: threshold fixed in advance)
 
@@ -441,6 +455,8 @@ Coverage by route (Table 4.4):
   gev-return-level: coverage 0.930 to 0.930 over 1 cells
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{What the measure adds}\label{doc-results-apps-design-report--what-the-measure-adds}
 
 Data-free design numbers: the radius (R10), the replicate bounds (R8), the index-offset penalty (Q4.7) and the return-period values (A2); and the inversion of a reported value to the survival probability (Corollary C), which reproduces the reference values with relative error at most 1.4e-12 (Table 4.3).
@@ -450,6 +466,8 @@ For fixed n, m and k, the measure at a fixed threshold t is a function of F̄(t)
 For fixed n, m and k, the measure at a fixed threshold t is a function of F(t) alone, through u = −k ln F(t); it carries no information about the parent beyond F(t).
 For fixed treaty orders, the retention measure at a fixed level t is a function of μ(t) = νF̄(t) alone, the expected number of claims above t per period; it carries no information about the claim-size law beyond μ(t), and it assumes Poisson claim counts independent of the claim sizes.
 \end{quote}
+
+\needspace{12\baselineskip}
 
 \section{What it cannot do}\label{doc-results-apps-design-report--what-it-cannot-do}
 
@@ -462,6 +480,8 @@ For fixed treaty orders, the retention measure at a fixed level t is a function 
 \emph{Figure \texttt{figures/\allowbreak{}matched\_\allowbreak{}parents.\allowbreak{}png}.} Three parents (exponential, Weibull with c = 2, lognormal with sigma = 1) matched to F-bar(1) = 0.3: their H(t) curves cross at t* = 1 (a), while their 90 \% and 99 \% quantiles differ (b). The measure at one threshold cannot tell them apart (Proposition A).
 
 It cannot distinguish parents that agree at the threshold: Figure 4.5 matches three parents at F-bar(1) = 0.3 and their quantiles differ. Every interval is pointwise in the threshold (L5), and all truths in this case study are synthetic.
+
+\needspace{12\baselineskip}
 
 \section{Provenance}\label{doc-results-apps-design-report--provenance}
 

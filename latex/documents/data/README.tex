@@ -1,4 +1,6 @@
 % data/README.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Data for the applications toolkit}\label{doc-data-readme--data-for-the-applications-toolkit}
 \label{doc-data-readme}\docpath{data/README.md}
 
@@ -6,6 +8,8 @@ No third-party data are committed to this repository. The toolkit downloads each
 \texttt{data/\allowbreak{}cache/\allowbreak{}} (ignored by git), records one row per raw and processed file in \texttt{manifest.\allowbreak{}csv}, and
 writes a data card per data set in \texttt{cards/\allowbreak{}}. The manifest and the cards are committed; they record
 where every file came from, its SHA-256 and its licence.
+
+\needspace{12\baselineskip}
 
 \section{Fetching}\label{doc-data-readme--fetching}
 
@@ -21,6 +25,8 @@ Hosts that need network access: \texttt{cran.\allowbreak{}r-\allowbreak{}project
 \texttt{www.\allowbreak{}ncei.\allowbreak{}noaa.\allowbreak{}gov} (GHCN-Daily, optional) and \texttt{api.\allowbreak{}waterdata.\allowbreak{}usgs.\allowbreak{}gov} (USGS daily values,
 optional). If the USGS service requires an API key, it is read from the environment variable
 \texttt{USGS\_\allowbreak{}API\_\allowbreak{}KEY} and sent in a header that is never forwarded on a redirect.
+
+\needspace{12\baselineskip}
 
 \section{Rules}\label{doc-data-readme--rules}
 
@@ -43,6 +49,8 @@ optional). If the USGS service requires an API key, it is read from the environm
   model curves), never individual observations; a guard in the report layer refuses columns that
   match observations.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Current manifest}\label{doc-data-readme--current-manifest}
 

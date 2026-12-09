@@ -1,4 +1,6 @@
 % docs/theory.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed}\label{doc-docs-theory--theory-the-residual-kullbackleibler-measure-of-k-record-values-corrected-and-completed}
 \label{doc-docs-theory}\docpath{docs/theory.md}
 
@@ -7,6 +9,8 @@ This document states and proves every result the library implements. It covers t
 Equation numbers such as (2.1) or (5.3) are the paper\textquotesingle s \textbf{printed} numbers. The LaTeX labels in the source differ; \texttt{docs/\allowbreak{}corrections.\allowbreak{}md} §0 has the table of labels.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{12\baselineskip}
 
 \section{1. Setting and notation}\label{doc-docs-theory--1-setting-and-notation}
 
@@ -73,6 +77,8 @@ s = s(t) = −k ln F̄(t) = kΛ(t) & the gamma-scale point of t \\
 The orders n, m and the parameters k, l are positive integers in the record model. Every formula below holds for real n, m, k, l \textgreater{} 0, and the library accepts real values.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{12\baselineskip}
 
 \section{2. Proposition A: reduction to the gamma scale}\label{doc-docs-theory--2-proposition-a-reduction-to-the-gamma-scale}
 
@@ -198,6 +204,8 @@ It is correct (C11). \textbf{Code:} \texttt{paper.\allowbreak{}eq\_\allowbreak{}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{3. Proposition A′: lower records}\label{doc-docs-theory--3-proposition-a-lower-records}
 
 For lower k-records, put u = −k ln F(x). Then −k ln F(X\^{}L\_\{n,k\}) \textasciitilde{} Gamma(n, 1), by the proof of Lemma 2.1 with F in place of F̄. Since u is \emph{decreasing} in x:
@@ -217,6 +225,8 @@ The proof is that of Proposition A with the inequality reversed. It is checked b
 The paper defines the lower-record density (1.5) but never uses it. The library implements lower records for their density, survival function and sampler (\texttt{KRecord(\allowbreak{}kind=\allowbreak{}"lower")}). The paper\textquotesingle s measures are upper-record measures, and the library\textquotesingle s measure functions are upper-record only.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{12\baselineskip}
 
 \section{4. Proposition B: monotonicity in t, and the large-s expansion}\label{doc-docs-theory--4-proposition-b-monotonicity-in-t-and-the-large-s-expansion}
 
@@ -370,6 +380,8 @@ Check C23 gives D′(10⁻⁶) = −9.9999113 × 10⁻⁷ for (3, 2), −1.0 for
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{5. Corollary C: characterisation by inversion (replaces Theorem 2.2\textquotesingle s proof)}\label{doc-docs-theory--5-corollary-c-characterisation-by-inversion-replaces-theorem-22s-proof}
 
 \textbf{Corollary C.} Let F be continuous. Let n ≠ m and k be known, and suppose H(t) is known for t in the interior of the support. Then
@@ -421,6 +433,8 @@ This needs no smoothness of F beyond continuity, and no Lipschitz condition.
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{12\baselineskip}
 
 \section{6. Corrected bounds and Corollary D}\label{doc-docs-theory--6-corrected-bounds-and-corollary-d}
 
@@ -498,6 +512,8 @@ with r\_\{n,k\}/r\_\{m,k\} = s\^{}\{n−m\} γ(m, s)/γ(n, s). The paper omits n
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{7. Corrected Properties 1–3}\label{doc-docs-theory--7-corrected-properties-13}
 
 \textbf{Property 1 (positivity).}
@@ -555,6 +571,8 @@ The corrected property therefore says that \textbf{D\_\{n,n₃\}(s) is non-decre
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{8. Remark 4.1, (4.2), Example 4.1, (4.4) and Example 4.2}\label{doc-docs-theory--8-remark-41-42-example-41-44-and-example-42}
 
 The paper writes "ν* \textasciitilde{} Γ(n; −k ln F̄(t))" (line 348), which does not define a distribution. Each of (4.2) and (4.4) holds under one reading of E(ln ν*), but no single reading makes both hold:
@@ -574,6 +592,8 @@ H(t) = ln{[}Γ(m, s)/Γ(n, s){]} + (n − m) E{[}ln V \textbar{} V \textgreater{
 \textbf{Code:} \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}2} and \texttt{paper.\allowbreak{}eq\_\allowbreak{}4\_\allowbreak{}4}, with \texttt{reading} ∈ \{"partial", "conditional", "scale", "rate", "unnormalised"\}.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{12\baselineskip}
 
 \section{9. The examples on the gamma scale}\label{doc-docs-theory--9-the-examples-on-the-gamma-scale}
 
@@ -629,6 +649,8 @@ By Proposition A, every example of the paper is D\_\{n,m\} evaluated at the s(t)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{10. The plug-in estimator (extension)}\label{doc-docs-theory--10-the-plug-in-estimator-extension}
 
 By Proposition A, H(t) depends on the data only through p = F̄(t).
@@ -649,6 +671,8 @@ By Proposition A, H(t) depends on the data only through p = F̄(t).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \section{11. The applications toolkit: mathematical basis (R1–R10)}\label{doc-docs-theory--11-the-applications-toolkit-mathematical-basis-r1r10}
 
 The subpackage \texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps} (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}) rests on the statements below. Each carries a status:
@@ -666,6 +690,8 @@ The subpackage \texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps} (\texttt{docs
 Propositions B′ (R5) and E (R6) were checked by a reviewer independent of the author before the case studies were scored on them. The verdict was "accept with minor revisions": no step was wrong, two steps of Proposition E had gaps, and references and definitions were missing; all ten findings were applied (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}, "Proof review of theory.md §11").
 
 "Checks: group …" refers to the independent values in \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}csv}, computed by \texttt{docs/\allowbreak{}designs/\allowbreak{}applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}py} without the library.
+
+\needspace{7\baselineskip}
 
 \subsection{11.1 R1: k-record values form a Poisson process on the coordinate scale (classical)}\label{doc-docs-theory--111-r1-k-record-values-form-a-poisson-process-on-the-coordinate-scale-classical}
 
@@ -685,7 +711,11 @@ For lower records, −k ln F replaces kΛ. Record \emph{times} are not those of 
 
 \textbf{Code and tests.} \texttt{apps.\allowbreak{}sequences.\allowbreak{}simulate\_\allowbreak{}sequences}, \texttt{apps.\allowbreak{}sequences.\allowbreak{}coordinate\_\allowbreak{}spacings}, \texttt{apps.\allowbreak{}checks.\allowbreak{}spacing\_\allowbreak{}test}; \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}sequences.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}simulated\_\allowbreak{}spacings\_\allowbreak{}and\_\allowbreak{}counts}, \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}checks.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}spacing\_\allowbreak{}test\_\allowbreak{}size}.
 
+\needspace{7\baselineskip}
+
 \subsection{11.2 R2: record times (classical)}\label{doc-docs-theory--112-r2-record-times-classical}
+
+\needspace{8\baselineskip}
 
 Under i.i.d. continuous sampling, observation i \textgreater{} k sets a new upper k-record value with probability k/i, independently over i (its relative rank among the first i observations is uniform and independent of the earlier ranks; Rényi 1962, \emph{Annales scientifiques de l\textquotesingle Université de Clermont} 8, 7–13, for k = 1, and Arnold, Balakrishnan and Nagaraja 1998 for k-records); the first k-record value is set at observation k. The number of k-record values among N observations is therefore Poisson-binomial, with mean 1 + Σ{\_}\^{}\{N\} k/i and variance Σ{\_}\^{}\{N\} (k/i)(1 − k/i). The same holds for lower records and for the reversed series. The law is distribution-free; ties invalidate it, and the toolkit then uses permutation nulls with an explicit tie rule.
 
@@ -713,6 +743,8 @@ A series of 100 annual maxima has about five ordinary records, so tests built on
 
 \textbf{Code and tests.} \texttt{apps.\allowbreak{}sequences.\allowbreak{}expected\_\allowbreak{}record\_\allowbreak{}count}, \texttt{record\_\allowbreak{}count\_\allowbreak{}variance}, \texttt{record\_\allowbreak{}count\_\allowbreak{}pmf}; \texttt{apps.\allowbreak{}checks.\allowbreak{}record\_\allowbreak{}count\_\allowbreak{}test}, \texttt{record\_\allowbreak{}count\_\allowbreak{}orders}; \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}sequences.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}count\_\allowbreak{}pmf\_\allowbreak{}moments}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}counts\_\allowbreak{}against\_\allowbreak{}design\_\allowbreak{}checks}, \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}checks.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}count\_\allowbreak{}exact\_\allowbreak{}null\_\allowbreak{}by\_\allowbreak{}enumeration}.
 
+\needspace{7\baselineskip}
+
 \subsection{11.3 R3: records-only exact (conservative) interval (derived here, from R1)}\label{doc-docs-theory--113-r3-records-only-exact-conservative-interval-derived-here-from-r1}
 
 Let R independent sequences from the same F each run under a \emph{declared} pass-t stopping rule. By R1 the total count N\_t of k-record values at or below t is Poisson(R·s(t)). The Garwood interval {[}L, U{]} for R·s (Garwood 1936, \emph{Biometrika} 28, 437–442) gives {[}L/R, U/R{]} for s with coverage at least nominal (it is conservative because the count is discrete), and the interval for the measure maps the end points.
@@ -720,6 +752,8 @@ Let R independent sequences from the same F each run under a \emph{declared} pas
 The hypothesis is a property of the experiment, not of the data. A sequence observed for a fixed length that happened to pass t does not satisfy it: with k = 1, F̄(t) = 1/2 and length 2, the mean count among sequences that passed is exactly 1/3, against s = ln 2. The code therefore accepts only sequences whose stopping rule was declared, and refuses censored ones.
 
 \textbf{Code and tests.} \texttt{apps.\allowbreak{}coords.\allowbreak{}coord\_\allowbreak{}from\_\allowbreak{}sequences}; \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}coords.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}pass\_\allowbreak{}t\_\allowbreak{}garwood\_\allowbreak{}coverage}, \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}sequences.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}guard\_\allowbreak{}counterexample\_\allowbreak{}of\_\allowbreak{}R3}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}count\_\allowbreak{}before\_\allowbreak{}passing\_\allowbreak{}refuses\_\allowbreak{}censored\_\allowbreak{}sequences}.
+
+\needspace{7\baselineskip}
 
 \subsection{11.4 R4: orientation (repository, with R5 and R6)}\label{doc-docs-theory--114-r4-orientation-repository-with-r5-and-r6}
 
@@ -756,6 +790,8 @@ largest claims of a Poisson(ν) period, retention t & μ = νF̄(t) & D̄\_\{r+1
 Every map is monotone, so intervals are mapped through their end points.
 
 \textbf{Tests.} \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}transforms.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}upper\_\allowbreak{}orientation\_\allowbreak{}against\_\allowbreak{}direct\_\allowbreak{}integration}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}lower\_\allowbreak{}orientation\_\allowbreak{}against\_\allowbreak{}direct\_\allowbreak{}integration}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}poisson\_\allowbreak{}orientation\_\allowbreak{}against\_\allowbreak{}direct\_\allowbreak{}integration}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}endpoint\_\allowbreak{}maps\_\allowbreak{}contain\_\allowbreak{}grid\_\allowbreak{}extremes}.
+
+\needspace{7\baselineskip}
 
 \subsection{11.5 R5, Proposition B′ (derived here): D̄ is increasing}\label{doc-docs-theory--115-r5-proposition-b-derived-here-d-is-increasing}
 
@@ -822,6 +858,8 @@ With R5, every map in the orientation table is monotone, so intervals are mapped
 
 \textbf{Code and tests.} \texttt{D\_\allowbreak{}past}; \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}transforms.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}R5\_\allowbreak{}monotonicity\_\allowbreak{}grid}.
 
+\needspace{7\baselineskip}
+
 \subsection{11.6 R6, Proposition E: order statistics of a Poisson number of claims (derived here; classical representation)}\label{doc-docs-theory--116-r6-proposition-e-order-statistics-of-a-poisson-number-of-claims-derived-here-classical-representation}
 
 Let a period have N \textasciitilde{} Poisson(ν) claims, with i.i.d. continuous sizes X₁, X₂, … from F, independent of N. Let X₍ⱼ₎ be the jth largest claim; it is undefined when N \textless{} j, which happens with probability P(Poisson(ν) \textless{} j). Let T(x) = νF̄(x), which is non-increasing and continuous, and let G₁ \textless{} G₂ \textless{} … be the cumulative sums of i.i.d. Exp(1) variables. The statements are for t with F̄(t) \textgreater{} 0, so that μ(t) = T(t) \textgreater{} 0.
@@ -861,6 +899,8 @@ Checks (checks: group \texttt{simulation}):
   \end{itemize}
 \end{itemize}
 
+\needspace{8\baselineskip}
+
 Values of D̄\_\{r+1,r′+1\}(μ) (checks: group \texttt{retention\_\allowbreak{}kl}):
 
 {\footnotesize\setlength{\tabcolsep}{4pt}
@@ -885,9 +925,13 @@ Row (r, r′) tends to H\_tot(r + 1, r′ + 1) as μ grows; at μ = 50 the three
 
 \textbf{Code and tests.} \texttt{apps.\allowbreak{}insurance.\allowbreak{}ecomor\_\allowbreak{}premium} (simulation by step 4), \texttt{apps.\allowbreak{}transforms.\allowbreak{}retention\_\allowbreak{}kl}, \texttt{retention\_\allowbreak{}from\_\allowbreak{}coord}; \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}insurance.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}proposition\_\allowbreak{}E\_\allowbreak{}by\_\allowbreak{}simulation}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}proposition\_\allowbreak{}E\_\allowbreak{}by\_\allowbreak{}direct\_\allowbreak{}integration}, \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}transforms.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}retention\_\allowbreak{}from\_\allowbreak{}coord\_\allowbreak{}uses\_\allowbreak{}ranks\_\allowbreak{}r\_\allowbreak{}plus\_\allowbreak{}one}, \texttt{:\allowbreak{}:\allowbreak{}test\_\allowbreak{}retention\_\allowbreak{}and\_\allowbreak{}return\_\allowbreak{}period\_\allowbreak{}against\_\allowbreak{}design\_\allowbreak{}checks}.
 
+\needspace{7\baselineskip}
+
 \subsection{11.7 R7: ECOMOR oracle (classical; proof given)}\label{doc-docs-theory--117-r7-ecomor-oracle-classical-proof-given}
 
 For Exp(a) claim sizes, given N ≥ r + 1 and the (r + 1)th largest claim x, the r larger claims are i.i.d. from F truncated to (x, ∞), that is x + Exp(a) by memorylessness. Their excesses over x are therefore r i.i.d. Exp(a) variables, and the ECOMOR payout, the sum of those excesses (the treaty of Thépaut 1950), is Gamma(r) with rate a. \textbf{Test.} \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}insurance.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}ecomor\_\allowbreak{}oracle\_\allowbreak{}R7}.
+
+\needspace{7\baselineskip}
 
 \subsection{11.8 R8: necessary number of replicates (classical inequality, applied here)}\label{doc-docs-theory--118-r8-necessary-number-of-replicates-classical-inequality-applied-here}
 
@@ -897,9 +941,13 @@ R ≥ max\{ b(α‖1 − β)/K(P\_n‖P\_m), b(β‖1 − α)/K(P\_m‖P\_n) \}
 
 (Cover and Thomas, \emph{Elements of Information Theory}, 2nd edition, 2006), with b the binary KL divergence. The unit depends on what is observed: (a) one residual value above t, K = D\_\{n,m\}(s); (b) one sequence with the exceedance indicator and, if it exceeded, the value, K = b(p\_n‖p\_m) + p\_n D\_\{n,m\}(s) by the chain rule (§2(f)); (c) one sequence with its record value in full, K = H\_tot. Here p\_a = Γ(a, s)/Γ(a) is the probability that the record of index a exceeds t. K in (a) and (b) is evaluated at the true s; (c) does not depend on s or F; the bounds hold for any test whose error rates hold at that F. \textbf{Code and test.} \texttt{apps.\allowbreak{}design.\allowbreak{}replicates\_\allowbreak{}lower\_\allowbreak{}bound}; \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}design.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}replicate\_\allowbreak{}bounds\_\allowbreak{}against\_\allowbreak{}design\_\allowbreak{}checks}.
 
+\needspace{7\baselineskip}
+
 \subsection{11.9 R9: efficiency of records-only and stopping-count designs (derived here, asymptotic)}\label{doc-docs-theory--119-r9-efficiency-of-records-only-and-stopping-count-designs-derived-here-asymptotic}
 
 With p the probability that defines the coordinate, a full sample of N observations gives Var(ŝ) ≈ k²(1 − p)/(Np). R sequences under the pass-t rule cost on average Rk/p observations and give Var(ŝ) = s/R. At equal expected numbers of observations the variance ratio of records-only to full sample is ln(1/p)/(1 − p): 1.386 at p = 0.5, 2.558 at 0.1, 4.652 at 0.01 and 6.915 at 0.001. The numbers of observations each sequence needed, which a records-only analysis discards, restore full efficiency: for k = 1 the count is geometric with mean 1/p, and p̂ = R/ΣL\_j has Var(ln p̂) ≈ (1 − p)/R. For general k the count is negative binomial with mean k/p, and p̂ = Rk/ΣL\_j gives Var(ŝ) ≈ k(1 − p)/R, again equal to the full-sample variance at N = Rk/p. Valid for Np and R·s large; case study 4 checks it by simulation. \textbf{Code and test.} \texttt{apps.\allowbreak{}design.\allowbreak{}efficiency\_\allowbreak{}table}; \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}design.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}index\_\allowbreak{}offset\_\allowbreak{}and\_\allowbreak{}efficiency\_\allowbreak{}against\_\allowbreak{}design\_\allowbreak{}checks}.
+
+\needspace{7\baselineskip}
 
 \subsection{11.10 R10: indistinguishability radius (repository: Proposition B)}\label{doc-docs-theory--1110-r10-indistinguishability-radius-repository-proposition-b}
 

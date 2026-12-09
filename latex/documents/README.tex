@@ -1,8 +1,16 @@
 % README.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{krecord-kl}\label{doc-readme--krecord-kl}
 \label{doc-readme}\docpath{README.md}
 
-This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the referee review of that paper and its full verification.
+This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel, Kumar and Vehale, and its complete verification.
+
+\textbf{New to the project?} Start with \hyperref[doc-guide]{\texttt{GUIDE.\allowbreak{}md}}: a plain-language account of what was wrong in the paper, how it was corrected, why the corrections are right and how everything was checked.
+
+\textbf{Authors.} The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel, Vikas Kumar and Sarang Vehale. See \texttt{CITATION.\allowbreak{}cff} for how to cite the software.
+
+\needspace{12\baselineskip}
 
 \section{The idea in one line}\label{doc-readme--the-idea-in-one-line}
 
@@ -23,6 +31,8 @@ the KL divergence between Gamma(n, 1) and Gamma(m, 1), both truncated below at s
 \item
   Several printed results of the paper are false; the corrected forms are in \texttt{docs/\allowbreak{}corrections.\allowbreak{}md}.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Quick start}\label{doc-readme--quick-start}
 
@@ -50,6 +60,8 @@ python scripts/build_docs_html.py    # single-file HTML edition of the documenta
 python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document and two PDF book
 ↪ s (needs pandoc, LuaLaTeX)
 \end{Verbatim}
+
+\needspace{12\baselineskip}
 
 \section{What is in the repository}\label{doc-readme--what-is-in-the-repository}
 
@@ -101,6 +113,8 @@ pytest -q -m slow    # slow tests (about 7 minutes), including the full suite ag
 
 The runtime dependencies are numpy, scipy and mpmath. matplotlib is needed only for figures.
 
+\needspace{12\baselineskip}
+
 \section{Applications}\label{doc-readme--applications}
 
 \texttt{pip install -\allowbreak{}e ".\allowbreak{}[apps]"} adds the applications toolkit. It fetches seven public data sets (glass-fibre strengths, Venice sea levels, Fort Collins precipitation, Danish fire losses, Secura Re claims, and optionally GHCN-Daily and USGS discharge series), and runs four case studies in reliability, climate and hydrology, reinsurance, and data-free design:
@@ -113,10 +127,14 @@ python -m krecord_kl.apps report lint
 
 Each case study reports the domain quantity first (a breaking fraction, a return level, a premium, a design size), gates every stationary analysis on a trend and dependence test, and shows what the measure adds and what it cannot do. The guide is \texttt{docs/\allowbreak{}apps.\allowbreak{}md}.
 
+\needspace{12\baselineskip}
+
 \section{Accuracy}\label{doc-readme--accuracy}
 
 The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 6.0 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ \{0.5, …, 20\} and s ∈ {[}10⁻⁶, 10⁸{]} (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders up to 1 paired with orders above 60 at small s are also measured (≤ 4.5 × 10⁻¹³). Orders below about 0.01 are a documented limit. See \texttt{docs/\allowbreak{}numerics.\allowbreak{}md}. Mp results are mpf numbers; print them with \texttt{mp.\allowbreak{}nstr(\allowbreak{}value,\allowbreak{} digits)}, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.
 
+\needspace{12\baselineskip}
+
 \section{Licence}\label{doc-readme--licence}
 
-MIT (see \texttt{LICENSE}). The paper\textquotesingle s source in \texttt{reference/\allowbreak{}} belongs to its authors and is not covered by this licence. Remove it before publishing this repository unless they agree.
+MIT (see \texttt{LICENSE}). The source of the submitted paper in \texttt{reference/\allowbreak{}} belongs to its authors and is not covered by this licence; it is included with their agreement.

@@ -1,4 +1,6 @@
 % crosscheck/maple/README.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Cross-verification in Maple (cancelled; never run in Maple)}\label{doc-crosscheck-maple-readme--cross-verification-in-maple-cancelled-never-run-in-maple}
 \label{doc-crosscheck-maple-readme}\docpath{crosscheck/maple/README.md}
 
@@ -13,6 +15,8 @@ Python with mpmath (\texttt{dryrun\_\allowbreak{}mpmath.\allowbreak{}py}, result
 every point of the hardest regimes of the R check, agree with MPFR to at least 62 significant digits.
 That tests the formulas, branches, break points, guard digits and precision control, not the Maple
 syntax or Maple\textquotesingle s own quadrature.
+
+\needspace{12\baselineskip}
 
 \section{What it computes}\label{doc-crosscheck-maple-readme--what-it-computes}
 
@@ -46,6 +50,8 @@ is wrong in the same way at both precisions passes the two-precision control, so
 MPFR in \texttt{REPORT\_\allowbreak{}maple.\allowbreak{}md} is the real test. The dry run also never takes the branch for D′ at s = 0,
 since no point has it.
 
+\needspace{12\baselineskip}
+
 \section{How to run it (Maple 2025 or later; any recent version should do)}\label{doc-crosscheck-maple-readme--how-to-run-it-maple-2025-or-later-any-recent-version-should-do}
 
 From the repository root:
@@ -69,11 +75,15 @@ A point whose evaluation fails is written with its Maple error message and count
 Maple version difference in one of the few library calls used (\texttt{fopen}, \texttt{fprintf}, \texttt{StringTools},
 \texttt{evalf(\allowbreak{}Int(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}))}); \texttt{krecord\_\allowbreak{}kl.\allowbreak{}mpl} itself uses only core functions.
 
+\needspace{12\baselineskip}
+
 \section{Tolerances}\label{doc-crosscheck-maple-readme--tolerances}
 
 Maple against R/MPFR and against the library\textquotesingle s 40-digit backend: 10⁻³⁶ relative (the R check\textquotesingle s
 tolerance for the mp backend). The library\textquotesingle s double-precision backend against Maple: 10⁻¹⁰, the
 documented target, excluding values below 10⁻²⁹⁰ in magnitude.
+
+\needspace{12\baselineskip}
 
 \section{Files}\label{doc-crosscheck-maple-readme--files}
 

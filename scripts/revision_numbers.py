@@ -403,7 +403,7 @@ def reliability(c):
         c.text(f"cs1.shape{r['family']}", r["setting"].replace("sigma", "\\sigma"), "matched_parents.csv setting")
     ms = {round(f(r, "measure_21"), 12) for r in mpar}
     assert len(ms) == 1
-    c.fix("cs1.matchM", f(mpar[0], "measure_21"), 4, "matched_parents.csv measure_21 (common)")
+    c.fix("cs1.matchM", f(mpar[0], "measure_21"), 3, "matched_parents.csv measure_21 (common)")
     for r in mpar:
         c.fix(f"cs1.B1{r['family']}", f(r, "B1_life"), 3, f"matched_parents.csv B1_life ({r['family']})")
     # the Weibull fitted to the strengths, for comparison with the illustrative shapes (review finding O3): two points

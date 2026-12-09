@@ -1,8 +1,12 @@
 % docs/diagrams.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Diagrams generated from the code}\label{doc-docs-diagrams--diagrams-generated-from-the-code}
 \label{doc-docs-diagrams}\docpath{docs/diagrams.md}
 
 \texttt{python scripts/\allowbreak{}make\_\allowbreak{}diagrams.\allowbreak{}py} writes every figure below into \texttt{results/\allowbreak{}diagrams/\allowbreak{}}, with the CSV of every plotted series beside it. Nothing is drawn by hand: the regime map repeats the library\textquotesingle s branch rules with the library\textquotesingle s constants, the dependency diagram parses the imports of \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl}, and the other figures read committed result files.
+
+\needspace{12\baselineskip}
 
 \section{1. Evaluation regimes of D}\label{doc-docs-diagrams--1-evaluation-regimes-of-d}
 
@@ -14,6 +18,8 @@
 
 The branch of \texttt{krecord\_\allowbreak{}kl.\allowbreak{}divergence} that evaluates D\_\{n,m\}(s) in double precision, at 90 × 90 points of (n, s) for m = 1 (a) and for adjacent orders m = n + 1 (b). The classifier \texttt{regime\_\allowbreak{}of} in the script repeats the tests of \texttt{\_\allowbreak{}float\_\allowbreak{}D\_\allowbreak{}and\_\allowbreak{}prime}, with the library\textquotesingle s own constants and functions (\texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER}, \texttt{NEAR\_\allowbreak{}DIAGONAL}, \texttt{CANCEL\_\allowbreak{}MAX}, \texttt{S\_\allowbreak{}SMALL}, \texttt{asymptotic\_\allowbreak{}threshold}, \texttt{\_\allowbreak{}D\_\allowbreak{}small\_\allowbreak{}closed}). When an order exceeds 60 (\texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER}, dotted), adaptive quadrature of the centred form is used at every s below s\_asym, including s ≤ 1; there the library falls back to the closed form when D exceeds 50 (\texttt{LARGE\_\allowbreak{}D}), a case the map does not separate. Otherwise, for s ≤ 1 the closed form is used, unless it would cancel by more than 10³ (\texttt{CANCEL\_\allowbreak{}MAX}) or the orders are within 0.25 of each other (\texttt{NEAR\_\allowbreak{}DIAGONAL}); then a centred Gauss–Legendre rule in ln U is used. For 1 \textless{} s \textless{} s\_asym a centred Gauss–Laguerre rule is used. Above s\_asym (black line, \texttt{asymptotic\_\allowbreak{}threshold}) the asymptotic series is used. \texttt{docs/\allowbreak{}numerics.\allowbreak{}md} describes each branch.
 
+\needspace{12\baselineskip}
+
 \section{2. Accuracy of the double-precision backend}\label{doc-docs-diagrams--2-accuracy-of-the-double-precision-backend}
 
 \begin{figure}
@@ -23,6 +29,8 @@ The branch of \texttt{krecord\_\allowbreak{}kl.\allowbreak{}divergence} that eva
 \end{figure}
 
 Relative errors against the arbitrary-precision backend from \texttt{results/\allowbreak{}calibration/\allowbreak{}}: the largest over the 16 values of s for each pair of orders, for D (a) and D′ (b), printed in each cell as a power of ten (n = m has no measure); and the largest over all pairs at each s, for every calibrated function (c), against the target 10⁻¹⁰ (dotted).
+
+\needspace{12\baselineskip}
 
 \section{3. Import graph}\label{doc-docs-diagrams--3-import-graph}
 
@@ -34,6 +42,8 @@ Relative errors against the arbitrary-precision backend from \texttt{results/\al
 
 The imports between the modules of \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl}, parsed with \texttt{ast}; the toolkit\textquotesingle s subpackages \texttt{apps.\allowbreak{}data}, \texttt{apps.\allowbreak{}report} and \texttt{apps.\allowbreak{}cases} are drawn as one node each. Columns are dependency levels (a module\textquotesingle s column is one more than the deepest module it imports). Highlighted arrows cross from the toolkit to the library: they reach the package interface, \texttt{parents} (parent laws), \texttt{characterization\allowbreak{}} (inversion and condition numbers) and \texttt{cli} (the parent grammar of \texttt{design threshold -\allowbreak{}-\allowbreak{}parent}).
 
+\needspace{12\baselineskip}
+
 \section{4. Verification registry}\label{doc-docs-diagrams--4-verification-registry}
 
 \begin{figure}
@@ -43,6 +53,8 @@ The imports between the modules of \texttt{src/\allowbreak{}krecord\_\allowbreak
 \end{figure}
 
 The path from the paper to a status per row (a) and the statuses of the 249 rows of \texttt{results/\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv} by check (b), grouped as in \texttt{docs/\allowbreak{}verification.\allowbreak{}md}: "confirmed" is \texttt{OK}; "printed statement refuted" is \texttt{FAIL}, the 33 expected rows; "value recorded, no claim" is \texttt{info}; C6 reports the monotonicity found and C3 which reading of (4.2) and (4.4) reproduces H.
+
+\needspace{12\baselineskip}
 
 \section{5. Cross-checks}\label{doc-docs-diagrams--5-cross-checks}
 

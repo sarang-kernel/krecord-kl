@@ -1,4 +1,6 @@
 % docs/designs/applications_design_review.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Design review record: applications toolkit and case studies}\label{doc-docs-designs-applications-design-review--design-review-record-applications-toolkit-and-case-studies}
 \label{doc-docs-designs-applications-design-review}\docpath{docs/designs/applications\_design\_review.md}
 
@@ -17,6 +19,8 @@
 \item
   \textbf{Complete reports:} \texttt{applications\_\allowbreak{}design\_\allowbreak{}review\_\allowbreak{}reports.\allowbreak{}md}. Brainstorm: \texttt{applications\_\allowbreak{}brainstorm\_\allowbreak{}input.\allowbreak{}md}, \texttt{applications\_\allowbreak{}brainstorm\_\allowbreak{}reports.\allowbreak{}md} and \texttt{applications\_\allowbreak{}concepts\_\allowbreak{}brief.\allowbreak{}md}.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Process}\label{doc-docs-designs-applications-design-review--process}
 
@@ -79,6 +83,8 @@ re-audit & 2 & Reviewer K & independent re-audit: resolutions, proofs of R5 and 
   \textbf{No downloads.} The sandboxed scientific kernels could not be started in this session, so no data set was downloaded. Every number in the design comes from the standard-library check script, a repository file, or provider documentation (design header).
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Comprehension paraphrase (Reviewer C, on version 1)}\label{doc-docs-designs-applications-design-review--comprehension-paraphrase-reviewer-c-on-version-1}
 
 Reviewer C\textquotesingle s summary of what the design proposes, quoted as written:
@@ -99,7 +105,11 @@ The paraphrase matches the intended design. Two points in it led to changes:
   \texttt{D\_\allowbreak{}past} was "never defined" (CI-20).
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Round 1: consolidated findings on version 1 (stages 5–7)}\label{doc-docs-designs-applications-design-review--round-1-consolidated-findings-on-version-1-stages-57}
+
+\needspace{8\baselineskip}
 
 Dispositions: PROPOSE FIX (changed as described), CONTEST (kept, with the reason), DECLINE (not changed, with the reason), ESCALATE (decision passed to the lead). No round-1 item was escalated.
 
@@ -165,6 +175,8 @@ CI-28 & Major & A-Z13, B-F8 & Hand-built infrastructure where standard tools exi
 }
 
 \section{Round 2: consolidated findings on version 1.1 (stages 8–9)}\label{doc-docs-designs-applications-design-review--round-2-consolidated-findings-on-version-11-stages-89}
+
+\needspace{8\baselineskip}
 
 Reviewer G checked the round-1 resolutions. By its account, Z1–Z4, Z6–Z8, Z12, Z13 and Z15–Z20 of Reviewer A, and F1–F5, F7, F9 and most of F10 of Reviewer B, were resolved. It also verified by hand R8 row (2, 1, 1), the binary-KL constants, the R9 ratios, several R10 values, the R3 guard value 1/3, the R6 truncated mean, κ, and every step of the R5 proof. Reviewer I recomputed the cost-table arithmetic, the acceptance totals, the negative-binomial, Garwood and order-statistic intervals, the exponential closed form, the r-largest likelihood and the top-claims simulation, and found them correct. Items Reviewer G found only partly resolved are CJ-4, CJ-5, CJ-6 and CJ-15 below.
 
@@ -266,6 +278,8 @@ CJ-63 & Nit & J style table & Six style and caveat lines (drop, calibrate, rewri
 
 \textbf{Mechanical check of version 2.} For each Blocker and Major item of round 2, version 2 was searched for the text its resolution requires (for example \texttt{s\_\allowbreak{}two\_\allowbreak{}sided} and 3.743 for CJ-1, the \texttt{sample}/\texttt{refit} contract table for CJ-17, \texttt{add\_\allowbreak{}unredirected\_\allowbreak{}header} for CJ-28). Round 2 has 30 Blocker and Major items. Two are contests (CJ-5, CJ-32), and the text required by the other 28 was found in every case; for CJ-2 it is found in its final wording, \texttt{Report.\allowbreak{}table(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{},\allowbreak{} template=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})}. All § references resolve to headings, and no removed API name remains. This check shows that each change is present. It does not show that each change is right, which is the purpose of open item 1.
 
+\needspace{12\baselineskip}
+
 \section{Round 3: re-audit of version 2}\label{doc-docs-designs-applications-design-review--round-3-re-audit-of-version-2}
 
 Reviewer K, independent of the author and of Reviewers A–J, checked four things against version 2: every Blocker and Major resolution of rounds 1 and 2 (52 items), the proofs of Propositions B′ (R5) and E (R6) step by step, the core API against the library source and \texttt{docs/\allowbreak{}api.\allowbreak{}md}, and the acceptance points and every cost-table row and sum.
@@ -297,6 +311,8 @@ Reviewer K, independent of the author and of Reviewers A–J, checked four thing
 \item
   \texttt{pyproject.\allowbreak{}toml} and \texttt{tests/\allowbreak{}conftest.\allowbreak{}py} were not accessible to it.
 \end{itemize}
+
+\needspace{8\baselineskip}
 
 Every finding is applied in version 3:
 
@@ -351,6 +367,8 @@ RA-19 & nit & Data Sources, CRAN rule, line 778; read\_rda\_object, line 1542 & 
 
 \section{Traceability matrix}\label{doc-docs-designs-applications-design-review--traceability-matrix}
 
+\needspace{8\baselineskip}
+
 Every finding of every report maps to a consolidated item.
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -404,6 +422,8 @@ The brainstorm\textquotesingle s concepts brief (\texttt{applications\_\allowbre
 \end{itemize}
 
 Version 2 keeps all four. The round-2 changes refine the brief and do not contradict it. One conclusion changed. The proof-test baseline of the brief is now the inverse-sampling proof test T5, and the CS1 decision follows from R1 and R9: at a single load, T5 is as precise as T2, while a record-breaking test destroys u more fibres per sequence. The simulation now checks that conclusion instead of producing it.
+
+\needspace{12\baselineskip}
 
 \section{Open items}\label{doc-docs-designs-applications-design-review--open-items}
 

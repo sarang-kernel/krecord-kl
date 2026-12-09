@@ -1,12 +1,18 @@
 % docs/designs/applications_brainstorm_input.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Brainstorm input: applications of the residual KL measure of k-record values}\label{doc-docs-designs-applications-brainstorm-input--brainstorm-input-applications-of-the-residual-kl-measure-of-k-record-values}
 \label{doc-docs-designs-applications-brainstorm-input}\docpath{docs/designs/applications\_brainstorm\_input.md}
 
 Date: 2026-12-01. Status: input to a brainstorm; nothing here is decided.
 
+\needspace{12\baselineskip}
+
 \section{1. Anchored hypothesis}\label{doc-docs-designs-applications-brainstorm-input--1-anchored-hypothesis}
 
 Build an applications toolkit, as a subpackage of an existing Python library (\texttt{krecord\_\allowbreak{}kl}), with four reproducible case studies, one per area: (1) reliability and destructive stress testing, (2) climate and hydrology record extremes, (3) insurance large claims (k largest claims, ECOMOR-type treaties), (4) domain-neutral model checking and record design. The toolkit and the case studies must state plainly what the measure can and cannot do. The basis is Proposition A: the measure H(t) depends on the parent distribution only through its survival probability F̄(t), so it cannot tell apart two parents with the same F̄(t). Target: about 90 \% of a complete system (package, command line, tests, generated reports); no dashboard and no service.
+
+\needspace{12\baselineskip}
 
 \section{2. Facts about the measure (from the existing library and its documents)}\label{doc-docs-designs-applications-brainstorm-input--2-facts-about-the-measure-from-the-existing-library-and-its-documents}
 
@@ -34,6 +40,8 @@ Build an applications toolkit, as a subpackage of an existing Python library (\t
   Library functions (docs/api.md): \texttt{D}, \texttt{D\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}past}, \texttt{D\_\allowbreak{}past\_\allowbreak{}prime}, \texttt{D\_\allowbreak{}kvl}, \texttt{total\_\allowbreak{}kl}, \texttt{gamma\_\allowbreak{}hazard}; parents \texttt{Exponential}, \texttt{Weibull}, \texttt{FiniteRange}, \texttt{Uniform}, \texttt{PowerFunction}, \texttt{FromScipy}; \texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k,\allowbreak{} kind)} with \texttt{sample}; \texttt{residual\_\allowbreak{}kl}, \texttt{past\_\allowbreak{}kl}, \texttt{k\_\allowbreak{}vs\_\allowbreak{}l\_\allowbreak{}kl}, \texttt{residual\_\allowbreak{}kl\_\allowbreak{}derivative}, \texttt{hazard\_\allowbreak{}ratio}, \texttt{reverse\_\allowbreak{}hazard\_\allowbreak{}ratio}, \texttt{gamma\_\allowbreak{}scale\_\allowbreak{}point}; bounds \texttt{residual\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{past\_\allowbreak{}reverse\_\allowbreak{}hazard\_\allowbreak{}bound}, \texttt{residual\_\allowbreak{}derivative\_\allowbreak{}bound}; \texttt{invert\_\allowbreak{}D}, \texttt{recover\_\allowbreak{}survival}, \texttt{condition\_\allowbreak{}number}; \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl}. Double-precision accuracy about 10⁻¹² relative on orders 0.5–20. Runtime deps: numpy, scipy, mpmath.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{3. Facts about record processes (classical, to be checked in the design)}\label{doc-docs-designs-applications-brainstorm-input--3-facts-about-record-processes-classical-to-be-checked-in-the-design}
 
 \begin{itemize}
@@ -47,6 +55,8 @@ Build an applications toolkit, as a subpackage of an existing Python library (\t
 \item
   ECOMOR (Thépaut 1950): the reinsurer pays the part of the r largest claims that exceeds the (r + 1)th largest claim, a random retention. The running (r + 1)th largest claim is the (r + 1)-record process of the claim sequence.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{4. Candidate use cases (to be stress-tested)}\label{doc-docs-designs-applications-brainstorm-input--4-candidate-use-cases-to-be-stress-tested}
 
@@ -101,6 +111,8 @@ Build an applications toolkit, as a subpackage of an existing Python library (\t
 \item
   U4.5 Records-only exact interval: Ĥ = D(N\_t/R) from the count N\_t of k-records at or below t in R replicate sequences, with the exact Poisson interval mapped through D.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{5. Constraints}\label{doc-docs-designs-applications-brainstorm-input--5-constraints}
 

@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "krecord-kl"
 version = "1.0.0"
+authors = [{ name = "Sarang Vehale" }]
 description = "Residual Kullback-Leibler measure between k-record values: reference implementation, corrections and verification"
 readme = "README.md"
 license = {text = "MIT"}

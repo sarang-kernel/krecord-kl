@@ -62,7 +62,7 @@ def build(out, commit=None):
 <body>
 <nav><h2>krecord-kl case studies</h2><ol>{''.join(nav)}</ol></nav>
 <main>
-<header class="edition">Single-file edition of the four case-study reports, built from commit {html.escape(head)}
+<header class="edition">By Sarang Vehale. Single-file edition of the four case-study reports, built from commit {html.escape(head)}
 on {stamp} by <span class="repo-path">scripts/build_reports_html.py</span>. The tables and the data behind each
 figure are CSV files in the repository; their paths are shown where the reports name them.</header>
 {''.join(sections)}

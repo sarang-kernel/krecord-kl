@@ -1,6 +1,10 @@
 % docs/methodology.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Methodology: how the review was done and how the codebase was built}\label{doc-docs-methodology--methodology-how-the-review-was-done-and-how-the-codebase-was-built}
 \label{doc-docs-methodology}\docpath{docs/methodology.md}
+
+\needspace{8\baselineskip}
 
 This document records the process from the first reading of the paper to the delivered repository: what was done, in what order, by which method, and how each decision was reached. Reviewers are identified by neutral labels.
 
@@ -34,11 +38,17 @@ The letter C names both a member of the paper\textquotesingle s review panel and
 
 The decision log is \texttt{docs/\allowbreak{}decisions.\allowbreak{}md}.
 
+\needspace{12\baselineskip}
+
 \section{Part I. The referee review}\label{doc-docs-methodology--part-i-the-referee-review}
+
+\needspace{7\baselineskip}
 
 \subsection{I.1 Input}\label{doc-docs-methodology--i1-input}
 
 The input was the LaTeX source of Goel and Kumar, "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values", supplied by the user. A line-numbered copy (\texttt{reference/\allowbreak{}paper\_\allowbreak{}source\_\allowbreak{}numbered.\allowbreak{}txt}) was made first, so that every comment could cite a line. The printed equation numbers were mapped to the LaTeX labels (\texttt{docs/\allowbreak{}corrections.\allowbreak{}md} §0), because the two disagree throughout.
+
+\needspace{7\baselineskip}
 
 \subsection{I.2 First reading and the derivation standard}\label{doc-docs-methodology--i2-first-reading-and-the-derivation-standard}
 
@@ -58,6 +68,8 @@ The paper was read in full, and every displayed formula was re-derived by hand b
 
 The central observation came from this first pass: the substitution u = −k ln F̄(x) maps both record laws to gamma laws, so every measure in the paper is a function of s = −k ln F̄(t) alone. This is Proposition A, and the rest of the review was organised around it.
 
+\needspace{7\baselineskip}
+
 \subsection{I.3 Numerical verification}\label{doc-docs-methodology--i3-numerical-verification}
 
 A verification script (\texttt{scripts/\allowbreak{}review\_\allowbreak{}verify\_\allowbreak{}kl\_\allowbreak{}krecords.\allowbreak{}py}, kept byte-identical) checks every formula and claim against direct numerical integration of the defining integrals in x, using mpmath at 30 digits.
@@ -74,7 +86,11 @@ A verification script (\texttt{scripts/\allowbreak{}review\_\allowbreak{}verify\
 
 The script produced a 241-row results table, \texttt{tests/\allowbreak{}data/\allowbreak{}review\_\allowbreak{}verification\_\allowbreak{}results.\allowbreak{}csv}, which is now the regression fixture of this repository.
 
+\needspace{7\baselineskip}
+
 \subsection{I.4 Independent reviewers (R1–R7)}\label{doc-docs-methodology--i4-independent-reviewers-r1r7}
+
+\needspace{8\baselineskip}
 
 Seven reviewers, each with a different brief, read the paper and the draft report independently. None saw the others\textquotesingle{} reports or the author\textquotesingle s conclusions. Each received the derivation standard. Their briefs and principal contributions:
 
@@ -111,7 +127,11 @@ R7 & implementation readiness & the Bound 3 threshold s ≥ e\^{}\{ψ(n)\}; the 
 
 Every finding was checked numerically before it entered the report. Findings that could not be confirmed were dropped.
 
+\needspace{7\baselineskip}
+
 \subsection{I.5 Review panel (A, B, C)}\label{doc-docs-methodology--i5-review-panel-a-b-c}
+
+\needspace{8\baselineskip}
 
 A panel of three independent reviewers scored the report out of 10 and gave a verdict, in two rounds.
 
@@ -158,6 +178,8 @@ Both were fixed. The values were recomputed with the derivative form of J\_n and
 
 \textbf{Round 2.} Of A\textquotesingle s two remaining items, one was fixed. The other, the attribution of ψ(m + 1) − ln m, was kept with the direction of the divergence stated explicitly, on the evidence of a search excerpt of the cited paper (decision D5). The panel was capped at two rounds by the user\textquotesingle s cost instruction (D8).
 
+\needspace{7\baselineskip}
+
 \subsection{I.6 Output of the review}\label{doc-docs-methodology--i6-output-of-the-review}
 
 \textbf{Files.}
@@ -176,7 +198,11 @@ Both were fixed. The values were recomputed with the derivative form of J\_n and
 
 \textbf{Principal findings.} Proposition A; Proposition B (new, with proof); Corollary C, which replaces the invalid proof of Theorem 2.2; Property 3 false as printed; (4.2) and (4.4) inconsistent; Bounds 1 and 2 needing correction; Bound 3 and both examples false.
 
+\needspace{12\baselineskip}
+
 \section{Part II. The codebase}\label{doc-docs-methodology--part-ii-the-codebase}
+
+\needspace{7\baselineskip}
 
 \subsection{II.1 Requirements}\label{doc-docs-methodology--ii1-requirements}
 
@@ -193,6 +219,8 @@ The user asked for three things:
 \end{itemize}
 
 They granted all approvals, and offered a GPU, which was not needed (D29).
+
+\needspace{7\baselineskip}
 
 \subsection{II.2 Design, version 1}\label{doc-docs-methodology--ii2-design-version-1}
 
@@ -218,7 +246,11 @@ A design document was drafted to a feature-specification template. It covers:
 
 Its central choice is the gamma-scale core with two backends (D11, D12).
 
+\needspace{7\baselineskip}
+
 \subsection{II.3 Design review (Z, C, R)}\label{doc-docs-methodology--ii3-design-review-z-c-r}
+
+\needspace{8\baselineskip}
 
 Three reviewers received design version 1, the referee report, the review script and the results table. They worked independently:
 
@@ -268,6 +300,8 @@ Every finding was resolved by acceptance, partial acceptance or a reasoned rebut
 \item
   a Risks and Mitigations section and a phase plan were added.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{II.4 Implementation, phase by phase}\label{doc-docs-methodology--ii4-implementation-phase-by-phase}
 
@@ -340,6 +374,8 @@ Every finding was resolved by acceptance, partial acceptance or a reasoned rebut
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{II.5 Code review and final checks}\label{doc-docs-methodology--ii5-code-review-and-final-checks}
 
 These steps follow the implementation. Their outcome is recorded in \texttt{docs/\allowbreak{}reviews.\allowbreak{}md}:
@@ -354,6 +390,8 @@ These steps follow the implementation. Their outcome is recorded in \texttt{docs
 \item
   A drift check of every document against the code: function names, signatures, constants and quoted numbers.
 \end{enumerate}
+
+\needspace{7\baselineskip}
 
 \subsection{II.6 Principles applied throughout}\label{doc-docs-methodology--ii6-principles-applied-throughout}
 

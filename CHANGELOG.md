@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (2026-12-06)
+## 1.0.0 (2026-12-09)
+
+The version submitted with the paper. The library core is unchanged since the case-study runs (a57b947).
+
+- **Publication round (2026-12-08 and 2026-12-09):** Sarang Vehale joins Ritu Goel and Vikas Kumar as third and corresponding author (placeholders for affiliation, e-mail, ORCID and funding), and the revised paper gains author contributions, competing interests and funding statements. `GUIDE.md` is a non-technical guide to the corrections and the proofs. `scripts/make_overleaf.py` writes the Overleaf bundle of the paper. A layout review of every PDF led to: the revised paper's figures redrawn at text width with 8–9 pt serif type, Figure 3 relabelled to the paper's numbering, method names in Figure 4(d), one rounding for the matched-parent measure (0.320), the bibliography order, line-break and spelling fixes; layout and typographical fixes in the corrected manuscript (CHANGES rows 80–86); in the referee report, formulas set as mathematics, a broken list and a garbled formula repaired. The LaTeX builder keeps headings and table lead-ins with their text (D98).
+- **Tests** (2026-12-09, on the Windows host): 518 tests: 480 fast (295 under `tests/`, 17 of them for the documentation builders and the Overleaf bundle, and 185 under `tests/apps/`), 21 slow, 14 data (4 of them also slow) and 7 network; the three new tests are builder tests. The 517 tests other than the LaTeX check pass (1978 s, with other builds running on the machine; one builder test, updated for the spacing block now placed before each heading, was rerun on its own afterwards), and the LaTeX check passes at the delivered commit.
+
+### Earlier entries of 1.0.0 (2026-12-06)
 
 Closing the points left open on 2 December 2026 (decisions D75–D96). The library core is unchanged.
 

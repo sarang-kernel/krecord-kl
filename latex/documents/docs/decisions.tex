@@ -1,8 +1,12 @@
 % docs/decisions.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Decision log}\label{doc-docs-decisions--decision-log}
 \label{doc-docs-decisions}\docpath{docs/decisions.md}
 
 The user delegated every decision of this task to the implementer: "you are free to decide how and what to use". Each entry records the decision, the alternatives, the reason and the evidence. "Measured" means that the number was produced by code in this repository; the file that holds it is named (for development figures, \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}, written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}). A figure marked "development observation, not rerun" comes from a run whose code was not kept. Entries D1–D9 concern the referee review, and D10 onwards concern the codebase.
+
+\needspace{12\baselineskip}
 
 \section{Review}\label{doc-docs-decisions--review}
 
@@ -91,6 +95,8 @@ The user delegated every decision of this task to the implementer: "you are free
 \item
   \textbf{Reason:} the user prefers decisions batched at the start and not asked again. Every gate decision is recorded here instead.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Codebase}\label{doc-docs-decisions--codebase}
 
@@ -356,6 +362,8 @@ The user delegated every decision of this task to the implementer: "you are free
   \textbf{Caution:} if the repository is published, the source should be removed unless the authors agree.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Code review fixes}\label{doc-docs-decisions--code-review-fixes}
 
 \textbf{D32. Orders above 60 use adaptive quadrature for the conditional log-mean E{[}ln U \textbar{} U \textgreater{} s{]} at s \textgreater{} 2 (code review round 2, S5).}
@@ -386,6 +394,8 @@ The user delegated every decision of this task to the implementer: "you are free
   \textbf{Reason:} the value is identical to a second call of \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} and saves two quadratures. If μ is non-finite, the plain closed form is used.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Panel review fixes}\label{doc-docs-decisions--panel-review-fixes}
 
 The ids B′-… and C′-… are those of the panel review (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}). The measured figures come from \texttt{results/\allowbreak{}calibration/\allowbreak{}extended\_\allowbreak{}cases.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}) and from \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv} (written by \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py}).
@@ -404,6 +414,8 @@ The ids B′-… and C′-… are those of the panel review (\texttt{docs/\allow
 \item
   \textbf{Which inputs pay it.} Near-diagonal pairs, large orders, and also ordinary adjacent integer orders: (n, n − 1) takes the centred form from n = 3 at s = 10⁻⁶, n = 7 at s = 0.5, n = 10 at s = 5 and n = 14 at s = 50 (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}). The earlier statement that "only the near-diagonal and large-order cases pay it" was wrong (panel review round 2, A′-R2-S4). The rule is kept, because the closed form at those points cancels by more than 10³; since D50 it is not applied where D̄ exceeds \texttt{LARGE\_\allowbreak{}D}.
 \item
+  \needspace{8\baselineskip}
+
   \textbf{Alternative considered: a higher threshold for the past measure} (proposed by panel reviewers A′ and C′ in round 2). On integer orders n ≤ 40 with m ∈ \{n − 2, n − 1, n + 1\} and 21 values of s in {[}10⁻⁶, 10⁴{]}, the closed form\textquotesingle s worst error by cancellation factor is (\texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}):
 
   {\small\setlength{\tabcolsep}{6pt}
@@ -580,6 +592,8 @@ The ids B′-… and C′-… are those of the panel review (\texttt{docs/\allow
     The switched function\textquotesingle s worst error is 4.7 × 10⁻¹².
   \end{itemize}
 \item
+  \needspace{8\baselineskip}
+
   \textbf{Cost now} (over 1000 values of s in {[}10⁻⁴, 10⁸{]}, single run):
 
   {\small\setlength{\tabcolsep}{6pt}
@@ -648,6 +662,8 @@ The ids B′-… and C′-… are those of the panel review (\texttt{docs/\allow
 
 \begin{itemize}
 \item
+  \needspace{8\baselineskip}
+
   \textbf{Problem.} ln(h\_n/h\_m) and ln(ρ\_n/ρ\_m) are the right sides of the corrected Bound 1 and the past bound. The forms in use cancelled in three cases. The errors below are relative errors of the log ratios against mp at 60 digits, from \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv}. The reviewer measured 1.9 × 10⁻¹⁰ for the bound itself at (1000, 999) and s = 999.
 
   {\small\setlength{\tabcolsep}{6pt}
@@ -729,6 +745,8 @@ The ids B′-… and C′-… are those of the panel review (\texttt{docs/\allow
 \item
   \textbf{Warnings.} QUADPACK reports roundoff at some of these points although the result is accurate (≤ 4.5 × 10⁻¹³ in the calibration group). The reviewer suggested keeping the warning as the only signal of a failure; it is silenced instead, as in \texttt{special.\allowbreak{}py}, because after the fix it fires on correct values, and the calibration files are the check.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Applications toolkit (2026-12-01 to 2026-12-02)}\label{doc-docs-decisions--applications-toolkit-2026-12-01-to-2026-12-02}
 
@@ -824,6 +842,8 @@ The design and its review record are \texttt{docs/\allowbreak{}designs/\allowbre
   \textbf{Rule.} Overflow and domain errors inside the likelihood return −10³⁰⁰, so the optimiser backtracks. Evidence: \texttt{tests/\allowbreak{}apps/\allowbreak{}test\_\allowbreak{}fitting.\allowbreak{}py:\allowbreak{}:\allowbreak{}test\_\allowbreak{}record\_\allowbreak{}likelihood\_\allowbreak{}survives\_\allowbreak{}extreme\_\allowbreak{}trial\_\allowbreak{}parameters}.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Review round of 2 December 2026}\label{doc-docs-decisions--review-round-of-2-december-2026}
 
 Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}reviews.\allowbreak{}md}, "Review round of 2 December 2026").
@@ -898,6 +918,8 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \textbf{Rule.} The paper reports the independent checks (R, Arb, Lean); \texttt{docs/\allowbreak{}verification.\allowbreak{}md} describes the suite and its statuses.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsection{Second review round (2 December 2026)}\label{doc-docs-decisions--second-review-round-2-december-2026}
 
 \textbf{D69. Finite-difference steps follow each parameter\textquotesingle s curvature; GEV and GPD likelihoods use log1p} (O10, M29).
@@ -953,6 +975,8 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \item
   \textbf{Rule.} \texttt{quantile\_\allowbreak{}from\_\allowbreak{}sample} computes the smallest sample size with a distribution-free interval in closed form (rank l ≥ 1 needs (1 − q)ᴺ \textless{} α/2, rank u ≤ N needs qᴺ ≤ α/2); \texttt{simulate\_\allowbreak{}record\_\allowbreak{}values(\allowbreak{}until\_\allowbreak{}passing=\allowbreak{}…)} refuses a threshold whose coordinate exceeds \texttt{max\_\allowbreak{}records} (10⁶); \texttt{binary\_\allowbreak{}kl} uses the ratio a/c and log1p, so it stays accurate for probabilities far below 10⁻¹⁶. Evidence: \texttt{test\_\allowbreak{}quantile\_\allowbreak{}sample\_\allowbreak{}size\_\allowbreak{}closed\_\allowbreak{}form\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}smallest\_\allowbreak{}valid\_\allowbreak{}size}, \texttt{test\_\allowbreak{}until\_\allowbreak{}passing\_\allowbreak{}is\_\allowbreak{}capped}, \texttt{test\_\allowbreak{}binary\_\allowbreak{}kl\_\allowbreak{}and\_\allowbreak{}indicator\_\allowbreak{}bounds\_\allowbreak{}are\_\allowbreak{}accurate\_\allowbreak{}for\_\allowbreak{}tiny\_\allowbreak{}probabilities}.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsection{Closing the open points (3 December 2026)}\label{doc-docs-decisions--closing-the-open-points-3-december-2026}
 
@@ -1168,4 +1192,30 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \textbf{Problem.} No licensed Maple could be obtained (D83).
 \item
   \textbf{Rule.} The check is cancelled, not deferred. \texttt{crosscheck/\allowbreak{}maple/\allowbreak{}} stays in the repository as written and dry-run (D83), marked as never run in Maple; the library\textquotesingle s values are cross-checked independently by R with MPFR, Julia with Arb and the Lean proofs (\texttt{docs/\allowbreak{}verification.\allowbreak{}md} §6). No other item is open.
+\end{itemize}
+
+\textbf{D98. Publication round: authors, guide, Overleaf bundle and layout review} (decisions of the authors and a layout review, 8–9 December 2026).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The paper was to be made ready for submission. Sarang Vehale joins the authors; a non-technical account of the corrections was requested; the paper should open in Overleaf; and a layout review of every PDF (the two manuscripts, the marked-up diff and the referee report) found 4 must-fix and 25 should-fix items, with many minor ones.
+\item
+  \textbf{Rule.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Authors: Ritu Goel, Vikas Kumar and Sarang Vehale, the corresponding author. His affiliation, e-mail and ORCID, and the funding statement, are placeholders for the authors to fill in. The revised paper gains author contributions, competing interests (none) and funding. The repository is to be made public on publication.
+  \item
+    \texttt{GUIDE.\allowbreak{}md} explains in plain language what was wrong in the original draft, how each calculation was corrected and how the proofs were checked, with each claim cross-checked against the draft\textquotesingle s line numbers.
+  \item
+    \texttt{scripts/\allowbreak{}make\_\allowbreak{}overleaf.\allowbreak{}py} writes \texttt{manuscript/\allowbreak{}revised/\allowbreak{}krecord-\allowbreak{}kl-\allowbreak{}paper-\allowbreak{}overleaf.\allowbreak{}zip}, the seven files the paper reads; a test checks that it is current.
+  \item
+    The figures of the revised paper are drawn at the text width with 8–9 pt serif type. Figures 1 and 3 are drawn by \texttt{scripts/\allowbreak{}revision\_\allowbreak{}figures.\allowbreak{}py} itself, so that their labels follow the paper\textquotesingle s numbering (Figure 3 named "Corollary D", a label of an earlier draft), while \texttt{src/\allowbreak{}} stays as it was when the case studies were run. The measure of the matched parents is printed to three decimals, like the estimate (0.320).
+  \item
+    The corrected manuscript keeps its minimal-correction policy: only layout and typographical slips are fixed (\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}CHANGES.\allowbreak{}md}, rows 80–86).
+  \item
+    The LaTeX builder keeps headings and table lead-ins with their text, and can set plain-text TeX notation such as D\_\{n,m\}(s) as mathematics (\texttt{-\allowbreak{}-\allowbreak{}math-\allowbreak{}tokens}, used for the referee report).
+  \end{itemize}
 \end{itemize}

@@ -2,6 +2,7 @@
 
 | Document | Read it for |
 |---|---|
+| [../GUIDE.md](../GUIDE.md) | a plain-language account for non-specialists: what was wrong in the paper, how it was corrected, why the corrections are right, and how everything was checked |
 | [theory.md](theory.md) | the corrected theory with complete proofs: Propositions A, A′ and B, Corollaries C and D, the derivative formula, the large-s expansion, the corrected properties and bounds, the examples on the gamma scale, the estimator, and (§11) the mathematical basis of the applications toolkit with Propositions B′ and E |
 | [corrections.md](corrections.md) | every item of the paper in order, with its status, the check that settles it, the library function that evaluates the printed form, and LaTeX replacement text; the table of printed numbers against source labels |
 | [numerics.md](numerics.md) | how each function is evaluated, the regimes and their constants, the measured accuracy and speed, and the failure modes found during development |

@@ -1,4 +1,6 @@
 % docs/designs/applications_brainstorm_reports.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Brainstorm reports (seven fresh-context reviewers, one per EGM lens)}\label{doc-docs-designs-applications-brainstorm-reports--brainstorm-reports-seven-fresh-context-reviewers-one-per-egm-lens}
 \label{doc-docs-designs-applications-brainstorm-reports}\docpath{docs/designs/applications\_brainstorm\_reports.md}
 
@@ -6,11 +8,19 @@ Input: \texttt{brainstorm\_\allowbreak{}input.\allowbreak{}md}. Each reviewer sa
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{Design Critic Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--design-critic-brainstormer}
+
+\needspace{12\baselineskip}
 
 \section{Design Critic Brainstormer report: residual KL of k-record values, applications toolkit}\label{doc-docs-designs-applications-brainstorm-reports--design-critic-brainstormer-report-residual-kl-of-k-record-values-applications-toolkit}
 
+\needspace{12\baselineskip}
+
 \subsection{1. Verdicts on the claims}\label{doc-docs-designs-applications-brainstorm-reports--1-verdicts-on-the-claims}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Section 2 (checked because Section 3 and U4.x depend on it)}\label{doc-docs-designs-applications-brainstorm-reports--section-2-checked-because-section-3-and-u4x-depend-on-it}
 
@@ -91,6 +101,8 @@ ECOMOR description and "running (r+1)th largest is the (r+1)-record process" & C
   \textbf{The question is artificial.} In any real record sequence the index is known by counting.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{U4.5: correct, under conditions the concept omits}\label{doc-docs-designs-applications-brainstorm-reports--u45-correct-under-conditions-the-concept-omits}
 
 \begin{enumerate}
@@ -108,7 +120,11 @@ ECOMOR description and "running (r+1)th largest is the (r+1)-record process" & C
   \textbf{Bias.} N\_t/R is unbiased for s, but Ĥ is biased, because D is convex-like in this range. The interval is unaffected.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \subsection{2. Findings by severity}\label{doc-docs-designs-applications-brainstorm-reports--2-findings-by-severity}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blocker}\label{doc-docs-designs-applications-brainstorm-reports--blocker}
 
@@ -173,6 +189,8 @@ Suggestion:
 \item
   Reframe: in climate, the established use of records is detecting non-stationarity (record rate vs Σ k/i). That is a sharper Area 2 question than H at a design threshold.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-brainstorm-reports--major}
 
@@ -295,6 +313,8 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
   Vectorise D through scipy, and reserve mpmath for reference tests.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nit}\label{doc-docs-designs-applications-brainstorm-reports--nit}
 
 \begin{itemize}
@@ -314,6 +334,8 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 \item
   \textbf{N7. Completion metric.} "About 90 \% of a complete system" has no metric. Define the deliverable checklist instead.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \subsection{3. The three changes to make first}\label{doc-docs-designs-applications-brainstorm-reports--3-the-three-changes-to-make-first}
 
@@ -354,7 +376,11 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{Codebase Details Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--codebase-details-brainstormer}
+
+\needspace{12\baselineskip}
 
 \section{\texorpdfstring{Codebase Details Brainstormer: review of \texttt{brainstorm\_input.md} (Mode: BRAINSTORM)}{Codebase Details Brainstormer: review of brainstorm\_input.md (Mode: BRAINSTORM)}}\label{doc-docs-designs-applications-brainstorm-reports--codebase-details-brainstormer-review-of-brainstorm_inputmd-mode-brainstorm}
 
@@ -362,7 +388,11 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{1. Verdicts on the claims}\label{doc-docs-designs-applications-brainstorm-reports--1-verdicts-on-the-claims_1}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Section 3, record processes}\label{doc-docs-designs-applications-brainstorm-reports--section-3-record-processes}
 
@@ -421,6 +451,8 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
   What the treaty pays on is the terminal value at the end of the period: the order statistic X\_\{(r+1):N(T)\}, for a random claim count N(T). That is not X\_\{n,k\} at a fixed index n (see M3).
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{U4.3: lower bound on the sample size}\label{doc-docs-designs-applications-brainstorm-reports--u43-lower-bound-on-the-sample-size}
 
 \textbf{Correct as an inequality, with a direction caveat.}
@@ -450,6 +482,8 @@ Suggestion: vendor small CSV snapshots with SHA-256 checksums, source URL, retri
 \item
   The question "is this value the nth or the mth record?" rarely arises, because the index is usually known.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{U4.5: records-only exact interval}\label{doc-docs-designs-applications-brainstorm-reports--u45-records-only-exact-interval}
 
@@ -482,6 +516,8 @@ Corrections to the text:
   \textbf{Simulation reuse.} \texttt{KRecord.\allowbreak{}sample} draws only marginals. Validating U4.5 needs joint record sequences: take cumulative sums of Exp(1) draws and map them through \texttt{parent.\allowbreak{}cumhaz\_\allowbreak{}inv(\allowbreak{}y/\allowbreak{}k)}, or \texttt{neglogcdf\_\allowbreak{}inv} for lower records.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Section 2: items touched in passing}\label{doc-docs-designs-applications-brainstorm-reports--section-2-items-touched-in-passing}
 
 \begin{itemize}
@@ -496,7 +532,11 @@ Corrections to the text:
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{2. Findings by severity}\label{doc-docs-designs-applications-brainstorm-reports--2-findings-by-severity_1}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blockers}\label{doc-docs-designs-applications-brainstorm-reports--blockers}
 
@@ -567,6 +607,8 @@ Corrections to the text:
     Run the i.i.d. gate (U2.2) first, and abandon a case study that fails it rather than reporting H anyway.
   \end{itemize}
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-brainstorm-reports--major_1}
 
@@ -684,6 +726,8 @@ Corrections to the text:
   \end{itemize}
 \end{itemize}
 
+\needspace{8\baselineskip}
+
 \textbf{M6. Data traps.}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -768,6 +812,8 @@ R packages generally & Package datasets are distributed under GPL. Check the lic
   Give the command line a \texttt{-\allowbreak{}-\allowbreak{}manifest} output and log the condition number κ next to every inverted value.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nits}\label{doc-docs-designs-applications-brainstorm-reports--nits}
 
 \begin{itemize}
@@ -799,6 +845,8 @@ R packages generally & Package datasets are distributed under GPL. Check the lic
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{12\baselineskip}
 
 \subsection{3. The three changes to make first}\label{doc-docs-designs-applications-brainstorm-reports--3-the-three-changes-to-make-first_1}
 
@@ -847,11 +895,17 @@ R packages generally & Package datasets are distributed under GPL. Check the lic
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{Skeptical Architect Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--skeptical-architect-brainstormer}
+
+\needspace{12\baselineskip}
 
 \section{Skeptical Architect brainstorm report: residual KL of k-records, applications toolkit}\label{doc-docs-designs-applications-brainstorm-reports--skeptical-architect-brainstorm-report-residual-kl-of-k-records-applications-toolkit}
 
 I did no code search, so "existing library" means only what the input lists. Numerical spot checks were done by hand at s = 1 and are marked as such.
+
+\needspace{12\baselineskip}
 
 \subsection{1. Verdicts on the claims}\label{doc-docs-designs-applications-brainstorm-reports--1-verdicts-on-the-claims_2}
 
@@ -927,7 +981,11 @@ I did no code search, so "existing library" means only what the input lists. Num
   \textbf{What is missing.} Each replicate must be observed past s (finding B3). Real replicates do not exist for climate or insurance data. Also, the interval is just a Poisson interval for s relabelled, as the next section explains.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \subsection{2. Findings by severity}\label{doc-docs-designs-applications-brainstorm-reports--2-findings-by-severity_2}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blockers}\label{doc-docs-designs-applications-brainstorm-reports--blockers_1}
 
@@ -983,6 +1041,8 @@ The area-level questions (reliability proof load, design flood, retention) are a
 \item
   \textbf{Suggestion:} specify the sampling scheme in U4.5, and restrict it to reliability and simulation use. Give a worked example for ln N destroyed specimens against a budget-matched binomial comparison. A rough variance sketch at equal specimens tested suggests that records-only costs a factor of about ln(1/p) in variance, but that is my estimate and needs checking.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-brainstorm-reports--major_2}
 
@@ -1058,6 +1118,8 @@ The area-level questions (reliability proof load, design flood, retention) are a
   \textbf{Reading \texttt{.\allowbreak{}rda}.} This needs R or \texttt{pyreadr}, which is outside the numpy/scipy/mpmath runtime. Convert once to CSV and commit small, licence-checked fixtures so tests run offline.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nits}\label{doc-docs-designs-applications-brainstorm-reports--nits_1}
 
 \begin{itemize}
@@ -1074,6 +1136,8 @@ The area-level questions (reliability proof load, design flood, retention) are a
   \textbf{N5.} "About 90 \% of a complete system" with package, CLI, tests and generated reports is far more than a reparametrization of one probability warrants.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \subsection{3. Missing use cases and sharper questions}\label{doc-docs-designs-applications-brainstorm-reports--3-missing-use-cases-and-sharper-questions}
 
 \begin{itemize}
@@ -1087,6 +1151,8 @@ The area-level questions (reliability proof load, design flood, retention) are a
 \item
   \textbf{Fisher information.} For reliability and Weibull parameters, compare designs by Fisher information about the shape parameter, not by H.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \subsection{4. Simpler alternative}\label{doc-docs-designs-applications-brainstorm-reports--4-simpler-alternative}
 
@@ -1107,6 +1173,8 @@ Replace four case studies and a full CLI by:
 
 U4.4, U4.2 and U3.2 become unit tests or one figure.
 
+\needspace{12\baselineskip}
+
 \subsection{5. The three changes I would make first}\label{doc-docs-designs-applications-brainstorm-reports--5-the-three-changes-i-would-make-first}
 
 \begin{enumerate}
@@ -1122,11 +1190,17 @@ U4.4, U4.2 and U3.2 become unit tests or one figure.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{Comprehension Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--comprehension-brainstormer}
+
+\needspace{12\baselineskip}
 
 \section{Review of the residual-KL applications concept (Mode: BRAINSTORM)}\label{doc-docs-designs-applications-brainstorm-reports--review-of-the-residual-kl-applications-concept-mode-brainstorm}
 
 I checked every mathematical claim by hand and wrote no code. Items marked "check" are my own derivations or inferences, not verified against the library.
+
+\needspace{12\baselineskip}
 
 \subsection{1. Verdicts on the claims}\label{doc-docs-designs-applications-brainstorm-reports--1-verdicts-on-the-claims_3}
 
@@ -1229,6 +1303,8 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 \item
   \textbf{U3.3: the arithmetic is right but the inference is wrong.} See finding B3.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \subsection{2. Findings, by severity}\label{doc-docs-designs-applications-brainstorm-reports--2-findings-by-severity_3}
 
@@ -1438,6 +1514,8 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
   A disclosure case: a published H(t) reveals F̄(t) exactly (Corollary C), and its precision loss is quantified by κ.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \subsection{3. The three changes I would make first}\label{doc-docs-designs-applications-brainstorm-reports--3-the-three-changes-i-would-make-first}
 
 \begin{enumerate}
@@ -1453,11 +1531,17 @@ I checked every mathematical claim by hand and wrote no code. Items marked "chec
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{Implementation Readiness Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--implementation-readiness-brainstormer}
+
+\needspace{12\baselineskip}
 
 \section{Implementation Readiness Brainstorm Report: residual KL of k-records, applications toolkit}\label{doc-docs-designs-applications-brainstorm-reports--implementation-readiness-brainstorm-report-residual-kl-of-k-records-applications-toolkit}
 
 All checks below are analytic. I did not run the library. I did spot-check the n=2, m=1 asymptotics of D by hand and they match the documented c₂ and c₃.
+
+\needspace{12\baselineskip}
 
 \subsection{1. Verdicts on the claims}\label{doc-docs-designs-applications-brainstorm-reports--1-verdicts-on-the-claims_4}
 
@@ -1547,7 +1631,11 @@ All checks below are analytic. I did not run the library. I did spot-check the n
   D is decreasing in s, so the interval endpoints swap. Ĥ = D(ŝ) is a plug-in estimator, biased at order 1/R.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \subsection{2. Does H(t) help, or does it re-express F̄(t)?}\label{doc-docs-designs-applications-brainstorm-reports--2-does-ht-help-or-does-it-re-express-ft}
+
+\needspace{8\baselineskip}
 
 By Proposition A and Corollary C, for fixed (n, m, k), H(t) = φ(F̄(t)) with φ strictly monotone. Any estimator, interval, sample size or test about H(t) at a given t is a binomial or Poisson problem about F̄(t) or s, in other units. H earns its place only where the question is about distinguishing record indices, orders k and l, or truncation depth. That is, only where the answer is a function of s alone. The honest summary is that s = kΛ(t) is the useful object: the expected number of k-records at or below t, a distribution-free depth coordinate. H is D\_\{n,m\} evaluated at that depth.
 
@@ -1587,6 +1675,8 @@ U4.5 & H-native, and the best statistical object here, under the conditions abov
 }
 
 \subsection{3. Findings}\label{doc-docs-designs-applications-brainstorm-reports--3-findings}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blocker}\label{doc-docs-designs-applications-brainstorm-reports--blocker_1}
 
@@ -1637,6 +1727,8 @@ U4.5, and U1.2 and U1.1 in their record-only variants, need R independent record
 \item
   State the stopping rule (run until the kth exceedance of t) in the library docs for the estimator.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-brainstorm-reports--major_3}
 
@@ -1707,6 +1799,8 @@ Comparing against "testing every specimen" ignores the real alternatives: a proo
   Reading \texttt{.\allowbreak{}rda} files without R needs \texttt{pyreadr} or \texttt{rdata}. Note this as a dependency beyond numpy, scipy and mpmath.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Minor and nits}\label{doc-docs-designs-applications-brainstorm-reports--minor-and-nits}
 
 \textbf{9. Gaps in the library for the toolkit.}
@@ -1731,6 +1825,8 @@ Comparing against "testing every specimen" ignores the real alternatives: a proo
 
 \textbf{13. U4.2 quantile interval.} Distribution-free order-statistic intervals need N ≳ 1/F̄(t*) and become unbounded above beyond the sample range. State that for the large-s regime.
 
+\needspace{12\baselineskip}
+
 \subsection{4. Three changes I would make first}\label{doc-docs-designs-applications-brainstorm-reports--4-three-changes-i-would-make-first}
 
 \begin{enumerate}
@@ -1746,11 +1842,17 @@ Comparing against "testing every specimen" ignores the real alternatives: a proo
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{Structural Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--structural-brainstormer}
+
+\needspace{12\baselineskip}
 
 \section{Structural Brainstormer report: residual KL measure of k-records (BRAINSTORM mode)}\label{doc-docs-designs-applications-brainstorm-reports--structural-brainstormer-report-residual-kl-measure-of-k-records-brainstorm-mode}
 
 I did no computation. All checks below are by derivation from the input text. I did not read the library or its API reference beyond what the input quotes.
+
+\needspace{12\baselineskip}
 
 \subsection{1. Verdicts on the claims}\label{doc-docs-designs-applications-brainstorm-reports--1-verdicts-on-the-claims_5}
 
@@ -1810,7 +1912,11 @@ I did no computation. All checks below are by derivation from the input text. I 
 
 \textbf{U4.5 (records-only interval).} Correct when the count is complete. Over R replicate sequences, N\_t \textasciitilde{} Poisson(Rs), so ŝ = N\_t/R and Ĥ = D(ŝ), with the Garwood interval mapped through the decreasing D (endpoints swap). It also handles N\_t = 0 gracefully, since D(0) = H\_tot is finite. The caveats are finding M3.
 
+\needspace{12\baselineskip}
+
 \subsection{2. Findings, ordered by severity}\label{doc-docs-designs-applications-brainstorm-reports--2-findings-ordered-by-severity}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blocker}\label{doc-docs-designs-applications-brainstorm-reports--blocker_2}
 
@@ -1837,6 +1943,8 @@ The case studies would present known tail-probability inference as new findings.
 The ECOMOR retention is the (r+1)-th largest claim \emph{at the end of a fixed period}. That is the running (r+1)-th largest \emph{evaluated at that time}, and equals X\_\{J,k\} with J the \emph{random} number of records so far. Its law is an order-statistic law (X\_\{N−r:N\} with random N), not the law of X\_\{n,k\} for fixed n. So H between X\_\{n,k\} and X\_\{m,k\} does not describe any treaty quantity. Using the k-versus-l measure at n = 1 gives the constant ln(k/l) + l/k − 1, which is a pure function of the two treaty parameters and contains no information about the Danish data.
 
 \emph{Suggestion:} either (i) reframe U3 as "k-records of the claim stream as a \emph{monitoring} device", or (ii) compute the treaty comparison on the actual retention laws (order statistics with Poisson counts) and drop the claim that H describes it. Run the n ≥ 2 versions of the k-versus-l measure only if a concrete decision depends on them.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-brainstorm-reports--major_4}
 
@@ -1882,6 +1990,8 @@ The threshold t* is a quantile at exceedance level exp(−s*/k). For small H, s*
 The library has numpy, scipy and mpmath as runtime dependencies. A toolkit that includes data fetchers (NOAA, USGS, CRAN), plotting, report generation and a CLI inside the same distribution would pull in pandas/\allowbreak{}requests/\allowbreak{}matplotlib and licence-bearing data, and every change to a data host becomes a library release.
 \emph{Maintainability requirement:} one-way dependency (the toolkit imports the library, never the reverse), a separate optional extra or separate distribution for data access and reporting, and a pure-numerical core (record counts, Poisson/Garwood intervals, exponentialisation, D wrappers) with no I/O. Pin the library API surface actually used (the list in \texttt{docs/\allowbreak{}api.\allowbreak{}md}) in a contract test, since "must not be changed in the design phase" means any later change would silently break the toolkit.
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nit}\label{doc-docs-designs-applications-brainstorm-reports--nit_1}
 
 \begin{itemize}
@@ -1900,6 +2010,8 @@ The library has numpy, scipy and mpmath as runtime dependencies. A toolkit that 
   \textbf{N6.} The intervals are conditional on t fixed in advance. Choosing t from the data (an empirical quantile, say) voids the coverage guarantee, and this should be stated in each case study.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \subsection{3. The three changes I would make first}\label{doc-docs-designs-applications-brainstorm-reports--3-the-three-changes-i-would-make-first_1}
 
 \begin{enumerate}
@@ -1915,13 +2027,21 @@ The library has numpy, scipy and mpmath as runtime dependencies. A toolkit that 
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{12\baselineskip}
+
 \subsection{Inventive Catalyst Brainstormer}\label{doc-docs-designs-applications-brainstorm-reports--inventive-catalyst-brainstormer}
+
+\needspace{12\baselineskip}
 
 \section{Inventive Catalyst Brainstormer: review of the k-record residual KL applications concept}\label{doc-docs-designs-applications-brainstorm-reports--inventive-catalyst-brainstormer-review-of-the-k-record-residual-kl-applications-concept}
 
 The concept contains one real invariant and several false compromises. The invariant is Proposition A. By the persona\textquotesingle s own rules it is an immutable bound, not a contradiction to engineer away. The false compromises are elsewhere: in the test designs, the records-only estimators and the insurance framing.
 
+\needspace{12\baselineskip}
+
 \subsection{1. Verdicts on the claims}\label{doc-docs-designs-applications-brainstorm-reports--1-verdicts-on-the-claims_6}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Section 3: record processes}\label{doc-docs-designs-applications-brainstorm-reports--section-3-record-processes_1}
 
@@ -1975,6 +2095,8 @@ The concept contains one real invariant and several false compromises. The invar
   The (r+1)-record process of the whole 1980–1990 Danish sequence is therefore not the ECOMOR retention of any treaty.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Section 2 claims I checked in passing}\label{doc-docs-designs-applications-brainstorm-reports--section-2-claims-i-checked-in-passing}
 
 These all check out:
@@ -1998,6 +2120,8 @@ These all check out:
 \end{itemize}
 
 One addition: for n \textgreater{} 1 the k-versus-l measure depends on F only through Λ(t). It therefore inherits Proposition A as well.
+
+\needspace{7\baselineskip}
 
 \subsubsection{U4.3, the sample-size bound: correct, with stated conventions, but weak in practice}\label{doc-docs-designs-applications-brainstorm-reports--u43-the-sample-size-bound-correct-with-stated-conventions-but-weak-in-practice}
 
@@ -2027,6 +2151,8 @@ Caveats:
   (iv) The underlying question, "was this value the nth or the mth k-record?", almost never arises. In real record data the index is observed.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{U4.5, the records-only exact interval: correct only under a stopping rule; biased otherwise}\label{doc-docs-designs-applications-brainstorm-reports--u45-the-records-only-exact-interval-correct-only-under-a-stopping-rule-biased-otherwise}
 
 What is correct:
@@ -2055,7 +2181,11 @@ What it requires:
   For lower records (Area 1), use u = −k ln F(t) and Proposition A′ consistently.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \subsection{2. Findings, ordered by severity}\label{doc-docs-designs-applications-brainstorm-reports--2-findings-ordered-by-severity_1}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blocker}\label{doc-docs-designs-applications-brainstorm-reports--blocker_3}
 
@@ -2103,9 +2233,13 @@ What it requires:
   \emph{Trade-off:} fewer reportable cells, and extra validation logic.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Major}\label{doc-docs-designs-applications-brainstorm-reports--major_5}
 
 \textbf{M1. Proposition A makes every estimation case a re-expression of F̄(t). This is an invariant, not a defect to engineer around.}
+
+\needspace{8\baselineskip}
 
 Per use case:
 
@@ -2275,6 +2409,8 @@ Proof testing therefore wins on both cost and precision.
 
 \textbf{M7. U1.3 and the spacing tests need calibrated nulls.} With estimated Weibull parameters, the Exp(1) spacing tests have a parametric-bootstrap null, not a textbook one. One sequence gives only about ln N spacings, so power is near zero. Require replicates and report power.
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nit}\label{doc-docs-designs-applications-brainstorm-reports--nit_2}
 
 \begin{itemize}
@@ -2290,6 +2426,8 @@ Proof testing therefore wins on both cost and precision.
 \item
   \textbf{N5. U4.1 has no stated purpose.} Tie it to U4.3, or drop it.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \subsection{3. The three changes I would make first}\label{doc-docs-designs-applications-brainstorm-reports--3-the-three-changes-i-would-make-first_2}
 

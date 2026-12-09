@@ -1,12 +1,20 @@
 % results/apps/reliability/report.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Case study 1: glass-fibre strength, proof loads and record-breaking tests}\label{doc-results-apps-reliability-report--case-study-1-glass-fibre-strength-proof-loads-and-record-breaking-tests}
 \label{doc-results-apps-reliability-report}\docpath{results/apps/reliability/report.md \textperiodcentered{} case\_id = reliability; kinds = lower; synthetic = false}
+
+\needspace{12\baselineskip}
 
 \section{Decision}\label{doc-results-apps-reliability-report--decision}
 
 At a single proof load, use the inverse-sampling proof test T5 (or the binomial proof test T2): per fibre destroyed they estimate F(t) with the smallest error, and T5 destroys one fibre per sequence. The record-breaking designs T3 and T4 destroy about 1 + u fibres per sequence (u = 2.35 at t = 1.0 from the sample, 2.85 under the fitted Weibull used in the simulated rows); the multi-load table below shows whether that pays off when F is wanted at several loads. At the larger simulated sizes the simulated relative RMSEs agree with the analytic large-sample values to within 6 \%. At the smallest sizes the analytic values understate the simulated RMSE of T4 (R = 5) and T5 (R = 5) by up to 65 \%; they agree within 3 \% for T1 (N = 50) and T2 (N = 50). With the fitted Weibull as truth, the interval of the record likelihood with survivor counts (T3/ML) covers 0.938 to 0.948; with the lognormal as truth the Weibull likelihood is misspecified, and its coverage falls to 0.53 at t = 1 with 50 sequences. When F is wanted at several loads between 1 and 1.3 to relative RMSE 0.2 at each (Table multiload.csv, fitted Weibull), the record-count design T4 destroys 277 fibres whatever the number of loads, against 44 for separate inverse-sampling tests at 2 loads and 443 at 20; of the numbers of loads examined (2, 5, 10 and 20), it destroys no more than they do at 20. One proof test to the highest load with the breaking loads recorded destroys 97 fibres for any number of loads, fewer than T4, and a full test analysed with the Weibull model destroys 174. By simulation at the lowest load, record-breaking designs that record the values of the records destroy, for any number of loads, 108 fibres with the product-limit estimator (T3) and 73 with the Weibull record likelihood (T3/ML): fewer than record counts (T4); one ramped proof test destroys 97. T4 (records only) is less precise than T5, as R9 predicts.
 
+\needspace{12\baselineskip}
+
 \section{Domain results}\label{doc-results-apps-reliability-report--domain-results}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}data\_\allowbreak{}card.\allowbreak{}csv}.} Data card: declared summary statistics, ties and provenance of the 63 glass-fibre breaking strengths.
 
@@ -157,6 +165,8 @@ lognormal fit & 2 & 1 & 1.3 & 0.1 & T5 & separate inverse-sampling test at each 
 
 \emph{36 further rows in the CSV.}
 
+\needspace{8\baselineskip}
+
 \textbf{Table \texttt{tables/\allowbreak{}designs.\allowbreak{}csv}.} Destructive-test designs T1-T5 at each load and size, for the fitted Weibull and the fitted lognormal as truth: mean fibres loaded and destroyed, relative RMSE of F-hat(t), and the coverage (with Monte Carlo SE) and mean width of the design\textquotesingle s nominal 95 \% interval for F(t). Analytic rows from R1 and R9 (T1 from the Weibull Fisher information); simulated rows check them. T3/ML and T4/ML are the parametric record likelihoods (with and without survivor counts).
 
 \begin{landscape}{\footnotesize\setlength{\tabcolsep}{3pt}
@@ -302,11 +312,17 @@ Fitted models (maximum likelihood, location 0):
   gamma: a = 17.44, scale = 0.0864, loglik = -23.95
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Gates}\label{doc-results-apps-reliability-report--gates}
 
 The data set records no testing order, so the gates G1 and G2 do not apply; only the tie summary does (49 distinct values among 63; largest multiplicity 4).
 
+\needspace{12\baselineskip}
+
 \section{Coordinate}\label{doc-results-apps-reliability-report--coordinate}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}coordinates.\allowbreak{}csv}.} At each proof load t and record order k: the fraction F(t) of fibres that break (the domain quantity), the coordinate u = -k ln F(t) with its interval and method, and the residual measure of lower records D-bar\_\{n,m\}(u) with its end-point interval, the conditioning probabilities P(U\_n \textless{} u) and P(U\_m \textless{} u), and kappa. Thresholds fixed in advance. (Template F: threshold fixed in advance)
 
@@ -424,6 +440,8 @@ t & kappa & h\_tot \\
 
 The Weibull bootstrap used 999 converged refits of 999.
 
+\needspace{12\baselineskip}
+
 \section{What the measure adds}\label{doc-results-apps-reliability-report--what-the-measure-adds}
 
 At a fixed load, the measure D-bar\_\{n,m\}(u) is a function of F(t) alone and adds no statistical information. The coordinate u = -ln F(t) has a reading of its own: it is the expected number of lower records above t in one sequence, that is, the extra fibres a record-breaking sequence destroys compared with T5.
@@ -432,7 +450,11 @@ At a fixed load, the measure D-bar\_\{n,m\}(u) is a function of F(t) alone and a
 For fixed n, m and k, the measure at a fixed threshold t is a function of F(t) alone, through u = −k ln F(t); it carries no information about the parent beyond F(t).
 \end{quote}
 
+\needspace{12\baselineskip}
+
 \section{What it cannot do}\label{doc-results-apps-reliability-report--what-it-cannot-do}
+
+\needspace{8\baselineskip}
 
 \textbf{Table \texttt{tables/\allowbreak{}matched\_\allowbreak{}parents.\allowbreak{}csv}.} Weibull, lognormal and gamma parents matched to the estimated F(1.0) = 0.09524: identical lower-record measure D-bar\_\{2,1\}(u) at the load, different B1 and B10 lives. (Template F: threshold fixed in advance)
 
@@ -490,6 +512,8 @@ gamma & a = 2 & 0.09524 & 2.351 & 0.3201 & 0.6808 & 0.9048 & 0.2876 & 1.03 \\
 \emph{Figure \texttt{figures/\allowbreak{}matched\_\allowbreak{}parents.\allowbreak{}png}.} Three parents matched to F(1.0) = 0.09524: their distribution functions cross at t = 1.0 (a), so the lower-record measure agrees at that load (b), while their B1 lives differ (c).
 
 Parents with the same F(1.0) have the same measure but different B1 and B10 lives (Table 1.4, Figure 1.3), so the measure cannot replace a lifetime model. The design comparison assumes that proof loading does not weaken surviving fibres, and with 63 values it rests on fitted models; it is shown for two families.
+
+\needspace{12\baselineskip}
 
 \section{Provenance}\label{doc-results-apps-reliability-report--provenance}
 

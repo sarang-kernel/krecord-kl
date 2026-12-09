@@ -1,10 +1,16 @@
 % docs/designs/applications_design_review_reports.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Review reports: applications toolkit design}\label{doc-docs-designs-applications-design-review-reports--review-reports-applications-toolkit-design}
 \label{doc-docs-designs-applications-design-review-reports}\docpath{docs/designs/applications\_design\_review\_reports.md}
 
 The complete reports of the ten reviewers, as returned. Line numbers refer to the version each reviewer read (version 1 for Reviewers A–F, version 1.1 for Reviewers G–J); those versions are not kept in the repository. The resolution of every finding is in \texttt{applications\_\allowbreak{}design\_\allowbreak{}review.\allowbreak{}md}.
 
+\needspace{12\baselineskip}
+
 \section{Reviewer A (stage 5, zoom out, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-a-stage-5-zoom-out-on-version-1}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{REVIEW: \texttt{docs/designs/applications\_design.md} (Zoom-Out audit)}{REVIEW: docs/designs/applications\_design.md (Zoom-Out audit)}}\label{doc-docs-designs-applications-design-review-reports--review-docsdesignsapplications_designmd-zoom-out-audit}
 
@@ -28,7 +34,11 @@ The findings are about decision logic, scope, specification gaps and reuse, not 
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Findings}\label{doc-docs-designs-applications-design-review-reports--findings}
+
+\needspace{7\baselineskip}
 
 \paragraph{Z1. Gate verdict is undefined}\label{doc-docs-designs-applications-design-review-reports--z1-gate-verdict-is-undefined}
 
@@ -41,6 +51,8 @@ Per series the design computes up to 3 k-values × upper/lower × forward/backwa
 
 \textbf{Fix:} Name one primary gate before any data are seen. For example: the permutation trend test at k = 1, plus a lag-1 autocorrelation test, α = 0.05. Report the other tests as descriptive, without a verdict. If several are combined, use Holm. Put the rule in the Reporting section and have \texttt{lint} check for it.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z2. N4 promises a serial-dependence test that does not exist, and the standard trend test is missing}\label{doc-docs-designs-applications-design-review-reports--z2-n4-promises-a-serial-dependence-test-that-does-not-exist-and-the-standard-trend-test-is-missing}
 
 \textbf{Severity:} Major
@@ -51,6 +63,8 @@ N4 says "the toolkit tests for the first three" (trends, serial dependence, ties
 The standard hydrology gate is Mann–Kendall, which is Kendall\textquotesingle s τ against time (\texttt{scipy.\allowbreak{}stats.\allowbreak{}kendalltau}, reviewer inference on its adequacy). It is more powerful than record counts and is one line of code.
 
 \textbf{Fix:} Add \texttt{kendalltau}-based trend and lag-1 autocorrelation gates. Keep the record counts as a diagnostic whose low power is shown (Fig 2.2). Correct line 82 to say what is actually tested.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z3. CS2 thresholds are data-driven, contradicting the design\textquotesingle s own exactness rules}\label{doc-docs-designs-applications-design-review-reports--z3-cs2-thresholds-are-data-driven-contradicting-the-designs-own-exactness-rules}
 
@@ -64,6 +78,8 @@ At t\_T the coordinate is k ln T by construction (line 66). So the "coordinate w
 The nonparametric row "exact Clopper–Pearson inside the observed range" therefore has no defined t.
 
 \textbf{Fix:} Either fix a small grid of absolute levels per series, or drop the exact-interval row from CS2. State plainly that return levels are model-based, and label them "chosen from the data".
+
+\needspace{7\baselineskip}
 
 \paragraph{Z4. The binding "fixed sentence" is false for two of the three coordinate kinds}\label{doc-docs-designs-applications-design-review-reports--z4-the-binding-fixed-sentence-is-false-for-two-of-the-three-coordinate-kinds}
 
@@ -86,6 +102,8 @@ The sentence reads "the measure is a function of F̄(t) alone". That holds only 
 
 \textbf{Fix:} Use one sentence per kind: F̄(t)\^{}k, F(t)\^{}k and λF̄(t), each "alone, for fixed k and λ". Make the string a dictionary keyed by kind, and have \texttt{lint} check the right one.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z5. The replicate bound (R8) answers a question nobody has, and its probability division is inconsistent}\label{doc-docs-designs-applications-design-review-reports--z5-the-replicate-bound-r8-answers-a-question-nobody-has-and-its-probability-division-is-inconsistent}
 
 \textbf{Severity:} Major
@@ -105,6 +123,8 @@ The sentence reads "the measure is a function of F̄(t) alone". That holds only 
 
 \textbf{Fix:} Drop \texttt{np\_\allowbreak{}test\_\allowbreak{}size}, Table 4.2 and Q4.2. If kept, state "known F, exceedances only", use the probability belonging to each direction, and fix the cross-reference.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z6. The flagship safety guard has an unsafe default}\label{doc-docs-designs-applications-design-review-reports--z6-the-flagship-safety-guard-has-an-unsafe-default}
 
 \textbf{Severity:} Major
@@ -113,6 +133,8 @@ The sentence reads "the measure is a function of F̄(t) alone". That holds only 
 \texttt{coord\_\allowbreak{}from\_\allowbreak{}record\_\allowbreak{}counts(\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{},\allowbreak{} all\_\allowbreak{}passed:\allowbreak{} bool =\allowbreak{} True)} raises \texttt{CensoredCountErr\allowbreak{}or} only if the caller passes False. The failure mode this prevents gave coverage 0.46 (R3), and the default bypasses it. CUJ 3 is only protected on the \texttt{coord\_\allowbreak{}from\_\allowbreak{}sequences} path.
 
 \textbf{Fix:} Remove the \texttt{all\_\allowbreak{}passed} parameter. Make the counts function private, or require the caller to pass the sequences. Do not offer the unguarded entry point publicly.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z7. The headline interval of CS2 is never calibrated}\label{doc-docs-designs-applications-design-review-reports--z7-the-headline-interval-of-cs2-is-never-calibrated}
 
@@ -124,6 +146,8 @@ Q4.4 lists "the parametric bootstrap" as a coverage route, but CS4\textquotesing
 Percentile bootstrap intervals for 100-year GEV levels at n ≈ 100 are a known weak spot (\emph{reviewer inference} from the literature). That is exactly the interval CS2 publishes. Profile likelihood, which is the standard fix, is relegated to nice-to-have.
 
 \textbf{Fix:} Add one coverage cell to Table 4.4: GEV with ξ ≈ 0.1, n = 100, T = 100, bootstrap against profile. If the bootstrap undercovers, label every CS2 level "approximate".
+
+\needspace{7\baselineskip}
 
 \paragraph{Z8. The run-time budget does not hold up}\label{doc-docs-designs-applications-design-review-reports--z8-the-run-time-budget-does-not-hold-up}
 
@@ -154,6 +178,8 @@ The 30-minute-per-case criterion (M5) is unlikely to hold.
   Re-state the budget after profiling in P1.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{Z9. Two case-study components are outside what the measure does}\label{doc-docs-designs-applications-design-review-reports--z9-two-case-study-components-are-outside-what-the-measure-does}
 
 \textbf{Severity:} Major
@@ -181,6 +207,8 @@ The 30-minute-per-case criterion (M5) is unlikely to hold.
   Defer Venice r-largest and \texttt{carbon\_\allowbreak{}fibres} to a follow-up.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{Z10. The same demonstration is repeated and the reporting rule is heavy}\label{doc-docs-designs-applications-design-review-reports--z10-the-same-demonstration-is-repeated-and-the-reporting-rule-is-heavy}
 
 \textbf{Severity:} Major
@@ -197,6 +225,8 @@ The 30-minute-per-case criterion (M5) is unlikely to hold.
 \end{itemize}
 
 \textbf{Fix:} One matched-parents module and figure, in CS4, linked from the other reports. Reduce the per-row rule to coordinate with interval, probability with interval, and measure with interval. Put the conditioning probability and κ in an optional column. Drop the audit table, or point it at C6.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z11. Specified API with no consumer}\label{doc-docs-designs-applications-design-review-reports--z11-specified-api-with-no-consumer}
 
@@ -221,6 +251,8 @@ These are specified but I cannot find them in any case, table, figure or CUJ:
 
 \textbf{Fix:} Delete them from the first version and add them when a case needs them. That removes about 7 functions and their tests.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z12. The architecture statement does not match the plan}\label{doc-docs-designs-applications-design-review-reports--z12-the-architecture-statement-does-not-match-the-plan}
 
 \textbf{Severity:} Major
@@ -229,6 +261,8 @@ These are specified but I cannot find them in any case, table, figure or CUJ:
 Line 28 says all statistics live in one estimation layer. Rule 3 (line 546) says \texttt{transforms} and \texttt{design} never take data. But \texttt{design.\allowbreak{}threshold\_\allowbreak{}for\_\allowbreak{}information(\allowbreak{}sample=\allowbreak{}…)} takes a sample and builds quantile intervals. \texttt{np\_\allowbreak{}test\_\allowbreak{}size} simulates. \texttt{checks}, \texttt{insurance} and \texttt{extremes} all contain statistics.
 
 \textbf{Fix:} Restate the layering as "inference in coords, fitting, checks; \texttt{transforms} is the only data-free module". Move the order-statistic interval to \texttt{coords}, or drop \texttt{sample=\allowbreak{}} from \texttt{design}. Correct line 28 to match.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z13. Hand-built infrastructure where standard tools exist}\label{doc-docs-designs-applications-design-review-reports--z13-hand-built-infrastructure-where-standard-tools-exist}
 
@@ -249,6 +283,8 @@ Line 28 says all statistics live in one estimation layer. Rule 3 (line 546) says
 
 \textbf{Fix:} Use the above, and check each pin before P1.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z14. CLI and report layer are larger than the journeys need}\label{doc-docs-designs-applications-design-review-reports--z14-cli-and-report-layer-are-larger-than-the-journeys-need}
 
 \textbf{Severity:} Major
@@ -257,6 +293,8 @@ Line 28 says all statistics live in one estimation layer. Rule 3 (line 546) says
 There are 15 commands and 5 exit codes. \texttt{measure -\allowbreak{}-\allowbreak{}value C -\allowbreak{}-\allowbreak{}ci LO HI} asks a user to type a coordinate into a CLI. The report layer adds a \texttt{Report} class and a linter that checks headings and absolute paths.
 
 \textbf{Fix:} The reproduction journey (CUJ 1) needs \texttt{data fetch|verify}, \texttt{case run} and \texttt{report lint}. Put CUJ 2–4 in \texttt{docs/\allowbreak{}apps.\allowbreak{}md} as three-line Python snippets. Replace the Report class with templates and a \texttt{pytest} check of the required headings.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z15. A synthetic stand-in for real data inside a "public data" case study}\label{doc-docs-designs-applications-design-review-reports--z15-a-synthetic-stand-in-for-real-data-inside-a-public-data-case-study}
 
@@ -267,6 +305,8 @@ If GHCN or USGS cannot be fetched, a report is generated from a model fitted to 
 
 \textbf{Fix:} Skip the section with the reason in \texttt{run\_\allowbreak{}log.\allowbreak{}txt} and score M5 zero for it. Keep \texttt{synthetic=\allowbreak{}True} for tests only.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z16. Figure CSVs would republish the raw data}\label{doc-docs-designs-applications-design-review-reports--z16-figure-csvs-would-republish-the-raw-data}
 
 \textbf{Severity:} Major (\emph{reviewer inference} on the licence of the underlying data)
@@ -275,6 +315,8 @@ If GHCN or USGS cannot be fetched, a report is generated from a model fitted to 
 Every figure ships with "the data behind it". For the empirical-CDF figure (1.1) and the annual-maxima panel (2.4) that is the raw glass-fibre strengths and Venice maxima. The risk row (line 1136) and Alternative F say no third-party data are committed.
 
 \textbf{Fix:} Figure CSVs hold derived arrays only. Exclude per-observation points, or confirm each licence at fetch before anything under \texttt{results/\allowbreak{}} is committed.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z17. No data-availability spike before the numerics}\label{doc-docs-designs-applications-design-review-reports--z17-no-data-availability-spike-before-the-numerics}
 
@@ -285,6 +327,8 @@ No download was ever executed (line 456). The plan runs the first fetch in P2, a
 
 \textbf{Fix:} Make a half-day fetch spike the first task, in parallel with P1. Cut or re-scope any case whose host or object name fails before code is written.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z18. "Next record exceeds t\_T" has no time horizon}\label{doc-docs-designs-applications-design-review-reports--z18-next-record-exceeds-t_t-has-no-time-horizon}
 
 \textbf{Severity:} Nit
@@ -294,6 +338,8 @@ By R1 the probability is (F̄(t\_T)/F̄(x))\^{}k. For ordinary i.i.d. records th
 
 \textbf{Fix:} Replace it with "probability that the next L years contain a value above t\_T", which is 1 − (1 − 1/T)\^{}L for annual maxima. That needs no new statistics.
 
+\needspace{7\baselineskip}
+
 \paragraph{Z19. R7\textquotesingle s check sits 2.5 standard errors off its target and is judged by an absolute tolerance}\label{doc-docs-designs-applications-design-review-reports--z19-r7s-check-sits-25-standard-errors-off-its-target-and-is-judged-by-an-absolute-tolerance}
 
 \textbf{Severity:} Nit (\emph{reviewer inference})
@@ -302,6 +348,8 @@ By R1 the probability is (F̄(t\_T)/F̄(x))\^{}k. For ordinary i.i.d. records th
 The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) the SE of the mean is sqrt(3/20000) = 0.0122, so the deviation is about 2.5 SE. The script marks it "OK" because of an absolute tolerance, not an SE rule. It is probably chance, since P(N \textless{} 4) ≈ 0 at λ = 30. But the design quotes this check as the oracle (line 205, test at line 1090).
 
 \textbf{Fix:} Judge simulation checks by \textbar diff\textbar{} ≤ 3 SE, rerun this one with a different seed, and quote the SE in the text.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z20. R5\textquotesingle s image interval is not as rigorous as stated, and "new" is overstated for Proposition E}\label{doc-docs-designs-applications-design-review-reports--z20-r5s-image-interval-is-not-as-rigorous-as-stated-and-new-is-overstated-for-proposition-e}
 
@@ -317,6 +365,8 @@ The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) th
 \end{itemize}
 
 \textbf{Fix:} Use end points plus the assertion test, and raise if they disagree. Reword the E labels.
+
+\needspace{7\baselineskip}
 
 \paragraph{Z21. Bookkeeping slips}\label{doc-docs-designs-applications-design-review-reports--z21-bookkeeping-slips}
 
@@ -365,6 +415,8 @@ The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) th
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{7\baselineskip}
+
 \subsubsection{The three most important fixes}\label{doc-docs-designs-applications-design-review-reports--the-three-most-important-fixes}
 
 \begin{enumerate}
@@ -378,7 +430,11 @@ The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) th
   \textbf{Repair the guards and disclaimers that carry the design\textquotesingle s honesty claim (Z4, Z6, Z7, Z8).} Write the fixed sentence per coordinate kind, remove the \texttt{all\_\allowbreak{}passed=\allowbreak{}True} bypass, add the missing GEV bootstrap-coverage cell, and re-budget run times with the distribution-free trend-null shortcut.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer B (stage 5, inventive catalyst, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-b-stage-5-inventive-catalyst-on-version-1}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Inventive Catalyst review: \texttt{docs/designs/applications\_design.md}}{Inventive Catalyst review: docs/designs/applications\_design.md}}\label{doc-docs-designs-applications-design-review-reports--inventive-catalyst-review-docsdesignsapplications_designmd}
 
@@ -389,6 +445,8 @@ The mean ECOMOR payout over 20,000 periods is 2.969 against 3. For Gamma(3,1) th
 The central architectural move is sound. One estimation layer feeds one data-free transform layer (lines 28, 63, 543–547). This is a correct Segmentation that removes the main contradiction: featuring the measure versus misleading readers. The findings below are places where the design re-accepts a compromise its own structure already dissolves, or where a stated guarantee does not hold.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{7\baselineskip}
 
 \subsubsection{F1: The image-interval grid claims a guarantee it does not give, and adds a cost the design does not need}\label{doc-docs-designs-applications-design-review-reports--f1-the-image-interval-grid-claims-a-guarantee-it-does-not-give-and-adds-a-cost-the-design-does-not-need}
 
@@ -438,6 +496,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \textbf{Secondary Liabilities:} Correctness now rests on a reviewed proof. An error would be silent in production, so the grid regression test must stay.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{F2: The slow-bootstrap risk is self-inflicted; the transform layer already removes it}\label{doc-docs-designs-applications-design-review-reports--f2-the-slow-bootstrap-risk-is-self-inflicted-the-transform-layer-already-removes-it}
 
 \begin{itemize}
@@ -473,6 +533,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Secondary Liabilities:} Exactness needs monotonicity (D: Proposition B; D̄: F1). Until B′ is proved, the end points must go through the same interval-image path.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{F3: The parametric bootstrap draws from the wrong object for structured fits}\label{doc-docs-designs-applications-design-review-reports--f3-the-parametric-bootstrap-draws-from-the-wrong-object-for-structured-fits}
 
@@ -514,6 +576,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \textbf{Secondary Liabilities:} Every fit family must implement and test \texttt{sample}, including the trend and r-largest structure and declustering.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{F4: The Neyman–Pearson sample size and the replicate bound quietly assume a known parent, and condition only on index n}\label{doc-docs-designs-applications-design-review-reports--f4-the-neymanpearson-sample-size-and-the-replicate-bound-quietly-assume-a-known-parent-and-condition-only-on-index-n}
 
 \begin{itemize}
@@ -549,6 +613,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Secondary Liabilities:} One more column. The known-F label narrows the result\textquotesingle s applicability.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{F5: The records-only likelihood is not the likelihood for fixed-length series}\label{doc-docs-designs-applications-design-review-reports--f5-the-records-only-likelihood-is-not-the-likelihood-for-fixed-length-series}
 
@@ -586,6 +652,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \textbf{Secondary Liabilities:} The likelihood needs times (\texttt{RecordSequence.\allowbreak{}times}) and an extra code path for general k.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{F6: Speculative design machinery for a question the document says rarely arises}\label{doc-docs-designs-applications-design-review-reports--f6-speculative-design-machinery-for-a-question-the-document-says-rarely-arises}
 
 \begin{itemize}
@@ -619,6 +687,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Secondary Liabilities:} CS4 loses one illustrative table. Acceptance points must be re-weighted.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{F7: The stationarity gate has no decision rule and no multiplicity control}\label{doc-docs-designs-applications-design-review-reports--f7-the-stationarity-gate-has-no-decision-rule-and-no-multiplicity-control}
 
@@ -657,6 +727,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \textbf{Secondary Liabilities:} Less flexibility. A pre-registered k may be suboptimal for some series.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{F8: The data layer reinvents a standard fetch-and-verify tool}\label{doc-docs-designs-applications-design-review-reports--f8-the-data-layer-reinvents-a-standard-fetch-and-verify-tool}
 
 \begin{itemize}
@@ -691,6 +763,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{F9: Where the check numbers were computed is not stated}\label{doc-docs-designs-applications-design-review-reports--f9-where-the-check-numbers-were-computed-is-not-stated}
 
 \begin{itemize}
@@ -706,6 +780,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 \item
   \textbf{Secondary Liabilities:} None.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{F10: Internal inconsistencies to fix before implementation}\label{doc-docs-designs-applications-design-review-reports--f10-internal-inconsistencies-to-fix-before-implementation}
 
@@ -739,6 +815,8 @@ The central architectural move is sound. One estimation layer feeds one data-fre
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes}
 
 \begin{enumerate}
@@ -752,15 +830,23 @@ The central architectural move is sound. One estimation layer feeds one data-fre
   \textbf{F7 (with F4–F6):} Give the stationarity gate one pre-registered confirmatory test and a stated verdict rule. In the same pass, label the NP sample size as known-F, report sequences under both hypotheses, and demote the replicate and NP machinery to nice-to-have.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer C (stage 6, comprehension, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-c-stage-6-comprehension-on-version-1}
 
+\needspace{7\baselineskip}
+
 \subsection{\texorpdfstring{Comprehension review: \texttt{applications\_design.md} (lines 1–1362)}{Comprehension review: applications\_design.md (lines 1–1362)}}\label{doc-docs-designs-applications-design-review-reports--comprehension-review-applications_designmd-lines-11362}
+
+\needspace{7\baselineskip}
 
 \subsubsection{What this proposes}\label{doc-docs-designs-applications-design-review-reports--what-this-proposes}
 
 The design adds a subpackage \texttt{krecord\_\allowbreak{}kl.\allowbreak{}apps} to an existing Python library. It also adds four reproducible case studies: reliability, climate and hydrology, insurance, and a domain-neutral design study. The central claim is that, for fixed (n, m, k), the measure H(t) is a fixed monotone function of F̄(t). The toolkit therefore estimates one "coordinate" (s, u or μ, an expected count) with a proper interval, and maps it through the library\textquotesingle s measure functions.
 
 Every report must state what the measure adds, what it cannot do, and a fixed sentence. The code has layers: numerical core, data layer, report layer, command line, and cases. Data come from CRAN packages, NOAA and USGS and are fetched, hashed and cached rather than committed. Done is defined by a 100-point rubric in which "about 90 \%" means all must-have items.
+
+\needspace{7\baselineskip}
 
 \subsubsection{How the existing system works, per this document}\label{doc-docs-designs-applications-design-review-reports--how-the-existing-system-works-per-this-document}
 
@@ -791,6 +877,8 @@ I recomputed these by hand and they agree with the document:
 \item
   The Proposition B′ proof steps 1–3. Step 4 (convex order of centred variables) also holds, by a covariance (Chebyshev) argument.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Findings}\label{doc-docs-designs-applications-design-review-reports--findings_1}
 
@@ -1098,6 +1186,8 @@ I recomputed these by hand and they agree with the document:
 
 \textbf{N13 – Nit – D1 and D2 are equivalent for nonparametric F̂(t) (lines 246–250, 281).} Full destructive testing and a proof test give the same binomial estimate per fibre loaded. D2 dominates on fibres destroyed. This is analytic, so simulate only the parametric and records-based designs.
 
+\needspace{7\baselineskip}
+
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_1}
 
 \begin{enumerate}
@@ -1137,13 +1227,19 @@ I recomputed these by hand and they agree with the document:
   \end{itemize}
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer D (stage 7, design critic, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-d-stage-7-design-critic-on-version-1}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Design Critic review: \texttt{docs/designs/applications\_design.md} (lines 1–1250)}{Design Critic review: docs/designs/applications\_design.md (lines 1–1250)}}\label{doc-docs-designs-applications-design-review-reports--design-critic-review-docsdesignsapplications_designmd-lines-11250}
 
 Mode: REVIEW. Standards applied: Feature Specification Standard to the whole document, and the Derivation standard to "Mathematical basis". Nothing was executed; items marked \emph{reviewer inference} depend on hand calculation, on code I could not run, or on my recollection of the public data sets.
 
 \textbf{Overall:} not ready. One stated result (the sequence-count bound in R8) is false, the enforcement of the R3 hypothesis is unsound, and the 30-minute acceptance budget is contradicted by the document\textquotesingle s own Monte Carlo sizes. The Proposition A framing is honest in most places, but the binding "fixed sentence" is wrong for two of the three coordinate kinds.
+
+\needspace{7\baselineskip}
 
 \subsubsection{1. Verdicts on R0–R10}\label{doc-docs-designs-applications-design-review-reports--1-verdicts-on-r0r10}
 
@@ -1196,7 +1292,11 @@ All quoted values in lines 66, 74, 142, 150–154, 164–165, 192–193, 199–2
   \textbf{Line 7:} "within the stated tolerances", but no tolerance is stated anywhere in the document.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{3. Findings}\label{doc-docs-designs-applications-design-review-reports--3-findings}
+
+\needspace{7\baselineskip}
 
 \paragraph{Blocker}\label{doc-docs-designs-applications-design-review-reports--blocker}
 
@@ -1215,6 +1315,8 @@ All quoted values in lines 66, 74, 142, 150–154, 164–165, 192–193, 199–2
 \item
   \textbf{Fix:} state the per-sequence bound with the chain-rule divergence. Keep the conditioned-N bound only for the case where conditioned values are the sole data, and say so. Report both conditioning probabilities and round N up.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{Major}\label{doc-docs-designs-applications-design-review-reports--major}
 
@@ -1382,6 +1484,8 @@ All quoted values in lines 66, 74, 142, 150–154, 164–165, 192–193, 199–2
   \textbf{Fix:} add both alternatives with cost and risk reasons. Link the delegation and the brainstorm reports.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{Nit}\label{doc-docs-designs-applications-design-review-reports--nit}
 
 \textbf{F14. Nit.}
@@ -1456,6 +1560,8 @@ All quoted values in lines 66, 74, 142, 150–154, 164–165, 192–193, 199–2
   \textbf{Unused functions:} \texttt{spacing\_\allowbreak{}test}, \texttt{nelson\_\allowbreak{}aalen\_\allowbreak{}from\_\allowbreak{}record\_\allowbreak{}values}, \texttt{coord\_\allowbreak{}bootstrap} and \texttt{kvl\_\allowbreak{}from\_\allowbreak{}coord} have no case-study output.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{4. Is each use case framed honestly around Proposition A?}\label{doc-docs-designs-applications-design-review-reports--4-is-each-use-case-framed-honestly-around-proposition-a}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -1485,6 +1591,8 @@ Verdict
 
 Sections A1–A5 and N1–N5 are otherwise accurate statements of Proposition A and its limits.
 
+\needspace{7\baselineskip}
+
 \subsubsection{5. Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--5-three-most-important-fixes}
 
 \begin{enumerate}
@@ -1498,11 +1606,17 @@ Sections A1–A5 and N1–N5 are otherwise accurate statements of Proposition A 
   \textbf{Budget the Monte Carlo work (F5)} and specify the gate decision rule and the failed-gate path for CS2 and CS3 (F7, F10) before any implementation starts.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer E (stage 7, structural, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-e-stage-7-structural-on-version-1}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Structural review: \texttt{docs/designs/applications\_design.md} (lines 1–1250)}{Structural review: docs/designs/applications\_design.md (lines 1–1250)}}\label{doc-docs-designs-applications-design-review-reports--structural-review-docsdesignsapplications_designmd-lines-11250}
 
 \textbf{Mode:} REVIEW. \textbf{Target Standard:} Feature Specification Standard. Rendering-dependent findings are marked \emph{reviewer inference}, because no Markdown renderer was run.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blueprint mapping}\label{doc-docs-designs-applications-design-review-reports--blueprint-mapping}
 
@@ -1542,7 +1656,11 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Findings}\label{doc-docs-designs-applications-design-review-reports--findings_2}
+
+\needspace{7\baselineskip}
 
 \paragraph{S1: Every rejection is attributed to the maintainer without a link}\label{doc-docs-designs-applications-design-review-reports--s1-every-rejection-is-attributed-to-the-maintainer-without-a-link}
 
@@ -1559,6 +1677,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Fix:} Remove the "Rejected by author" attribution. Let each rejection stand on its stated trade-off, or link the decision record.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{S2: Several rejection rationales give no concrete trade-off}\label{doc-docs-designs-applications-design-review-reports--s2-several-rejection-rationales-give-no-concrete-trade-off}
 
@@ -1598,6 +1718,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{S3: The central architectural decision has no evaluated alternatives}\label{doc-docs-designs-applications-design-review-reports--s3-the-central-architectural-decision-has-no-evaluated-alternatives}
 
 \begin{itemize}
@@ -1624,6 +1746,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{S4: Misnested H3 sections under Open Questions}\label{doc-docs-designs-applications-design-review-reports--s4-misnested-h3-sections-under-open-questions}
 
 \begin{itemize}
@@ -1639,6 +1763,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Fix:} Promote both to H2.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{S5: Duplicate scope sections that have already drifted apart}\label{doc-docs-designs-applications-design-review-reports--s5-duplicate-scope-sections-that-have-already-drifted-apart}
 
@@ -1664,6 +1790,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \textbf{Fix:} Merge into one \texttt{\#\# Non-\allowbreak{}Goals} section and delete \texttt{\#\# Out of scope}, or replace it with a one-line pointer.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{S6: Broken table header in R10 (radius table)}\label{doc-docs-designs-applications-design-review-reports--s6-broken-table-header-in-r10-radius-table}
 
 \begin{itemize}
@@ -1680,6 +1808,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \textbf{Fix:} Escape the pipes (\texttt{\textbackslash{}|n − m\textbackslash{}|/\allowbreak{}√(\allowbreak{}2ε)}) or write \texttt{abs(\allowbreak{}n − m)/\allowbreak{}√(\allowbreak{}2ε)}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{S7: Wrong internal cross-reference, R7 instead of R8}\label{doc-docs-designs-applications-design-review-reports--s7-wrong-internal-cross-reference-r7-instead-of-r8}
 
 \begin{itemize}
@@ -1695,6 +1825,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Fix:} Change R7 to R8.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{S8: The lint specification and acceptance criterion M6 disagree}\label{doc-docs-designs-applications-design-review-reports--s8-the-lint-specification-and-acceptance-criterion-m6-disagree}
 
@@ -1729,6 +1861,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
     Align the heading vocabulary across 78, 913 and 922.
   \end{itemize}
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{S9: Use-case areas do not follow a symmetric template}\label{doc-docs-designs-applications-design-review-reports--s9-use-case-areas-do-not-follow-a-symmetric-template}
 
@@ -1766,6 +1900,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{S10: Load-bearing external claims are uncited}\label{doc-docs-designs-applications-design-review-reports--s10-load-bearing-external-claims-are-uncited}
 
 \begin{itemize}
@@ -1802,6 +1938,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{S11: Lazy continuation line merges into the last bullet}\label{doc-docs-designs-applications-design-review-reports--s11-lazy-continuation-line-merges-into-the-last-bullet}
 
 \begin{itemize}
@@ -1816,6 +1954,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \textbf{Fix:} Indent it to align with the item text of Goal 1, preceded by a blank line, or make it its own bullet.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{\texorpdfstring{S12: Signatures in \texttt{python} blocks are not valid Python}{S12: Signatures in python blocks are not valid Python}}\label{doc-docs-designs-applications-design-review-reports--s12-signatures-in-python-blocks-are-not-valid-python}
 
 \begin{itemize}
@@ -1829,6 +1969,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Fix:} Append \texttt{:\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{}} to each signature, or tag the blocks as \texttt{text} or pseudo-code.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{S13: Heading names and capitalisation are inconsistent}\label{doc-docs-designs-applications-design-review-reports--s13-heading-names-and-capitalisation-are-inconsistent}
 
@@ -1852,6 +1994,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \textbf{Fix:} Pick one case style. Use the exact heading text in every § reference. Consider renaming line 30 to "Problem Statement" and line 1125 to "Risks \& Mitigations" to match the blueprint.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{S14: Section order and separators are irregular}\label{doc-docs-designs-applications-design-review-reports--s14-section-order-and-separators-are-irregular}
 
 \begin{itemize}
@@ -1865,6 +2009,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \item
   \textbf{Fix:} Move NFR next to Acceptance criteria, or next to Risks. Remove the separator at 1211.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{S15: CLI placeholder in CUJ 2 does not match the grammar}\label{doc-docs-designs-applications-design-review-reports--s15-cli-placeholder-in-cuj-2-does-not-match-the-grammar}
 
@@ -1881,6 +2027,8 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_2}
 
@@ -1905,13 +2053,19 @@ The hierarchy is one H1 (line 1) followed by H2 sections. H3 is used for areas, 
   \end{itemize}
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer F (stage 7, style, on version 1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-f-stage-7-style-on-version-1}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Review of \texttt{applications\_design.md}: residual-KL toolkit and case studies}{Review of applications\_design.md: residual-KL toolkit and case studies}}\label{doc-docs-designs-applications-design-review-reports--review-of-applications_designmd-residual-kl-toolkit-and-case-studies}
 
 The mathematical core holds up on re-derivation. This covers Proposition E, the R1 and R2 record-process facts, R8 (the data-processing bound), R9 (efficiency), the R10 radius table, and the κ formulas for all three coordinate kinds. I also re-checked every table value I could against \texttt{applications\_\allowbreak{}design\_\allowbreak{}checks.\allowbreak{}csv}, and each one matches. Most problems are in the statistical protocol around the math: validity claims, undefined estimators, compute budgets, and acceptance logic. Items marked \textbf{{[}reviewer inference{]}} depend on code, data, or timings I could not run or see.
 
 Each finding below gives its id, severity, lines, what is wrong, why it matters, and a fix.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blocker}\label{doc-docs-designs-applications-design-review-reports--blocker_1}
 
@@ -1952,6 +2106,8 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
     Put a measured per-call cost table in the design before fixing the parameters.
   \end{itemize}
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-design-review-reports--major_1}
 
@@ -2189,6 +2345,8 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
   \textbf{Fix:} Offer a permutation null as the primary p-value for tied data, and keep the jitter run as sensitivity. Also call the trend test\textquotesingle s p-value a Monte Carlo randomisation p-value; "exact" at line 733 should read "randomisation-exact".
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nits (statistical and technical)}\label{doc-docs-designs-applications-design-review-reports--nits-statistical-and-technical}
 
 \textbf{E15. \texttt{s\_\allowbreak{}of\_\allowbreak{}t} behaviour: the risk row contradicts \texttt{api.\allowbreak{}md}.} Line 1142 says \texttt{s\_\allowbreak{}of\_\allowbreak{}t} raises \texttt{ValueError} when the fitted end point is below t. \texttt{api.\allowbreak{}md} says \texttt{s\_\allowbreak{}of\_\allowbreak{}t} returns inf at or above the upper end of the support, and the measures and \texttt{gamma\_\allowbreak{}scale\_\allowbreak{}point} raise. In a bootstrap, replicates with F̄(t) = 0 should map to s = ∞ (measure 0), not abort. State that mapping. The same lines should specify what happens when scipy refits fail to converge in some of the 999 replicates.
@@ -2237,7 +2395,11 @@ Each finding below gives its id, severity, lines, what is wrong, why it matters,
 
 \textbf{E24. The next-record probability has no time dimension.} The quantity (F̄(t\_T)/F̄(x))\^{}k at lines 297 and 322 gives the chance that the next k-record exceeds t\_T. Record times are heavy-tailed, so this is not a per-year risk. The reader\textquotesingle s decision is unclear; say what it supports, or drop it.
 
+\needspace{7\baselineskip}
+
 \subsubsection{Style and calibration findings}\label{doc-docs-designs-applications-design-review-reports--style-and-calibration-findings}
+
+\needspace{8\baselineskip}
 
 For caveats, the recommended action is DROP, CALIBRATE or RELOCATE.
 
@@ -2284,6 +2446,8 @@ S11 & Nit & 1161–1209 & "Rejected by author:" repeats ten times and adds no in
 
 KEEP examples, which are backed by evidence: line 156 (the expected-count table), line 167 (the censored-count collapse), and line 1133 ("not rejected", never "confirmed").
 
+\needspace{7\baselineskip}
+
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_3}
 
 \begin{enumerate}
@@ -2309,13 +2473,19 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer G (stage 8, zoom out, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-g-stage-8-zoom-out-on-version-11}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Zoom-Out re-review of \texttt{docs/designs/applications\_design.md} v1.1}{Zoom-Out re-review of docs/designs/applications\_design.md v1.1}}\label{doc-docs-designs-applications-design-review-reports--zoom-out-re-review-of-docsdesignsapplications_designmd-v11}
 
 \textbf{Mode:} REVIEW. I had no tools, so I ran no code and no code search. Findings that depend on data values, scipy internals or run-time behaviour are marked \emph{reviewer inference}.
 
 \textbf{Context sufficiency:} passes. The objective and its motivation are stated at lines 89–118.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Status of first-round findings}\label{doc-docs-designs-applications-design-review-reports--status-of-first-round-findings}
 
@@ -2365,7 +2535,11 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Findings}\label{doc-docs-designs-applications-design-review-reports--findings_3}
+
+\needspace{7\baselineskip}
 
 \paragraph{N1. A coordinate cannot know which reporting template applies}\label{doc-docs-designs-applications-design-review-reports--n1-a-coordinate-cannot-know-which-reporting-template-applies}
 
@@ -2394,6 +2568,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Remove \texttt{template} from \texttt{Coordinate} and \texttt{MeasureEstimate}. Keep it only where the caller knows it: the table or report call, with no default. Alternatively, add a required \texttt{threshold\_\allowbreak{}source} argument, with no default, to every \texttt{coord\_\allowbreak{}*} function. Do one, not both.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{\texorpdfstring{N2. \texttt{RawGuard} matches values, which will reject legitimate tables and miss real leaks}{N2. RawGuard matches values, which will reject legitimate tables and miss real leaks}}\label{doc-docs-designs-applications-design-review-reports--n2-rawguard-matches-values-which-will-reject-legitimate-tables-and-miss-real-leaks}
 
@@ -2437,6 +2613,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N3. The CS1 design study answers a question the design already answers analytically, and T5 is defined badly}\label{doc-docs-designs-applications-design-review-reports--n3-the-cs1-design-study-answers-a-question-the-design-already-answers-analytically-and-t5-is-defined-badly}
 
 \begin{itemize}
@@ -2475,6 +2653,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N4. The replicate-bound machinery is still a must-have}\label{doc-docs-designs-applications-design-review-reports--n4-the-replicate-bound-machinery-is-still-a-must-have}
 
 \begin{itemize}
@@ -2500,6 +2680,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Move all of R8\textquotesingle s code, its table and its command into O3, together with \texttt{np\_\allowbreak{}test\_\allowbreak{}size}. Keep R8 as a theory note in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} §11.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{N5. The command line grew instead of shrinking}\label{doc-docs-designs-applications-design-review-reports--n5-the-command-line-grew-instead-of-shrinking}
 
@@ -2539,6 +2721,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N6. Two specified generalities have no consumer}\label{doc-docs-designs-applications-design-review-reports--n6-two-specified-generalities-have-no-consumer}
 
 \begin{itemize}
@@ -2562,6 +2746,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Delete both paths. Add them when a case needs them.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{N7. Two treaty index conventions for the same measure}\label{doc-docs-designs-applications-design-review-reports--n7-two-treaty-index-conventions-for-the-same-measure}
 
@@ -2587,6 +2773,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Keep one entry point. Make it \texttt{measure\_\allowbreak{}from\_\allowbreak{}coord}, with the poisson kind taking treaty orders, and delete \texttt{retention\_\allowbreak{}kl}, or make \texttt{retention\_\allowbreak{}kl} a one-line wrapper documented as such.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N8. The two-sided radius default contradicts the table and the test}\label{doc-docs-designs-applications-design-review-reports--n8-the-two-sided-radius-default-contradicts-the-table-and-the-test}
 
 \begin{itemize}
@@ -2611,6 +2799,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Label the R10 rows "one-sided" and call the test with \texttt{two\_\allowbreak{}sided=\allowbreak{}False}, or change the expected value to 1.001. Fill in the missing H\_tot.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N9. Within-day orderings are wasted on G1, and G2\textquotesingle s null is specified twice}\label{doc-docs-designs-applications-design-review-reports--n9-within-day-orderings-are-wasted-on-g1-and-g2s-null-is-specified-twice}
 
 \begin{itemize}
@@ -2633,6 +2823,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Randomise the within-day order for G2 only. Keep the null of line 1186, because \texttt{spearmanr}\textquotesingle s p-value assumes independent pairs, and lag-1 pairs overlap.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N10. The power-study slope grid saturates}\label{doc-docs-designs-applications-design-review-reports--n10-the-power-study-slope-grid-saturates}
 
 \begin{itemize}
@@ -2646,6 +2838,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Use slopes from 0 to 0.02 SD per year.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{N11. Fort Collins precipitation is analysed twice, with slightly different thresholds}\label{doc-docs-designs-applications-design-review-reports--n11-fort-collins-precipitation-is-analysed-twice-with-slightly-different-thresholds}
 
@@ -2671,6 +2865,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Drop GHCN Fort Collins PRCP and the splice; keep its TMAX if wanted. Alternatively, use identical thresholds in both units.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N12. A Secura retention level may lie above every claim}\label{doc-docs-designs-applications-design-review-reports--n12-a-secura-retention-level-may-lie-above-every-claim}
 
 \begin{itemize}
@@ -2685,6 +2881,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} State the rule now, before fetch: a level with no exceedances prints "no exceedances" and no measure row.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N13. The hand-built Weibull profile fit may duplicate scipy}\label{doc-docs-designs-applications-design-review-reports--n13-the-hand-built-weibull-profile-fit-may-duplicate-scipy}
 
 \begin{itemize}
@@ -2698,6 +2896,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} In P1.0, time \texttt{weibull\_\allowbreak{}min.\allowbreak{}fit(\allowbreak{}floc=\allowbreak{}0)}. Write the \texttt{brentq} version only if scipy\textquotesingle s fit is too slow.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{N14. The technical plan drops to code level}\label{doc-docs-designs-applications-design-review-reports--n14-the-technical-plan-drops-to-code-level}
 
@@ -2727,6 +2927,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Keep the signatures, the data flow and the safety rules here. Move the constants and algorithm choices to docstrings and \texttt{docs/\allowbreak{}api\_\allowbreak{}apps.\allowbreak{}md}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{N15. Bookkeeping slips}\label{doc-docs-designs-applications-design-review-reports--n15-bookkeeping-slips}
 
 \begin{itemize}
@@ -2753,6 +2955,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_4}
 
 \begin{enumerate}
@@ -2766,7 +2970,11 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{N3, N4 and N5:} Cut the remaining scope. Reduce the CS1 design grid to the analytic R9 table plus single checks, and redefine or drop T5. Move the R8 replicate machinery to optional. Delete the \texttt{measure} command and trim the command line to the commands the journeys use.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer H (stage 9, implementation readiness, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-h-stage-9-implementation-readiness-on-version-11}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Implementation Readiness Review: \texttt{docs/designs/applications\_design.md} v1.1, lines 824–2027}{Implementation Readiness Review: docs/designs/applications\_design.md v1.1, lines 824–2027}}\label{doc-docs-designs-applications-design-review-reports--implementation-readiness-review-docsdesignsapplications_designmd-v11-lines-8242027}
 
@@ -2777,6 +2985,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \textbf{Basis:} Findings rest on the target text and the attached library sources (\texttt{\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{parents.\allowbreak{}py}, \texttt{characterization\allowbreak{}.\allowbreak{}py}, \texttt{estimation.\allowbreak{}py}, \texttt{cli.\allowbreak{}py}, \texttt{pyproject.\allowbreak{}toml}, \texttt{docs/\allowbreak{}api.\allowbreak{}md}). Findings marked "reviewer inference" rest on hand arithmetic or on library and third-party behaviour that I could not execute.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-01}\label{doc-docs-designs-applications-design-review-reports--ir-01}
 
@@ -2816,6 +3026,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-02}\label{doc-docs-designs-applications-design-review-reports--ir-02}
 
 \begin{itemize}
@@ -2845,6 +3057,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} State the exact knot values and interpolation. For example, use plotting positions F̄(x\_(i)) = (N − i + 1)/(N + 1), or use \#\{x ≥ knot\}/N with ln F̄(min x) = 0 imposed. Show that the sequence is strictly decreasing into u. Specify \texttt{\_\allowbreak{}pdf} and \texttt{\_\allowbreak{}log\_\allowbreak{}cdf} on the body.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-03}\label{doc-docs-designs-applications-design-review-reports--ir-03}
 
 \begin{itemize}
@@ -2872,6 +3086,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Add a table giving, for each \texttt{method}, the exact Python type of the \texttt{sample} output and the \texttt{refit} input. Examples: \texttt{np.\allowbreak{}ndarray} shape (N,); \texttt{tuple[np.\allowbreak{}ndarray,\allowbreak{} np.\allowbreak{}ndarray]}; \texttt{list[np.\allowbreak{}ndarray]} plus \texttt{np.\allowbreak{}ndarray} of years; \texttt{list[RecordSequence]}. Also state which fixed settings \texttt{refit} carries over: \texttt{threshold}, \texttt{floc}, \texttt{J}, \texttt{trend}, \texttt{use\_\allowbreak{}times}, the stopping rule.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-04}\label{doc-docs-designs-applications-design-review-reports--ir-04}
 
@@ -2915,6 +3131,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-05}\label{doc-docs-designs-applications-design-review-reports--ir-05}
 
 \begin{itemize}
@@ -2949,6 +3167,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-06}\label{doc-docs-designs-applications-design-review-reports--ir-06}
 
 \begin{itemize}
@@ -2975,6 +3195,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-07}\label{doc-docs-designs-applications-design-review-reports--ir-07}
 
 \begin{itemize}
@@ -2991,6 +3213,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Cache only when both x and \texttt{time} are untied. Alternatively, include a hash of the time tie pattern in the key. State this in line 1181.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-08}\label{doc-docs-designs-applications-design-review-reports--ir-08}
 
 \begin{itemize}
@@ -3006,6 +3230,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} For each family, state which parameter is fixed and to what value. For example, GEV/Gumbel scale = 1 or the fitted scale with location solved; GPD location 0 with scale solved. Alternatively, add a second matching condition with its formula. Also state whether the caller passes μ or μ/ν as \texttt{p} for the poisson kind (line 1207 is ambiguous).
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-09}\label{doc-docs-designs-applications-design-review-reports--ir-09}
 
@@ -3032,6 +3258,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
     Pass \texttt{kind} to \texttt{kappa\_\allowbreak{}t}.
   \end{itemize}
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-10}\label{doc-docs-designs-applications-design-review-reports--ir-10}
 
@@ -3061,6 +3289,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Specify the on-disk contract. One option is YAML front matter with \texttt{case\_\allowbreak{}id}, \texttt{kinds} and \texttt{synthetic}; fixed table-caption syntax with \texttt{[Template F]}/\texttt{[Template D]}; a fixed column name such as \texttt{cond\_\allowbreak{}prob}; and a fixed verdict line format in the Gates section. Alternatively, have \texttt{lint} read \texttt{provenance.\allowbreak{}csv} for kinds and synthetic status.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-11}\label{doc-docs-designs-applications-design-review-reports--ir-11}
 
@@ -3098,6 +3328,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-12}\label{doc-docs-designs-applications-design-review-reports--ir-12}
 
 \begin{itemize}
@@ -3124,6 +3356,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-13}\label{doc-docs-designs-applications-design-review-reports--ir-13}
 
 \begin{itemize}
@@ -3142,6 +3376,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-14}\label{doc-docs-designs-applications-design-review-reports--ir-14}
 
 \begin{itemize}
@@ -3156,6 +3392,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} State the module path for every library name the contract test pins. The same applies to the private \texttt{\_\allowbreak{}direct} module used in \texttt{test\_\allowbreak{}transforms.\allowbreak{}py} (line 1723); pin it in the contract test or avoid it.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-15}\label{doc-docs-designs-applications-design-review-reports--ir-15}
 
 \begin{itemize}
@@ -3169,6 +3407,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} State that \texttt{threshold\_\allowbreak{}for\_\allowbreak{}information} itself issues \texttt{ConditioningWarn\allowbreak{}ing} when κ \textgreater{} 10⁶.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-16}\label{doc-docs-designs-applications-design-review-reports--ir-16}
 
@@ -3194,6 +3434,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-17}\label{doc-docs-designs-applications-design-review-reports--ir-17}
 
 \begin{itemize}
@@ -3207,6 +3449,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} State that the check is an assertion that raises and never filters sequences, or drop it, since the stopping rule guarantees passage.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-18}\label{doc-docs-designs-applications-design-review-reports--ir-18}
 
@@ -3222,6 +3466,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Add both rules.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-19}\label{doc-docs-designs-applications-design-review-reports--ir-19}
 
 \begin{itemize}
@@ -3235,6 +3481,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Add a per-family \texttt{floc} table.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-20}\label{doc-docs-designs-applications-design-review-reports--ir-20}
 
@@ -3261,6 +3509,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Specify each of them.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-21}\label{doc-docs-designs-applications-design-review-reports--ir-21}
 
 \begin{itemize}
@@ -3275,6 +3525,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} State that \texttt{StepSurvival} is always returned on the original scale, and give the mapping.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-22}\label{doc-docs-designs-applications-design-review-reports--ir-22}
 
 \begin{itemize}
@@ -3288,6 +3540,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Store a \texttt{SeedSequence} in \texttt{CaseContext}, and fix the child index per named section in each module.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-23}\label{doc-docs-designs-applications-design-review-reports--ir-23}
 
@@ -3311,6 +3565,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Amend both rules.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-24}\label{doc-docs-designs-applications-design-review-reports--ir-24}
 
 \begin{itemize}
@@ -3324,6 +3580,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \item
   \textbf{Fix:} Correct the count to 13 and list the fixture paths, or declare a glob under \texttt{tests/\allowbreak{}apps/\allowbreak{}fixtures/\allowbreak{}}.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \paragraph{IR-25}\label{doc-docs-designs-applications-design-review-reports--ir-25}
 
@@ -3353,6 +3611,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \textbf{Fix:} Add these details to the command-line section.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \paragraph{IR-26}\label{doc-docs-designs-applications-design-review-reports--ir-26}
 
 \begin{itemize}
@@ -3378,6 +3638,8 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_5}
 
@@ -3420,13 +3682,19 @@ KEEP examples, which are backed by evidence: line 156 (the expected-count table)
   \end{itemize}
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer I (stage 9, codebase details, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-i-stage-9-codebase-details-on-version-11}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Codebase Details audit: \texttt{applications\_design.md} v1.1, lines 824–2027}{Codebase Details audit: applications\_design.md v1.1, lines 824–2027}}\label{doc-docs-designs-applications-design-review-reports--codebase-details-audit-applications_designmd-v11-lines-8242027}
 
 \textbf{Scope and limits.} I have no tools, so I could not run or open anything. Findings that rest on code I could not run, or on library files not attached (\texttt{\_\allowbreak{}direct}, \texttt{tests/\allowbreak{}data/\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}}), are marked \emph{reviewer inference}. No first-round report was attached, so I cannot say which earlier points the revision resolved. I list only what is wrong in the text as it stands.
 
 No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 weights (30) all recompute correctly. The negative-binomial interval (1065), Garwood interval (1061), order-statistic interval (1078), exponential closed form (1725), r-largest likelihood (980–986) and top-claims simulation (1330) are correct as stated.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-design-review-reports--major_2}
 
@@ -3700,6 +3968,8 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
   \textbf{Fix:} Confirm both exist. Add \texttt{\_\allowbreak{}direct}\textquotesingle s used functions to the contract test, or move the oracle into \texttt{tests/\allowbreak{}apps/\allowbreak{}}.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Minor}\label{doc-docs-designs-applications-design-review-reports--minor}
 
 \textbf{F14. \texttt{FittedModel} carries no standard errors.}
@@ -3930,6 +4200,8 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
   \textbf{Fix:} Cite a book page or a primary source, and state that this is a modelling choice.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nit}\label{doc-docs-designs-applications-design-review-reports--nit_1}
 
 \begin{itemize}
@@ -3952,6 +4224,8 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
   \textbf{F40.} \texttt{scipy>=\allowbreak{}1.11} (\texttt{ecdf}, \texttt{CensoredData}) is declared only in the extra. The core modules do not guard against scipy 1.10 (library minimum, \texttt{pyproject.\allowbreak{}toml}), and \texttt{fitting} fails late (999–1000).
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Three most important fixes}\label{doc-docs-designs-applications-design-review-reports--three-most-important-fixes_6}
 
 \begin{enumerate}
@@ -3965,11 +4239,17 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
   \textbf{F3:} Redesign \texttt{RawGuard}. It currently raises on required outputs such as the Table 1.1 range and on round thresholds, and it misses sorted or standardised observations.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Reviewer J (stage 9, style, on version 1.1)}\label{doc-docs-designs-applications-design-review-reports--reviewer-j-stage-9-style-on-version-11}
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{Style review: \texttt{applications\_design.md} v1.1, lines 824–2027}{Style review: applications\_design.md v1.1, lines 824–2027}}\label{doc-docs-designs-applications-design-review-reports--style-review-applications_designmd-v11-lines-8242027}
 
 \textbf{Scope.} I reviewed only the pasted lines. No first-round report was attached, so I cannot confirm which round-1 points were resolved. Every finding below is new relative to this text. The "Mathematical basis" section (R1–R10, Propositions B′ and E) is outside my lines, so claims that depend on it are marked \emph{reviewer inference}. I could not run code, so library behaviour and scipy behaviour are also inference.
+
+\needspace{7\baselineskip}
 
 \subsubsection{Blocker}\label{doc-docs-designs-applications-design-review-reports--blocker_2}
 
@@ -4014,6 +4294,8 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
     Replace the min/max in Table 1.1 with n and the tie summary, or state the exception.
   \end{itemize}
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Major}\label{doc-docs-designs-applications-design-review-reports--major_3}
 
@@ -4345,6 +4627,8 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
   \textbf{Fix:} Either state that plotted observations in PNGs are accepted (and check each licence at P0), or plot summaries only.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
 \subsubsection{Nit}\label{doc-docs-designs-applications-design-review-reports--nit_2}
 
 \begin{itemize}
@@ -4376,6 +4660,8 @@ No Blockers. The cost-table arithmetic, the M-point totals (90 + 10) and the M5 
 \item
   \textbf{F35. Undefined measure.} \texttt{ORIENTATION} has no ("poisson", "past") row. Specify the error.
 \end{itemize}
+
+\needspace{7\baselineskip}
 
 \subsubsection{Style and caveat findings}\label{doc-docs-designs-applications-design-review-reports--style-and-caveat-findings}
 

@@ -1,4 +1,6 @@
 % docs/designs/krecord_kl_design.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{krecord-kl: a library for the residual Kullback–Leibler measure of k-record values}\label{doc-docs-designs-krecord-kl-design--krecord-kl-a-library-for-the-residual-kullbackleibler-measure-of-k-record-values}
 \label{doc-docs-designs-krecord-kl-design}\docpath{docs/designs/krecord\_kl\_design.md}
 
@@ -13,6 +15,8 @@
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\needspace{12\baselineskip}
 
 \section{Overview}\label{doc-docs-designs-krecord-kl-design--overview}
 
@@ -33,6 +37,8 @@ The library rests on Proposition A of the review: with s = −k ln F̄(t), every
 \end{itemize}
 
 There are therefore two layers. The first is a gamma-scale core that evaluates these functions of s accurately. The second maps a parent and a time t to s.
+
+\needspace{12\baselineskip}
 
 \section{The Problem}\label{doc-docs-designs-krecord-kl-design--the-problem}
 
@@ -64,6 +70,8 @@ The user will be questioned on the paper. They need a reference implementation t
 \item
   is documented well enough to explain every method and decision.
 \end{enumerate}
+
+\needspace{12\baselineskip}
 
 \section{Goals}\label{doc-docs-designs-krecord-kl-design--goals}
 
@@ -134,6 +142,8 @@ The user will be questioned on the paper. They need a reference implementation t
   An extension beyond the paper: a plug-in estimator of H(t) from a sample of the parent, with an exact interval.
 \end{enumerate}
 
+\needspace{12\baselineskip}
+
 \section{Non-Goals}\label{doc-docs-designs-krecord-kl-design--non-goals}
 
 \begin{itemize}
@@ -151,6 +161,8 @@ The user will be questioned on the paper. They need a reference implementation t
 \item
   No runtime dependencies beyond numpy, scipy and mpmath; matplotlib is optional.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Critical User Journeys}\label{doc-docs-designs-krecord-kl-design--critical-user-journeys}
 
@@ -212,6 +224,8 @@ The user will be questioned on the paper. They need a reference implementation t
   Result: Ĥ(t), the exact Clopper–Pearson interval for F̄(t) mapped through p ↦ D(−k ln p), which is increasing in p, and an auxiliary delta-method SE.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{Technical Plan (Architecture)}\label{doc-docs-designs-krecord-kl-design--technical-plan-architecture}
 
 \begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
@@ -236,6 +250,8 @@ measures.py  records.py  bounds.py   paper.py   estimation.py   |
    special.py (log incomplete gammas, scaled forms, conditional log-means,
                quadrature rules, e^y - 1 - y)
 \end{Verbatim}
+
+\needspace{7\baselineskip}
 
 \subsection{Key design choices}\label{doc-docs-designs-krecord-kl-design--key-design-choices}
 
@@ -412,6 +428,8 @@ density\_shape
   \end{itemize}
 \end{enumerate}
 
+\needspace{7\baselineskip}
+
 \subsection{Measured performance (this host, single process)}\label{doc-docs-designs-krecord-kl-design--measured-performance-this-host-single-process}
 
 \begin{itemize}
@@ -425,6 +443,8 @@ density\_shape
 \item
   The run time of the verification suite is recorded in \texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Risks and Mitigations}\label{doc-docs-designs-krecord-kl-design--risks-and-mitigations}
 
@@ -526,6 +546,8 @@ Parents from scipy are only double precision & \texttt{backend=\allowbreak{}"mp"
 \item
   Outcome: replaced by exact per-pair power-series arithmetic (under 0.5 s per pair, cached).
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Phases}\label{doc-docs-designs-krecord-kl-design--phases}
 

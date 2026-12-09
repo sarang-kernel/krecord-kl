@@ -2,7 +2,7 @@
 
     python scripts/build_docs_latex.py [--pandoc PATH] [--lualatex PATH] [--no-pdf]
     python scripts/build_docs_latex.py --check     # are the committed LaTeX files current?
-    python scripts/build_docs_latex.py --one FILE.md [--out FILE.tex] [--pdf]
+    python scripts/build_docs_latex.py --one FILE.md [--out FILE.tex] [--pdf] [--math-tokens]
 
 Every Markdown document of the repository gets a LaTeX file of its own under
 latex/documents/, at the document's repository path with .md replaced by .tex. Two books
@@ -35,10 +35,14 @@ escaped, as in build_docs_html.py. The pandoc document is then rewritten here:
 - tables wider than MAX_COLUMNS columns are set in parts that repeat the first column;
 - inline code may break after / _ . - , = and :;
 - in a document with several top-level headings, the first is the chapter title and every
-  later heading moves down one level.
+  later heading moves down one level;
+- a heading keeps the start of its text on its page (needspace), and so does a paragraph that
+  leads into a table, except directly after a table (needspace there upsets longtable);
+- with --math-tokens (used for the referee report), words written in plain-text TeX notation,
+  such as D_{n,m}(s) or H_tot, are set as inline mathematics.
 
 Needs pandoc 3, the Python package `markdown` (pip install "krecord-kl[docs]"), LuaLaTeX with
-fontspec, unicode-math and pdflscape, and the DejaVu fonts (Serif, Sans, Sans Mono). Characters
+fontspec, unicode-math, needspace and pdflscape, and the DejaVu fonts (Serif, Sans, Sans Mono). Characters
 these fonts lack are taken from Latin Modern Math. With PyMuPDF installed, the build also checks
 that no straight quotation mark was typeset as a curly one. The build exits with status 1 on a
 broken link, anything left out of a document, a character missing from the fonts, an undefined
@@ -54,6 +58,7 @@ import posixpath
 import re
 import shutil
 import subprocess
+import unicodedata
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -87,6 +92,7 @@ PARTS = (  # documents outside docs/index.md, by kind
 PREAMBLE = r"""% Preamble of the LaTeX editions; written by scripts/build_docs_latex.py.
 \usepackage[a4paper,margin=24mm,headheight=14pt]{geometry}
 \usepackage{amsmath}
+\usepackage{needspace}
 \usepackage{fontspec}
 \usepackage{unicode-math}
 \directlua{luaotfload.add_fallback("krklfallback", {"Latin Modern Math:mode=node;"})}
@@ -278,11 +284,37 @@ def breakable(s):
     return "".join(out)
 
 
+MATH_WORD = re.compile(r"[_^](\{|[^\s{])")
+MATH_FUNCTIONS = re.compile(r"(?<![A-Za-z\\])(exp|ln|log|max|min|sup|inf)(?![A-Za-z0-9])")
+IDENTIFIER = re.compile(r"[A-Za-z0-9]{2,}_[A-Za-z0-9]{2,}|\.[A-Za-z]{2,4}$|/[A-Za-z]{3,}/")
+
+
+def math_token(s):
+    """Inline math for a word written in plain-text TeX notation, such as D_{n,m}(s), H_tot or
+    u^{a-1}; trailing punctuation stays in the text.  None for a word without a sub- or
+    superscript, with unbraced braces or a character that is special in TeX, or that looks like
+    an identifier or a file name (used with --math-tokens)."""
+    body = s.rstrip(".,;:")
+    tail = s[len(body):]
+    if (not MATH_WORD.search(body) or body.count("{") != body.count("}") or IDENTIFIER.search(body)
+            or any(c in body for c in "\\$%#&~")):
+        return None
+    body = unicodedata.normalize("NFD", body)                       # a precomposed letter with macron
+    body = re.sub(r"(\w)\u0304", r"\\bar{\1}", body)          # F + combining macron
+    body = unicodedata.normalize("NFC", body)
+    body = re.sub(r"_([A-Za-z]{2,})", r"_{\1}", body)              # H_tot: the whole word is the subscript
+    body = re.sub(r"_\{([A-Za-z]{2,})\}", r"_{\\mathrm{\1}}", body)  # upright word subscripts
+    body = MATH_FUNCTIONS.sub(r"\\\1 ", body)                    # ln, exp: upright operators
+    body = re.sub(r"(?<![A-Za-z\\])Var(?![A-Za-z])", r"\\operatorname{Var}", body)
+    return r"\(" + body + r"\)" + tex_escape(tail)
+
+
 def code_inline(s):
     """\\texttt with break opportunities (see breakable)."""
     return r"\texttt{" + breakable(s) + "}"
 
 
+AUTHOR = "Sarang Vehale"   # on the title page of both books
 LONG_TOKEN = 24   # a word of ordinary text longer than this may break (hashes, DOIs, paths)
 TYPOGRAPHIC_CHARS = "\u2013\u2014\u201c\u201d\u2018\u2019"   # en and em dash, curly quotes
 
@@ -344,6 +376,7 @@ class Doc:
         self.warnings, self.links, self.ids = [], [], set()
         self.h1_seen = False
         self.in_header = False
+        self.math_tokens = False
 
 
 def _rawi(s):
@@ -377,7 +410,7 @@ def transform(ast, doc, ids):
             doc.h1_seen = True
         elif doc.h1_seen and doc.multi_h1:
             level = min(level + 1, 6)
-        return [{"t": "Header", "c": [level, [hid, attr[1], attr[2]], inl]}]
+        return [ {"t": "Header", "c": [level, [hid, attr[1], attr[2]], inl]}]
 
     def link(e):
         attr, content, (url, title) = e["c"]
@@ -490,6 +523,10 @@ def transform(ast, doc, ids):
 
     def long_str(e):
         s = e["c"]
+        if doc.math_tokens and not doc.in_header:
+            tex = math_token(s)
+            if tex is not None:
+                return [_rawi(tex)]
         if len(s) > LONG_TOKEN and not doc.in_header:
             return [_rawi(breakable(s))]
         return None
@@ -521,9 +558,25 @@ def transform(ast, doc, ids):
             i += 1
         return out
 
+    def keep_together(x):
+        """A heading keeps the start of its text on its page (a top-level heading also keeps the
+        heading that may follow it), and so does a paragraph that leads into a table. Not directly
+        after a table: needspace there breaks longtable's page breaking (rows over the page head)."""
+        out = []
+        for i, e in enumerate(x):
+            after_table = i > 0 and isinstance(x[i - 1], dict) and x[i - 1].get("t") == "Table"
+            if isinstance(e, dict) and not after_table:
+                if e.get("t") == "Header":
+                    out.append(_rawb(r"\needspace{" + ("12" if e["c"][0] <= 2 else "7") + r"\baselineskip}"))
+                elif (e.get("t") == "Para" and i + 1 < len(x) and isinstance(x[i + 1], dict)
+                      and x[i + 1].get("t") == "Table"):
+                    out.append(_rawb(r"\needspace{8\baselineskip}"))
+            out.append(e)
+        return out
+
     def walk(x):
         if isinstance(x, list):
-            x = html_spans(x)
+            x = keep_together(html_spans(x))
             out = []
             for e in x:
                 if isinstance(e, dict) and e.get("t") in actions:
@@ -564,10 +617,11 @@ def find_tool(name, given=None, env=None):
     return exe
 
 
-def convert(path, text, *, known, tex_dir, base_abs, book, pandoc, meta_line=None):
+def convert(path, text, *, known, tex_dir, base_abs, book, pandoc, meta_line=None, math_tokens=False):
     """LaTeX body of one document and its Doc record."""
     did = B.doc_id(path)
     doc = Doc(path, known, tex_dir, base_abs, did, book)
+    doc.math_tokens = math_tokens
     ids = html_heading_ids(text, did)
     doc.multi_h1 = sum(1 for lv, _ in ids if lv == 1) > 1
     src = literal_underscores(B._literal_placeholders(table_pipes(text, path)))
@@ -629,7 +683,8 @@ def _book(title, subtitle, parts, head, stamp, builder):
              r"\hypersetup{pdftitle={" + title + "}}", r"\begin{document}", r"\frontmatter",
              r"\hypersetup{pageanchor=false}\begin{titlepage}\raggedright\vspace*{40mm}",
              r"{\LARGE\bfseries " + title + r"\par}\medskip",
-             r"{\large " + subtitle + r"\par}\vspace{20mm}",
+             r"{\large " + subtitle + r"\par}\bigskip",
+             r"{\large " + AUTHOR + r"\par}\vspace{20mm}",
              r"{\small LaTeX edition built from commit \texttt{" + tex_escape(head) + "} on " + stamp
              + r" by \texttt{" + builder + r"}. Links to repository files (source code, results, tests) "
              r"are shown with their path; open them in the repository.\par}",
@@ -784,13 +839,14 @@ def build_all(pandoc, lualatex=None, pdf=True, check=False):
     return summary
 
 
-def build_one(src, out, pandoc, lualatex=None, pdf=False, title=None):
+def build_one(src, out, pandoc, lualatex=None, pdf=False, title=None, math_tokens=False):
     with open(src, encoding="utf-8") as f:
         meta, text = R._front_matter(f.read())
     tex_dir = os.path.dirname(os.path.abspath(out))
     name = os.path.basename(src)
     body, doc = convert(name, text, known=set(), tex_dir=tex_dir,
-                        base_abs=os.path.dirname(os.path.abspath(src)), book=False, pandoc=pandoc)
+                        base_abs=os.path.dirname(os.path.abspath(src)), book=False, pandoc=pandoc,
+                        math_tokens=math_tokens)
     m = re.match(r"\s*#\s+(.+)", text)
     title = title or (m.group(1).strip() if m else name)
     tex = "\n".join([r"\documentclass[10pt,a4paper]{article}", PREAMBLE,
@@ -815,6 +871,8 @@ def main(argv=None):
     ap.add_argument("--one", default=None, help="convert this one Markdown file")
     ap.add_argument("--out", default=None, help="with --one: the .tex file to write")
     ap.add_argument("--pdf", action="store_true", help="with --one: also compile it")
+    ap.add_argument("--math-tokens", action="store_true",
+                    help="with --one: set words such as D_{n,m}(s) as inline math (used for the review report)")
     ap.add_argument("--check", action="store_true",
                     help="compare the generated LaTeX with the committed files; write nothing, compile nothing")
     args = ap.parse_args(argv)
@@ -823,7 +881,7 @@ def main(argv=None):
     lualatex = find_tool("lualatex", args.lualatex, "LUALATEX") if want_pdf else None
     if args.one:
         out = args.out or os.path.splitext(args.one)[0] + ".tex"
-        info = build_one(args.one, out, pandoc, lualatex, want_pdf)
+        info = build_one(args.one, out, pandoc, lualatex, want_pdf, math_tokens=args.math_tokens)
         print(json.dumps({out: info}, indent=1, ensure_ascii=False, default=str))
         bad = (info["broken_links"] or info["warnings"] or info.get("missing_chars") or info.get("undefined_refs")
                or info.get("curly_quotes_added") or info.get("typography_lost"))

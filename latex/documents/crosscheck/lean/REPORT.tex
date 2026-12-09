@@ -1,4 +1,6 @@
 % crosscheck/lean/REPORT.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections}\label{doc-crosscheck-lean-report--lean-4-cross-check-machine-checked-proofs-of-the-elementary-results-behind-the-corrections}
 \label{doc-crosscheck-lean-report}\docpath{crosscheck/lean/REPORT.md}
 
@@ -6,6 +8,8 @@ This folder is a Lean 4 project (\texttt{KRecordKL}) that proves, with Mathlib, 
 algebra and inequalities on which \texttt{docs/\allowbreak{}theory.\allowbreak{}md} and \texttt{docs/\allowbreak{}corrections.\allowbreak{}md} rest. Analytic facts
 about the incomplete gamma functions that are not formalised enter every theorem as explicit
 hypotheses. There are no axioms and no \texttt{sorry}.
+
+\needspace{12\baselineskip}
 
 \section{1. Result}\label{doc-crosscheck-lean-report--1-result}
 
@@ -41,6 +45,8 @@ Custom axioms & none & same \\
 }
 
 The three axioms are Lean\textquotesingle s standard ones; every Mathlib result about real numbers depends on them.
+
+\needspace{12\baselineskip}
 
 \section{2. Versions and where it was built}\label{doc-crosscheck-lean-report--2-versions-and-where-it-was-built}
 
@@ -93,6 +99,8 @@ axiom audit, \texttt{sha256sum} on the host was run on each of the 11 source fil
 matched the SHA-256 of the local copy. Before each build the sources were uploaded as one
 tarball whose SHA-256 was checked on arrival.
 
+\needspace{12\baselineskip}
+
 \section{3. How to reproduce}\label{doc-crosscheck-lean-report--3-how-to-reproduce}
 
 \begin{Verbatim}[fontsize=\small,frame=leftline,framerule=0.4pt,rulecolor=\color{lightgray},xleftmargin=4pt]
@@ -109,6 +117,8 @@ It exits with code 1 if any theorem depends on \texttt{sorryAx} or on an axiom o
 standard ones, if a keyword \texttt{sorry}, \texttt{admit} or \texttt{axiom} occurs outside comments, or if Lean
 reports an error. \texttt{remote/\allowbreak{}setup\_\allowbreak{}lean.\allowbreak{}sh} and \texttt{remote/\allowbreak{}build\_\allowbreak{}lean.\allowbreak{}sh} are the scripts that were run on
 the build host.
+
+\needspace{12\baselineskip}
 
 \section{4. Conventions}\label{doc-crosscheck-lean-report--4-conventions}
 
@@ -138,12 +148,16 @@ All statements are on the gamma scale \texttt{s =\allowbreak{} -\allowbreak{}k l
 
 Real powers are \texttt{Real.\allowbreak{}rpow}, so \texttt{n}, \texttt{m}, \texttt{k} are real, as in the library.
 
+\needspace{12\baselineskip}
+
 \section{5. Theorems}\label{doc-crosscheck-lean-report--5-theorems}
 
 Each row gives the Lean name (namespace \texttt{KRecordKL}), the informal statement, the hypotheses
 beyond positivity of the quantities that are divided by or logged, and where the result is used.
 "T" is \texttt{docs/\allowbreak{}theory.\allowbreak{}md}, "C" is \texttt{docs/\allowbreak{}corrections.\allowbreak{}md}. The elaborated statements are in
 \texttt{statements\_\allowbreak{}output.\allowbreak{}txt}.
+
+\needspace{7\baselineskip}
 
 \subsection{\texorpdfstring{(a) \texttt{ρ\ -\ 1\ -\ ln\ ρ} (\texttt{KRecordKL/Phi.lean}, 6 theorems)}{(a) ρ - 1 - ln ρ (KRecordKL/Phi.lean, 6 theorems)}}\label{doc-crosscheck-lean-report--a-ux3c1-1-ln-ux3c1-krecordklphilean-6-theorems}
 
@@ -311,6 +325,8 @@ past part and \texttt{H} the residual part. The first two terms are the divergen
 by integrals against the densities \texttt{f\_\allowbreak{}\{n,\allowbreak{}k\}}, \texttt{f\_\allowbreak{}\{m,\allowbreak{}k\}} each step holds unchanged (given that the
 three divergences are finite). The measure-theoretic version is not formalised here.
 
+\needspace{7\baselineskip}
+
 \subsection{\texorpdfstring{(d) Large-s coefficients (\texttt{KRecordKL/LargeS.lean}, 16 theorems)}{(d) Large-s coefficients (KRecordKL/LargeS.lean, 16 theorems)}}\label{doc-crosscheck-lean-report--d-large-s-coefficients-krecordkllargeslean-16-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -364,6 +380,8 @@ given \texttt{U > s}):
 
 The conclusion is an identity of polynomials in \texttt{n} and \texttt{m}.
 
+\needspace{7\baselineskip}
+
 \subsection{\texorpdfstring{(e) Sign argument of Proposition B (\texttt{KRecordKL/PropB.lean}, 7 theorems)}{(e) Sign argument of Proposition B (KRecordKL/PropB.lean, 7 theorems)}}\label{doc-crosscheck-lean-report--e-sign-argument-of-proposition-b-krecordklpropblean-7-theorems}
 
 {\small\setlength{\tabcolsep}{6pt}
@@ -406,6 +424,8 @@ non-decreasing functions of \texttt{Y}, so \texttt{E[g'(\allowbreak{}A) B] ≥ 0
 argument at \texttt{y₀ =\allowbreak{} sup\{y ∈ K :\allowbreak{} β(\allowbreak{}y) < 0\}}); and the remainder \texttt{g(\allowbreak{}A + B) -\allowbreak{} g(\allowbreak{}A) -\allowbreak{} g'(\allowbreak{}A)B} has
 positive integral because \texttt{B ≠ 0} with positive probability, which follows from the strict
 monotonicity of \texttt{φ(\allowbreak{}y) -\allowbreak{} y} and the non-degeneracy of \texttt{Y}. Both signs of \texttt{d} are covered.
+
+\needspace{12\baselineskip}
 
 \section{6. What is proved, what is assumed, what is out of scope}\label{doc-crosscheck-lean-report--6-what-is-proved-what-is-assumed-what-is-out-of-scope}
 
@@ -450,6 +470,8 @@ strict-derivative remark \texttt{D'(\allowbreak{}s) < 0}; the limits \texttt{D(\
 (inversion); the asymptotic (non-convergent) nature of the large-s series and its remainder; the
 measure-theoretic chain rule; Property 3; the k-versus-l measure; the estimator of §10.
 
+\needspace{12\baselineskip}
+
 \section{7. Findings on the documents}\label{doc-crosscheck-lean-report--7-findings-on-the-documents}
 
 No statement in \texttt{docs/\allowbreak{}theory.\allowbreak{}md} or \texttt{docs/\allowbreak{}corrections.\allowbreak{}md} that was formalised turned out to be
@@ -482,6 +504,8 @@ threshold \texttt{t ≥ √(\allowbreak{}1 − exp(\allowbreak{}−e\textasciici
 In addition, T §6 says the right side of the corrected Bound 1 is positive for \texttt{n < m}. The
 formalised statements prove \texttt{≥ 0} (\texttt{bound1\_\allowbreak{}rhs\_\allowbreak{}nonneg\_\allowbreak{}upperGamma}); strict positivity needs the
 strict integral comparison for \texttt{s > 0}, which is true but not formalised.
+
+\needspace{12\baselineskip}
 
 \section{8. Files}\label{doc-crosscheck-lean-report--8-files}
 

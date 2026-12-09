@@ -1,8 +1,12 @@
 % docs/api.md: written by scripts/build_docs_latex.py from the Markdown; do not edit.
+\needspace{12\baselineskip}
+
 \chapter{API reference}\label{doc-docs-api--api-reference}
 \label{doc-docs-api}\docpath{docs/api.md}
 
 Everything listed here is importable from \texttt{krecord\_\allowbreak{}kl}, unless a module is named.
+
+\needspace{12\baselineskip}
 
 \section{Conventions}\label{doc-docs-api--conventions}
 
@@ -43,6 +47,8 @@ Everything listed here is importable from \texttt{krecord\_\allowbreak{}kl}, unl
 \item
   h\_a and ρ\_a are the hazard and reverse hazard of Gamma(a, 1).
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{\texorpdfstring{Gamma-scale core (\texttt{krecord\_kl.divergence})}{Gamma-scale core (krecord\_kl.divergence)}}\label{doc-docs-api--gamma-scale-core-krecord_kldivergence}
 
@@ -102,6 +108,8 @@ Module constants:
   \texttt{CANCEL\_\allowbreak{}MAX =\allowbreak{} 1e3}: the past measure uses its centred form where the closed form would cancel by more than this factor (and always for \textbar n − m\textbar{} \textless{} \texttt{NEAR\_\allowbreak{}DIAGONAL}), except where the closed value exceeds \texttt{LARGE\_\allowbreak{}D} (D50). The k-versus-l measure (D48) and the small-s closed form of D (D46) use the same factor.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{\texorpdfstring{Special functions (\texttt{krecord\_kl.special})}{Special functions (krecord\_kl.special)}}\label{doc-docs-api--special-functions-krecord_klspecial}
 
 These are scalar double-precision routines plus mpmath helpers.
@@ -141,6 +149,8 @@ Module constants:
 \item
   \texttt{GL\_\allowbreak{}MAX\_\allowbreak{}ORDER\_\allowbreak{}SPECIAL =\allowbreak{} 60.0}: the largest order for which \texttt{cond\_\allowbreak{}log\_\allowbreak{}mean\_\allowbreak{}upper} uses the fixed Gauss–Laguerre rule. Above it the weight\textquotesingle s mass can lie beyond the largest node, 296.97 (code review S5).
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{\texorpdfstring{Parents (\texttt{krecord\_kl.parents})}{Parents (krecord\_kl.parents)}}\label{doc-docs-api--parents-krecord_klparents}
 
@@ -214,6 +224,8 @@ F̄(x)
 
 Set \texttt{mp\_\allowbreak{}capable =\allowbreak{} False} if there is no mp implementation.
 
+\needspace{12\baselineskip}
+
 \section{\texorpdfstring{Records (\texttt{krecord\_kl.records})}{Records (krecord\_kl.records)}}\label{doc-docs-api--records-krecord_klrecords}
 
 \texttt{KRecord(\allowbreak{}parent,\allowbreak{} n,\allowbreak{} k=\allowbreak{}1,\allowbreak{} kind=\allowbreak{}"upper"|"lower")}: the nth upper or lower k-record.
@@ -233,6 +245,8 @@ Set \texttt{mp\_\allowbreak{}capable =\allowbreak{} False} if there is no mp imp
 \item
   \texttt{sample(\allowbreak{}size,\allowbreak{} rng=\allowbreak{}None)}: exact draws by the gamma representation.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{\texorpdfstring{Measures on the t-scale (\texttt{krecord\_kl.measures}, upper records)}{Measures on the t-scale (krecord\_kl.measures, upper records)}}\label{doc-docs-api--measures-on-the-t-scale-krecord_klmeasures-upper-records}
 
@@ -266,6 +280,8 @@ Value
 }
 
 \section{\texorpdfstring{Corrected bounds (\texttt{krecord\_kl.bounds})}{Corrected bounds (krecord\_kl.bounds)}}\label{doc-docs-api--corrected-bounds-krecord_klbounds}
+
+\needspace{8\baselineskip}
 
 Each function returns \texttt{Bound(\allowbreak{}statement,\allowbreak{} bound,\allowbreak{} value,\allowbreak{} holds,\allowbreak{} informative)}.
 
@@ -307,6 +323,8 @@ Statement
   \texttt{ConditioningWarn\allowbreak{}ing}.
 \end{itemize}
 
+\needspace{12\baselineskip}
+
 \section{\texorpdfstring{Estimation (\texttt{krecord\_kl.estimation})}{Estimation (krecord\_kl.estimation)}}\label{doc-docs-api--estimation-krecord_klestimation}
 
 \texttt{estimate\_\allowbreak{}residual\_\allowbreak{}kl(\allowbreak{}sample,\allowbreak{} n,\allowbreak{} m,\allowbreak{} k,\allowbreak{} t,\allowbreak{} level=\allowbreak{}0.95)} returns \texttt{Estimate(\allowbreak{}value,\allowbreak{} ci\_\allowbreak{}low,\allowbreak{} ci\_\allowbreak{}high,\allowbreak{} level,\allowbreak{} se\_\allowbreak{}delta,\allowbreak{} s\_\allowbreak{}hat,\allowbreak{} sf\_\allowbreak{}hat,\allowbreak{} n\_\allowbreak{}exceed,\allowbreak{} n\_\allowbreak{}sample)}. A sample containing NaN raises \texttt{ValueError}.
@@ -316,6 +334,8 @@ Statement
 \item
   The interval is the exact Clopper–Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{\texorpdfstring{Printed formulas (\texttt{krecord\_kl.paper})}{Printed formulas (krecord\_kl.paper)}}\label{doc-docs-api--printed-formulas-krecord_klpaper}
 
@@ -368,6 +388,8 @@ Printed item
 
 \texttt{run\_\allowbreak{}all(\allowbreak{}out\_\allowbreak{}dir=\allowbreak{}"results",\allowbreak{} quick=\allowbreak{}False,\allowbreak{} verbose=\allowbreak{}False)} runs checks C1–C24, writes \texttt{verification\_\allowbreak{}results.\allowbreak{}csv} and \texttt{verification\_\allowbreak{}log.\allowbreak{}txt}, and returns the rows. \texttt{FIELDS} lists the CSV columns.
 
+\needspace{12\baselineskip}
+
 \section{\texorpdfstring{Plotting (\texttt{krecord\_kl.plotting}, needs matplotlib)}{Plotting (krecord\_kl.plotting, needs matplotlib)}}\label{doc-docs-api--plotting-krecord_klplotting-needs-matplotlib}
 
 \begin{itemize}
@@ -377,6 +399,8 @@ Printed item
 \item
   Each figure function (\texttt{fig\_\allowbreak{}collapse(\allowbreak{})} and so on) returns a matplotlib Figure.
 \end{itemize}
+
+\needspace{12\baselineskip}
 
 \section{Command line}\label{doc-docs-api--command-line}
 
@@ -388,6 +412,8 @@ python -m krecord_kl kl --parent SPEC --n N --m M [--k K] --t T [--mp DPS]
 \end{Verbatim}
 
 SPEC is one of \texttt{exp:\allowbreak{}RATE}, \texttt{weibull:\allowbreak{}C[,\allowbreak{}SCALE]}, \texttt{finite:\allowbreak{}A,\allowbreak{}B}, \texttt{uniform:\allowbreak{}B} or \texttt{power:\allowbreak{}C[,\allowbreak{}B]}. The same commands are installed as the \texttt{krecord-\allowbreak{}kl} console script. In Python, \texttt{krecord\_\allowbreak{}kl.\allowbreak{}cli.\allowbreak{}main(\allowbreak{}argv=\allowbreak{}None)} runs the same commands (it returns the exit status), and \texttt{krecord\_\allowbreak{}kl.\allowbreak{}cli.\allowbreak{}parse\_\allowbreak{}parent(\allowbreak{}spec)} turns a SPEC string into a parent object. A domain error in \texttt{kl} (for example t outside the support) is printed as one line on stderr, with exit status 2.
+
+\needspace{12\baselineskip}
 
 \section{\texorpdfstring{Scripts (\texttt{scripts/})}{Scripts (scripts/)}}\label{doc-docs-api--scripts-scripts}
 

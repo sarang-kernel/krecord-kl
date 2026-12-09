@@ -2,7 +2,7 @@
 
     python scripts/build_docs_html.py [--out docs_html/krecord-kl-documentation.html]
 
-The edition contains README.md followed by every document listed in docs/index.md, in
+The edition contains README.md and GUIDE.md followed by every document listed in docs/index.md, in
 that order. Links between documents become links inside the file, and figures are
 embedded as data URIs, so the file can be read offline and forwarded on its own.
 Needs the optional dependency `markdown` (pip install "krecord-kl[docs]").
@@ -65,8 +65,8 @@ header.edition { font-size:12.5px; color:var(--muted); border-bottom:1px solid v
 
 
 def doc_order():
-    """README.md, then the documents in the order of the table in docs/index.md."""
-    order = ["README.md", "docs/index.md"]
+    """README.md and GUIDE.md, then the documents in the order of the table in docs/index.md."""
+    order = ["README.md", "GUIDE.md", "docs/index.md"]
     with open(os.path.join(ROOT, "docs", "index.md"), encoding="utf-8") as f:
         for target in re.findall(r"\]\(([^)#]+\.md)\)", f.read()):
             p = posixpath.normpath(posixpath.join("docs", target))
@@ -269,7 +269,7 @@ def build(out, commit=None):
 <body>
 <nav><h2>krecord-kl documentation</h2><ol>{''.join(nav)}</ol></nav>
 <main>
-<header class="edition">Single-file edition of the repository documentation, built from commit {html.escape(head)}
+<header class="edition">By Sarang Vehale. Single-file edition of the repository documentation, built from commit {html.escape(head)}
 on {stamp} by <span class="repo-path">scripts/build_docs_html.py</span>. Links to repository files
 (source code, results, tests) are shown with their path; open them in the repository.</header>
 {''.join(sections)}
