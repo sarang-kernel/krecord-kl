@@ -1,0 +1,142 @@
+"""Compare the Maple values with the library and with the R/MPFR values, and write the report.
+
+    python crosscheck/maple/compare_maple.py
+
+Reads crosscheck/maple/maple_values.csv (written by run_maple.mpl in Maple), crosscheck/r/points.csv,
+crosscheck/r/python_values.csv (the library's mp backend at 40 digits and its double-precision backend)
+and crosscheck/r/r_values_part*.csv (R/MPFR at 256 bits). Writes crosscheck/maple/comparison_maple.csv
+and crosscheck/maple/REPORT_maple.md, and exits with status 1 if any covered point disagrees.
+
+Tolerances (relative): Maple against MPFR and against the library's mp backend, 1e-36 (Maple's target is
+40 digits); the library's double-precision backend against Maple, 1e-10 (docs/numerics.md), with points
+whose reference value is below 1e-290 in magnitude excluded, as in the R check.
+"""
+from __future__ import annotations
+
+import csv
+import os
+import sys
+from collections import Counter, defaultdict
+
+import mpmath as mp
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+R = os.path.join(ROOT, "crosscheck", "r")
+M = os.path.join(ROOT, "crosscheck", "maple")
+TOL_HI, TOL_FLOAT = mp.mpf("1e-36"), 1e-10
+mp.mp.dps = 80
+
+
+def read(path):
+    with open(path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def num(x):
+    """A Maple, R or Python number written as text; None if absent."""
+    x = (x or "").strip().replace(" ", "")
+    if not x:
+        return None
+    if x in ("infinity", "Float(infinity)", "inf", "Inf"):
+        return mp.inf
+    if x in ("-infinity", "Float(-infinity)", "-inf", "-Inf"):
+        return -mp.inf
+    if x.endswith("."):
+        x = x[:-1]
+    return mp.mpf(x)
+
+
+def rel(a, b):
+    if a is None or b is None:
+        return None
+    if mp.isinf(a) or mp.isinf(b):
+        return mp.mpf(0) if a == b else mp.inf
+    if b == 0:
+        return abs(a)
+    return abs(a - b) / abs(b)
+
+
+def main():
+    path = os.path.join(M, "maple_values.csv")
+    if not os.path.exists(path):
+        print(f"{path} is missing: run crosscheck/maple/run_maple.mpl in Maple first (README.md)")
+        return 2
+    P = {r["id"]: r for r in read(os.path.join(R, "points.csv"))}
+    PY = {r["id"]: r for r in read(os.path.join(R, "python_values.csv"))}
+    RV = {}
+    for f in sorted(os.listdir(R)):
+        if f.startswith("r_values_part") and f.endswith(".csv"):
+            RV.update({r["id"]: r for r in read(os.path.join(R, f))})
+    MV = {r["id"]: r for r in read(path)}
+    out = []
+    for pid, p in P.items():
+        m = MV.get(pid, {})
+        st = m.get("maple_status", "missing")
+        row = {"id": pid, "quantity": p["quantity"], "set": p["set"], "regime": p["regime"], "maple_status": st,
+               "maple_value": m.get("maple_value", ""), "maple_rel_err_est": m.get("maple_rel_err_est", ""),
+               "rd_mpfr": "", "rd_mp": "", "rd_float": "", "status_mpfr": "", "status_mp": "", "status_float": ""}
+        if st in ("ok", "not converged"):
+            mv = num(m["maple_value"])
+            rv = num(RV.get(pid, {}).get("r_value"))
+            pm = num(PY.get(pid, {}).get("py_mp")) if PY.get(pid, {}).get("py_mp_status") == "ok" else None
+            pf = num(PY.get(pid, {}).get("py_float")) if PY.get(pid, {}).get("py_float_status") == "ok" else None
+            for key, ref, tol in (("mpfr", rv, TOL_HI), ("mp", pm, TOL_HI)):
+                d = rel(mv, ref)
+                if d is not None:
+                    row[f"rd_{key}"] = mp.nstr(d, 3)
+                    row[f"status_{key}"] = "ok" if d <= tol else "DISAGREE"
+            if pf is not None and mv is not None:
+                if not mp.isinf(mv) and mv != 0 and abs(mv) < mp.mpf("1e-290"):
+                    row["status_float"] = "excluded (|value| < 1e-290)"
+                else:
+                    d = rel(pf, mv)
+                    row["rd_float"] = mp.nstr(d, 3)
+                    row["status_float"] = "ok" if d <= TOL_FLOAT else "DISAGREE"
+        out.append(row)
+    with open(os.path.join(M, "comparison_maple.csv"), "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(out[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(out)
+    cov = [r for r in out if r["maple_status"] in ("ok", "not converged")]
+    notcov = Counter(r["quantity"] for r in out if r["maple_status"] == "not covered")
+    errs = [r for r in out if r["maple_status"].startswith("error") or r["maple_status"] == "not converged"]
+    dis = {k: [r for r in cov if r[f"status_{k}"] == "DISAGREE"] for k in ("mpfr", "mp", "float")}
+    byq = defaultdict(lambda: [0, 0, 0, 0])
+    for r in cov:
+        b = byq[r["quantity"]]
+        b[0] += 1
+        b[1] += r["status_mpfr"] == "ok"
+        b[2] += r["status_mp"] == "ok"
+        b[3] += r["status_float"] == "ok"
+    lines = ["# Cross-verification in Maple", "",
+             "Generated by `crosscheck/maple/compare_maple.py` from `maple_values.csv` (written by Maple running "
+             "`run_maple.mpl`) and the files of `crosscheck/r/`. Do not edit by hand.", "",
+             "## Result", "",
+             f"- Points: {len(out)}; evaluated in Maple: {len(cov)}; not covered by the Maple check: "
+             f"{sum(notcov.values())}; Maple errors or values whose two precisions did not agree: {len(errs)}.",
+             f"- Maple against R/MPFR (tolerance 1e-36 relative): {len(dis['mpfr'])} disagreements.",
+             f"- Maple against the library's mp backend (40 digits; tolerance 1e-36): {len(dis['mp'])} disagreements.",
+             f"- The library's double-precision backend against Maple (tolerance 1e-10): {len(dis['float'])} disagreements.",
+             "", "## By quantity", "", "| quantity | evaluated | agree with MPFR | agree with mp | float within 1e-10 |",
+             "|---|---|---|---|---|"]
+    for q in sorted(byq):
+        b = byq[q]
+        lines.append(f"| {q} | {b[0]} | {b[1]} | {b[2]} | {b[3]} |")
+    if notcov:
+        lines += ["", "Not covered (paper-claim quantities and the asymptotic diagnostic, checked by the R check): "
+                  + ", ".join(f"{q} ({n})" for q, n in sorted(notcov.items())) + "."]
+    bad = dis["mpfr"] + dis["mp"] + dis["float"] + errs
+    if bad:
+        lines += ["", "## Disagreements and errors", "", "| id | quantity | Maple status | rd MPFR | rd mp | rd float |",
+                  "|---|---|---|---|---|---|"]
+        for r in bad[:200]:
+            lines.append(f"| {r['id']} | {r['quantity']} | {r['maple_status'][:80]} | {r['rd_mpfr']} | {r['rd_mp']} | {r['rd_float']} |")
+    with open(os.path.join(M, "REPORT_maple.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print(f"compare_maple: {len(cov)} evaluated; disagreements MPFR {len(dis['mpfr'])}, mp {len(dis['mp'])}, "
+          f"float {len(dis['float'])}; Maple errors {len(errs)}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

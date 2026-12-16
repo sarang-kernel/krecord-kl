@@ -1,0 +1,10 @@
+# run log
+
+
+# timings (s)
+danish_fire: gate: 4.58
+danish_fire: GPD fits: 0.19
+danish_fire: premiums and bootstraps: 74.76
+secura: gate: 21.11
+secura: GPD fits: 0.25
+secura: premiums and bootstraps: 88.79

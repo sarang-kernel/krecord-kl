@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crosscheck/maple/make_points.py - krecord-kl documentation</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css"></head>
+<body data-root="../../">
+<div id="archnavbar"><a class="logo" href="../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../index.html">Main page</a></li><li><a href="../../docs/theory.html">Theory</a></li><li><a href="../../docs/api.html">Library</a></li><li><a href="../../docs/apps.html">Applications</a></li><li><a href="../../data/README.html">Data</a></li><li><a href="../../docs/verification.html">Verification</a></li><li><a href="../../results-index.html">Results</a></li><li><a href="../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../index.html">krecord-kl</a></li><li><a href="../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../docs/api.html">API reference</a></li><li><a href="../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../docs/decisions.html">Decision log</a></li><li><a href="../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../CHANGELOG.html">Changelog</a></li><li><a href="../../results-index.html">Result files</a></li><li><a href="../../figures.html">Figure gallery</a></li><li><a href="../../source.html">Source code</a></li><li><a href="../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../index.html">Main page</a> / <a href="../index.html">crosscheck/</a> / <a href="index.html">maple/</a></div><h1 class="firstHeading">crosscheck/maple/make_points.py</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">68 lines &middot; <a href="make_points.py">raw file</a> &middot; outline below the listing</p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<span class="normal"><a href="#L-2"> 2</a></span>
+<span class="normal"><a href="#L-3"> 3</a></span>
+<span class="normal"><a href="#L-4"> 4</a></span>
+<span class="normal"><a href="#L-5"> 5</a></span>
+<span class="normal"><a href="#L-6"> 6</a></span>
+<span class="normal"><a href="#L-7"> 7</a></span>
+<span class="normal"><a href="#L-8"> 8</a></span>
+<span class="normal"><a href="#L-9"> 9</a></span>
+<span class="normal"><a href="#L-10">10</a></span>
+<span class="normal"><a href="#L-11">11</a></span>
+<span class="normal"><a href="#L-12">12</a></span>
+<span class="normal"><a href="#L-13">13</a></span>
+<span class="normal"><a href="#L-14">14</a></span>
+<span class="normal"><a href="#L-15">15</a></span>
+<span class="normal"><a href="#L-16">16</a></span>
+<span class="normal"><a href="#L-17">17</a></span>
+<span class="normal"><a href="#L-18">18</a></span>
+<span class="normal"><a href="#L-19">19</a></span>
+<span class="normal"><a href="#L-20">20</a></span>
+<span class="normal"><a href="#L-21">21</a></span>
+<span class="normal"><a href="#L-22">22</a></span>
+<span class="normal"><a href="#L-23">23</a></span>
+<span class="normal"><a href="#L-24">24</a></span>
+<span class="normal"><a href="#L-25">25</a></span>
+<span class="normal"><a href="#L-26">26</a></span>
+<span class="normal"><a href="#L-27">27</a></span>
+<span class="normal"><a href="#L-28">28</a></span>
+<span class="normal"><a href="#L-29">29</a></span>
+<span class="normal"><a href="#L-30">30</a></span>
+<span class="normal"><a href="#L-31">31</a></span>
+<span class="normal"><a href="#L-32">32</a></span>
+<span class="normal"><a href="#L-33">33</a></span>
+<span class="normal"><a href="#L-34">34</a></span>
+<span class="normal"><a href="#L-35">35</a></span>
+<span class="normal"><a href="#L-36">36</a></span>
+<span class="normal"><a href="#L-37">37</a></span>
+<span class="normal"><a href="#L-38">38</a></span>
+<span class="normal"><a href="#L-39">39</a></span>
+<span class="normal"><a href="#L-40">40</a></span>
+<span class="normal"><a href="#L-41">41</a></span>
+<span class="normal"><a href="#L-42">42</a></span>
+<span class="normal"><a href="#L-43">43</a></span>
+<span class="normal"><a href="#L-44">44</a></span>
+<span class="normal"><a href="#L-45">45</a></span>
+<span class="normal"><a href="#L-46">46</a></span>
+<span class="normal"><a href="#L-47">47</a></span>
+<span class="normal"><a href="#L-48">48</a></span>
+<span class="normal"><a href="#L-49">49</a></span>
+<span class="normal"><a href="#L-50">50</a></span>
+<span class="normal"><a href="#L-51">51</a></span>
+<span class="normal"><a href="#L-52">52</a></span>
+<span class="normal"><a href="#L-53">53</a></span>
+<span class="normal"><a href="#L-54">54</a></span>
+<span class="normal"><a href="#L-55">55</a></span>
+<span class="normal"><a href="#L-56">56</a></span>
+<span class="normal"><a href="#L-57">57</a></span>
+<span class="normal"><a href="#L-58">58</a></span>
+<span class="normal"><a href="#L-59">59</a></span>
+<span class="normal"><a href="#L-60">60</a></span>
+<span class="normal"><a href="#L-61">61</a></span>
+<span class="normal"><a href="#L-62">62</a></span>
+<span class="normal"><a href="#L-63">63</a></span>
+<span class="normal"><a href="#L-64">64</a></span>
+<span class="normal"><a href="#L-65">65</a></span>
+<span class="normal"><a href="#L-66">66</a></span>
+<span class="normal"><a href="#L-67">67</a></span>
+<span class="normal"><a href="#L-68">68</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a><span class="sd">"""Write crosscheck/maple/points_maple.mpl from crosscheck/r/points.csv.</span>
+<a id="L-2" name="L-2"></a>
+<a id="L-3" name="L-3"></a><span class="sd">    python crosscheck/maple/make_points.py</span>
+<a id="L-4" name="L-4"></a>
+<a id="L-5" name="L-5"></a><span class="sd">Each point becomes a Maple list [id, quantity, n, m, k, l, s, parent, t, extra]. The numeric inputs</span>
+<a id="L-6" name="L-6"></a><span class="sd">n, m, k, l and s are written as the exact rationals of their binary doubles, which is how the library</span>
+<a id="L-7" name="L-7"></a><span class="sd">and the R/MPFR check read them; t is written as the exact decimal it is given as (or sqrt of one), and</span>
+<a id="L-8" name="L-8"></a><span class="sd">`extra` likewise. Absent fields are FAIL. A parent "type:q1[,q2]" becomes ["type", q1, q2], with the</span>
+<a id="L-9" name="L-9"></a><span class="sd">defaults of the R check (uniform:b -&gt; finite with (1, b); weibull and power have scale 1 unless given).</span>
+<a id="L-10" name="L-10"></a><span class="sd">"""</span>
+<a id="L-11" name="L-11"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<a id="L-12" name="L-12"></a>
+<a id="L-13" name="L-13"></a><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<a id="L-14" name="L-14"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="L-15" name="L-15"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="L-16" name="L-16"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<a id="L-17" name="L-17"></a>
+<a id="L-18" name="L-18"></a><span class="n">ROOT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))))</span>
+<a id="L-19" name="L-19"></a><span class="n">SRC</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span> <span class="s2">"crosscheck"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="s2">"points.csv"</span><span class="p">)</span>
+<a id="L-20" name="L-20"></a><span class="n">OUT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span> <span class="s2">"crosscheck"</span><span class="p">,</span> <span class="s2">"maple"</span><span class="p">,</span> <span class="s2">"points_maple.mpl"</span><span class="p">)</span>
+<a id="L-21" name="L-21"></a>
+<a id="L-22" name="L-22"></a>
+<a id="L-23" name="L-23"></a><span class="k">def</span><span class="w"> </span><span class="nf">dbl</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<a id="L-24" name="L-24"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">x</span><span class="p">:</span>
+<a id="L-25" name="L-25"></a>        <span class="k">return</span> <span class="s2">"FAIL"</span>
+<a id="L-26" name="L-26"></a>    <span class="n">f</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<a id="L-27" name="L-27"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">numerator</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">denominator</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">denominator</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">numerator</span><span class="p">)</span>
+<a id="L-28" name="L-28"></a>
+<a id="L-29" name="L-29"></a>
+<a id="L-30" name="L-30"></a><span class="k">def</span><span class="w"> </span><span class="nf">dec</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<a id="L-31" name="L-31"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">x</span><span class="p">:</span>
+<a id="L-32" name="L-32"></a>        <span class="k">return</span> <span class="s2">"FAIL"</span>
+<a id="L-33" name="L-33"></a>    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"sqrt("</span><span class="p">)</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">")"</span><span class="p">):</span>
+<a id="L-34" name="L-34"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"sqrt(</span><span class="si">{</span><span class="n">dec</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="si">}</span><span class="s2">)"</span>
+<a id="L-35" name="L-35"></a>    <span class="n">f</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                     <span class="c1"># the decimal string, exactly</span>
+<a id="L-36" name="L-36"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">numerator</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">denominator</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">denominator</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">numerator</span><span class="p">)</span>
+<a id="L-37" name="L-37"></a>
+<a id="L-38" name="L-38"></a>
+<a id="L-39" name="L-39"></a><span class="k">def</span><span class="w"> </span><span class="nf">parent</span><span class="p">(</span><span class="n">spec</span><span class="p">):</span>
+<a id="L-40" name="L-40"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">spec</span><span class="p">:</span>
+<a id="L-41" name="L-41"></a>        <span class="k">return</span> <span class="s2">"FAIL"</span>
+<a id="L-42" name="L-42"></a>    <span class="n">typ</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+<a id="L-43" name="L-43"></a>    <span class="n">par</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">rest</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="p">]</span>
+<a id="L-44" name="L-44"></a>    <span class="k">if</span> <span class="n">typ</span> <span class="o">==</span> <span class="s2">"uniform"</span><span class="p">:</span>
+<a id="L-45" name="L-45"></a>        <span class="n">typ</span><span class="p">,</span> <span class="n">par</span> <span class="o">=</span> <span class="s2">"finite"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="n">par</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<a id="L-46" name="L-46"></a>    <span class="k">if</span> <span class="n">typ</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"weibull"</span><span class="p">,</span> <span class="s2">"power"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">par</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<a id="L-47" name="L-47"></a>        <span class="n">par</span> <span class="o">=</span> <span class="n">par</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">]</span>
+<a id="L-48" name="L-48"></a>    <span class="k">if</span> <span class="n">typ</span> <span class="o">==</span> <span class="s2">"exp"</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">par</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<a id="L-49" name="L-49"></a>        <span class="n">par</span> <span class="o">=</span> <span class="n">par</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">]</span>               <span class="c1"># unused second parameter</span>
+<a id="L-50" name="L-50"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s1">'["</span><span class="si">{</span><span class="n">typ</span><span class="si">}</span><span class="s1">", </span><span class="si">{</span><span class="n">dbl</span><span class="p">(</span><span class="n">par</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">dbl</span><span class="p">(</span><span class="n">par</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">}</span><span class="s1">]'</span>
+<a id="L-51" name="L-51"></a>
+<a id="L-52" name="L-52"></a>
+<a id="L-53" name="L-53"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="L-54" name="L-54"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">SRC</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+<a id="L-55" name="L-55"></a>        <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">fh</span><span class="p">))</span>
+<a id="L-56" name="L-56"></a>    <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="L-57" name="L-57"></a>    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+<a id="L-58" name="L-58"></a>        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'["</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span><span class="si">}</span><span class="s1">", "</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"quantity"</span><span class="p">]</span><span class="si">}</span><span class="s1">", </span><span class="si">{</span><span class="n">dbl</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"n"</span><span class="p">])</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">dbl</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"m"</span><span class="p">])</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">dbl</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"k"</span><span class="p">])</span><span class="si">}</span><span class="s1">, '</span>
+<a id="L-59" name="L-59"></a>                     <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">dbl</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"l"</span><span class="p">])</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">dbl</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"s"</span><span class="p">])</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">parent</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"parent"</span><span class="p">])</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">dec</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"t"</span><span class="p">])</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">dec</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"extra"</span><span class="p">])</span><span class="si">}</span><span class="s1">]'</span><span class="p">)</span>
+<a id="L-60" name="L-60"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+<a id="L-61" name="L-61"></a>        <span class="n">fh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"# written by crosscheck/maple/make_points.py from crosscheck/r/points.csv; do not edit</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-62" name="L-62"></a>        <span class="n">fh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"KR_POINTS := [</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">",</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">]:</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-63" name="L-63"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wrote </span><span class="si">{</span><span class="n">OUT</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> points"</span><span class="p">)</span>
+<a id="L-64" name="L-64"></a>    <span class="k">return</span> <span class="mi">0</span>
+<a id="L-65" name="L-65"></a>
+<a id="L-66" name="L-66"></a>
+<a id="L-67" name="L-67"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="L-68" name="L-68"></a>    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+</div><h2 id="outline">Outline</h2><pre>Write crosscheck/maple/points_maple.mpl from crosscheck/r/points.csv.
+
+    python crosscheck/maple/make_points.py
+
+Each point becomes a Maple list [id, quantity, n, m, k, l, s, parent, t, extra]. The numeric inputs
+n, m, k, l and s are written as the exact rationals of their binary doubles, which is how the library
+and the R/MPFR check read them; t is written as the exact decimal it is given as (or sqrt of one), and
+`extra` likewise. Absent fields are FAIL. A parent &quot;type:q1[,q2]&quot; becomes [&quot;type&quot;, q1, q2], with the
+defaults of the R check (uniform:b -&gt; finite with (1, b); weibull and power have scale 1 unless given).</pre><dl class="outline"><dt><a href="#L-23">def dbl(x)</a> <span class="meta">line 23</span></dt><dd></dd><dt><a href="#L-30">def dec(x)</a> <span class="meta">line 30</span></dt><dd></dd><dt><a href="#L-39">def parent(spec)</a> <span class="meta">line 39</span></dt><dd></dd><dt><a href="#L-53">def main()</a> <span class="meta">line 53</span></dt><dd></dd></dl></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crosscheck/lean/logs/build_b1.log - krecord-kl documentation</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../../../assets/code.css"></head>
+<body data-root="../../../">
+<div id="archnavbar"><a class="logo" href="../../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../../index.html">Main page</a></li><li><a href="../../../docs/theory.html">Theory</a></li><li><a href="../../../docs/api.html">Library</a></li><li><a href="../../../docs/apps.html">Applications</a></li><li><a href="../../../data/README.html">Data</a></li><li><a href="../../../docs/verification.html">Verification</a></li><li><a href="../../../results-index.html">Results</a></li><li><a href="../../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../../index.html">krecord-kl</a></li><li><a href="../../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../../docs/api.html">API reference</a></li><li><a href="../../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../../r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../../docs/decisions.html">Decision log</a></li><li><a href="../../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../../CHANGELOG.html">Changelog</a></li><li><a href="../../../results-index.html">Result files</a></li><li><a href="../../../figures.html">Figure gallery</a></li><li><a href="../../../source.html">Source code</a></li><li><a href="../../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../../index.html">Main page</a> / <a href="../../index.html">crosscheck/</a> / <a href="../index.html">lean/</a> / <a href="index.html">logs/</a></div><h1 class="firstHeading">crosscheck/lean/logs/build_b1.log</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">154 lines &middot; <a href="build_b1.log">raw file</a></p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">  1</a></span>
+<span class="normal"><a href="#L-2">  2</a></span>
+<span class="normal"><a href="#L-3">  3</a></span>
+<span class="normal"><a href="#L-4">  4</a></span>
+<span class="normal"><a href="#L-5">  5</a></span>
+<span class="normal"><a href="#L-6">  6</a></span>
+<span class="normal"><a href="#L-7">  7</a></span>
+<span class="normal"><a href="#L-8">  8</a></span>
+<span class="normal"><a href="#L-9">  9</a></span>
+<span class="normal"><a href="#L-10"> 10</a></span>
+<span class="normal"><a href="#L-11"> 11</a></span>
+<span class="normal"><a href="#L-12"> 12</a></span>
+<span class="normal"><a href="#L-13"> 13</a></span>
+<span class="normal"><a href="#L-14"> 14</a></span>
+<span class="normal"><a href="#L-15"> 15</a></span>
+<span class="normal"><a href="#L-16"> 16</a></span>
+<span class="normal"><a href="#L-17"> 17</a></span>
+<span class="normal"><a href="#L-18"> 18</a></span>
+<span class="normal"><a href="#L-19"> 19</a></span>
+<span class="normal"><a href="#L-20"> 20</a></span>
+<span class="normal"><a href="#L-21"> 21</a></span>
+<span class="normal"><a href="#L-22"> 22</a></span>
+<span class="normal"><a href="#L-23"> 23</a></span>
+<span class="normal"><a href="#L-24"> 24</a></span>
+<span class="normal"><a href="#L-25"> 25</a></span>
+<span class="normal"><a href="#L-26"> 26</a></span>
+<span class="normal"><a href="#L-27"> 27</a></span>
+<span class="normal"><a href="#L-28"> 28</a></span>
+<span class="normal"><a href="#L-29"> 29</a></span>
+<span class="normal"><a href="#L-30"> 30</a></span>
+<span class="normal"><a href="#L-31"> 31</a></span>
+<span class="normal"><a href="#L-32"> 32</a></span>
+<span class="normal"><a href="#L-33"> 33</a></span>
+<span class="normal"><a href="#L-34"> 34</a></span>
+<span class="normal"><a href="#L-35"> 35</a></span>
+<span class="normal"><a href="#L-36"> 36</a></span>
+<span class="normal"><a href="#L-37"> 37</a></span>
+<span class="normal"><a href="#L-38"> 38</a></span>
+<span class="normal"><a href="#L-39"> 39</a></span>
+<span class="normal"><a href="#L-40"> 40</a></span>
+<span class="normal"><a href="#L-41"> 41</a></span>
+<span class="normal"><a href="#L-42"> 42</a></span>
+<span class="normal"><a href="#L-43"> 43</a></span>
+<span class="normal"><a href="#L-44"> 44</a></span>
+<span class="normal"><a href="#L-45"> 45</a></span>
+<span class="normal"><a href="#L-46"> 46</a></span>
+<span class="normal"><a href="#L-47"> 47</a></span>
+<span class="normal"><a href="#L-48"> 48</a></span>
+<span class="normal"><a href="#L-49"> 49</a></span>
+<span class="normal"><a href="#L-50"> 50</a></span>
+<span class="normal"><a href="#L-51"> 51</a></span>
+<span class="normal"><a href="#L-52"> 52</a></span>
+<span class="normal"><a href="#L-53"> 53</a></span>
+<span class="normal"><a href="#L-54"> 54</a></span>
+<span class="normal"><a href="#L-55"> 55</a></span>
+<span class="normal"><a href="#L-56"> 56</a></span>
+<span class="normal"><a href="#L-57"> 57</a></span>
+<span class="normal"><a href="#L-58"> 58</a></span>
+<span class="normal"><a href="#L-59"> 59</a></span>
+<span class="normal"><a href="#L-60"> 60</a></span>
+<span class="normal"><a href="#L-61"> 61</a></span>
+<span class="normal"><a href="#L-62"> 62</a></span>
+<span class="normal"><a href="#L-63"> 63</a></span>
+<span class="normal"><a href="#L-64"> 64</a></span>
+<span class="normal"><a href="#L-65"> 65</a></span>
+<span class="normal"><a href="#L-66"> 66</a></span>
+<span class="normal"><a href="#L-67"> 67</a></span>
+<span class="normal"><a href="#L-68"> 68</a></span>
+<span class="normal"><a href="#L-69"> 69</a></span>
+<span class="normal"><a href="#L-70"> 70</a></span>
+<span class="normal"><a href="#L-71"> 71</a></span>
+<span class="normal"><a href="#L-72"> 72</a></span>
+<span class="normal"><a href="#L-73"> 73</a></span>
+<span class="normal"><a href="#L-74"> 74</a></span>
+<span class="normal"><a href="#L-75"> 75</a></span>
+<span class="normal"><a href="#L-76"> 76</a></span>
+<span class="normal"><a href="#L-77"> 77</a></span>
+<span class="normal"><a href="#L-78"> 78</a></span>
+<span class="normal"><a href="#L-79"> 79</a></span>
+<span class="normal"><a href="#L-80"> 80</a></span>
+<span class="normal"><a href="#L-81"> 81</a></span>
+<span class="normal"><a href="#L-82"> 82</a></span>
+<span class="normal"><a href="#L-83"> 83</a></span>
+<span class="normal"><a href="#L-84"> 84</a></span>
+<span class="normal"><a href="#L-85"> 85</a></span>
+<span class="normal"><a href="#L-86"> 86</a></span>
+<span class="normal"><a href="#L-87"> 87</a></span>
+<span class="normal"><a href="#L-88"> 88</a></span>
+<span class="normal"><a href="#L-89"> 89</a></span>
+<span class="normal"><a href="#L-90"> 90</a></span>
+<span class="normal"><a href="#L-91"> 91</a></span>
+<span class="normal"><a href="#L-92"> 92</a></span>
+<span class="normal"><a href="#L-93"> 93</a></span>
+<span class="normal"><a href="#L-94"> 94</a></span>
+<span class="normal"><a href="#L-95"> 95</a></span>
+<span class="normal"><a href="#L-96"> 96</a></span>
+<span class="normal"><a href="#L-97"> 97</a></span>
+<span class="normal"><a href="#L-98"> 98</a></span>
+<span class="normal"><a href="#L-99"> 99</a></span>
+<span class="normal"><a href="#L-100">100</a></span>
+<span class="normal"><a href="#L-101">101</a></span>
+<span class="normal"><a href="#L-102">102</a></span>
+<span class="normal"><a href="#L-103">103</a></span>
+<span class="normal"><a href="#L-104">104</a></span>
+<span class="normal"><a href="#L-105">105</a></span>
+<span class="normal"><a href="#L-106">106</a></span>
+<span class="normal"><a href="#L-107">107</a></span>
+<span class="normal"><a href="#L-108">108</a></span>
+<span class="normal"><a href="#L-109">109</a></span>
+<span class="normal"><a href="#L-110">110</a></span>
+<span class="normal"><a href="#L-111">111</a></span>
+<span class="normal"><a href="#L-112">112</a></span>
+<span class="normal"><a href="#L-113">113</a></span>
+<span class="normal"><a href="#L-114">114</a></span>
+<span class="normal"><a href="#L-115">115</a></span>
+<span class="normal"><a href="#L-116">116</a></span>
+<span class="normal"><a href="#L-117">117</a></span>
+<span class="normal"><a href="#L-118">118</a></span>
+<span class="normal"><a href="#L-119">119</a></span>
+<span class="normal"><a href="#L-120">120</a></span>
+<span class="normal"><a href="#L-121">121</a></span>
+<span class="normal"><a href="#L-122">122</a></span>
+<span class="normal"><a href="#L-123">123</a></span>
+<span class="normal"><a href="#L-124">124</a></span>
+<span class="normal"><a href="#L-125">125</a></span>
+<span class="normal"><a href="#L-126">126</a></span>
+<span class="normal"><a href="#L-127">127</a></span>
+<span class="normal"><a href="#L-128">128</a></span>
+<span class="normal"><a href="#L-129">129</a></span>
+<span class="normal"><a href="#L-130">130</a></span>
+<span class="normal"><a href="#L-131">131</a></span>
+<span class="normal"><a href="#L-132">132</a></span>
+<span class="normal"><a href="#L-133">133</a></span>
+<span class="normal"><a href="#L-134">134</a></span>
+<span class="normal"><a href="#L-135">135</a></span>
+<span class="normal"><a href="#L-136">136</a></span>
+<span class="normal"><a href="#L-137">137</a></span>
+<span class="normal"><a href="#L-138">138</a></span>
+<span class="normal"><a href="#L-139">139</a></span>
+<span class="normal"><a href="#L-140">140</a></span>
+<span class="normal"><a href="#L-141">141</a></span>
+<span class="normal"><a href="#L-142">142</a></span>
+<span class="normal"><a href="#L-143">143</a></span>
+<span class="normal"><a href="#L-144">144</a></span>
+<span class="normal"><a href="#L-145">145</a></span>
+<span class="normal"><a href="#L-146">146</a></span>
+<span class="normal"><a href="#L-147">147</a></span>
+<span class="normal"><a href="#L-148">148</a></span>
+<span class="normal"><a href="#L-149">149</a></span>
+<span class="normal"><a href="#L-150">150</a></span>
+<span class="normal"><a href="#L-151">151</a></span>
+<span class="normal"><a href="#L-152">152</a></span>
+<span class="normal"><a href="#L-153">153</a></span>
+<span class="normal"><a href="#L-154">154</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a>⚠ [18250/18264] Built KRecordKL.Phi (3.2s)
+<a id="L-2" name="L-2"></a>warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+<a id="L-3" name="L-3"></a>⚠ [18251/18264] Ran KRecordKL.Phi:irArts
+<a id="L-4" name="L-4"></a>warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+<a id="L-5" name="L-5"></a>⚠ [18252/18264] Built KRecordKL.ChainRule (3.3s)
+<a id="L-6" name="L-6"></a>warning: KRecordKL/ChainRule.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+<a id="L-7" name="L-7"></a>warning: KRecordKL/ChainRule.lean:42:0: automatically included section variable(s) unused in theorem `KRecordKL.block_identity`:
+<a id="L-8" name="L-8"></a>  [Fintype α]
+<a id="L-9" name="L-9"></a>  [DecidableEq α]
+<a id="L-10" name="L-10"></a>consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+<a id="L-11" name="L-11"></a>  omit [Fintype α] [DecidableEq α] in theorem ...
+<a id="L-12" name="L-12"></a>
+<a id="L-13" name="L-13"></a>Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+<a id="L-14" name="L-14"></a>⚠ [18253/18264] Ran KRecordKL.ChainRule:irArts
+<a id="L-15" name="L-15"></a>warning: KRecordKL/ChainRule.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+<a id="L-16" name="L-16"></a>✖ [18254/18264] Building KRecordKL.LargeS (4.1s)
+<a id="L-17" name="L-17"></a>warning: KRecordKL/LargeS.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+<a id="L-18" name="L-18"></a>trace: .&gt; LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/LargeS.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/LargeS.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/LargeS.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/LargeS.c --setup $RUN/lean/.lake/build/ir/KRecordKL/LargeS.setup.json --json
+<a id="L-19" name="L-19"></a>info: KRecordKL/LargeS.lean:54:2: Try this:
+<a id="L-20" name="L-20"></a>  [apply] ring_nf
+<a id="L-21" name="L-21"></a>  
+<a id="L-22" name="L-22"></a>  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+<a id="L-23" name="L-23"></a>    
+<a id="L-24" name="L-24"></a>  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<a id="L-25" name="L-25"></a>error: KRecordKL/LargeS.lean:52:68: unsolved goals
+<a id="L-26" name="L-26"></a>n : ℝ
+<a id="L-27" name="L-27"></a>⊢ True ∨ -1 + n = 0
+<a id="L-28" name="L-28"></a>error: KRecordKL/LargeS.lean:64:2: No goals to be solved
+<a id="L-29" name="L-29"></a>error: KRecordKL/LargeS.lean:70:2: No goals to be solved
+<a id="L-30" name="L-30"></a>✖ [18256/18264] Building KRecordKL.PropB (4.2s)
+<a id="L-31" name="L-31"></a>warning: KRecordKL/PropB.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+<a id="L-32" name="L-32"></a>trace: .&gt; LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/PropB.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/PropB.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/PropB.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/PropB.c --setup $RUN/lean/.lake/build/ir/KRecordKL/PropB.setup.json --json
+<a id="L-33" name="L-33"></a>error: KRecordKL/PropB.lean:73:15: Unknown identifier `lt_or_le`
+<a id="L-34" name="L-34"></a>error: KRecordKL/PropB.lean:73:34: Tactic `rcases` failed: `x✝ : ?m.138` is not an inductive datatype
+<a id="L-35" name="L-35"></a>warning: KRecordKL/PropB.lean:116:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+<a id="L-36" name="L-36"></a>If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+<a id="L-37" name="L-37"></a>```
+<a id="L-38" name="L-38"></a>open Lean.Parser.Tactic in
+<a id="L-39" name="L-39"></a>macro "push_neg" cfg:optConfig loc:(location)? : tactic =&gt;
+<a id="L-40" name="L-40"></a>  `(tactic| push $cfg:optConfig Not $[$loc]?)
+<a id="L-41" name="L-41"></a>```
+<a id="L-42" name="L-42"></a>warning: KRecordKL/PropB.lean:269:2: Try this: 
+<a id="L-43" name="L-43"></a>  haveI̵
+<a id="L-44" name="L-44"></a>
+<a id="L-45" name="L-45"></a>The goal is a proposition, so `have` is preferred over `haveI`.
+<a id="L-46" name="L-46"></a>The difference between `have` and `haveI` is that `haveI` inlines the value.
+<a id="L-47" name="L-47"></a>But this is not relevant for proofs because of proof irrelevance.
+<a id="L-48" name="L-48"></a>
+<a id="L-49" name="L-49"></a>Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<a id="L-50" name="L-50"></a>error: KRecordKL/PropB.lean:270:13: Tactic `rewrite` failed: motive is not type correct:
+<a id="L-51" name="L-51"></a>  fun _a =&gt; _a &lt; log (∫ (y : ℝ), rexp (-d * (I.φ y - ∫ (z : ℝ), I.φ z ∂I.ν)) ∂I.ν)
+<a id="L-52" name="L-52"></a>Error: Application type mismatch: The argument
+<a id="L-53" name="L-53"></a>  I
+<a id="L-54" name="L-54"></a>has type
+<a id="L-55" name="L-55"></a>  PropBInput d (D s) (D s')
+<a id="L-56" name="L-56"></a>but is expected to have type
+<a id="L-57" name="L-57"></a>  PropBInput d (D s) _a
+<a id="L-58" name="L-58"></a>in the application
+<a id="L-59" name="L-59"></a>  I.ν
+<a id="L-60" name="L-60"></a>
+<a id="L-61" name="L-61"></a>Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a =&gt; ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+<a id="L-62" name="L-62"></a>
+<a id="L-63" name="L-63"></a>Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+<a id="L-64" name="L-64"></a>
+<a id="L-65" name="L-65"></a>D : ℝ → ℝ
+<a id="L-66" name="L-66"></a>d : ℝ
+<a id="L-67" name="L-67"></a>hd : d ≠ 0
+<a id="L-68" name="L-68"></a>hin : ∀ (s s' : ℝ), 0 ≤ s → s &lt; s' → Nonempty (PropBInput d (D s) (D s'))
+<a id="L-69" name="L-69"></a>s : ℝ
+<a id="L-70" name="L-70"></a>hs : s ∈ Ici 0
+<a id="L-71" name="L-71"></a>s' : ℝ
+<a id="L-72" name="L-72"></a>x✝ : s' ∈ Ici 0
+<a id="L-73" name="L-73"></a>hss' : s &lt; s'
+<a id="L-74" name="L-74"></a>I : PropBInput d (D s) (D s')
+<a id="L-75" name="L-75"></a>this : IsProbabilityMeasure I.ν
+<a id="L-76" name="L-76"></a>⊢ D s' &lt; log (∫ (y : ℝ), rexp (-d * (I.φ y - ∫ (z : ℝ), I.φ z ∂I.ν)) ∂I.ν)
+<a id="L-77" name="L-77"></a>error: KRecordKL/PropB.lean:282:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+<a id="L-78" name="L-78"></a>  deriv (φ - fun x =&gt; x) x
+<a id="L-79" name="L-79"></a>in the target expression
+<a id="L-80" name="L-80"></a>  0 &lt; deriv (φ - id) x
+<a id="L-81" name="L-81"></a>
+<a id="L-82" name="L-82"></a>φ : ℝ → ℝ
+<a id="L-83" name="L-83"></a>K : Set ℝ
+<a id="L-84" name="L-84"></a>hK : Convex ℝ K
+<a id="L-85" name="L-85"></a>hc : ContinuousOn φ K
+<a id="L-86" name="L-86"></a>hdiff : DifferentiableOn ℝ φ (interior K)
+<a id="L-87" name="L-87"></a>hd : ∀ x ∈ interior K, 1 &lt; deriv φ x
+<a id="L-88" name="L-88"></a>x : ℝ
+<a id="L-89" name="L-89"></a>hx : x ∈ interior K
+<a id="L-90" name="L-90"></a>hφd : DifferentiableAt ℝ φ x
+<a id="L-91" name="L-91"></a>h : deriv (φ - fun x =&gt; x) x = deriv φ x - 1
+<a id="L-92" name="L-92"></a>⊢ 0 &lt; deriv (φ - id) x
+<a id="L-93" name="L-93"></a>✖ [18258/18264] Building KRecordKL.Bounds (3.4s)
+<a id="L-94" name="L-94"></a>trace: .&gt; LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/Bounds.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/Bounds.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/Bounds.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/Bounds.c --setup $RUN/lean/.lake/build/ir/KRecordKL/Bounds.setup.json --json
+<a id="L-95" name="L-95"></a>error: KRecordKL/Bounds.lean:262:13: Unknown identifier `le_or_lt`
+<a id="L-96" name="L-96"></a>error: KRecordKL/Bounds.lean:262:53: Tactic `rcases` failed: `x✝ : ?m.279` is not an inductive datatype
+<a id="L-97" name="L-97"></a>✖ [18260/18264] Building KRecordKL.CorollaryD (3.6s)
+<a id="L-98" name="L-98"></a>trace: .&gt; LEAN_PATH=$RUN/lean/.lake/packages/Cli/.lake/build/lib/lean:$RUN/lean/.lake/packages/batteries/.lake/build/lib/lean:$RUN/lean/.lake/packages/Qq/.lake/build/lib/lean:$RUN/lean/.lake/packages/aesop/.lake/build/lib/lean:$RUN/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:$RUN/lean/.lake/packages/importGraph/.lake/build/lib/lean:$RUN/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:$RUN/lean/.lake/packages/plausible/.lake/build/lib/lean:$RUN/lean/.lake/packages/mathlib/.lake/build/lib/lean:$RUN/lean/.lake/build/lib/lean $RUN/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean $RUN/lean/KRecordKL/CorollaryD.lean -o $RUN/lean/.lake/build/lib/lean/KRecordKL/CorollaryD.olean -i $RUN/lean/.lake/build/lib/lean/KRecordKL/CorollaryD.ilean -c $RUN/lean/.lake/build/ir/KRecordKL/CorollaryD.c --setup $RUN/lean/.lake/build/ir/KRecordKL/CorollaryD.setup.json --json
+<a id="L-99" name="L-99"></a>info: KRecordKL/CorollaryD.lean:109:2: Try this:
+<a id="L-100" name="L-100"></a>  [apply] ring_nf
+<a id="L-101" name="L-101"></a>  
+<a id="L-102" name="L-102"></a>  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+<a id="L-103" name="L-103"></a>    
+<a id="L-104" name="L-104"></a>  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<a id="L-105" name="L-105"></a>error: KRecordKL/CorollaryD.lean:94:82: unsolved goals
+<a id="L-106" name="L-106"></a>case e'_9
+<a id="L-107" name="L-107"></a>n m s : ℝ
+<a id="L-108" name="L-108"></a>Gn Gm J : ℝ → ℝ
+<a id="L-109" name="L-109"></a>hs : 0 &lt; s
+<a id="L-110" name="L-110"></a>hGn : HasDerivAt Gn (-(s ^ (n - 1) * rexp (-s))) s
+<a id="L-111" name="L-111"></a>hGm : HasDerivAt Gm (-(s ^ (m - 1) * rexp (-s))) s
+<a id="L-112" name="L-112"></a>hJ : HasDerivAt J (-(s ^ (n - 1) * rexp (-s) * log s)) s
+<a id="L-113" name="L-113"></a>hGnpos : 0 &lt; Gn s
+<a id="L-114" name="L-114"></a>hGmpos : 0 &lt; Gm s
+<a id="L-115" name="L-115"></a>hq : HasDerivAt (Gm / Gn) ((-(s ^ (m - 1) * rexp (-s)) * Gn s - Gm s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2) s
+<a id="L-116" name="L-116"></a>hlog :
+<a id="L-117" name="L-117"></a>  HasDerivAt (fun y =&gt; log ((Gm / Gn) y))
+<a id="L-118" name="L-118"></a>    ((-(s ^ (m - 1) * rexp (-s)) * Gn s - Gm s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2 / (Gm / Gn) s) s
+<a id="L-119" name="L-119"></a>hJq :
+<a id="L-120" name="L-120"></a>  HasDerivAt (fun y =&gt; (n - m) * (J / Gn) y)
+<a id="L-121" name="L-121"></a>    ((n - m) * ((-(s ^ (n - 1) * rexp (-s) * log s) * Gn s - J s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2)) s
+<a id="L-122" name="L-122"></a>hD :
+<a id="L-123" name="L-123"></a>  HasDerivAt ((fun y =&gt; log ((Gm / Gn) y)) + fun y =&gt; (n - m) * (J / Gn) y)
+<a id="L-124" name="L-124"></a>    ((-(s ^ (m - 1) * rexp (-s)) * Gn s - Gm s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2 / (Gm / Gn) s +
+<a id="L-125" name="L-125"></a>      (n - m) * ((-(s ^ (n - 1) * rexp (-s) * log s) * Gn s - J s * -(s ^ (n - 1) * rexp (-s))) / Gn s ^ 2))
+<a id="L-126" name="L-126"></a>    s
+<a id="L-127" name="L-127"></a>h1 : s ^ (n - 1) ≠ 0
+<a id="L-128" name="L-128"></a>h2 : s ^ (m - 1) ≠ 0
+<a id="L-129" name="L-129"></a>he : rexp (-s) ≠ 0
+<a id="L-130" name="L-130"></a>hGn' : Gn s ≠ 0
+<a id="L-131" name="L-131"></a>hGm' : Gm s ≠ 0
+<a id="L-132" name="L-132"></a>⊢ -(Gn s * n * s ^ (-1 + n) * Gm s * log s) + Gn s * s ^ (-1 + n) * Gm s + Gn s * s ^ (-1 + n) * Gm s * m * log s -
+<a id="L-133" name="L-133"></a>          Gn s ^ 2 * s ^ (-1 + m) +
+<a id="L-134" name="L-134"></a>        n * s ^ (-1 + n) * Gm s * J s -
+<a id="L-135" name="L-135"></a>      s ^ (-1 + n) * Gm s * m * J s =
+<a id="L-136" name="L-136"></a>    -(Gn s * n * s ^ (-1 + n) * Gm s * log s) + Gn s * s ^ (-1 + n) * Gm s * m * log s -
+<a id="L-137" name="L-137"></a>            Gn s * Gm s * s ^ (-1 + m) * ((Gm / Gn) s)⁻¹ +
+<a id="L-138" name="L-138"></a>          n * s ^ (-1 + n) * Gm s * J s -
+<a id="L-139" name="L-139"></a>        s ^ (-1 + n) * Gm s * m * J s +
+<a id="L-140" name="L-140"></a>      s ^ (-1 + n) * Gm s ^ 2 * ((Gm / Gn) s)⁻¹
+<a id="L-141" name="L-141"></a>warning: KRecordKL/CorollaryD.lean:143:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+<a id="L-142" name="L-142"></a>If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+<a id="L-143" name="L-143"></a>```
+<a id="L-144" name="L-144"></a>open Lean.Parser.Tactic in
+<a id="L-145" name="L-145"></a>macro "push_neg" cfg:optConfig loc:(location)? : tactic =&gt;
+<a id="L-146" name="L-146"></a>  `(tactic| push $cfg:optConfig Not $[$loc]?)
+<a id="L-147" name="L-147"></a>```
+<a id="L-148" name="L-148"></a>Some required targets logged failures:
+<a id="L-149" name="L-149"></a>- KRecordKL.LargeS
+<a id="L-150" name="L-150"></a>- KRecordKL.PropB
+<a id="L-151" name="L-151"></a>- KRecordKL.Bounds
+<a id="L-152" name="L-152"></a>- KRecordKL.CorollaryD
+<a id="L-153" name="L-153"></a>error: build failed
+<a id="L-154" name="L-154"></a>BUILD_EXIT 1
+</code></pre></div></td></tr></table></div>
+</div></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../../search-index.js"></script><script src="../../../assets/search.js"></script></body></html>

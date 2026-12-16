@@ -1,0 +1,30 @@
+key,value
+krecord_kl,1.0.0
+git_commit,a57b947db91d333f5cc1d90a6f34dd891975904d
+git_code_state,clean
+src_sha256,1dbb185fa9b45cc5bdbfd948c3df574642688461961374f704251b424ef6c9f7
+platform,Windows-10-10.0.26200-SP0
+python,3.11.16
+numpy,2.4.6
+scipy,1.17.1
+mpmath,1.3.0
+pandas,2.3.3
+matplotlib,3.11.2
+rdata,1.1.0
+data:fort_collins_precip,"sha256 268f5d2b607437c49fd63f17978763bea6bfbc85c062ca3975e5550ce162e969 (cache/raw/fort_collins_precip/extRemes_2.2-1.tar.gz, 2.2-1)"
+data:ghcn_daily,"sha256 76c0ac99f575a4de6da3c3c716fc097f338c22e16963e28988cbc96c2283b1e6 (cache/processed/ghcn_daily.csv, 2025-12-31)"
+data:usgs_daily,"sha256 305484dd6e4400b16421dbbe0b9d4634fcbfeeca3ed4c0b942299988f8063594 (cache/processed/usgs_daily.csv, 2025-09-30)"
+data:venice,"sha256 1ad134cc33b53d1240d0fdec771dbfb1dd29e329ca535c2a9f03cb35b0681b78 (cache/raw/venice/evd_2.3-7.1.tar.gz, 2.3-7.1)"
+root_seed,20261202
+mode,full
+data,real
+fixed:levels,Fort Collins 2.0 3.0 in; Venice 140 160 cm; TMAX 35 37 deg C; Central Park PRCP 100 150 mm; Potomac 100000 200000 ft3/s
+fixed:return periods,10 50 100
+fixed:horizons,10 30 years
+fixed:orders,"k = 1 2 3; pairs (2,1) (3,1); Venice J = 1 2 3"
+fixed:power study,"N = 100, slopes 0 to 0.02 SD per year in 6 steps, Gumbel noise"
+fixed:matched parents,"GEV (fitted xi, sigma), Gumbel (fitted sigma), lognormal sigma = 0.5 at Fort Collins 3.0 in"
+fixed:gate,"G1 and G2, Holm at 0.05"
+fixed:level,0.95
+start_utc,2026-12-06T15:53:30Z
+end_utc,2026-12-06T16:01:18Z

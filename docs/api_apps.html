@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference: the applications toolkit - krecord-kl documentation</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/code.css"></head>
+<body data-root="../">
+<div id="archnavbar"><a class="logo" href="../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../index.html">Main page</a></li><li><a href="theory.html">Theory</a></li><li><a href="api.html">Library</a></li><li><a href="apps.html">Applications</a></li><li><a href="../data/README.html">Data</a></li><li><a href="verification.html">Verification</a></li><li><a href="../results-index.html">Results</a></li><li><a href="../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../index.html">krecord-kl</a></li><li><a href="index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="numerics.html">Numerical methods and measured accuracy</a></li><li><a href="methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="api.html">API reference</a></li><li class=cur><a href="api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../data/README.html">Data for the applications toolkit</a></li><li><a href="../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="decisions.html">Decision log</a></li><li><a href="reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../results-index.html">Result files</a></li><li><a href="../figures.html">Figure gallery</a></li><li><a href="../source.html">Source code</a></li><li><a href="../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../index.html">Main page</a> / <a href="index.html">docs/</a></div><h1 class="firstHeading">API reference: the applications toolkit</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">docs/api_apps.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="api.html">API reference</a></li><li><a href="../modules.html">Module outline</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#krecord_klappssequences"><span class="tocnumber">1</span> krecord_kl.apps.sequences</a></li><li><a href="#krecord_klappscoords"><span class="tocnumber">2</span> krecord_kl.apps.coords</a></li><li><a href="#krecord_klappstransforms"><span class="tocnumber">3</span> krecord_kl.apps.transforms</a></li><li><a href="#krecord_klappschecks"><span class="tocnumber">4</span> krecord_kl.apps.checks</a></li><li><a href="#krecord_klappsfitting"><span class="tocnumber">5</span> krecord_kl.apps.fitting</a></li><li><a href="#krecord_klappsextremes"><span class="tocnumber">6</span> krecord_kl.apps.extremes</a></li><li><a href="#krecord_klappsinsurance"><span class="tocnumber">7</span> krecord_kl.apps.insurance</a></li><li><a href="#krecord_klappsdesign"><span class="tocnumber">8</span> krecord_kl.apps.design</a></li><li><a href="#krecord_klappsstudies"><span class="tocnumber">9</span> krecord_kl.apps.studies</a></li><li><a href="#krecord_klappsdataregistry"><span class="tocnumber">10</span> krecord_kl.apps.data.registry</a></li><li><a href="#krecord_klappsdatafetch"><span class="tocnumber">11</span> krecord_kl.apps.data.fetch</a></li><li><a href="#krecord_klappsdatareaders"><span class="tocnumber">12</span> krecord_kl.apps.data.readers</a></li><li><a href="#krecord_klappsdataprovenance"><span class="tocnumber">13</span> krecord_kl.apps.data.provenance</a></li><li><a href="#krecord_klappsreport"><span class="tocnumber">14</span> krecord_kl.apps.report</a></li><li><a href="#krecord_klappscasescommon"><span class="tocnumber">15</span> krecord_kl.apps.cases.common</a></li><li><a href="#krecord_klappscli"><span class="tocnumber">16</span> krecord_kl.apps.cli</a></li></ol></div>
+<p>Generated by <code>scripts/gen_api_apps.py</code> from the signatures and docstrings of <code>krecord_kl.apps</code>; do not edit by hand. The user guide is <code>docs/apps.md</code>; the mathematics is <code>docs/theory.md</code> §11.</p>
+<h2 id="krecord_klappssequences"><code>krecord_kl.apps.sequences</code></h2>
+<p>Record sequences: extraction, simulation, record-count laws (R1, R2).</p>
+<ul>
+<li><strong><code>CensoredCountError(...)</code></strong> (class). A records-only count was requested from a sequence without a declared pass-t rule.</li>
+<li><strong><code>RecordSequence</code></strong> (dataclass). Fields: values, times, survivors, k, kind, n_obs, n_exact, ties, n_tied, stopping.</li>
+<li><strong><code>coordinate_spacings(seq, parent)</code></strong> (function). Spacings of the record values on the coordinate scale, the first measured from 0 (R1).</li>
+<li><strong><code>count_before_passing(seq, t)</code></strong> (function). Number of k-record values at or below t (upper) or above t (lower): the records not beyond t, with the tie convention of the sample coordinate (a lower record value equal to t lies beyond t).</li>
+<li><strong><code>expected_record_count(N, k=1)</code></strong> (function). E(number of k-record values among N i.i.d. continuous observations) = 1 + sum_{i=k+1}^N k/i.</li>
+<li><strong><code>extract_k_records(x, k=1, kind='upper', ties='strict')</code></strong> (function). k-record values of an observed series (stopping rule ("fixed", None)).</li>
+<li><strong><code>passes(value, t, kind)</code></strong> (function). Whether a value lies beyond t, the one tie convention of the toolkit (review finding M27).</li>
+<li><strong><code>record_count_pmf(N, k=1)</code></strong> (function). Exact Poisson-binomial law of the number of k-record values (R2), by convolution.</li>
+<li><strong><code>record_count_variance(N, k=1)</code></strong> (function). Variance of the number of k-record values: sum_{i=k+1}^N (k/i)(1 - k/i).</li>
+<li><strong><code>simulate_record_values(parent, k, R, *, n_records=None, until_passing=None, kind='upper', rng, max_records=1000000)</code></strong> (function). Record values only, from the Poisson process of R1.</li>
+<li><strong><code>simulate_sequences(parent, k, R, *, until_passing=None, n_obs=None, kind='upper', rng, max_obs=10000000)</code></strong> (function). Observation-level simulation: draws with parent.rvs in blocks of 4096 and extracts records.</li>
+</ul>
+<h2 id="krecord_klappscoords"><code>krecord_kl.apps.coords</code></h2>
+<p>Coordinates s, u and mu with intervals (R3, R4).</p>
+<ul>
+<li><strong><code>Coordinate</code></strong> (dataclass). Fields: kind, value, ci_low, ci_high, level, method, t, k, prob, prob_ci, n_events, exposure, notes.</li>
+<li><strong><code>Quantile</code></strong> (dataclass). Fields: q, estimate, ci, ranks, level, note.</li>
+<li><strong><code>coord_bootstrap(x, t, k=1, kind='upper', level=0.95, B=999, *, rng)</code></strong> (function). Nonparametric percentile bootstrap of the empirical coordinate (binomial redraws of the count); reported only beside the exact interval.</li>
+<li><strong><code>coord_from_counts(L, t, k=1, kind='lower', level=0.95)</code></strong> (function). Exact negative-binomial coordinate from stopping counts (design T5).</li>
+<li><strong><code>coord_from_exceedances(n_exceed, periods, t, n_total=None, level=0.95)</code></strong> (function). Poisson coordinate mu = expected number of claims above t per period: Garwood interval divided by the number of periods; with n_total, Fbar(t) among the claims by Clopper-Pearson.</li>
+<li><strong><code>coord_from_fit(model, t, k=1, kind='upper', level=0.95, *, fits)</code></strong> (function). Parametric-bootstrap coordinate: point value from model.parent, percentile interval over fits.replicates (method "inverted_cdf"). Replicates whose support does not reach t give the coordinate at the end of its range (s = inf, u = inf, mu = 0).</li>
+<li><strong><code>coord_from_product_limit(sf, t, k=1, kind='lower')</code></strong> (function). Coordinate from a product-limit step survival function (approximate interval).</li>
+<li><strong><code>coord_from_sample(x, t, k=1, kind='upper', level=0.95)</code></strong> (function). Exact (Clopper-Pearson) coordinate from a full sample.</li>
+<li><strong><code>coord_from_sequences(seqs, t, level=0.95)</code></strong> (function). Records-only exact coordinate: Garwood interval for the Poisson count of k-record values under a declared pass-t stopping rule (R3).</li>
+<li><strong><code>coord_from_stopping_counts(seqs, t, level=0.95)</code></strong> (function). Extracts the stopping counts L_j from sequences with times and a pass-t rule covering t, and calls coord_from_counts.</li>
+<li><strong><code>coord_value_from_parent(parent, t, k=1, kind='upper', nu=None)</code></strong> (function). The coordinate of a known parent: s_of_t, u_of_t, or nu * sf(t).</li>
+<li><strong><code>quantile_from_sample(x, q, level=0.95)</code></strong> (function). Sample q-quantile with the distribution-free order-statistic interval [X_(l), X_(u)], l = binom.ppf(a/2, N, q), u = binom.ppf(1 - a/2, N, q) + 1; it exists only if 1 &lt;= l and u &lt;= N.</li>
+</ul>
+<h2 id="krecord_klappstransforms"><code>krecord_kl.apps.transforms</code></h2>
+<p>Measures from coordinates (Propositions A, A', B', E).</p>
+<ul>
+<li><strong><code>MeasureEstimate</code></strong> (dataclass). Fields: n, m, kind, value, ci_low, ci_high, level, coord, cond_prob_n, cond_prob_m, kappa, h_tot, statement.</li>
+<li><strong><code>conditioning_probability(a, c, kind='upper')</code></strong> (function). Probability of the conditioning event under index a at coordinate c: P(U_a &gt; c) (upper), P(U_a &lt; c) (lower), P(G_a &lt; mu) (poisson).</li>
+<li><strong><code>inversion_condition(n, m, c, kind='upper', k=1)</code></strong> (function). kappa = |d ln p / d ln h| at coordinate c; NaN at a coordinate of 0 or inf.</li>
+<li><strong><code>lower_residual_kl(parent, n, m, k, t)</code></strong> (function). Residual measure of lower k-records on the t scale: D_past(n, m, u(t)).</li>
+<li><strong><code>measure_from_coord(coord, n, m)</code></strong> (function). The measure with its end-point interval, the conditioning probabilities of both indices at the point value, kappa, H_tot and the fixed sentence of the kind.</li>
+<li><strong><code>measure_value(n, m, c, kind='upper')</code></strong> (function). D_{n,m}(c) for the upper kind, D_past_{n,m}(c) for the lower and poisson kinds, including the coordinates 0 and inf.</li>
+<li><strong><code>retention_from_coord(coord, r1, r2)</code></strong> (function). Retention measure of treaties r1 and r2: measure_from_coord with ranks r1 + 1 and r2 + 1.</li>
+<li><strong><code>retention_kl(r1, r2, mu)</code></strong> (function). D_past(r1 + 1, r2 + 1, mu): the data-free retention measure of treaties r1 and r2 (R6).</li>
+<li><strong><code>return_period_measure(n, m, k, T)</code></strong> (function). D(n, m, k ln T): the measure at the T-year return level, whatever the data.</li>
+<li><strong><code>threshold_sensitivity(kappa, t, parent)</code></strong> (function). (dt/d ln h, relative form) = (kappa / hazard(t), kappa / (t hazard(t)) or None for t &lt;= 0).</li>
+</ul>
+<h2 id="krecord_klappschecks"><code>krecord_kl.apps.checks</code></h2>
+<p>Primary gate, record statistics, ties, matched parents.</p>
+<ul>
+<li><strong><code>GateResult</code></strong> (dataclass). Fields: tests, adjusted, alpha, verdict, notes.</li>
+<li><strong><code>NullCache()</code></strong> (class). Permutation nulls keyed by (statistic, N, k, B), each seeded from its key, so that results do not depend on the order in which series are processed. Used only for untied data.</li>
+<li><strong><code>StatResult</code></strong> (dataclass). Fields: name, statistic, p_value, alternative, n, null, details.</li>
+<li><strong><code>gate(x, time=None, alpha=0.05, B=9999, *, rng, cache=None, extra=(), within_period_orders=0)</code></strong> (function). The primary gate: G1 and, when the order within the series is defined, G2, plus any extra tests, in one Holm family. Verdict "rejected" if any adjusted p-value is &lt;= alpha.</li>
+<li><strong><code>holm(p_values)</code></strong> (function). Holm step-down adjusted p-values, in the input order.</li>
+<li><strong><code>lag1_rank_test(x, B=9999, *, rng, cache=None, _null=None)</code></strong> (function). G2: two-sided test of the lag-1 rank autocorrelation, the Pearson correlation of the ranks (average ranks for ties) of consecutive observations. N &lt;= 500: randomisation p-value; N &gt; 500: normal approximation with mean and variance from 999 permutations.</li>
+<li><strong><code>mann_kendall_test(x, time=None, B=9999, *, rng, cache=None)</code></strong> (function). G1: two-sided Mann-Kendall test, Kendall's tau-b between x and time (default 1..N).</li>
+<li><strong><code>matched_parents(t, p, families, kind='upper', nu=None)</code></strong> (function). One parent per (family, settings) with Fbar(t) = p (upper), F(t) = p (lower) or nu Fbar(t) = p (poisson; p is mu and nu is required). The settings fix every parameter but the solved one.</li>
+<li><strong><code>poisson_dispersion_test(counts, B=9999, *, rng)</code></strong> (function). Dispersion of counts per period: sum (n_i - mean)^2 / mean against its exact conditional law given the total (equal-probability multinomial), by B draws. Alternative: overdispersion.</li>
+<li><strong><code>record_count_orders(x, time, k=1, kind='upper', direction='forward', ties='strict', B=9999, M=200, *, rng)</code></strong> (function). record_count_test when observations sharing a time have no known order (claims of one year, of one day). Rows are sorted by time and, M times, put in a random order within each group of equal times. The null does not depend on the order and is computed once (exact for untied x, B permutations otherwise). Statistic: the median count over the M orders; p-value: the largest two-sided p-value over them (conservative, as for G2). Descriptive.</li>
+<li><strong><code>record_count_test(x, k=1, kind='upper', direction='forward', ties='strict', B=9999, *, rng, cache=None)</code></strong> (function). Number of k-record values (one of the four Foster-Stuart counts), with a two-sided p-value: exact Poisson-binomial null for untied x (R2), permutation null with the same tie rule for tied x. Descriptive.</li>
+<li><strong><code>record_trend_test(x, k=1, ties='strict', B=9999, *, rng, cache=None)</code></strong> (function). (upper forward - upper backward) + (lower backward - lower forward), with a two-sided permutation p-value (cached for untied x). Descriptive.</li>
+<li><strong><code>spacing_test(seq, model, B=199, *, rng)</code></strong> (function). Kolmogorov-Smirnov distance of the k = 1 record spacings on the coordinate scale from Exp(1) (R1), with a parametric-bootstrap null: series of the same length simulated from the fitted model, refitted and recomputed.</li>
+<li><strong><code>stable_hash(text)</code></strong> (function). First 8 bytes of the SHA-256 of a string, read as an integer.</li>
+<li><strong><code>tie_sensitivity(test, x, resolution=None, B=200, *, rng)</code></strong> (function). Reruns a test on data jittered uniformly on +-resolution/2; returns the range of p-values. A sensitivity run only.</li>
+<li><strong><code>tie_summary(x)</code></strong> (function). Numbers of values, distinct values and tied values; the largest multiplicity; the smallest positive gap between distinct values (the resolution).</li>
+</ul>
+<h2 id="krecord_klappsfitting"><code>krecord_kl.apps.fitting</code></h2>
+<p>Parent fits, record likelihoods, bootstraps.</p>
+<ul>
+<li><strong><code>BootstrapFits</code></strong> (dataclass). Fields: model, replicates, n_requested, n_failed.</li>
+<li><strong><code>FittedModel</code></strong> (dataclass). Fields: family, params, parent, loglik, n, method, converged, cov, se, refit, sample, notes.</li>
+<li><strong><code>SplicedGPD(x, threshold, xi, sigma)</code></strong> (class). Empirical below the threshold u (log-linear between knots), GPD above it.</li>
+<li><strong><code>StepSurvival</code></strong> (dataclass). Right-continuous step survival function on the original scale, sf(x) = P(X &gt; x). Fields: x, sf, ci_low, ci_high, level.</li>
+<li><strong><code>bootstrap_fits(model, B, *, rng)</code></strong> (function). B parametric-bootstrap refits, model.refit(model.sample(rng)). Refits that raise or do not converge are counted in n_failed and excluded.</li>
+<li><strong><code>fit_from_records(seqs, family, use_times=False)</code></strong> (function). Maximum likelihood from record sequences only.</li>
+<li><strong><code>fit_gpd_tail(x, threshold, periods=None)</code></strong> (function). Spliced parent: empirical below the threshold, GPD fitted to the excesses above it.</li>
+<li><strong><code>fit_parent(x, family, floc='auto')</code></strong> (function). Maximum-likelihood fit of one family to a full sample.</li>
+<li><strong><code>fit_rlargest_gev(top, J, *, trend=False, years=None)</code></strong> (function). r-largest likelihood of Smith (1986), J_y = min(J, values available in year y).</li>
+<li><strong><code>parent_from_params(family, params)</code></strong> (function). The library parent of a family with the given parameters (mp-capable for exponential and Weibull with location 0).</li>
+<li><strong><code>period_labels(periods)</code></strong> (function). The set of periods of a claim stream: the full integer range for integer labels (so that periods without claims count), the distinct labels otherwise.</li>
+<li><strong><code>product_limit_from_records(seqs, level=0.95)</code></strong> (function). Product-limit (Kaplan-Meier) estimate from record-breaking data with survivor counts.</li>
+<li><strong><code>rlargest_location(model, year)</code></strong> (function). Location of the annual-maximum GEV of a fitted r-largest model in a given year.</li>
+</ul>
+<h2 id="krecord_klappsextremes"><code>krecord_kl.apps.extremes</code></h2>
+<p>Annual maxima, return levels, record-breaking probabilities.</p>
+<ul>
+<li><strong><code>annual_maxima(dates, values, min_fraction=0.9, year_start_month=1, return_dropped=False)</code></strong> (function). Years, maxima and valid fractions; years with fewer than min_fraction valid days are dropped. year_start_month=10 gives water years, labelled by the year in which they end.</li>
+<li><strong><code>record_break_interval(fits, current, t, L, level=0.95)</code></strong> (function).</li>
+<li><strong><code>record_break_probability(parent, current, t, L)</code></strong> (function). 1 - F(max(t, current))^L: some annual maximum within L years exceeds both t and the record.</li>
+<li><strong><code>return_level(parent, T)</code></strong> (function). The T-year level, Fbar(t_T) = 1/T: parent.cumhaz_inv(ln T).</li>
+<li><strong><code>return_level_interval(fits, T, level=0.95)</code></strong> (function). Percentile interval of the replicates' return levels (approximate).</li>
+<li><strong><code>return_level_profile_interval(x, model, T, level=0.95, *, max_scale=50.0)</code></strong> (function). Profile-likelihood interval of the GEV T-year level (optional item O2 of the applications design).</li>
+<li><strong><code>true_exceedance_at_estimate(model, fits, T)</code></strong> (function). For each replicate, the original fit's survival at the replicate's T-year level.</li>
+</ul>
+<h2 id="krecord_klappsinsurance"><code>krecord_kl.apps.insurance</code></h2>
+<p>ECOMOR and LCR treaties (R6, R7).</p>
+<ul>
+<li><strong><code>Premium</code></strong> (dataclass). Fields: r, treaty, mean, sd, median, q90, mc_se_mean, mc_se_median, p_fewer, xi, note, xi_upper.</li>
+<li><strong><code>ecomor_payout(top, r)</code></strong> (function). sum_{i&lt;=r} (X_(i) - X_(r+1)); with fewer than r + 1 claims the retention is 0.</li>
+<li><strong><code>ecomor_premium(parent, nu, r_max, n_periods=200000, xi=None, *, rng, xi_upper=None)</code></strong> (function). One simulation of the top r_max + 1 claims gives every order r &lt;= r_max for both treaties.</li>
+<li><strong><code>lcr_payout(top, r)</code></strong> (function). sum_{i&lt;=r} X_(i).</li>
+<li><strong><code>period_order_statistics(sizes, periods, r)</code></strong> (function). (labels, top, counts): top is a (Y, r + 1) array of the largest claims of each period in decreasing order, NaN where a period has fewer claims.</li>
+<li><strong><code>simulate_top_claims(parent, nu, r, n_periods, *, rng, chunk=50000)</code></strong> (function). Top r + 1 claims of n_periods periods with Poisson(nu) claims: X_(j) = cumhaz_inv(ln nu - ln G_j) while G_j &lt; nu, NaN otherwise; G_j cumulative sums of Exp(1) draws. Chunked.</li>
+<li><strong><code>year_block_bootstrap(sizes, periods, B, *, rng)</code></strong> (function). B data sets made of whole periods drawn with replacement, relabelled 0..Y-1.</li>
+</ul>
+<h2 id="krecord_klappsdesign"><code>krecord_kl.apps.design</code></h2>
+<p>Data-free design calculations (R8-R10).</p>
+<ul>
+<li><strong><code>Radius</code></strong> (dataclass). Fields: n, m, eps, h_tot_nm, h_tot_mn, s_nm, s_mn, s_two_sided, s_asym, cond_prob_n, cond_prob_m, tv_bound, note.</li>
+<li><strong><code>ReplicateBound</code></strong> (dataclass). Fields: n, m, s, alpha, beta, p_n, p_m, values_only, planning_sequences, k_indicator, sequences_indicator, sequences_all_values.</li>
+<li><strong><code>Threshold</code></strong> (dataclass). Fields: h, n, m, k, s_star, p_star, kappa, t_star, dt_dlnh, note.</li>
+<li><strong><code>binary_kl(a, c)</code></strong> (function). b(a || c) = a ln(a/c) + (1 - a) ln((1 - a)/(1 - c)), in nats, for a, c in [0, 1].</li>
+<li><strong><code>efficiency_table(p_values, k=1)</code></strong> (function). R9 variance ratios at equal numbers of observations: records-only ln(1/p)/(1 - p), and 1 for the stopping-count design.</li>
+<li><strong><code>index_offset_table(n_values, j_values, s_values)</code></strong> (function). Log-score penalty D_{n+j,n}(s) of assuming index n when the true index is n + j (Q4.7).</li>
+<li><strong><code>indistinguishability_radius(n, m, eps)</code></strong> (function). One-sided radii (0 when that direction's H_tot &lt;= eps; invert_D is then not called), the two-sided radius, the asymptote |n - m|/sqrt(2 eps), and the conditioning probabilities at the two-sided radius.</li>
+<li><strong><code>np_test_size(n, m, s, alpha=0.05, beta=0.05, sims=20000, *, rng, n_max=100000, chunk=1000000, r_min=None)</code></strong> (function). Smallest number R of residual values (scheme (a) of R8) at which the Neyman-Pearson test of index n against index m reaches type I error alpha under n and type II error at most beta under m, by simulation (optional item O3 of the applications design).</li>
+<li><strong><code>pinsker_tv_bound(h)</code></strong> (function). Total-variation bound sqrt(h/2) (Pinsker).</li>
+<li><strong><code>replicates_lower_bound(n, m, s, alpha=0.05, beta=0.05)</code></strong> (function). Necessary numbers of replicate units (R8) for the three observation schemes.</li>
+<li><strong><code>return_period_table(pairs, k_values, T_values)</code></strong> (function). Data-free rows D_{n,m}(k ln T) with H_tot and both conditioning probabilities.</li>
+<li><strong><code>threshold_for_information(h, n, m, k=1, parent=None)</code></strong> (function). s* = invert_D(n, m, h), p* = exp(-s<em>/k), kappa = condition_number(n, m, k, s</em>, h); with a parent, t* = parent.cumhaz_inv(s<em>/k) and dt</em>/d ln h. Upper residual measure only. Issues ConditioningWarning when kappa &gt; 1e6.</li>
+<li><strong><code>tk_isolines(parent, s_levels, k_values)</code></strong> (function). Points of the isolines s = k Lambda(t) in the (t, k) plane: t = parent.cumhaz_inv(s/k).</li>
+</ul>
+<h2 id="krecord_klappsstudies"><code>krecord_kl.apps.studies</code></h2>
+<p>Simulation studies of designs, coverage and power.</p>
+<ul>
+<li><strong><code>CoverageRow</code></strong> (dataclass). Fields: route, cell, reps, coverage, coverage_se, mean_width.</li>
+<li><strong><code>DesignRun</code></strong> (dataclass). Fields: design, parent, t, size, loaded_mean, destroyed_mean, rel_rmse, coverage, coverage_se, mean_width, n_failed, n_too_few.</li>
+<li><strong><code>coverage_study(route, cells, reps, *, rng, B=None)</code></strong> (function). Coverage of the true coordinate (or level) by each route's interval, with its Monte Carlo standard error. By monotonicity, the coverage of the measure interval equals that of the coordinate interval. mean_width is the mean width of the probability interval (the mu interval for "garwood-mu", the level interval for "gev-return-level").</li>
+<li><strong><code>power_study(N, slopes, reps, k_values, *, rng, cache)</code></strong> (function). Rejection rates at 0.05 of G1, the upper forward record-count test and the record trend test, for Gumbel noise plus a linear trend of <code>slope</code> standard deviations per observation.</li>
+<li><strong><code>simulate_destructive_designs(parent, t, designs, sizes, reps, *, rng)</code></strong> (function). Simulates the destructive-test designs (lower tail, F(t) the target): T1 Weibull MLE of N strengths; T2 binomial proof test; T3 record-breaking with survivor counts (product limit, and "T3/ML" the parametric fit with times); T4 Poisson count of lower records ("T4/ML" the values-only fit, RMSE only); T5 inverse-sampling proof test (geometric counts).</li>
+</ul>
+<h2 id="krecord_klappsdataregistry"><code>krecord_kl.apps.data.registry</code></h2>
+<p>Registered data sets and manifest rows.</p>
+<ul>
+<li><strong><code>DataDrift(...)</code></strong> (class). The authority file of a data set no longer matches its pinned SHA-256.</li>
+<li><strong><code>DataMissing(...)</code></strong> (class). A data set is not in the cache (run <code>data fetch</code>).</li>
+<li><strong><code>DatasetSpec</code></strong> (dataclass). Fields: id, title, area, required, access, locator, host, citation, terms, variables, known_issues.</li>
+<li><strong><code>ManifestRow</code></strong> (dataclass). Fields: dataset_id, file, role, authority, source_url, access_method, version_or_end, retrieved_utc, bytes, md5_published, sha256, rows, columns, licence_field, licence_source, citation, transform, status.</li>
+</ul>
+<h2 id="krecord_klappsdatafetch"><code>krecord_kl.apps.data.fetch</code></h2>
+<p>Download, verification and loading.</p>
+<ul>
+<li><strong><code>fetch(dataset_id, cache=DEFAULT_CACHE, *, refresh=False, accept_drift=False, timeout=60.0)</code></strong> (function). Downloads (or verifies) one data set; returns its manifest rows.</li>
+<li><strong><code>fetch_all(cache=DEFAULT_CACHE, *, required_only=False, **kw)</code></strong> (function). Fetches every data set (or the required ones); failures are returned, not raised.</li>
+<li><strong><code>load(dataset_id, cache=DEFAULT_CACHE)</code></strong> (function). The processed table of a cached data set as a pandas DataFrame.</li>
+<li><strong><code>verify(cache=DEFAULT_CACHE)</code></strong> (function). Problems found when checking every manifest row against its file; empty when all match.</li>
+</ul>
+<h2 id="krecord_klappsdatareaders"><code>krecord_kl.apps.data.readers</code></h2>
+<p>Readers for CRAN tarballs, .rda members, GHCN-Daily and USGS pages.</p>
+<ul>
+<li><strong><code>description_field(text, field)</code></strong> (function).</li>
+<li><strong><code>rd_sections(text)</code></strong> (function). Title, description, format, source and references of an Rd file, with markup flattened.</li>
+<li><strong><code>read_cran(tar_path, members, max_member_bytes=52428800)</code></strong> (function). Reads allowlisted members of a CRAN source tarball in memory. <code>members</code> holds exact names or glob patterns such as "&lt;pkg&gt;/data/&lt;name&gt;.*". Member names with '..' or a leading '/' are rejected; each member is capped at max_member_bytes. Nothing is extracted to disk.</li>
+<li><strong><code>read_ghcn_by_station(gz_path, station, elements, end)</code></strong> (function). Streams a GHCN-Daily by-station .csv.gz: keeps the station's rows of the given elements up to <code>end</code> (YYYY-MM-DD), drops rows with a quality flag, and scales tenths to degC or mm.</li>
+<li><strong><code>read_rda_object(raw, name, workdir)</code></strong> (function). Parses one object of an .rda/.RData member with the rdata package. The member is written to a temporary file in workdir for rdata.read_rda and deleted after parsing. R data frames and numeric vectors only; returns a pandas DataFrame.</li>
+<li><strong><code>read_usgs_ogc_csv(pages, end)</code></strong> (function). Concatenates USGS OGC API CSV pages and keeps date, value and approval status up to <code>end</code>.</li>
+<li><strong><code>transform_cran(dataset_id, df)</code></strong> (function). Raw R object -&gt; (columns, rows, description of the transform).</li>
+</ul>
+<h2 id="krecord_klappsdataprovenance"><code>krecord_kl.apps.data.provenance</code></h2>
+<p>Manifest, data cards and environment rows.</p>
+<ul>
+<li><strong><code>cards_dir(cache)</code></strong> (function).</li>
+<li><strong><code>environment_rows()</code></strong> (function). Versions and platform for provenance.csv.</li>
+<li><strong><code>manifest_path(cache)</code></strong> (function).</li>
+<li><strong><code>read_manifest(cache)</code></strong> (function).</li>
+<li><strong><code>src_tree_sha256(package=None)</code></strong> (function). Content identifier of the code: SHA-256 over the sorted list of (path, SHA-256) of the .py files of the krecord_kl package, with line endings normalised to LF. A copy without git history (an archive) can recompute it and compare it with provenance.csv (review finding O27).</li>
+<li><strong><code>write_card(cache, spec, rows, extra)</code></strong> (function). data/cards/&lt;id&gt;.md: title, source, access, licence, variables, size, issues, transform, use.</li>
+<li><strong><code>write_manifest(cache, rows)</code></strong> (function).</li>
+</ul>
+<h2 id="krecord_klappsreport"><code>krecord_kl.apps.report</code></h2>
+<p>Tables, figures, reports, lint and the output guard.</p>
+<ul>
+<li><strong><code>RawDataError(...)</code></strong> (class). A column about to be written looks like individual observations of a data set.</li>
+<li><strong><code>RawGuard(arrays, min_rows=5, min_matches=5, min_fraction=0.5)</code></strong> (class). Tripwire against committing observations verbatim: a numeric column with at least min_rows finite values (default 5, so short columns such as a handful of record values are checked too) is refused when at least min_matches of them, and at least min_fraction of them, equal observations exactly. The fraction keeps coarsely rounded data (two decimals) from matching unrelated summaries by coincidence; a column of observations matches almost entirely. Exact 0 and 1 are not match targets: derived probabilities reach them legitimately (a survival function beyond a fitted end-point, a Clopper-Pearson bound with no exceedances), and alone they reveal nothing. The guard matches exact values only: transforms of the observations are matched only when they are declared to it (unit conversions, excesses over thresholds; review finding O13), and summaries fine enough to reconstruct the data are avoided by construction (for example a coarse ECDF grid). check_text reads the decimal numbers of a block of report text and refuses runs of observations that chance does not explain.</li>
+<li><strong><code>Report(case_id, title, kinds, synthetic)</code></strong> (class).</li>
+<li><strong><code>apply_style()</code></strong> (function). Sets matplotlib rcParams for every case-study figure.</li>
+<li><strong><code>lint(report_dir)</code></strong> (function). Problems found in report_dir (one case) or in each case directory below it; empty when clean.</li>
+<li><strong><code>panel_letter(ax, letter)</code></strong> (function). Bold panel letter, top left, outside the axes box.</li>
+<li><strong><code>save_figure(fig, path, data, *, guard, exempt=())</code></strong> (function). Checks every non-exempt data column with the guard, then writes path (PNG) and the CSV of <code>data</code> beside it (columns of unequal length are padded with empty cells).</li>
+<li><strong><code>write_table(rows, path, *, guard, exempt=())</code></strong> (function). Writes rows (dicts) as CSV after the guard has checked every non-exempt column.</li>
+</ul>
+<h2 id="krecord_klappscasescommon"><code>krecord_kl.apps.cases.common</code></h2>
+<p>Case-study context, seeds and the runner.</p>
+<ul>
+<li><strong><code>CaseContext</code></strong> (dataclass). Fields: out, cache, seed, quick, synthetic.</li>
+<li><strong><code>CaseResult</code></strong> (dataclass). Fields: case_id, report, figures, tables, warnings, missing_required, missing_optional, seconds.</li>
+<li><strong><code>RunLog()</code></strong> (class). Warnings, missing data sets, refit failures and timings, written to run_log.txt.</li>
+<li><strong><code>guard_for(frames, conversions=())</code></strong> (function). RawGuard over the protected columns of every loaded data set, plus declared transforms of them (unit conversions, excesses over thresholds), given as (name, array) pairs.</li>
+<li><strong><code>load_dataset(ctx, dataset_id, log, report)</code></strong> (function). The processed table, or None with the reason recorded in the report and the run log.</li>
+<li><strong><code>now_utc()</code></strong> (function).</li>
+<li><strong><code>provenance_rows(ctx, case_id, datasets, fixed, log, start, end)</code></strong> (function).</li>
+<li><strong><code>run_case(case_id, out=None, cache=DEFAULT_CACHE, seed=None, quick=False, synthetic=False)</code></strong> (function). Runs one case study into out/&lt;case_id&gt;/.</li>
+</ul>
+<h2 id="krecord_klappscli"><code>krecord_kl.apps.cli</code></h2>
+<p>Command line.</p>
+<ul>
+<li><strong><code>main(argv: 'list[str] | None' = None) -&gt; 'int'</code></strong> (function).</li>
+</ul></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../search-index.js"></script><script src="../assets/search.js"></script></body></html>

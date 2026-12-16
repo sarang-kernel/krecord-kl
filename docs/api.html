@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference - krecord-kl documentation</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/code.css"></head>
+<body data-root="../">
+<div id="archnavbar"><a class="logo" href="../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../index.html">Main page</a></li><li><a href="theory.html">Theory</a></li><li><a href="api.html">Library</a></li><li><a href="apps.html">Applications</a></li><li><a href="../data/README.html">Data</a></li><li><a href="verification.html">Verification</a></li><li><a href="../results-index.html">Results</a></li><li><a href="../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../index.html">krecord-kl</a></li><li><a href="index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="numerics.html">Numerical methods and measured accuracy</a></li><li><a href="methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li class=cur><a href="api.html">API reference</a></li><li><a href="api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../data/README.html">Data for the applications toolkit</a></li><li><a href="../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="decisions.html">Decision log</a></li><li><a href="reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../results-index.html">Result files</a></li><li><a href="../figures.html">Figure gallery</a></li><li><a href="../source.html">Source code</a></li><li><a href="../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../index.html">Main page</a> / <a href="index.html">docs/</a></div><h1 class="firstHeading">API reference</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">docs/api.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#conventions"><span class="tocnumber">1</span> Conventions</a></li><li><a href="#gamma-scale-core-krecord_kldivergence"><span class="tocnumber">2</span> Gamma-scale core (krecord_kl.divergence)</a></li><li><a href="#special-functions-krecord_klspecial"><span class="tocnumber">3</span> Special functions (krecord_kl.special)</a></li><li><a href="#parents-krecord_klparents"><span class="tocnumber">4</span> Parents (krecord_kl.parents)</a></li><li><a href="#records-krecord_klrecords"><span class="tocnumber">5</span> Records (krecord_kl.records)</a></li><li><a href="#measures-on-the-t-scale-krecord_klmeasures-upper-records"><span class="tocnumber">6</span> Measures on the t-scale (krecord_kl.measures, upper records)</a></li><li><a href="#corrected-bounds-krecord_klbounds"><span class="tocnumber">7</span> Corrected bounds (krecord_kl.bounds)</a></li><li><a href="#characterisation-krecord_klcharacterization"><span class="tocnumber">8</span> Characterisation (krecord_kl.characterization)</a></li><li><a href="#estimation-krecord_klestimation"><span class="tocnumber">9</span> Estimation (krecord_kl.estimation)</a></li><li><a href="#printed-formulas-krecord_klpaper"><span class="tocnumber">10</span> Printed formulas (krecord_kl.paper)</a></li><li><a href="#verification-krecord_klverification"><span class="tocnumber">11</span> Verification (krecord_kl.verification)</a></li><li><a href="#plotting-krecord_klplotting-needs-matplotlib"><span class="tocnumber">12</span> Plotting (krecord_kl.plotting, needs matplotlib)</a></li><li><a href="#command-line"><span class="tocnumber">13</span> Command line</a></li><li><a href="#scripts-scripts"><span class="tocnumber">14</span> Scripts (scripts/)</a></li></ol></div>
+<p>Everything listed here is importable from <code>krecord_kl</code>, unless a module is named.</p>
+<h2 id="conventions">Conventions</h2>
+<p><strong>Backends.</strong>
+- Functions with a <code>backend</code> argument accept <code>"float"</code> (the default: vectorised double precision) or <code>"mp"</code> (mpmath, at <code>dps</code> significant digits). Any other name raises <code>ValueError</code>.
+- The mp backend returns <code>mpmath.mpf</code> values. For array input it returns a flat Python list of them, in C order; the shape of a multi-dimensional input is not kept. This holds for the gamma-scale functions and for the t-scale measures (a sequence of t).
+- Print mp results with <code>mp.nstr(value, digits)</code>: the repr of an mpf follows the context precision, not <code>dps</code>.
+- The mp functions never work below the caller's current precision, so they can be differentiated with <code>mpmath.diff</code>.</p>
+<p><strong>Exact decimal inputs.</strong> A Python float such as <code>0.7</code> is not exactly 7/10. For a decimal-exact result in the mp backend, pass the time as a string, for example <code>t="0.7"</code>. Orders n, m, k, l and parent parameters are taken as binary doubles in both backends (record orders and k are integers, hence exact); a decimal order such as 0.2 is the double nearest 0.2.</p>
+<p><strong>Errors and warnings.</strong>
+- Domain errors raise <code>ValueError</code>. Examples: non-positive orders, negative s, F̄(t) = 0 on the t-scale (t at or beyond the upper end of the support, in both backends), F(t) = 0 for the past measure, a NaN in an estimator sample, an unknown backend name. A time below the support gives s = 0 in both backends.
+- <code>ConditioningWarning</code> (a <code>UserWarning</code>) flags a poorly conditioned inversion or standard error.</p>
+<p><strong>Symbols.</strong>
+- s = −k ln F̄(t) is the gamma-scale point.
+- d = n − m.
+- h_a and ρ_a are the hazard and reverse hazard of Gamma(a, 1).</p>
+<h2 id="gamma-scale-core-krecord_kldivergence">Gamma-scale core (<code>krecord_kl.divergence</code>)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D(n, m, s, backend="float", dps=30)</code></td>
+<td>D_{n,m}(s), the KL divergence between Gamma(n, 1) and Gamma(m, 1) left-truncated at s</td>
+<td>s may be an array or <code>inf</code>; D(n, n, ·) = 0</td>
+</tr>
+<tr>
+<td><code>D_prime(n, m, s, backend="float", dps=30)</code></td>
+<td>dD/ds = h_n[D − (r − 1 − ln r)], r = h_m/h_n</td>
+<td>at s = 0, returns the right limit: 0 if n, m &gt; 1, −1 if m = 1 &lt; n, −inf otherwise</td>
+</tr>
+<tr>
+<td><code>D_past(n, m, s, backend="float", dps=30)</code></td>
+<td>D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + d L_n(s)/γ(n, s)</td>
+<td>s = 0 gives ln(n/m) + m/n − 1; s = inf gives H_tot; centred form near the diagonal, at large orders and wherever the closed form would cancel by more than <code>CANCEL_MAX</code>, except where D̄ &gt; <code>LARGE_D</code> (1–8 ms per value; D34, D50)</td>
+</tr>
+<tr>
+<td><code>D_past_prime(n, m, s, backend="float", dps=30)</code></td>
+<td>dD̄/ds</td>
+<td>s &gt; 0</td>
+</tr>
+<tr>
+<td><code>D_kvl(n, k, l, s, backend="float", dps=30)</code></td>
+<td>k-versus-l measure ln[Γ(n, ls/k)/Γ(n, s)] + n ln(k/l) + (l/k − 1)Γ(n+1, s)/Γ(n, s)</td>
+<td>s = −k ln F̄(t); centred form only where the closed or scaled form would cancel by more than <code>CANCEL_MAX</code>, which happens near l/k = 1 (2–6 ms per value, against about 30–40 µs otherwise; D48)</td>
+</tr>
+<tr>
+<td><code>total_kl(n, m, backend="float", dps=30)</code></td>
+<td>H_tot = ln Γ(m) − ln Γ(n) + d ψ(n)</td>
+<td>free of k and the parent; the float backend takes the mp value where the terms cancel by more than 100</td>
+</tr>
+<tr>
+<td><code>past_kl_limit_at_zero(n, m, ...)</code></td>
+<td>ln(n/m) + m/n − 1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>gamma_hazard(a, s, backend="float", dps=30)</code></td>
+<td>h_a(s) = 1/Z_a(s)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>gamma_reverse_hazard(a, s, backend="float", dps=30)</code></td>
+<td>ρ_a(s)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>asymptotic_coeffs(n, m, order=12)</code></td>
+<td>tuple of mpf c_0 … c_order of D ~ Σ c_j s^{−j}</td>
+<td>c₂ = d²/2, c₃ = d²(n − 3) − d³/3</td>
+</tr>
+<tr>
+<td><code>asymptotic_threshold(n, m, order=12, tol=1e-15)</code></td>
+<td>s from which the float backend uses the series</td>
+<td></td>
+</tr>
+<tr>
+<td><code>asymptotic_D(n, m, s, order=12)</code></td>
+<td>the truncated series (float)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Module constants:
+- <code>S_SMALL = 1.0</code>: the upper end of the closed-form regime.
+- <code>GL_MAX_ORDER = 60</code>: the largest order handled by Gauss–Laguerre; larger orders use adaptive quadrature.
+- <code>NEAR_DIAGONAL = 0.25</code>: below this |n − m|, the small-s regime uses the centred Gauss–Legendre rule.
+- <code>ASYM_ORDER = 12</code>, <code>ASYM_TOL = 1e-15</code>.
+- <code>LARGE_D = 50.0</code>: for orders above <code>GL_MAX_ORDER</code>, where D exceeds this value the closed form built on the adaptive conditional log-mean replaces the centred form, which needs e^D and overflows beyond about 709 (code review S2 and S5).
+- <code>PRIME_SERIES_TOL = 1e-12</code>: D′ uses the differentiated asymptotic series from the point where its last kept terms fall below this fraction of the leading term (about 0.5 s_asym).
+- <code>CANCEL_MAX = 1e3</code>: the past measure uses its centred form where the closed form would cancel by more than this factor (and always for |n − m| &lt; <code>NEAR_DIAGONAL</code>), except where the closed value exceeds <code>LARGE_D</code> (D50). The k-versus-l measure (D48) and the small-s closed form of D (D46) use the same factor.</p>
+<h2 id="special-functions-krecord_klspecial">Special functions (<code>krecord_kl.special</code>)</h2>
+<p>These are scalar double-precision routines plus mpmath helpers.</p>
+<ul>
+<li><code>log_upper_gamma(a, x)</code>, <code>log_lower_gamma(a, x)</code>: ln Γ(a, x) and ln γ(a, x), without underflow.</li>
+<li><code>log_scaled_upper_gamma(a, x)</code>, <code>scaled_upper_gamma(a, x)</code>: ln Z_a(x) and Z_a(x), with Z_a(x) = eˣ x^{1−a} Γ(a, x).</li>
+<li><code>scaled_upper_gamma_minus_one(a, x)</code>: Z_a(x) − 1, without cancellation.</li>
+<li><code>cond_log_mean_upper(a, x)</code> = E[ln U | U &gt; x] and <code>cond_log_mean_lower(a, x)</code> = E[ln U | U &lt; x], for U ~ Gamma(a, 1). For x &gt; 2, <code>cond_log_mean_upper</code> uses Gauss–Laguerre for a ≤ <code>GL_MAX_ORDER_SPECIAL</code> and adaptive quadrature above it.</li>
+<li><code>phi2(y)</code>: eʸ − 1 − y without cancellation (vectorised).</li>
+<li><code>log_gamma_hazard_ratio(n, m, s)</code>: ln(h_n(s)/h_m(s)), from the scaled functions beyond the bulk, and as the centred ln E[e^Y] under the upper-tail quadrature where the plain or scaled form would cancel by more than 10³ (D51; used by the bounds and <code>hazard_ratio</code>).</li>
+<li><code>log_gamma_reverse_hazard_ratio(n, m, s)</code>: ln(ρ_n(s)/ρ_m(s)), by a series at s ≤ 1 and otherwise as for the hazards, with the lower-tail quadrature (D51; used by the past bound and <code>reverse_hazard_ratio</code>).</li>
+<li><code>lower_v_quadrature(a, x)</code> and <code>upper_v_quadrature(a, x)</code>: adaptive quadrature for U ~ Gamma(a, 1) given U &lt; x (in v = ln(x/U)) or U &gt; x (in v = U − x). Each returns a function <code>E(g)</code> giving E[g(v)], with <code>E.phi2(yfun, mult=None)</code> for E[mult(v)(e^Y − 1 − Y)] formed in log space and <code>E.lnZ</code> for the log normaliser.</li>
+<li><code>gauss_laguerre(N=80)</code>: Gauss–Laguerre nodes and log-weights (cached, read-only).</li>
+<li><code>gauss_legendre(N=256)</code>: Gauss–Legendre nodes and weights (cached, read-only).</li>
+<li><code>mp_upper_gamma</code>, <code>mp_lower_gamma</code>, <code>mp_upper_log_moment</code> (J_a), <code>mp_lower_log_moment</code> (L_a).</li>
+</ul>
+<p>Module constants:
+- <code>GL_NODES = 80</code>: the default number of Gauss–Laguerre nodes.
+- <code>GL_MAX_ORDER_SPECIAL = 60.0</code>: the largest order for which <code>cond_log_mean_upper</code> uses the fixed Gauss–Laguerre rule. Above it the weight's mass can lie beyond the largest node, 296.97 (code review S5).</p>
+<h2 id="parents-krecord_klparents">Parents (<code>krecord_kl.parents</code>)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Parameters</th>
+<th>F̄(x)</th>
+<th><code>density_shape</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Exponential(rate=1.0)</code></td>
+<td>rate &gt; 0</td>
+<td>e^{−rate·x}</td>
+<td>decreasing</td>
+</tr>
+<tr>
+<td><code>Weibull(c, scale=1.0)</code></td>
+<td>c, scale &gt; 0</td>
+<td>exp(−(x/scale)^c)</td>
+<td>decreasing if c ≤ 1, else neither</td>
+</tr>
+<tr>
+<td><code>FiniteRange(a, b)</code></td>
+<td>a, b &gt; 0; support [0, b)</td>
+<td>(1 − x/b)^a</td>
+<td>decreasing / constant / increasing for a &gt; 1 / = 1 / &lt; 1</td>
+</tr>
+<tr>
+<td><code>Uniform(b=1.0)</code></td>
+<td>= FiniteRange(1, b)</td>
+<td>1 − x/b</td>
+<td>constant</td>
+</tr>
+<tr>
+<td><code>PowerFunction(c, b=1.0)</code></td>
+<td>support [0, b)</td>
+<td>1 − (x/b)^c</td>
+<td>increasing / constant / decreasing for c &gt; 1 / = 1 / &lt; 1</td>
+</tr>
+<tr>
+<td><code>power2x()</code></td>
+<td>—</td>
+<td>PowerFunction(2, 1), i.e. f(x) = 2x</td>
+<td>increasing</td>
+</tr>
+<tr>
+<td><code>FromScipy(frozen, density_shape="neither", name=None)</code></td>
+<td>a frozen scipy.stats law</td>
+<td>its logsf</td>
+<td>given; double precision only</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>PAPER_PARENTS</code> is the tuple of the review's five parents.</p>
+<p><strong>Common methods.</strong> All vectorised over x.
+- <code>log_sf</code>, <code>log_cdf</code>, <code>sf</code>, <code>cdf</code>, <code>pdf</code>, <code>cumhaz</code> (Λ), <code>hazard</code>, <code>reverse_hazard</code>. The hazards are computed without forming F̄ or F (closed forms for the built-in families, exp(ln f − ln F̄) otherwise), so they stay finite where F̄ underflows; <code>hazard</code> at the lower end of the support is the right limit (it may be ∞, for example Weibull with c &lt; 1; <code>residual_kl_derivative</code> and <code>KRecord.hazard</code> are then nan at t = lower when the other factor is 0, D47). In general dH/dt at t = lower is returned only where the product of the two right limits is determinate; where it is 0 · ∞ the result is nan, and the derivative should be taken at a t slightly inside the support (panel review A′-R2-N3: for example Weibull(0.5) with (3, 2, 2), PowerFunction(0.5, 2) with (3, 2, 1), and Weibull(2) with (1, 3, 2)).
+- <code>cumhaz_inv(y)</code> (Λ⁻¹) and <code>neglogcdf_inv(y)</code> (the inverse of −ln F).
+- <code>support()</code>.
+- <code>rvs(size, rng=None)</code>: draws Λ⁻¹(E) with E ~ Exp(1).
+- <code>s_of_t(t, k, backend="float", dps=30)</code> = −k ln F̄(t), and <code>u_of_t(t, k, ...)</code> = −k ln F(t). Both backends give s = 0 below the support and s = inf at or above its upper end.
+- mp versions: <code>mp_log_sf</code>, <code>mp_log_cdf</code>, <code>mp_pdf</code>, <code>mp_sf</code> and <code>mp_cdf</code>.</p>
+<p><strong>Adding a parent.</strong> Subclass <code>Parent</code> and implement:
+- <code>_log_sf</code>, <code>_log_cdf</code>, <code>_pdf</code>, <code>_cumhaz_inv</code> and <code>_neglogcdf_inv</code>, each on the interior of the support (numpy arrays);
+- optionally <code>_logpdf</code>, <code>_hazard</code> and <code>_reverse_hazard</code> (closed forms that avoid underflow);
+- optionally <code>mp_log_sf</code>, <code>mp_log_cdf</code> and <code>mp_pdf</code>;
+- the attributes <code>name</code>, <code>lower</code>, <code>upper</code> and <code>density_shape</code>.</p>
+<p>Set <code>mp_capable = False</code> if there is no mp implementation.</p>
+<h2 id="records-krecord_klrecords">Records (<code>krecord_kl.records</code>)</h2>
+<p><code>KRecord(parent, n, k=1, kind="upper"|"lower")</code>: the nth upper or lower k-record.</p>
+<p><strong>Methods:</strong>
+- <code>pdf</code>, <code>logpdf</code>, <code>sf</code>, <code>cdf</code>;
+- <code>hazard</code> = k λ_F(x) h_n(s) for upper records, and k r_F(x) ρ_n(u) for lower records;
+- <code>reverse_hazard</code>;
+- <code>to_gamma_scale(x)</code>: kΛ(x) for upper records, −k ln F(x) for lower records;
+- <code>sample(size, rng=None)</code>: exact draws by the gamma representation.</p>
+<h2 id="measures-on-the-t-scale-krecord_klmeasures-upper-records">Measures on the t-scale (<code>krecord_kl.measures</code>, upper records)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>residual_kl(parent, n, m, k, t, backend="float", dps=30)</code></td>
+<td>H(f_{n,k}/f_{m,k}; t) = D_{n,m}(s)</td>
+</tr>
+<tr>
+<td><code>past_kl(parent, n, m, k, t, ...)</code></td>
+<td>H̄(t) = D̄_{n,m}(s) (needs F(t) &gt; 0)</td>
+</tr>
+<tr>
+<td><code>k_vs_l_kl(parent, n, k, l, t, ...)</code></td>
+<td>H(f_{n,k}/f_{n,l}; t)</td>
+</tr>
+<tr>
+<td><code>residual_kl_derivative(parent, n, m, k, t, ...)</code></td>
+<td>dH/dt = D′(s) · k λ_F(t)</td>
+</tr>
+<tr>
+<td><code>hazard_ratio(parent, n, m, k, t, ...)</code></td>
+<td>λ_{n,k}/λ_{m,k} = s^{n−m}Γ(m, s)/Γ(n, s) (the correct c(t))</td>
+</tr>
+<tr>
+<td><code>reverse_hazard_ratio(parent, n, m, k, t, ...)</code></td>
+<td>r_{n,k}/r_{m,k} = s^{n−m}γ(m, s)/γ(n, s)</td>
+</tr>
+<tr>
+<td><code>gamma_scale_point(parent, k, t, ...)</code></td>
+<td>s; raises <code>ValueError</code> if F̄(t) = 0</td>
+</tr>
+<tr>
+<td><code>total_kl(n, m)</code></td>
+<td>as in the core</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="corrected-bounds-krecord_klbounds">Corrected bounds (<code>krecord_kl.bounds</code>)</h2>
+<p>Each function returns <code>Bound(statement, bound, value, holds, informative)</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>residual_hazard_bound(parent, n, m, k, t)</code></td>
+<td>H ≤ ln(λ_n/λ_m) for n &lt; m (informative); H ≥ ln(λ_n/λ_m) for n &gt; m (vacuous)</td>
+</tr>
+<tr>
+<td><code>past_reverse_hazard_bound(parent, n, m, k, t)</code></td>
+<td>H̄ ≤ ln(r_n/r_m) for n &gt; m (informative); H̄ ≥ ln(r_n/r_m) for n &lt; m (vacuous)</td>
+</tr>
+<tr>
+<td><code>residual_derivative_bound(parent, n, m, k, t)</code></td>
+<td>Corollary D: H ≤ ρ − 1 − ln ρ, ρ = λ_m/λ_n, for every n ≠ m</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="characterisation-krecord_klcharacterization">Characterisation (<code>krecord_kl.characterization</code>)</h2>
+<ul>
+<li><code>invert_D(n, m, h, s_cap=1e12)</code>: the s with D_{n,m}(s) = h, for 0 &lt; h ≤ H_tot. h up to H_tot(1 + 10⁻¹⁰) is accepted, and h ≥ H_tot gives s = 0. The bracket starts at s = 10⁻³⁰⁰; if D(10⁻³⁰⁰) ≤ h the root lies below it and 0 is returned (D49). <code>s_cap</code> bounds the widening of the bracket (the last bracket tried is <code>s_cap</code> itself); a root found below the seed is returned even above <code>s_cap</code>.</li>
+<li><code>recover_survival(h_values, n, m, k, cond_warn=1e6)</code>: returns <code>Recovery(sf, s, cond)</code>, with cond = κ = h/(k|D′(s)|).</li>
+<li><code>condition_number(n, m, k, s, h)</code>.</li>
+<li><code>ConditioningWarning</code>.</li>
+</ul>
+<h2 id="estimation-krecord_klestimation">Estimation (<code>krecord_kl.estimation</code>)</h2>
+<p><code>estimate_residual_kl(sample, n, m, k, t, level=0.95)</code> returns <code>Estimate(value, ci_low, ci_high, level, se_delta, s_hat, sf_hat, n_exceed, n_sample)</code>. A sample containing NaN raises <code>ValueError</code>.
+- The interval is the exact Clopper–Pearson interval for F̄(t), mapped through the increasing map p ↦ D(−k ln p).</p>
+<h2 id="printed-formulas-krecord_klpaper">Printed formulas (<code>krecord_kl.paper</code>)</h2>
+<p>Every function returns <code>Claim(statement, claimed, true, holds, note, extra)</code>.
+- <code>holds</code> is <code>True</code>, <code>False</code>, or <code>None</code> when the statement makes no claim for the given inputs.
+- All functions evaluate in the mp backend at <code>dps=30</code> by default.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Printed item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c_printed</code>, <code>c_true</code>, <code>c_claim(P, n, m, k, t)</code></td>
+<td>c(t), line 211</td>
+</tr>
+<tr>
+<td><code>f_ty_printed</code>, <code>f_ty_corrected</code></td>
+<td>f(t, y), line 231</td>
+</tr>
+<tr>
+<td><code>theorem_2_2_proof_checks(P, n, m, k, t)</code></td>
+<td>dict of Claims: first-derivative identity, (2.5) printed and with the bracket restored, f(t, y) printed and corrected</td>
+</tr>
+<tr>
+<td><code>lemma_4_1(P, n, m, k, t)</code></td>
+<td>Lemma 4.1</td>
+</tr>
+<tr>
+<td><code>lemma_4_2(P, n, k, l, t)</code></td>
+<td>Lemma 4.2, (4.3)</td>
+</tr>
+<tr>
+<td><code>eq_4_2(P, n, m, k, t, reading)</code>, <code>eq_4_4(...)</code>, <code>E_READINGS</code></td>
+<td>(4.2) and (4.4) under each reading of E(ln ν*)</td>
+</tr>
+<tr>
+<td><code>eq_4_5(a, b, n, k, l, t)</code></td>
+<td>(4.5)</td>
+</tr>
+<tr>
+<td><code>eq_4_6(P, n, m, k, t)</code></td>
+<td>(4.6)</td>
+</tr>
+<tr>
+<td><code>eq_5_3_rhs(P, n, m, k, t)</code></td>
+<td>right side of (5.3)</td>
+</tr>
+<tr>
+<td><code>bound1_claim</code>, <code>bound2_claim</code>, <code>bound3_claim(P, n, m, k, t)</code></td>
+<td>Bounds 1–3 with the paper's f-monotonicity rules</td>
+</tr>
+<tr>
+<td><code>bound3_threshold(n)</code></td>
+<td>e^{ψ(n)}</td>
+</tr>
+<tr>
+<td><code>example_5_1(n, m, k, a, t)</code>, <code>example_5_2(n, m, k, t)</code></td>
+<td>the two displays of each example</td>
+</tr>
+<tr>
+<td><code>example_thresholds(n=2, k=1, a=1)</code></td>
+<td>the exact failure thresholds</td>
+</tr>
+<tr>
+<td><code>property3_claim(P, n1, n2, n3, k, t, rates="reverse"|"hazard")</code></td>
+<td>Property 3 as printed and corrected</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verification-krecord_klverification">Verification (<code>krecord_kl.verification</code>)</h2>
+<p><code>run_all(out_dir="results", quick=False, verbose=False)</code> runs checks C1–C24, writes <code>verification_results.csv</code> and <code>verification_log.txt</code>, and returns the rows. <code>FIELDS</code> lists the CSV columns.</p>
+<h2 id="plotting-krecord_klplotting-needs-matplotlib">Plotting (<code>krecord_kl.plotting</code>, needs matplotlib)</h2>
+<ul>
+<li><code>write_all(out_dir)</code> writes <code>fig_collapse.png</code>, <code>fig_D_curves.png</code>, <code>fig_example_5_1.png</code>, <code>fig_bounds.png</code> and <code>fig_numerics.png</code>.</li>
+<li>Each figure function (<code>fig_collapse()</code> and so on) returns a matplotlib Figure.</li>
+</ul>
+<h2 id="command-line">Command line</h2>
+<pre><code class="language-text">python -m krecord_kl verify [--quick] [--out DIR] [--verbose]
+python -m krecord_kl values
+python -m krecord_kl figures [--out DIR]
+python -m krecord_kl kl --parent SPEC --n N --m M [--k K] --t T [--mp DPS]
+</code></pre>
+<p>SPEC is one of <code>exp:RATE</code>, <code>weibull:C[,SCALE]</code>, <code>finite:A,B</code>, <code>uniform:B</code> or <code>power:C[,B]</code>. The same commands are installed as the <code>krecord-kl</code> console script. In Python, <code>krecord_kl.cli.main(argv=None)</code> runs the same commands (it returns the exit status), and <code>krecord_kl.cli.parse_parent(spec)</code> turns a SPEC string into a parent object. A domain error in <code>kl</code> (for example t outside the support) is printed as one line on stderr, with exit status 2.</p>
+<h2 id="scripts-scripts">Scripts (<code>scripts/</code>)</h2>
+<ul>
+<li><code>calibrate.py [--out DIR] [--skip-timing]</code>: writes every file in <code>results/calibration/</code>.</li>
+<li><code>dev_measurements.py [--out FILE]</code>: writes <code>results/dev_measurements.csv</code>, the development measurements quoted in the documents.</li>
+<li><code>build_docs_html.py [--out FILE] [--commit ID]</code>: the single-file HTML edition of the documentation.</li>
+<li><code>build_reports_html.py [--out FILE] [--commit ID]</code>: the single-file HTML edition of the four case-study reports (D81).</li>
+<li><code>build_docs_latex.py [--pandoc PATH] [--lualatex PATH] [--no-pdf]</code>: the LaTeX editions, one LaTeX file per Markdown document under <code>latex/documents/</code> and the two books <code>latex/documentation.pdf</code> and <code>latex/case-studies.pdf</code>; <code>--one FILE.md [--out FILE.tex] [--pdf]</code> converts a single Markdown file into a self-contained LaTeX document (D95).</li>
+<li><code>review_verify_kl_krecords.py</code>: the review's verification script, unchanged.</li>
+</ul></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../search-index.js"></script><script src="../assets/search.js"></script></body></html>

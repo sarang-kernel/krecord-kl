@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/krecord_kl/paper.py - krecord-kl documentation</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css"></head>
+<body data-root="../../">
+<div id="archnavbar"><a class="logo" href="../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../index.html">Main page</a></li><li><a href="../../docs/theory.html">Theory</a></li><li><a href="../../docs/api.html">Library</a></li><li><a href="../../docs/apps.html">Applications</a></li><li><a href="../../data/README.html">Data</a></li><li><a href="../../docs/verification.html">Verification</a></li><li><a href="../../results-index.html">Results</a></li><li><a href="../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../index.html">krecord-kl</a></li><li><a href="../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../docs/api.html">API reference</a></li><li><a href="../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../docs/decisions.html">Decision log</a></li><li><a href="../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../CHANGELOG.html">Changelog</a></li><li><a href="../../results-index.html">Result files</a></li><li><a href="../../figures.html">Figure gallery</a></li><li><a href="../../source.html">Source code</a></li><li><a href="../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../index.html">Main page</a> / <a href="../index.html">src/</a> / <a href="index.html">krecord_kl/</a></div><h1 class="firstHeading">src/krecord_kl/paper.py</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">397 lines &middot; <a href="paper.py">raw file</a> &middot; outline below the listing</p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">  1</a></span>
+<span class="normal"><a href="#L-2">  2</a></span>
+<span class="normal"><a href="#L-3">  3</a></span>
+<span class="normal"><a href="#L-4">  4</a></span>
+<span class="normal"><a href="#L-5">  5</a></span>
+<span class="normal"><a href="#L-6">  6</a></span>
+<span class="normal"><a href="#L-7">  7</a></span>
+<span class="normal"><a href="#L-8">  8</a></span>
+<span class="normal"><a href="#L-9">  9</a></span>
+<span class="normal"><a href="#L-10"> 10</a></span>
+<span class="normal"><a href="#L-11"> 11</a></span>
+<span class="normal"><a href="#L-12"> 12</a></span>
+<span class="normal"><a href="#L-13"> 13</a></span>
+<span class="normal"><a href="#L-14"> 14</a></span>
+<span class="normal"><a href="#L-15"> 15</a></span>
+<span class="normal"><a href="#L-16"> 16</a></span>
+<span class="normal"><a href="#L-17"> 17</a></span>
+<span class="normal"><a href="#L-18"> 18</a></span>
+<span class="normal"><a href="#L-19"> 19</a></span>
+<span class="normal"><a href="#L-20"> 20</a></span>
+<span class="normal"><a href="#L-21"> 21</a></span>
+<span class="normal"><a href="#L-22"> 22</a></span>
+<span class="normal"><a href="#L-23"> 23</a></span>
+<span class="normal"><a href="#L-24"> 24</a></span>
+<span class="normal"><a href="#L-25"> 25</a></span>
+<span class="normal"><a href="#L-26"> 26</a></span>
+<span class="normal"><a href="#L-27"> 27</a></span>
+<span class="normal"><a href="#L-28"> 28</a></span>
+<span class="normal"><a href="#L-29"> 29</a></span>
+<span class="normal"><a href="#L-30"> 30</a></span>
+<span class="normal"><a href="#L-31"> 31</a></span>
+<span class="normal"><a href="#L-32"> 32</a></span>
+<span class="normal"><a href="#L-33"> 33</a></span>
+<span class="normal"><a href="#L-34"> 34</a></span>
+<span class="normal"><a href="#L-35"> 35</a></span>
+<span class="normal"><a href="#L-36"> 36</a></span>
+<span class="normal"><a href="#L-37"> 37</a></span>
+<span class="normal"><a href="#L-38"> 38</a></span>
+<span class="normal"><a href="#L-39"> 39</a></span>
+<span class="normal"><a href="#L-40"> 40</a></span>
+<span class="normal"><a href="#L-41"> 41</a></span>
+<span class="normal"><a href="#L-42"> 42</a></span>
+<span class="normal"><a href="#L-43"> 43</a></span>
+<span class="normal"><a href="#L-44"> 44</a></span>
+<span class="normal"><a href="#L-45"> 45</a></span>
+<span class="normal"><a href="#L-46"> 46</a></span>
+<span class="normal"><a href="#L-47"> 47</a></span>
+<span class="normal"><a href="#L-48"> 48</a></span>
+<span class="normal"><a href="#L-49"> 49</a></span>
+<span class="normal"><a href="#L-50"> 50</a></span>
+<span class="normal"><a href="#L-51"> 51</a></span>
+<span class="normal"><a href="#L-52"> 52</a></span>
+<span class="normal"><a href="#L-53"> 53</a></span>
+<span class="normal"><a href="#L-54"> 54</a></span>
+<span class="normal"><a href="#L-55"> 55</a></span>
+<span class="normal"><a href="#L-56"> 56</a></span>
+<span class="normal"><a href="#L-57"> 57</a></span>
+<span class="normal"><a href="#L-58"> 58</a></span>
+<span class="normal"><a href="#L-59"> 59</a></span>
+<span class="normal"><a href="#L-60"> 60</a></span>
+<span class="normal"><a href="#L-61"> 61</a></span>
+<span class="normal"><a href="#L-62"> 62</a></span>
+<span class="normal"><a href="#L-63"> 63</a></span>
+<span class="normal"><a href="#L-64"> 64</a></span>
+<span class="normal"><a href="#L-65"> 65</a></span>
+<span class="normal"><a href="#L-66"> 66</a></span>
+<span class="normal"><a href="#L-67"> 67</a></span>
+<span class="normal"><a href="#L-68"> 68</a></span>
+<span class="normal"><a href="#L-69"> 69</a></span>
+<span class="normal"><a href="#L-70"> 70</a></span>
+<span class="normal"><a href="#L-71"> 71</a></span>
+<span class="normal"><a href="#L-72"> 72</a></span>
+<span class="normal"><a href="#L-73"> 73</a></span>
+<span class="normal"><a href="#L-74"> 74</a></span>
+<span class="normal"><a href="#L-75"> 75</a></span>
+<span class="normal"><a href="#L-76"> 76</a></span>
+<span class="normal"><a href="#L-77"> 77</a></span>
+<span class="normal"><a href="#L-78"> 78</a></span>
+<span class="normal"><a href="#L-79"> 79</a></span>
+<span class="normal"><a href="#L-80"> 80</a></span>
+<span class="normal"><a href="#L-81"> 81</a></span>
+<span class="normal"><a href="#L-82"> 82</a></span>
+<span class="normal"><a href="#L-83"> 83</a></span>
+<span class="normal"><a href="#L-84"> 84</a></span>
+<span class="normal"><a href="#L-85"> 85</a></span>
+<span class="normal"><a href="#L-86"> 86</a></span>
+<span class="normal"><a href="#L-87"> 87</a></span>
+<span class="normal"><a href="#L-88"> 88</a></span>
+<span class="normal"><a href="#L-89"> 89</a></span>
+<span class="normal"><a href="#L-90"> 90</a></span>
+<span class="normal"><a href="#L-91"> 91</a></span>
+<span class="normal"><a href="#L-92"> 92</a></span>
+<span class="normal"><a href="#L-93"> 93</a></span>
+<span class="normal"><a href="#L-94"> 94</a></span>
+<span class="normal"><a href="#L-95"> 95</a></span>
+<span class="normal"><a href="#L-96"> 96</a></span>
+<span class="normal"><a href="#L-97"> 97</a></span>
+<span class="normal"><a href="#L-98"> 98</a></span>
+<span class="normal"><a href="#L-99"> 99</a></span>
+<span class="normal"><a href="#L-100">100</a></span>
+<span class="normal"><a href="#L-101">101</a></span>
+<span class="normal"><a href="#L-102">102</a></span>
+<span class="normal"><a href="#L-103">103</a></span>
+<span class="normal"><a href="#L-104">104</a></span>
+<span class="normal"><a href="#L-105">105</a></span>
+<span class="normal"><a href="#L-106">106</a></span>
+<span class="normal"><a href="#L-107">107</a></span>
+<span class="normal"><a href="#L-108">108</a></span>
+<span class="normal"><a href="#L-109">109</a></span>
+<span class="normal"><a href="#L-110">110</a></span>
+<span class="normal"><a href="#L-111">111</a></span>
+<span class="normal"><a href="#L-112">112</a></span>
+<span class="normal"><a href="#L-113">113</a></span>
+<span class="normal"><a href="#L-114">114</a></span>
+<span class="normal"><a href="#L-115">115</a></span>
+<span class="normal"><a href="#L-116">116</a></span>
+<span class="normal"><a href="#L-117">117</a></span>
+<span class="normal"><a href="#L-118">118</a></span>
+<span class="normal"><a href="#L-119">119</a></span>
+<span class="normal"><a href="#L-120">120</a></span>
+<span class="normal"><a href="#L-121">121</a></span>
+<span class="normal"><a href="#L-122">122</a></span>
+<span class="normal"><a href="#L-123">123</a></span>
+<span class="normal"><a href="#L-124">124</a></span>
+<span class="normal"><a href="#L-125">125</a></span>
+<span class="normal"><a href="#L-126">126</a></span>
+<span class="normal"><a href="#L-127">127</a></span>
+<span class="normal"><a href="#L-128">128</a></span>
+<span class="normal"><a href="#L-129">129</a></span>
+<span class="normal"><a href="#L-130">130</a></span>
+<span class="normal"><a href="#L-131">131</a></span>
+<span class="normal"><a href="#L-132">132</a></span>
+<span class="normal"><a href="#L-133">133</a></span>
+<span class="normal"><a href="#L-134">134</a></span>
+<span class="normal"><a href="#L-135">135</a></span>
+<span class="normal"><a href="#L-136">136</a></span>
+<span class="normal"><a href="#L-137">137</a></span>
+<span class="normal"><a href="#L-138">138</a></span>
+<span class="normal"><a href="#L-139">139</a></span>
+<span class="normal"><a href="#L-140">140</a></span>
+<span class="normal"><a href="#L-141">141</a></span>
+<span class="normal"><a href="#L-142">142</a></span>
+<span class="normal"><a href="#L-143">143</a></span>
+<span class="normal"><a href="#L-144">144</a></span>
+<span class="normal"><a href="#L-145">145</a></span>
+<span class="normal"><a href="#L-146">146</a></span>
+<span class="normal"><a href="#L-147">147</a></span>
+<span class="normal"><a href="#L-148">148</a></span>
+<span class="normal"><a href="#L-149">149</a></span>
+<span class="normal"><a href="#L-150">150</a></span>
+<span class="normal"><a href="#L-151">151</a></span>
+<span class="normal"><a href="#L-152">152</a></span>
+<span class="normal"><a href="#L-153">153</a></span>
+<span class="normal"><a href="#L-154">154</a></span>
+<span class="normal"><a href="#L-155">155</a></span>
+<span class="normal"><a href="#L-156">156</a></span>
+<span class="normal"><a href="#L-157">157</a></span>
+<span class="normal"><a href="#L-158">158</a></span>
+<span class="normal"><a href="#L-159">159</a></span>
+<span class="normal"><a href="#L-160">160</a></span>
+<span class="normal"><a href="#L-161">161</a></span>
+<span class="normal"><a href="#L-162">162</a></span>
+<span class="normal"><a href="#L-163">163</a></span>
+<span class="normal"><a href="#L-164">164</a></span>
+<span class="normal"><a href="#L-165">165</a></span>
+<span class="normal"><a href="#L-166">166</a></span>
+<span class="normal"><a href="#L-167">167</a></span>
+<span class="normal"><a href="#L-168">168</a></span>
+<span class="normal"><a href="#L-169">169</a></span>
+<span class="normal"><a href="#L-170">170</a></span>
+<span class="normal"><a href="#L-171">171</a></span>
+<span class="normal"><a href="#L-172">172</a></span>
+<span class="normal"><a href="#L-173">173</a></span>
+<span class="normal"><a href="#L-174">174</a></span>
+<span class="normal"><a href="#L-175">175</a></span>
+<span class="normal"><a href="#L-176">176</a></span>
+<span class="normal"><a href="#L-177">177</a></span>
+<span class="normal"><a href="#L-178">178</a></span>
+<span class="normal"><a href="#L-179">179</a></span>
+<span class="normal"><a href="#L-180">180</a></span>
+<span class="normal"><a href="#L-181">181</a></span>
+<span class="normal"><a href="#L-182">182</a></span>
+<span class="normal"><a href="#L-183">183</a></span>
+<span class="normal"><a href="#L-184">184</a></span>
+<span class="normal"><a href="#L-185">185</a></span>
+<span class="normal"><a href="#L-186">186</a></span>
+<span class="normal"><a href="#L-187">187</a></span>
+<span class="normal"><a href="#L-188">188</a></span>
+<span class="normal"><a href="#L-189">189</a></span>
+<span class="normal"><a href="#L-190">190</a></span>
+<span class="normal"><a href="#L-191">191</a></span>
+<span class="normal"><a href="#L-192">192</a></span>
+<span class="normal"><a href="#L-193">193</a></span>
+<span class="normal"><a href="#L-194">194</a></span>
+<span class="normal"><a href="#L-195">195</a></span>
+<span class="normal"><a href="#L-196">196</a></span>
+<span class="normal"><a href="#L-197">197</a></span>
+<span class="normal"><a href="#L-198">198</a></span>
+<span class="normal"><a href="#L-199">199</a></span>
+<span class="normal"><a href="#L-200">200</a></span>
+<span class="normal"><a href="#L-201">201</a></span>
+<span class="normal"><a href="#L-202">202</a></span>
+<span class="normal"><a href="#L-203">203</a></span>
+<span class="normal"><a href="#L-204">204</a></span>
+<span class="normal"><a href="#L-205">205</a></span>
+<span class="normal"><a href="#L-206">206</a></span>
+<span class="normal"><a href="#L-207">207</a></span>
+<span class="normal"><a href="#L-208">208</a></span>
+<span class="normal"><a href="#L-209">209</a></span>
+<span class="normal"><a href="#L-210">210</a></span>
+<span class="normal"><a href="#L-211">211</a></span>
+<span class="normal"><a href="#L-212">212</a></span>
+<span class="normal"><a href="#L-213">213</a></span>
+<span class="normal"><a href="#L-214">214</a></span>
+<span class="normal"><a href="#L-215">215</a></span>
+<span class="normal"><a href="#L-216">216</a></span>
+<span class="normal"><a href="#L-217">217</a></span>
+<span class="normal"><a href="#L-218">218</a></span>
+<span class="normal"><a href="#L-219">219</a></span>
+<span class="normal"><a href="#L-220">220</a></span>
+<span class="normal"><a href="#L-221">221</a></span>
+<span class="normal"><a href="#L-222">222</a></span>
+<span class="normal"><a href="#L-223">223</a></span>
+<span class="normal"><a href="#L-224">224</a></span>
+<span class="normal"><a href="#L-225">225</a></span>
+<span class="normal"><a href="#L-226">226</a></span>
+<span class="normal"><a href="#L-227">227</a></span>
+<span class="normal"><a href="#L-228">228</a></span>
+<span class="normal"><a href="#L-229">229</a></span>
+<span class="normal"><a href="#L-230">230</a></span>
+<span class="normal"><a href="#L-231">231</a></span>
+<span class="normal"><a href="#L-232">232</a></span>
+<span class="normal"><a href="#L-233">233</a></span>
+<span class="normal"><a href="#L-234">234</a></span>
+<span class="normal"><a href="#L-235">235</a></span>
+<span class="normal"><a href="#L-236">236</a></span>
+<span class="normal"><a href="#L-237">237</a></span>
+<span class="normal"><a href="#L-238">238</a></span>
+<span class="normal"><a href="#L-239">239</a></span>
+<span class="normal"><a href="#L-240">240</a></span>
+<span class="normal"><a href="#L-241">241</a></span>
+<span class="normal"><a href="#L-242">242</a></span>
+<span class="normal"><a href="#L-243">243</a></span>
+<span class="normal"><a href="#L-244">244</a></span>
+<span class="normal"><a href="#L-245">245</a></span>
+<span class="normal"><a href="#L-246">246</a></span>
+<span class="normal"><a href="#L-247">247</a></span>
+<span class="normal"><a href="#L-248">248</a></span>
+<span class="normal"><a href="#L-249">249</a></span>
+<span class="normal"><a href="#L-250">250</a></span>
+<span class="normal"><a href="#L-251">251</a></span>
+<span class="normal"><a href="#L-252">252</a></span>
+<span class="normal"><a href="#L-253">253</a></span>
+<span class="normal"><a href="#L-254">254</a></span>
+<span class="normal"><a href="#L-255">255</a></span>
+<span class="normal"><a href="#L-256">256</a></span>
+<span class="normal"><a href="#L-257">257</a></span>
+<span class="normal"><a href="#L-258">258</a></span>
+<span class="normal"><a href="#L-259">259</a></span>
+<span class="normal"><a href="#L-260">260</a></span>
+<span class="normal"><a href="#L-261">261</a></span>
+<span class="normal"><a href="#L-262">262</a></span>
+<span class="normal"><a href="#L-263">263</a></span>
+<span class="normal"><a href="#L-264">264</a></span>
+<span class="normal"><a href="#L-265">265</a></span>
+<span class="normal"><a href="#L-266">266</a></span>
+<span class="normal"><a href="#L-267">267</a></span>
+<span class="normal"><a href="#L-268">268</a></span>
+<span class="normal"><a href="#L-269">269</a></span>
+<span class="normal"><a href="#L-270">270</a></span>
+<span class="normal"><a href="#L-271">271</a></span>
+<span class="normal"><a href="#L-272">272</a></span>
+<span class="normal"><a href="#L-273">273</a></span>
+<span class="normal"><a href="#L-274">274</a></span>
+<span class="normal"><a href="#L-275">275</a></span>
+<span class="normal"><a href="#L-276">276</a></span>
+<span class="normal"><a href="#L-277">277</a></span>
+<span class="normal"><a href="#L-278">278</a></span>
+<span class="normal"><a href="#L-279">279</a></span>
+<span class="normal"><a href="#L-280">280</a></span>
+<span class="normal"><a href="#L-281">281</a></span>
+<span class="normal"><a href="#L-282">282</a></span>
+<span class="normal"><a href="#L-283">283</a></span>
+<span class="normal"><a href="#L-284">284</a></span>
+<span class="normal"><a href="#L-285">285</a></span>
+<span class="normal"><a href="#L-286">286</a></span>
+<span class="normal"><a href="#L-287">287</a></span>
+<span class="normal"><a href="#L-288">288</a></span>
+<span class="normal"><a href="#L-289">289</a></span>
+<span class="normal"><a href="#L-290">290</a></span>
+<span class="normal"><a href="#L-291">291</a></span>
+<span class="normal"><a href="#L-292">292</a></span>
+<span class="normal"><a href="#L-293">293</a></span>
+<span class="normal"><a href="#L-294">294</a></span>
+<span class="normal"><a href="#L-295">295</a></span>
+<span class="normal"><a href="#L-296">296</a></span>
+<span class="normal"><a href="#L-297">297</a></span>
+<span class="normal"><a href="#L-298">298</a></span>
+<span class="normal"><a href="#L-299">299</a></span>
+<span class="normal"><a href="#L-300">300</a></span>
+<span class="normal"><a href="#L-301">301</a></span>
+<span class="normal"><a href="#L-302">302</a></span>
+<span class="normal"><a href="#L-303">303</a></span>
+<span class="normal"><a href="#L-304">304</a></span>
+<span class="normal"><a href="#L-305">305</a></span>
+<span class="normal"><a href="#L-306">306</a></span>
+<span class="normal"><a href="#L-307">307</a></span>
+<span class="normal"><a href="#L-308">308</a></span>
+<span class="normal"><a href="#L-309">309</a></span>
+<span class="normal"><a href="#L-310">310</a></span>
+<span class="normal"><a href="#L-311">311</a></span>
+<span class="normal"><a href="#L-312">312</a></span>
+<span class="normal"><a href="#L-313">313</a></span>
+<span class="normal"><a href="#L-314">314</a></span>
+<span class="normal"><a href="#L-315">315</a></span>
+<span class="normal"><a href="#L-316">316</a></span>
+<span class="normal"><a href="#L-317">317</a></span>
+<span class="normal"><a href="#L-318">318</a></span>
+<span class="normal"><a href="#L-319">319</a></span>
+<span class="normal"><a href="#L-320">320</a></span>
+<span class="normal"><a href="#L-321">321</a></span>
+<span class="normal"><a href="#L-322">322</a></span>
+<span class="normal"><a href="#L-323">323</a></span>
+<span class="normal"><a href="#L-324">324</a></span>
+<span class="normal"><a href="#L-325">325</a></span>
+<span class="normal"><a href="#L-326">326</a></span>
+<span class="normal"><a href="#L-327">327</a></span>
+<span class="normal"><a href="#L-328">328</a></span>
+<span class="normal"><a href="#L-329">329</a></span>
+<span class="normal"><a href="#L-330">330</a></span>
+<span class="normal"><a href="#L-331">331</a></span>
+<span class="normal"><a href="#L-332">332</a></span>
+<span class="normal"><a href="#L-333">333</a></span>
+<span class="normal"><a href="#L-334">334</a></span>
+<span class="normal"><a href="#L-335">335</a></span>
+<span class="normal"><a href="#L-336">336</a></span>
+<span class="normal"><a href="#L-337">337</a></span>
+<span class="normal"><a href="#L-338">338</a></span>
+<span class="normal"><a href="#L-339">339</a></span>
+<span class="normal"><a href="#L-340">340</a></span>
+<span class="normal"><a href="#L-341">341</a></span>
+<span class="normal"><a href="#L-342">342</a></span>
+<span class="normal"><a href="#L-343">343</a></span>
+<span class="normal"><a href="#L-344">344</a></span>
+<span class="normal"><a href="#L-345">345</a></span>
+<span class="normal"><a href="#L-346">346</a></span>
+<span class="normal"><a href="#L-347">347</a></span>
+<span class="normal"><a href="#L-348">348</a></span>
+<span class="normal"><a href="#L-349">349</a></span>
+<span class="normal"><a href="#L-350">350</a></span>
+<span class="normal"><a href="#L-351">351</a></span>
+<span class="normal"><a href="#L-352">352</a></span>
+<span class="normal"><a href="#L-353">353</a></span>
+<span class="normal"><a href="#L-354">354</a></span>
+<span class="normal"><a href="#L-355">355</a></span>
+<span class="normal"><a href="#L-356">356</a></span>
+<span class="normal"><a href="#L-357">357</a></span>
+<span class="normal"><a href="#L-358">358</a></span>
+<span class="normal"><a href="#L-359">359</a></span>
+<span class="normal"><a href="#L-360">360</a></span>
+<span class="normal"><a href="#L-361">361</a></span>
+<span class="normal"><a href="#L-362">362</a></span>
+<span class="normal"><a href="#L-363">363</a></span>
+<span class="normal"><a href="#L-364">364</a></span>
+<span class="normal"><a href="#L-365">365</a></span>
+<span class="normal"><a href="#L-366">366</a></span>
+<span class="normal"><a href="#L-367">367</a></span>
+<span class="normal"><a href="#L-368">368</a></span>
+<span class="normal"><a href="#L-369">369</a></span>
+<span class="normal"><a href="#L-370">370</a></span>
+<span class="normal"><a href="#L-371">371</a></span>
+<span class="normal"><a href="#L-372">372</a></span>
+<span class="normal"><a href="#L-373">373</a></span>
+<span class="normal"><a href="#L-374">374</a></span>
+<span class="normal"><a href="#L-375">375</a></span>
+<span class="normal"><a href="#L-376">376</a></span>
+<span class="normal"><a href="#L-377">377</a></span>
+<span class="normal"><a href="#L-378">378</a></span>
+<span class="normal"><a href="#L-379">379</a></span>
+<span class="normal"><a href="#L-380">380</a></span>
+<span class="normal"><a href="#L-381">381</a></span>
+<span class="normal"><a href="#L-382">382</a></span>
+<span class="normal"><a href="#L-383">383</a></span>
+<span class="normal"><a href="#L-384">384</a></span>
+<span class="normal"><a href="#L-385">385</a></span>
+<span class="normal"><a href="#L-386">386</a></span>
+<span class="normal"><a href="#L-387">387</a></span>
+<span class="normal"><a href="#L-388">388</a></span>
+<span class="normal"><a href="#L-389">389</a></span>
+<span class="normal"><a href="#L-390">390</a></span>
+<span class="normal"><a href="#L-391">391</a></span>
+<span class="normal"><a href="#L-392">392</a></span>
+<span class="normal"><a href="#L-393">393</a></span>
+<span class="normal"><a href="#L-394">394</a></span>
+<span class="normal"><a href="#L-395">395</a></span>
+<span class="normal"><a href="#L-396">396</a></span>
+<span class="normal"><a href="#L-397">397</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a><span class="sd">"""The paper's printed formulas and claims, transcribed exactly, with true values.</span>
+<a id="L-2" name="L-2"></a>
+<a id="L-3" name="L-3"></a><span class="sd">Each function evaluates one printed statement of Goel and Kumar (source:</span>
+<a id="L-4" name="L-4"></a><span class="sd">``reference/paper_source.tex``; line numbers refer to that file) and returns a</span>
+<a id="L-5" name="L-5"></a><span class="sd">:class:`Claim` that records the statement, the value the printed formula gives,</span>
+<a id="L-6" name="L-6"></a><span class="sd">the true value and whether the printed statement holds.  The functions are</span>
+<a id="L-7" name="L-7"></a><span class="sd">evaluated with the mp backend at ``dps`` digits by default, because several</span>
+<a id="L-8" name="L-8"></a><span class="sd">claims are decided by small differences.</span>
+<a id="L-9" name="L-9"></a>
+<a id="L-10" name="L-10"></a><span class="sd">Printed numbering: the source labels differ from the printed numbers; the printed</span>
+<a id="L-11" name="L-11"></a><span class="sd">numbers are used here (see docs/corrections.md, table of labels).</span>
+<a id="L-12" name="L-12"></a><span class="sd">"""</span>
+<a id="L-13" name="L-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<a id="L-14" name="L-14"></a>
+<a id="L-15" name="L-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<a id="L-16" name="L-16"></a>
+<a id="L-17" name="L-17"></a><span class="kn">import</span><span class="w"> </span><span class="nn">mpmath</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
+<a id="L-18" name="L-18"></a>
+<a id="L-19" name="L-19"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_direct</span> <span class="k">as</span> <span class="n">di</span>
+<a id="L-20" name="L-20"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">divergence</span> <span class="k">as</span> <span class="n">dv</span>
+<a id="L-21" name="L-21"></a>
+<a id="L-22" name="L-22"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+<a id="L-23" name="L-23"></a>    <span class="s2">"Claim"</span><span class="p">,</span>
+<a id="L-24" name="L-24"></a>    <span class="s2">"c_printed"</span><span class="p">,</span>
+<a id="L-25" name="L-25"></a>    <span class="s2">"c_true"</span><span class="p">,</span>
+<a id="L-26" name="L-26"></a>    <span class="s2">"c_claim"</span><span class="p">,</span>
+<a id="L-27" name="L-27"></a>    <span class="s2">"f_ty_printed"</span><span class="p">,</span>
+<a id="L-28" name="L-28"></a>    <span class="s2">"f_ty_corrected"</span><span class="p">,</span>
+<a id="L-29" name="L-29"></a>    <span class="s2">"theorem_2_2_proof_checks"</span><span class="p">,</span>
+<a id="L-30" name="L-30"></a>    <span class="s2">"lemma_4_1"</span><span class="p">,</span>
+<a id="L-31" name="L-31"></a>    <span class="s2">"lemma_4_2"</span><span class="p">,</span>
+<a id="L-32" name="L-32"></a>    <span class="s2">"eq_4_2"</span><span class="p">,</span>
+<a id="L-33" name="L-33"></a>    <span class="s2">"eq_4_4"</span><span class="p">,</span>
+<a id="L-34" name="L-34"></a>    <span class="s2">"E_READINGS"</span><span class="p">,</span>
+<a id="L-35" name="L-35"></a>    <span class="s2">"eq_4_5"</span><span class="p">,</span>
+<a id="L-36" name="L-36"></a>    <span class="s2">"eq_4_6"</span><span class="p">,</span>
+<a id="L-37" name="L-37"></a>    <span class="s2">"eq_5_3_rhs"</span><span class="p">,</span>
+<a id="L-38" name="L-38"></a>    <span class="s2">"bound1_claim"</span><span class="p">,</span>
+<a id="L-39" name="L-39"></a>    <span class="s2">"bound2_claim"</span><span class="p">,</span>
+<a id="L-40" name="L-40"></a>    <span class="s2">"bound3_claim"</span><span class="p">,</span>
+<a id="L-41" name="L-41"></a>    <span class="s2">"bound3_threshold"</span><span class="p">,</span>
+<a id="L-42" name="L-42"></a>    <span class="s2">"example_5_1"</span><span class="p">,</span>
+<a id="L-43" name="L-43"></a>    <span class="s2">"example_5_2"</span><span class="p">,</span>
+<a id="L-44" name="L-44"></a>    <span class="s2">"example_thresholds"</span><span class="p">,</span>
+<a id="L-45" name="L-45"></a>    <span class="s2">"property3_claim"</span><span class="p">,</span>
+<a id="L-46" name="L-46"></a><span class="p">]</span>
+<a id="L-47" name="L-47"></a>
+<a id="L-48" name="L-48"></a>
+<a id="L-49" name="L-49"></a><span class="nd">@dataclass</span>
+<a id="L-50" name="L-50"></a><span class="k">class</span><span class="w"> </span><span class="nc">Claim</span><span class="p">:</span>
+<a id="L-51" name="L-51"></a><span class="w">    </span><span class="sd">"""Result of evaluating one printed statement.</span>
+<a id="L-52" name="L-52"></a>
+<a id="L-53" name="L-53"></a><span class="sd">    Attributes</span>
+<a id="L-54" name="L-54"></a><span class="sd">    ----------</span>
+<a id="L-55" name="L-55"></a><span class="sd">    statement : the printed statement in words, with its source line</span>
+<a id="L-56" name="L-56"></a><span class="sd">    claimed : value of the printed formula, or the bound the statement asserts</span>
+<a id="L-57" name="L-57"></a><span class="sd">    true : the true value it is compared with</span>
+<a id="L-58" name="L-58"></a><span class="sd">    holds : True / False, or None when the statement makes no claim for these inputs</span>
+<a id="L-59" name="L-59"></a><span class="sd">    note : explanation</span>
+<a id="L-60" name="L-60"></a><span class="sd">    """</span>
+<a id="L-61" name="L-61"></a>
+<a id="L-62" name="L-62"></a>    <span class="n">statement</span><span class="p">:</span> <span class="nb">str</span>
+<a id="L-63" name="L-63"></a>    <span class="n">claimed</span><span class="p">:</span> <span class="nb">object</span>
+<a id="L-64" name="L-64"></a>    <span class="n">true</span><span class="p">:</span> <span class="nb">object</span>
+<a id="L-65" name="L-65"></a>    <span class="n">holds</span><span class="p">:</span> <span class="nb">object</span>
+<a id="L-66" name="L-66"></a>    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="L-67" name="L-67"></a>    <span class="n">extra</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+<a id="L-68" name="L-68"></a>
+<a id="L-69" name="L-69"></a>
+<a id="L-70" name="L-70"></a><span class="k">def</span><span class="w"> </span><span class="nf">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+<a id="L-71" name="L-71"></a>    <span class="k">return</span> <span class="o">-</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">P</span><span class="o">.</span><span class="n">mp_log_sf</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<a id="L-72" name="L-72"></a>
+<a id="L-73" name="L-73"></a>
+<a id="L-74" name="L-74"></a><span class="k">def</span><span class="w"> </span><span class="nf">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">):</span>
+<a id="L-75" name="L-75"></a>    <span class="k">return</span> <span class="n">dv</span><span class="o">.</span><span class="n">D</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"mp"</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="n">dps</span><span class="p">)</span>
+<a id="L-76" name="L-76"></a>
+<a id="L-77" name="L-77"></a>
+<a id="L-78" name="L-78"></a><span class="k">def</span><span class="w"> </span><span class="nf">_Htot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<a id="L-79" name="L-79"></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">loggamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">loggamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">digamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="L-80" name="L-80"></a>
+<a id="L-81" name="L-81"></a>
+<a id="L-82" name="L-82"></a><span class="k">def</span><span class="w"> </span><span class="nf">_lam</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<a id="L-83" name="L-83"></a><span class="w">    </span><span class="sd">"""Gamma(a, 1) hazard at s; the record hazard is k lambda_F(t) times this."""</span>
+<a id="L-84" name="L-84"></a>    <span class="k">return</span> <span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">e</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<a id="L-85" name="L-85"></a>
+<a id="L-86" name="L-86"></a>
+<a id="L-87" name="L-87"></a><span class="c1"># ------------------------------------------------------------------ Theorem 2.2 proof</span>
+<a id="L-88" name="L-88"></a><span class="k">def</span><span class="w"> </span><span class="nf">c_printed</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-89" name="L-89"></a><span class="w">    </span><span class="sd">"""c(t) as printed at line 211:</span>
+<a id="L-90" name="L-90"></a><span class="sd">    (-ln Fbar(t))^(n-m) Gamma(n) Gamma(m; -k ln Fbar(t)) / (Gamma(m) Gamma(n; -k ln Fbar(t)))."""</span>
+<a id="L-91" name="L-91"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-92" name="L-92"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-93" name="L-93"></a>        <span class="n">L</span> <span class="o">=</span> <span class="o">-</span><span class="n">P</span><span class="o">.</span><span class="n">mp_log_sf</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<a id="L-94" name="L-94"></a>        <span class="k">return</span> <span class="o">+</span><span class="p">(</span><span class="n">L</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)))</span>
+<a id="L-95" name="L-95"></a>
+<a id="L-96" name="L-96"></a>
+<a id="L-97" name="L-97"></a><span class="k">def</span><span class="w"> </span><span class="nf">c_true</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-98" name="L-98"></a><span class="w">    </span><span class="sd">"""The true c(t) = lambda_{n,k}(t)/lambda_{m,k}(t) = s^(n-m) Gamma(m, s)/Gamma(n, s)."""</span>
+<a id="L-99" name="L-99"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-100" name="L-100"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-101" name="L-101"></a>        <span class="k">return</span> <span class="o">+</span><span class="p">(</span><span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<a id="L-102" name="L-102"></a>
+<a id="L-103" name="L-103"></a>
+<a id="L-104" name="L-104"></a><span class="k">def</span><span class="w"> </span><span class="nf">c_claim</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-105" name="L-105"></a>    <span class="n">pc</span><span class="p">,</span> <span class="n">tc</span> <span class="o">=</span> <span class="n">c_printed</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">c_true</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span>
+<a id="L-106" name="L-106"></a>    <span class="n">ratio</span> <span class="o">=</span> <span class="n">pc</span> <span class="o">/</span> <span class="n">tc</span>
+<a id="L-107" name="L-107"></a>    <span class="n">expected</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">))</span>
+<a id="L-108" name="L-108"></a>    <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"c(t) as printed (line 211) equals lambda_{n,k}/lambda_{m,k}"</span><span class="p">,</span> <span class="n">pc</span><span class="p">,</span> <span class="n">tc</span><span class="p">,</span>
+<a id="L-109" name="L-109"></a>                 <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">pc</span> <span class="o">-</span> <span class="n">tc</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">dps</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tc</span><span class="p">)),</span>
+<a id="L-110" name="L-110"></a>                 <span class="s2">"printed/true = Gamma(n)/(Gamma(m) k^(n-m))"</span><span class="p">,</span>
+<a id="L-111" name="L-111"></a>                 <span class="p">{</span><span class="s2">"ratio"</span><span class="p">:</span> <span class="n">ratio</span><span class="p">,</span> <span class="s2">"expected_ratio"</span><span class="p">:</span> <span class="n">expected</span><span class="p">})</span>
+<a id="L-112" name="L-112"></a>
+<a id="L-113" name="L-113"></a>
+<a id="L-114" name="L-114"></a><span class="k">def</span><span class="w"> </span><span class="nf">f_ty_printed</span><span class="p">(</span><span class="n">kappa2</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">dc</span><span class="p">,</span> <span class="n">kappa</span><span class="p">):</span>
+<a id="L-115" name="L-115"></a><span class="w">    </span><span class="sd">"""f(t, y) as printed at line 231: (kappa'' - y(c' - c' ln c + c' kappa)) / (c - 1 - c ln c + c kappa)."""</span>
+<a id="L-116" name="L-116"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">kappa2</span> <span class="o">-</span> <span class="n">y</span> <span class="o">*</span> <span class="p">(</span><span class="n">dc</span> <span class="o">-</span> <span class="n">dc</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">+</span> <span class="n">dc</span> <span class="o">*</span> <span class="n">kappa</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">c</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">kappa</span><span class="p">)</span>
+<a id="L-117" name="L-117"></a>
+<a id="L-118" name="L-118"></a>
+<a id="L-119" name="L-119"></a><span class="k">def</span><span class="w"> </span><span class="nf">f_ty_corrected</span><span class="p">(</span><span class="n">kappa2</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">dc</span><span class="p">,</span> <span class="n">kappa</span><span class="p">,</span> <span class="n">dkappa</span><span class="p">):</span>
+<a id="L-120" name="L-120"></a><span class="w">    </span><span class="sd">"""f(t, y) with the correct numerator kappa'' - y(-c' ln c + c' kappa + c kappa')."""</span>
+<a id="L-121" name="L-121"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">kappa2</span> <span class="o">-</span> <span class="n">y</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">dc</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">+</span> <span class="n">dc</span> <span class="o">*</span> <span class="n">kappa</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">dkappa</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">c</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">kappa</span><span class="p">)</span>
+<a id="L-122" name="L-122"></a>
+<a id="L-123" name="L-123"></a>
+<a id="L-124" name="L-124"></a><span class="k">def</span><span class="w"> </span><span class="nf">theorem_2_2_proof_checks</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-125" name="L-125"></a><span class="w">    </span><span class="sd">"""Evaluate the ingredients of the proof of Theorem 2.2 (lines 179-234) at t.</span>
+<a id="L-126" name="L-126"></a>
+<a id="L-127" name="L-127"></a><span class="sd">    Returns a dict of Claims: the first-derivative identity (lines 201-202), (2.5) as printed</span>
+<a id="L-128" name="L-128"></a><span class="sd">    (lines 214-220), (2.5) with the bracket restored, and f(t, y) as printed and corrected</span>
+<a id="L-129" name="L-129"></a><span class="sd">    (line 231), each with the true c(t)."""</span>
+<a id="L-130" name="L-130"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">15</span><span class="p">):</span>
+<a id="L-131" name="L-131"></a>        <span class="n">t</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<a id="L-132" name="L-132"></a>        <span class="n">H</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">tt</span><span class="p">:</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">tt</span><span class="p">),</span> <span class="n">dps</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
+<a id="L-133" name="L-133"></a>        <span class="n">lam_r</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">tt</span><span class="p">:</span> <span class="n">k</span> <span class="o">*</span> <span class="n">P</span><span class="o">.</span><span class="n">mp_pdf</span><span class="p">(</span><span class="n">tt</span><span class="p">)</span> <span class="o">/</span> <span class="n">P</span><span class="o">.</span><span class="n">mp_sf</span><span class="p">(</span><span class="n">tt</span><span class="p">)</span> <span class="o">*</span> <span class="n">_lam</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">tt</span><span class="p">))</span>   <span class="c1"># record hazard</span>
+<a id="L-134" name="L-134"></a>        <span class="n">c</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">tt</span><span class="p">:</span> <span class="n">lam_r</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">tt</span><span class="p">)</span> <span class="o">/</span> <span class="n">lam_r</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">tt</span><span class="p">)</span>
+<a id="L-135" name="L-135"></a>        <span class="n">Hv</span><span class="p">,</span> <span class="n">dH</span><span class="p">,</span> <span class="n">d2H</span> <span class="o">=</span> <span class="n">H</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="L-136" name="L-136"></a>        <span class="n">ln_</span><span class="p">,</span> <span class="n">lm</span> <span class="o">=</span> <span class="n">lam_r</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span> <span class="n">lam_r</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-137" name="L-137"></a>        <span class="n">cc</span><span class="p">,</span> <span class="n">dc</span> <span class="o">=</span> <span class="n">c</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-138" name="L-138"></a>        <span class="n">dlm</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="k">lambda</span> <span class="n">tt</span><span class="p">:</span> <span class="n">lam_r</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">tt</span><span class="p">),</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-139" name="L-139"></a>        <span class="n">first</span> <span class="o">=</span> <span class="n">ln_</span> <span class="o">-</span> <span class="n">lm</span> <span class="o">+</span> <span class="n">ln_</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">lm</span> <span class="o">/</span> <span class="n">ln_</span><span class="p">)</span> <span class="o">+</span> <span class="n">ln_</span> <span class="o">*</span> <span class="n">Hv</span>
+<a id="L-140" name="L-140"></a>        <span class="n">printed_25</span> <span class="o">=</span> <span class="n">cc</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">cc</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span> <span class="o">+</span> <span class="n">Hv</span><span class="p">)</span> <span class="o">*</span> <span class="n">dlm</span> <span class="o">+</span> <span class="n">lm</span> <span class="o">*</span> <span class="p">(</span><span class="n">dc</span> <span class="o">+</span> <span class="n">dc</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span> <span class="o">+</span> <span class="n">Hv</span><span class="p">)</span> <span class="o">+</span> <span class="n">cc</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">dc</span> <span class="o">/</span> <span class="n">cc</span> <span class="o">+</span> <span class="n">dH</span><span class="p">))</span>
+<a id="L-141" name="L-141"></a>        <span class="n">restored_25</span> <span class="o">=</span> <span class="n">dlm</span> <span class="o">*</span> <span class="p">(</span><span class="n">cc</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">cc</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span> <span class="o">+</span> <span class="n">cc</span> <span class="o">*</span> <span class="n">Hv</span><span class="p">)</span> <span class="o">+</span> <span class="n">lm</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">dc</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span> <span class="o">+</span> <span class="n">dc</span> <span class="o">*</span> <span class="n">Hv</span> <span class="o">+</span> <span class="n">cc</span> <span class="o">*</span> <span class="n">dH</span><span class="p">)</span>
+<a id="L-142" name="L-142"></a>        <span class="n">fp</span> <span class="o">=</span> <span class="n">f_ty_printed</span><span class="p">(</span><span class="n">d2H</span><span class="p">,</span> <span class="n">lm</span><span class="p">,</span> <span class="n">cc</span><span class="p">,</span> <span class="n">dc</span><span class="p">,</span> <span class="n">Hv</span><span class="p">)</span>
+<a id="L-143" name="L-143"></a>        <span class="n">fc</span> <span class="o">=</span> <span class="n">f_ty_corrected</span><span class="p">(</span><span class="n">d2H</span><span class="p">,</span> <span class="n">lm</span><span class="p">,</span> <span class="n">cc</span><span class="p">,</span> <span class="n">dc</span><span class="p">,</span> <span class="n">Hv</span><span class="p">,</span> <span class="n">dH</span><span class="p">)</span>
+<a id="L-144" name="L-144"></a>        <span class="n">tol</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">dps</span> <span class="o">//</span> <span class="mi">3</span><span class="p">))</span>
+<a id="L-145" name="L-145"></a>        <span class="n">out</span> <span class="o">=</span> <span class="p">{</span>
+<a id="L-146" name="L-146"></a>            <span class="s2">"first_derivative"</span><span class="p">:</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"H' = lambda_n - lambda_m + lambda_n ln(lambda_m/lambda_n) + lambda_n H (lines 201-202)"</span><span class="p">,</span>
+<a id="L-147" name="L-147"></a>                                      <span class="o">+</span><span class="n">first</span><span class="p">,</span> <span class="o">+</span><span class="n">dH</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">first</span> <span class="o">-</span> <span class="n">dH</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">)),</span>
+<a id="L-148" name="L-148"></a>            <span class="s2">"eq_2_5_printed"</span><span class="p">:</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"(2.5) as printed (lines 214-220)"</span><span class="p">,</span> <span class="o">+</span><span class="n">printed_25</span><span class="p">,</span> <span class="o">+</span><span class="n">d2H</span><span class="p">,</span>
+<a id="L-149" name="L-149"></a>                                    <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">printed_25</span> <span class="o">-</span> <span class="n">d2H</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">),</span> <span class="s2">"bracket missing around c - 1 + c(-ln c + H)"</span><span class="p">),</span>
+<a id="L-150" name="L-150"></a>            <span class="s2">"eq_2_5_restored"</span><span class="p">:</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"(2.5) with the bracket restored, true c"</span><span class="p">,</span> <span class="o">+</span><span class="n">restored_25</span><span class="p">,</span> <span class="o">+</span><span class="n">d2H</span><span class="p">,</span>
+<a id="L-151" name="L-151"></a>                                     <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">restored_25</span> <span class="o">-</span> <span class="n">d2H</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">)),</span>
+<a id="L-152" name="L-152"></a>            <span class="s2">"f_ty_printed"</span><span class="p">:</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"f(t, lambda_{m,k}) as printed (line 231) equals lambda'_{m,k}"</span><span class="p">,</span> <span class="o">+</span><span class="n">fp</span><span class="p">,</span> <span class="o">+</span><span class="n">dlm</span><span class="p">,</span>
+<a id="L-153" name="L-153"></a>                                  <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">fp</span> <span class="o">-</span> <span class="n">dlm</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">),</span> <span class="s2">"numerator has c' where c kappa' is needed"</span><span class="p">),</span>
+<a id="L-154" name="L-154"></a>            <span class="s2">"f_ty_corrected"</span><span class="p">:</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"corrected f(t, lambda_{m,k}) equals lambda'_{m,k}"</span><span class="p">,</span> <span class="o">+</span><span class="n">fc</span><span class="p">,</span> <span class="o">+</span><span class="n">dlm</span><span class="p">,</span>
+<a id="L-155" name="L-155"></a>                                    <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">fc</span> <span class="o">-</span> <span class="n">dlm</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">)),</span>
+<a id="L-156" name="L-156"></a>        <span class="p">}</span>
+<a id="L-157" name="L-157"></a>    <span class="k">return</span> <span class="n">out</span>
+<a id="L-158" name="L-158"></a>
+<a id="L-159" name="L-159"></a>
+<a id="L-160" name="L-160"></a><span class="c1"># ------------------------------------------------------------------ Section 4</span>
+<a id="L-161" name="L-161"></a><span class="k">def</span><span class="w"> </span><span class="nf">lemma_4_1</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-162" name="L-162"></a><span class="w">    </span><span class="sd">"""Lemma 4.1 (lines 313-317), printed form: ln[Fbar_m Gamma(m)/(Fbar_n Gamma(n))]</span>
+<a id="L-163" name="L-163"></a><span class="sd">    + (n-m)/(Fbar_n Gamma(n)) int_s^inf u^(n-1) e^-u ln u du.  Correct."""</span>
+<a id="L-164" name="L-164"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-165" name="L-165"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-166" name="L-166"></a>        <span class="n">Sn</span><span class="p">,</span> <span class="n">Sm</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<a id="L-167" name="L-167"></a>        <span class="n">val</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Sm</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">Sn</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">)))</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">Sn</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
+<a id="L-168" name="L-168"></a>        <span class="n">true</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span>
+<a id="L-169" name="L-169"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"Lemma 4.1 (lines 313-317)"</span><span class="p">,</span> <span class="o">+</span><span class="n">val</span><span class="p">,</span> <span class="n">true</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">val</span> <span class="o">-</span> <span class="n">true</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">dps</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)))</span>
+<a id="L-170" name="L-170"></a>
+<a id="L-171" name="L-171"></a>
+<a id="L-172" name="L-172"></a><span class="k">def</span><span class="w"> </span><span class="nf">lemma_4_2</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-173" name="L-173"></a><span class="w">    </span><span class="sd">"""Lemma 4.2, (4.3) (lines 353-357): ln[Fbar_{n,l} k^n/(Fbar_{n,k} l^n)] + (l-k) n/(k Fbar_{n,k}) Fbar_{n+1,k}.  Correct."""</span>
+<a id="L-174" name="L-174"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-175" name="L-175"></a>        <span class="n">sk</span><span class="p">,</span> <span class="n">sl</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-176" name="L-176"></a>        <span class="n">Snk</span><span class="p">,</span> <span class="n">Snl</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sk</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sl</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="L-177" name="L-177"></a>        <span class="n">Sn1</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sk</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="L-178" name="L-178"></a>        <span class="n">val</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Snl</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">**</span> <span class="n">n</span> <span class="o">/</span> <span class="p">(</span><span class="n">Snk</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span> <span class="o">**</span> <span class="n">n</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">l</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">Snk</span><span class="p">)</span> <span class="o">*</span> <span class="n">Sn1</span>
+<a id="L-179" name="L-179"></a>        <span class="n">true</span> <span class="o">=</span> <span class="n">dv</span><span class="o">.</span><span class="n">D_kvl</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">sk</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"mp"</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="n">dps</span><span class="p">)</span>
+<a id="L-180" name="L-180"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"Lemma 4.2, (4.3) (lines 353-357)"</span><span class="p">,</span> <span class="o">+</span><span class="n">val</span><span class="p">,</span> <span class="n">true</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">val</span> <span class="o">-</span> <span class="n">true</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">dps</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)))</span>
+<a id="L-181" name="L-181"></a>
+<a id="L-182" name="L-182"></a>
+<a id="L-183" name="L-183"></a><span class="c1">#: readings of E(ln nu*) in (4.2) and (4.4), "nu* ~ Gamma(n; -k ln Fbar(t))" (line 348)</span>
+<a id="L-184" name="L-184"></a><span class="n">E_READINGS</span> <span class="o">=</span> <span class="p">{</span>
+<a id="L-185" name="L-185"></a>    <span class="s2">"partial"</span><span class="p">:</span> <span class="s2">"(1/Gamma(n)) int_s^inf u^(n-1) e^-u ln u du (a partial expectation)"</span><span class="p">,</span>
+<a id="L-186" name="L-186"></a>    <span class="s2">"conditional"</span><span class="p">:</span> <span class="s2">"E[ln V | V &gt; s], V ~ Gamma(n, 1)"</span><span class="p">,</span>
+<a id="L-187" name="L-187"></a>    <span class="s2">"scale"</span><span class="p">:</span> <span class="s2">"E ln V, V ~ Gamma(shape n, scale s)"</span><span class="p">,</span>
+<a id="L-188" name="L-188"></a>    <span class="s2">"rate"</span><span class="p">:</span> <span class="s2">"E ln V, V ~ Gamma(shape n, rate s)"</span><span class="p">,</span>
+<a id="L-189" name="L-189"></a>    <span class="s2">"unnormalised"</span><span class="p">:</span> <span class="s2">"J_n(s) = int_s^inf u^(n-1) e^-u ln u du (no 1/Gamma(n))"</span><span class="p">,</span>
+<a id="L-190" name="L-190"></a><span class="p">}</span>
+<a id="L-191" name="L-191"></a>
+<a id="L-192" name="L-192"></a>
+<a id="L-193" name="L-193"></a><span class="k">def</span><span class="w"> </span><span class="nf">_E</span><span class="p">(</span><span class="n">reading</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<a id="L-194" name="L-194"></a>    <span class="n">J</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
+<a id="L-195" name="L-195"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="L-196" name="L-196"></a>        <span class="s2">"partial"</span><span class="p">:</span> <span class="n">J</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
+<a id="L-197" name="L-197"></a>        <span class="s2">"conditional"</span><span class="p">:</span> <span class="n">J</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span>
+<a id="L-198" name="L-198"></a>        <span class="s2">"scale"</span><span class="p">:</span> <span class="n">mp</span><span class="o">.</span><span class="n">digamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span><span class="p">),</span>
+<a id="L-199" name="L-199"></a>        <span class="s2">"rate"</span><span class="p">:</span> <span class="n">mp</span><span class="o">.</span><span class="n">digamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span><span class="p">),</span>
+<a id="L-200" name="L-200"></a>        <span class="s2">"unnormalised"</span><span class="p">:</span> <span class="n">J</span><span class="p">,</span>
+<a id="L-201" name="L-201"></a>    <span class="p">}[</span><span class="n">reading</span><span class="p">]</span>
+<a id="L-202" name="L-202"></a>
+<a id="L-203" name="L-203"></a>
+<a id="L-204" name="L-204"></a><span class="k">def</span><span class="w"> </span><span class="nf">eq_4_2</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">reading</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-205" name="L-205"></a><span class="w">    </span><span class="sd">"""(4.2), Remark 4.1 (lines 343-348): ln[Fbar_m Gamma(m)/(Fbar_n Gamma(n))] + (n-m)/Fbar_n E(ln nu*)."""</span>
+<a id="L-206" name="L-206"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-207" name="L-207"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-208" name="L-208"></a>        <span class="n">Sn</span><span class="p">,</span> <span class="n">Sm</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<a id="L-209" name="L-209"></a>        <span class="n">val</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Sm</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">Sn</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">)))</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">Sn</span> <span class="o">*</span> <span class="n">_E</span><span class="p">(</span><span class="n">reading</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<a id="L-210" name="L-210"></a>        <span class="n">true</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span>
+<a id="L-211" name="L-211"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(4.2) with E(ln nu*) read as </span><span class="si">{</span><span class="n">E_READINGS</span><span class="p">[</span><span class="n">reading</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">+</span><span class="n">val</span><span class="p">,</span> <span class="n">true</span><span class="p">,</span>
+<a id="L-212" name="L-212"></a>                     <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">val</span> <span class="o">-</span> <span class="n">true</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">)))</span>
+<a id="L-213" name="L-213"></a>
+<a id="L-214" name="L-214"></a>
+<a id="L-215" name="L-215"></a><span class="k">def</span><span class="w"> </span><span class="nf">eq_4_4</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">reading</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-216" name="L-216"></a><span class="w">    </span><span class="sd">"""(4.4), Example 4.1 (lines 386-390): ln[Gamma(m; s)/Gamma(n; s)] + (n-m)/Gamma(n; s) E(ln nu*)."""</span>
+<a id="L-217" name="L-217"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-218" name="L-218"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-219" name="L-219"></a>        <span class="n">val</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">*</span> <span class="n">_E</span><span class="p">(</span><span class="n">reading</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<a id="L-220" name="L-220"></a>        <span class="n">true</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span>
+<a id="L-221" name="L-221"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(4.4) with E(ln nu*) read as </span><span class="si">{</span><span class="n">E_READINGS</span><span class="p">[</span><span class="n">reading</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">+</span><span class="n">val</span><span class="p">,</span> <span class="n">true</span><span class="p">,</span>
+<a id="L-222" name="L-222"></a>                     <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">val</span> <span class="o">-</span> <span class="n">true</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">)))</span>
+<a id="L-223" name="L-223"></a>
+<a id="L-224" name="L-224"></a>
+<a id="L-225" name="L-225"></a><span class="k">def</span><span class="w"> </span><span class="nf">eq_4_5</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-226" name="L-226"></a><span class="w">    </span><span class="sd">"""(4.5), Example 4.1 (lines 392-393), finite range parent, k versus l.  Correct."""</span>
+<a id="L-227" name="L-227"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.parents</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteRange</span>
+<a id="L-228" name="L-228"></a>
+<a id="L-229" name="L-229"></a>    <span class="n">P</span> <span class="o">=</span> <span class="n">FiniteRange</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<a id="L-230" name="L-230"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-231" name="L-231"></a>        <span class="n">sk</span><span class="p">,</span> <span class="n">sl</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-232" name="L-232"></a>        <span class="n">val</span> <span class="o">=</span> <span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sl</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">**</span> <span class="n">n</span> <span class="o">/</span> <span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sk</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span> <span class="o">**</span> <span class="n">n</span><span class="p">))</span>
+<a id="L-233" name="L-233"></a>               <span class="o">+</span> <span class="p">(</span><span class="n">l</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sk</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sk</span><span class="p">)))</span>
+<a id="L-234" name="L-234"></a>        <span class="n">true</span> <span class="o">=</span> <span class="n">dv</span><span class="o">.</span><span class="n">D_kvl</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">sk</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"mp"</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="n">dps</span><span class="p">)</span>
+<a id="L-235" name="L-235"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"(4.5), Example 4.1 (lines 392-393)"</span><span class="p">,</span> <span class="o">+</span><span class="n">val</span><span class="p">,</span> <span class="n">true</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">val</span> <span class="o">-</span> <span class="n">true</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">dps</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)))</span>
+<a id="L-236" name="L-236"></a>
+<a id="L-237" name="L-237"></a>
+<a id="L-238" name="L-238"></a><span class="k">def</span><span class="w"> </span><span class="nf">eq_4_6</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-239" name="L-239"></a><span class="w">    </span><span class="sd">"""(4.6), Remark 4.2 (lines 409-414): H_tot = F_n Hbar + F_n ln(F_n/F_m) + Fbar_n H + Fbar_n ln(Fbar_n/Fbar_m).  Correct."""</span>
+<a id="L-240" name="L-240"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-241" name="L-241"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-242" name="L-242"></a>        <span class="n">Sn</span><span class="p">,</span> <span class="n">Sm</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<a id="L-243" name="L-243"></a>        <span class="n">Fn</span><span class="p">,</span> <span class="n">Fm</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">Sn</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">Sm</span>
+<a id="L-244" name="L-244"></a>        <span class="n">rhs</span> <span class="o">=</span> <span class="p">(</span><span class="n">Fn</span> <span class="o">*</span> <span class="n">dv</span><span class="o">.</span><span class="n">D_past</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"mp"</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="n">Fn</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Fn</span> <span class="o">/</span> <span class="n">Fm</span><span class="p">)</span>
+<a id="L-245" name="L-245"></a>               <span class="o">+</span> <span class="n">Sn</span> <span class="o">*</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="n">Sn</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Sn</span> <span class="o">/</span> <span class="n">Sm</span><span class="p">))</span>
+<a id="L-246" name="L-246"></a>        <span class="n">tot</span> <span class="o">=</span> <span class="n">_Htot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<a id="L-247" name="L-247"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"(4.6), Remark 4.2 (lines 409-414)"</span><span class="p">,</span> <span class="o">+</span><span class="n">rhs</span><span class="p">,</span> <span class="o">+</span><span class="n">tot</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">rhs</span> <span class="o">-</span> <span class="n">tot</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">dps</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)))</span>
+<a id="L-248" name="L-248"></a>
+<a id="L-249" name="L-249"></a>
+<a id="L-250" name="L-250"></a><span class="c1"># ------------------------------------------------------------------ Section 5 bounds</span>
+<a id="L-251" name="L-251"></a><span class="k">def</span><span class="w"> </span><span class="nf">eq_5_3_rhs</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-252" name="L-252"></a><span class="w">    </span><span class="sd">"""Right side of (5.3) (line 467): ln(k^(n-m) Gamma(m)/Gamma(n) (-ln Fbar)^(n-m) Fbar_m/Fbar_n).</span>
+<a id="L-253" name="L-253"></a><span class="sd">    It equals ln(lambda_{n,k}/lambda_{m,k}), the right side of (5.1)."""</span>
+<a id="L-254" name="L-254"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-255" name="L-255"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-256" name="L-256"></a>        <span class="n">L</span> <span class="o">=</span> <span class="o">-</span><span class="n">P</span><span class="o">.</span><span class="n">mp_log_sf</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<a id="L-257" name="L-257"></a>        <span class="n">Sn</span><span class="p">,</span> <span class="n">Sm</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<a id="L-258" name="L-258"></a>        <span class="k">return</span> <span class="o">+</span><span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">L</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">Sm</span> <span class="o">/</span> <span class="n">Sn</span><span class="p">)</span>
+<a id="L-259" name="L-259"></a>
+<a id="L-260" name="L-260"></a>
+<a id="L-261" name="L-261"></a><span class="k">def</span><span class="w"> </span><span class="nf">_direction</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">increasing</span><span class="p">,</span> <span class="n">decreasing</span><span class="p">):</span>
+<a id="L-262" name="L-262"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"increasing"</span><span class="p">:</span> <span class="n">increasing</span><span class="p">,</span> <span class="s2">"decreasing"</span><span class="p">:</span> <span class="n">decreasing</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+<a id="L-263" name="L-263"></a>
+<a id="L-264" name="L-264"></a>
+<a id="L-265" name="L-265"></a><span class="k">def</span><span class="w"> </span><span class="nf">_r</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dps</span><span class="p">):</span>
+<a id="L-266" name="L-266"></a><span class="w">    </span><span class="sd">"""Round x to dps significant digits.  The claim functions compute with guard digits inside</span>
+<a id="L-267" name="L-267"></a><span class="sd">    mp.workdps; a bare unary plus after that block would round to the caller's context instead</span>
+<a id="L-268" name="L-268"></a><span class="sd">    (about 15 digits at the default; found by the R/MPFR cross-check, crosscheck/r)."""</span>
+<a id="L-269" name="L-269"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="n">dps</span><span class="p">):</span>
+<a id="L-270" name="L-270"></a>        <span class="k">return</span> <span class="o">+</span><span class="n">x</span>
+<a id="L-271" name="L-271"></a>
+<a id="L-272" name="L-272"></a>
+<a id="L-273" name="L-273"></a><span class="k">def</span><span class="w"> </span><span class="nf">bound1_claim</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-274" name="L-274"></a><span class="w">    </span><span class="sd">"""Bound 1, (5.1) (lines 437-444): for n &gt; m, H &gt;= ln(lambda_{n,k}/lambda_{m,k}) if f is</span>
+<a id="L-275" name="L-275"></a><span class="sd">    increasing, and the reverse if f is decreasing."""</span>
+<a id="L-276" name="L-276"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-277" name="L-277"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-278" name="L-278"></a>        <span class="n">b</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">_lam</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">_lam</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<a id="L-279" name="L-279"></a>        <span class="n">h</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span>
+<a id="L-280" name="L-280"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="n">m</span><span class="p">:</span>
+<a id="L-281" name="L-281"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"Bound 1 (5.1): stated for n &gt; m only"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">h</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span>
+<a id="L-282" name="L-282"></a>                     <span class="sa">f</span><span class="s2">"actual: H </span><span class="si">{</span><span class="s1">'&lt;='</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'&gt;='</span><span class="si">}</span><span class="s2"> bound"</span><span class="p">)</span>
+<a id="L-283" name="L-283"></a>    <span class="n">rel</span> <span class="o">=</span> <span class="n">_direction</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">)</span>
+<a id="L-284" name="L-284"></a>    <span class="k">if</span> <span class="n">rel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-285" name="L-285"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bound 1 (5.1): no claim for density shape '</span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">h</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="L-286" name="L-286"></a>    <span class="n">holds</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">h</span> <span class="o">&gt;=</span> <span class="n">b</span><span class="p">)</span> <span class="k">if</span> <span class="n">rel</span> <span class="o">==</span> <span class="s2">"&gt;="</span> <span class="k">else</span> <span class="nb">bool</span><span class="p">(</span><span class="n">h</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">)</span>
+<a id="L-287" name="L-287"></a>    <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bound 1 (5.1): H </span><span class="si">{</span><span class="n">rel</span><span class="si">}</span><span class="s2"> ln(lambda_n/lambda_m) [f </span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">h</span><span class="p">,</span> <span class="n">holds</span><span class="p">,</span>
+<a id="L-288" name="L-288"></a>                 <span class="sa">f</span><span class="s2">"bound </span><span class="si">{</span><span class="s1">'&lt;= 0 (vacuous)'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'&gt; 0'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-289" name="L-289"></a>
+<a id="L-290" name="L-290"></a>
+<a id="L-291" name="L-291"></a><span class="k">def</span><span class="w"> </span><span class="nf">bound2_claim</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-292" name="L-292"></a><span class="w">    </span><span class="sd">"""Bound 2, (5.4) (lines 474-478): Hbar &lt;= ln(r_{n,k}/r_{m,k}) if f is increasing, reversed if decreasing."""</span>
+<a id="L-293" name="L-293"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-294" name="L-294"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-295" name="L-295"></a>        <span class="n">r</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">e</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<a id="L-296" name="L-296"></a>        <span class="n">b</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">r</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">r</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+<a id="L-297" name="L-297"></a>        <span class="n">hp</span> <span class="o">=</span> <span class="n">dv</span><span class="o">.</span><span class="n">D_past</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"mp"</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="n">dps</span><span class="p">)</span>
+<a id="L-298" name="L-298"></a>    <span class="n">rel</span> <span class="o">=</span> <span class="n">_direction</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">)</span>
+<a id="L-299" name="L-299"></a>    <span class="k">if</span> <span class="n">rel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-300" name="L-300"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bound 2 (5.4): no claim for density shape '</span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">hp</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="L-301" name="L-301"></a>    <span class="n">holds</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">hp</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">)</span> <span class="k">if</span> <span class="n">rel</span> <span class="o">==</span> <span class="s2">"&lt;="</span> <span class="k">else</span> <span class="nb">bool</span><span class="p">(</span><span class="n">hp</span> <span class="o">&gt;=</span> <span class="n">b</span><span class="p">)</span>
+<a id="L-302" name="L-302"></a>    <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bound 2 (5.4): Hbar </span><span class="si">{</span><span class="n">rel</span><span class="si">}</span><span class="s2"> ln(r_n/r_m) [f </span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">hp</span><span class="p">,</span> <span class="n">holds</span><span class="p">)</span>
+<a id="L-303" name="L-303"></a>
+<a id="L-304" name="L-304"></a>
+<a id="L-305" name="L-305"></a><span class="k">def</span><span class="w"> </span><span class="nf">bound3_threshold</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<a id="L-306" name="L-306"></a><span class="w">    </span><span class="sd">"""Bound 3 holds (for n &gt; m) exactly when s &gt;= e^{psi(n)}."""</span>
+<a id="L-307" name="L-307"></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">e</span> <span class="o">**</span> <span class="n">mp</span><span class="o">.</span><span class="n">digamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="L-308" name="L-308"></a>
+<a id="L-309" name="L-309"></a>
+<a id="L-310" name="L-310"></a><span class="k">def</span><span class="w"> </span><span class="nf">bound3_claim</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-311" name="L-311"></a><span class="w">    </span><span class="sd">"""Bound 3, (5.5) (lines 482-485): H_tot &lt;= ln(f_{n,k}(t)/f_{m,k}(t)) if f is increasing,</span>
+<a id="L-312" name="L-312"></a><span class="sd">    reversed if decreasing.  ln(f_n/f_m) = ln Gamma(m) - ln Gamma(n) + (n-m) ln s."""</span>
+<a id="L-313" name="L-313"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-314" name="L-314"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-315" name="L-315"></a>        <span class="n">b</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">loggamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">loggamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<a id="L-316" name="L-316"></a>        <span class="n">tot</span> <span class="o">=</span> <span class="n">_Htot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<a id="L-317" name="L-317"></a>    <span class="n">rel</span> <span class="o">=</span> <span class="n">_direction</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">)</span>
+<a id="L-318" name="L-318"></a>    <span class="k">if</span> <span class="n">rel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-319" name="L-319"></a>        <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bound 3 (5.5): no claim for density shape '</span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">_r</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+<a id="L-320" name="L-320"></a>    <span class="n">holds</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">tot</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">)</span> <span class="k">if</span> <span class="n">rel</span> <span class="o">==</span> <span class="s2">"&lt;="</span> <span class="k">else</span> <span class="nb">bool</span><span class="p">(</span><span class="n">tot</span> <span class="o">&gt;=</span> <span class="n">b</span><span class="p">)</span>
+<a id="L-321" name="L-321"></a>    <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bound 3 (5.5): H_tot </span><span class="si">{</span><span class="n">rel</span><span class="si">}</span><span class="s2"> ln(f_n(t)/f_m(t)) [f </span><span class="si">{</span><span class="n">P</span><span class="o">.</span><span class="n">density_shape</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">_r</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">holds</span><span class="p">,</span>
+<a id="L-322" name="L-322"></a>                 <span class="sa">f</span><span class="s2">"for n &gt; m the '&lt;=' form holds iff s &gt;= e^psi(n) = </span><span class="si">{</span><span class="n">mp</span><span class="o">.</span><span class="n">nstr</span><span class="p">(</span><span class="n">bound3_threshold</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="si">}</span><span class="s2">; s = </span><span class="si">{</span><span class="n">mp</span><span class="o">.</span><span class="n">nstr</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<a id="L-323" name="L-323"></a>                 <span class="p">{</span><span class="s2">"s"</span><span class="p">:</span> <span class="n">_r</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="s2">"threshold"</span><span class="p">:</span> <span class="n">bound3_threshold</span><span class="p">(</span><span class="n">n</span><span class="p">)})</span>
+<a id="L-324" name="L-324"></a>
+<a id="L-325" name="L-325"></a>
+<a id="L-326" name="L-326"></a><span class="c1"># ------------------------------------------------------------------ examples</span>
+<a id="L-327" name="L-327"></a><span class="k">def</span><span class="w"> </span><span class="nf">example_5_1</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-328" name="L-328"></a><span class="w">    </span><span class="sd">"""Example 5.1 (lines 508-519), exponential parent with rate a.</span>
+<a id="L-329" name="L-329"></a>
+<a id="L-330" name="L-330"></a><span class="sd">    First display: H &lt;= ln((k a t)^(n-m) Gamma(m; s)/Gamma(n; s)), s = k a t.</span>
+<a id="L-331" name="L-331"></a><span class="sd">    Second display: H_tot &gt;= ln((k a t)^(n-m) Gamma(m)/Gamma(n))."""</span>
+<a id="L-332" name="L-332"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-333" name="L-333"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<a id="L-334" name="L-334"></a>        <span class="n">rhs1</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<a id="L-335" name="L-335"></a>        <span class="n">h</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span>
+<a id="L-336" name="L-336"></a>        <span class="n">rhs2</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+<a id="L-337" name="L-337"></a>        <span class="n">tot</span> <span class="o">=</span> <span class="n">_Htot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<a id="L-338" name="L-338"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">Claim</span><span class="p">(</span><span class="s2">"Example 5.1, first display: H &lt;= ln((kat)^(n-m) Gamma(m;s)/Gamma(n;s))"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">rhs1</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">h</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">h</span> <span class="o">&lt;=</span> <span class="n">rhs1</span><span class="p">)),</span>
+<a id="L-339" name="L-339"></a>            <span class="n">Claim</span><span class="p">(</span><span class="s2">"Example 5.1, second display: H_tot &gt;= ln((kat)^(n-m) Gamma(m)/Gamma(n))"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">rhs2</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">_r</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">tot</span> <span class="o">&gt;=</span> <span class="n">rhs2</span><span class="p">)))</span>
+<a id="L-340" name="L-340"></a>
+<a id="L-341" name="L-341"></a>
+<a id="L-342" name="L-342"></a><span class="k">def</span><span class="w"> </span><span class="nf">example_5_2</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-343" name="L-343"></a><span class="w">    </span><span class="sd">"""Example 5.2 (lines 521-533), f(x) = 2x on (0, 1].</span>
+<a id="L-344" name="L-344"></a>
+<a id="L-345" name="L-345"></a><span class="sd">    First display: H &gt;= ln((-k ln(1-t^2))^(n-m) Gamma(m; s)/Gamma(n; s)).</span>
+<a id="L-346" name="L-346"></a><span class="sd">    Second display: H_tot &lt;= ln((-k ln(1-t^2))^(n-m) Gamma(m)/Gamma(n))."""</span>
+<a id="L-347" name="L-347"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-348" name="L-348"></a>        <span class="n">t</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<a id="L-349" name="L-349"></a>        <span class="n">s</span> <span class="o">=</span> <span class="o">-</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<a id="L-350" name="L-350"></a>        <span class="n">rhs1</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<a id="L-351" name="L-351"></a>        <span class="n">h</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span>
+<a id="L-352" name="L-352"></a>        <span class="n">rhs2</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+<a id="L-353" name="L-353"></a>        <span class="n">tot</span> <span class="o">=</span> <span class="n">_Htot</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<a id="L-354" name="L-354"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">Claim</span><span class="p">(</span><span class="s2">"Example 5.2, first display: H &gt;= ln(s^(n-m) Gamma(m;s)/Gamma(n;s))"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">rhs1</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">h</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">h</span> <span class="o">&gt;=</span> <span class="n">rhs1</span><span class="p">),</span>
+<a id="L-355" name="L-355"></a>                  <span class="s2">"true but vacuous when the right side is negative"</span><span class="p">),</span>
+<a id="L-356" name="L-356"></a>            <span class="n">Claim</span><span class="p">(</span><span class="s2">"Example 5.2, second display: H_tot &lt;= ln(s^(n-m) Gamma(m)/Gamma(n))"</span><span class="p">,</span> <span class="n">_r</span><span class="p">(</span><span class="n">rhs2</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="n">_r</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">dps</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">tot</span> <span class="o">&lt;=</span> <span class="n">rhs2</span><span class="p">)))</span>
+<a id="L-357" name="L-357"></a>
+<a id="L-358" name="L-358"></a>
+<a id="L-359" name="L-359"></a><span class="k">def</span><span class="w"> </span><span class="nf">example_thresholds</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<a id="L-360" name="L-360"></a><span class="w">    </span><span class="sd">"""Exact failure thresholds of the second displays (n &gt; m):</span>
+<a id="L-361" name="L-361"></a>
+<a id="L-362" name="L-362"></a><span class="sd">    * Example 5.1 fails for t &gt; e^{psi(n)}/(k a);</span>
+<a id="L-363" name="L-363"></a><span class="sd">    * Example 5.2 fails for t &lt; sqrt(1 - exp(-e^{psi(n)}/k))."""</span>
+<a id="L-364" name="L-364"></a>    <span class="n">e</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">e</span> <span class="o">**</span> <span class="n">mp</span><span class="o">.</span><span class="n">digamma</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="L-365" name="L-365"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"example_5_1_fails_above"</span><span class="p">:</span> <span class="n">e</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">a</span><span class="p">),</span> <span class="s2">"example_5_2_fails_below"</span><span class="p">:</span> <span class="n">mp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">e</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">e</span> <span class="o">/</span> <span class="n">k</span><span class="p">))}</span>
+<a id="L-366" name="L-366"></a>
+<a id="L-367" name="L-367"></a>
+<a id="L-368" name="L-368"></a><span class="c1"># ------------------------------------------------------------------ Property 3</span>
+<a id="L-369" name="L-369"></a><span class="k">def</span><span class="w"> </span><span class="nf">property3_claim</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">rates</span><span class="o">=</span><span class="s2">"reverse"</span><span class="p">,</span> <span class="n">dps</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+<a id="L-370" name="L-370"></a><span class="w">    </span><span class="sd">"""Property 3 (lines 271-280): if (a) f_{n1,k}/f_{n3,k} is increasing and (b) the rate of</span>
+<a id="L-371" name="L-371"></a><span class="sd">    X_{n2,k} is at most that of X_{n1,k}, then H(f_{n1,k}/f_{n3,k}; t) &lt;= H(f_{n2,k}/f_{n3,k}; t).</span>
+<a id="L-372" name="L-372"></a>
+<a id="L-373" name="L-373"></a><span class="sd">    ``rates="reverse"`` is the printed version (reverse hazard rates, line 273); ``rates="hazard"``</span>
+<a id="L-374" name="L-374"></a><span class="sd">    is the corrected one.  Inside the k-record family f_{n1}/f_{n3} is proportional to</span>
+<a id="L-375" name="L-375"></a><span class="sd">    Lambda^(n1-n3), so (a) holds iff n1 &gt;= n3 (trivially when equal); reverse hazard rates</span>
+<a id="L-376" name="L-376"></a><span class="sd">    increase with n and hazard rates decrease with n, so (b) holds iff n2 &lt;= n1 (reverse) or</span>
+<a id="L-377" name="L-377"></a><span class="sd">    n2 &gt;= n1 (hazard).  Hypothesis (b) is also checked numerically at t."""</span>
+<a id="L-378" name="L-378"></a>    <span class="k">if</span> <span class="n">rates</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"reverse"</span><span class="p">,</span> <span class="s2">"hazard"</span><span class="p">):</span>
+<a id="L-379" name="L-379"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"rates must be 'reverse' or 'hazard'"</span><span class="p">)</span>
+<a id="L-380" name="L-380"></a>    <span class="k">with</span> <span class="n">mp</span><span class="o">.</span><span class="n">workdps</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">dps</span><span class="p">,</span> <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">):</span>
+<a id="L-381" name="L-381"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">_s</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-382" name="L-382"></a>        <span class="n">a_holds</span> <span class="o">=</span> <span class="n">n1</span> <span class="o">&gt;=</span> <span class="n">n3</span>
+<a id="L-383" name="L-383"></a>        <span class="k">if</span> <span class="n">rates</span> <span class="o">==</span> <span class="s2">"reverse"</span><span class="p">:</span>
+<a id="L-384" name="L-384"></a>            <span class="n">rr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">s</span> <span class="o">**</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">e</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">gammainc</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<a id="L-385" name="L-385"></a>            <span class="n">b_holds</span> <span class="o">=</span> <span class="n">n2</span> <span class="o">&lt;=</span> <span class="n">n1</span>
+<a id="L-386" name="L-386"></a>            <span class="n">b_numeric</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">rr</span><span class="p">(</span><span class="n">n2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">rr</span><span class="p">(</span><span class="n">n1</span><span class="p">))</span>
+<a id="L-387" name="L-387"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="L-388" name="L-388"></a>            <span class="n">b_holds</span> <span class="o">=</span> <span class="n">n2</span> <span class="o">&gt;=</span> <span class="n">n1</span>
+<a id="L-389" name="L-389"></a>            <span class="n">b_numeric</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_lam</span><span class="p">(</span><span class="n">n2</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">_lam</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<a id="L-390" name="L-390"></a>        <span class="n">lhs</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span> <span class="k">if</span> <span class="n">n1</span> <span class="o">!=</span> <span class="n">n3</span> <span class="k">else</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="L-391" name="L-391"></a>        <span class="n">rhs</span> <span class="o">=</span> <span class="n">_H</span><span class="p">(</span><span class="n">n2</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">dps</span><span class="p">)</span> <span class="k">if</span> <span class="n">n2</span> <span class="o">!=</span> <span class="n">n3</span> <span class="k">else</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="L-392" name="L-392"></a>    <span class="n">concl</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">lhs</span> <span class="o">&lt;=</span> <span class="n">rhs</span><span class="p">)</span>
+<a id="L-393" name="L-393"></a>    <span class="n">hyp</span> <span class="o">=</span> <span class="n">a_holds</span> <span class="ow">and</span> <span class="n">b_holds</span>
+<a id="L-394" name="L-394"></a>    <span class="n">holds</span> <span class="o">=</span> <span class="n">concl</span> <span class="k">if</span> <span class="n">hyp</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="L-395" name="L-395"></a>    <span class="k">return</span> <span class="n">Claim</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Property 3 with </span><span class="si">{</span><span class="n">rates</span><span class="si">}</span><span class="s2"> rates: H(n1/n3) &lt;= H(n2/n3)"</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">holds</span><span class="p">,</span>
+<a id="L-396" name="L-396"></a>                 <span class="s2">"hypotheses hold"</span> <span class="k">if</span> <span class="n">hyp</span> <span class="k">else</span> <span class="s2">"hypotheses fail (no claim)"</span><span class="p">,</span>
+<a id="L-397" name="L-397"></a>                 <span class="p">{</span><span class="s2">"a_holds"</span><span class="p">:</span> <span class="n">a_holds</span><span class="p">,</span> <span class="s2">"b_holds"</span><span class="p">:</span> <span class="n">b_holds</span><span class="p">,</span> <span class="s2">"b_numeric_at_t"</span><span class="p">:</span> <span class="n">b_numeric</span><span class="p">})</span>
+</code></pre></div></td></tr></table></div>
+</div><h2 id="outline">Outline</h2><pre>The paper&#x27;s printed formulas and claims, transcribed exactly, with true values.
+
+Each function evaluates one printed statement of Goel and Kumar (source:
+``reference/paper_source.tex``; line numbers refer to that file) and returns a
+:class:`Claim` that records the statement, the value the printed formula gives,
+the true value and whether the printed statement holds.  The functions are
+evaluated with the mp backend at ``dps`` digits by default, because several
+claims are decided by small differences.
+
+Printed numbering: the source labels differ from the printed numbers; the printed
+numbers are used here (see docs/corrections.md, table of labels).</pre><dl class="outline"><dt><a href="#L-50">class Claim</a> <span class="meta">line 50</span></dt><dd>Result of evaluating one printed statement.
+
+Attributes
+----------
+statement : the printed statement in words, with its source line
+claimed : value of the printed formula, or the bound the statement asserts
+true : the true value it is compared with
+holds : True / False, or None when the statement makes no claim for these inputs
+note : explanation</dd><dt><a href="#L-70">def _s(P, k, t)</a> <span class="meta">line 70</span></dt><dd></dd><dt><a href="#L-74">def _H(n, m, s, dps)</a> <span class="meta">line 74</span></dt><dd></dd><dt><a href="#L-78">def _Htot(n, m)</a> <span class="meta">line 78</span></dt><dd></dd><dt><a href="#L-82">def _lam(a, s)</a> <span class="meta">line 82</span></dt><dd>Gamma(a, 1) hazard at s; the record hazard is k lambda_F(t) times this.</dd><dt><a href="#L-88">def c_printed(P, n, m, k, t, dps=30)</a> <span class="meta">line 88</span></dt><dd>c(t) as printed at line 211:
+(-ln Fbar(t))^(n-m) Gamma(n) Gamma(m; -k ln Fbar(t)) / (Gamma(m) Gamma(n; -k ln Fbar(t))).</dd><dt><a href="#L-97">def c_true(P, n, m, k, t, dps=30)</a> <span class="meta">line 97</span></dt><dd>The true c(t) = lambda_{n,k}(t)/lambda_{m,k}(t) = s^(n-m) Gamma(m, s)/Gamma(n, s).</dd><dt><a href="#L-104">def c_claim(P, n, m, k, t, dps=30)</a> <span class="meta">line 104</span></dt><dd></dd><dt><a href="#L-114">def f_ty_printed(kappa2, y, c, dc, kappa)</a> <span class="meta">line 114</span></dt><dd>f(t, y) as printed at line 231: (kappa&#x27;&#x27; - y(c&#x27; - c&#x27; ln c + c&#x27; kappa)) / (c - 1 - c ln c + c kappa).</dd><dt><a href="#L-119">def f_ty_corrected(kappa2, y, c, dc, kappa, dkappa)</a> <span class="meta">line 119</span></dt><dd>f(t, y) with the correct numerator kappa&#x27;&#x27; - y(-c&#x27; ln c + c&#x27; kappa + c kappa&#x27;).</dd><dt><a href="#L-124">def theorem_2_2_proof_checks(P, n, m, k, t, dps=30)</a> <span class="meta">line 124</span></dt><dd>Evaluate the ingredients of the proof of Theorem 2.2 (lines 179-234) at t.
+
+Returns a dict of Claims: the first-derivative identity (lines 201-202), (2.5) as printed
+(lines 214-220), (2.5) with the bracket restored, and f(t, y) as printed and corrected
+(line 231), each with the true c(t).</dd><dt><a href="#L-161">def lemma_4_1(P, n, m, k, t, dps=30)</a> <span class="meta">line 161</span></dt><dd>Lemma 4.1 (lines 313-317), printed form: ln[Fbar_m Gamma(m)/(Fbar_n Gamma(n))]
++ (n-m)/(Fbar_n Gamma(n)) int_s^inf u^(n-1) e^-u ln u du.  Correct.</dd><dt><a href="#L-172">def lemma_4_2(P, n, k, l, t, dps=30)</a> <span class="meta">line 172</span></dt><dd>Lemma 4.2, (4.3) (lines 353-357): ln[Fbar_{n,l} k^n/(Fbar_{n,k} l^n)] + (l-k) n/(k Fbar_{n,k}) Fbar_{n+1,k}.  Correct.</dd><dt><a href="#L-193">def _E(reading, n, s)</a> <span class="meta">line 193</span></dt><dd></dd><dt><a href="#L-204">def eq_4_2(P, n, m, k, t, reading, dps=30)</a> <span class="meta">line 204</span></dt><dd>(4.2), Remark 4.1 (lines 343-348): ln[Fbar_m Gamma(m)/(Fbar_n Gamma(n))] + (n-m)/Fbar_n E(ln nu*).</dd><dt><a href="#L-215">def eq_4_4(P, n, m, k, t, reading, dps=30)</a> <span class="meta">line 215</span></dt><dd>(4.4), Example 4.1 (lines 386-390): ln[Gamma(m; s)/Gamma(n; s)] + (n-m)/Gamma(n; s) E(ln nu*).</dd><dt><a href="#L-225">def eq_4_5(a, b, n, k, l, t, dps=30)</a> <span class="meta">line 225</span></dt><dd>(4.5), Example 4.1 (lines 392-393), finite range parent, k versus l.  Correct.</dd><dt><a href="#L-238">def eq_4_6(P, n, m, k, t, dps=30)</a> <span class="meta">line 238</span></dt><dd>(4.6), Remark 4.2 (lines 409-414): H_tot = F_n Hbar + F_n ln(F_n/F_m) + Fbar_n H + Fbar_n ln(Fbar_n/Fbar_m).  Correct.</dd><dt><a href="#L-251">def eq_5_3_rhs(P, n, m, k, t, dps=30)</a> <span class="meta">line 251</span></dt><dd>Right side of (5.3) (line 467): ln(k^(n-m) Gamma(m)/Gamma(n) (-ln Fbar)^(n-m) Fbar_m/Fbar_n).
+It equals ln(lambda_{n,k}/lambda_{m,k}), the right side of (5.1).</dd><dt><a href="#L-261">def _direction(shape, increasing, decreasing)</a> <span class="meta">line 261</span></dt><dd></dd><dt><a href="#L-265">def _r(x, dps)</a> <span class="meta">line 265</span></dt><dd>Round x to dps significant digits.  The claim functions compute with guard digits inside
+mp.workdps; a bare unary plus after that block would round to the caller&#x27;s context instead
+(about 15 digits at the default; found by the R/MPFR cross-check, crosscheck/r).</dd><dt><a href="#L-273">def bound1_claim(P, n, m, k, t, dps=30)</a> <span class="meta">line 273</span></dt><dd>Bound 1, (5.1) (lines 437-444): for n &gt; m, H &gt;= ln(lambda_{n,k}/lambda_{m,k}) if f is
+increasing, and the reverse if f is decreasing.</dd><dt><a href="#L-291">def bound2_claim(P, n, m, k, t, dps=30)</a> <span class="meta">line 291</span></dt><dd>Bound 2, (5.4) (lines 474-478): Hbar &lt;= ln(r_{n,k}/r_{m,k}) if f is increasing, reversed if decreasing.</dd><dt><a href="#L-305">def bound3_threshold(n)</a> <span class="meta">line 305</span></dt><dd>Bound 3 holds (for n &gt; m) exactly when s &gt;= e^{psi(n)}.</dd><dt><a href="#L-310">def bound3_claim(P, n, m, k, t, dps=30)</a> <span class="meta">line 310</span></dt><dd>Bound 3, (5.5) (lines 482-485): H_tot &lt;= ln(f_{n,k}(t)/f_{m,k}(t)) if f is increasing,
+reversed if decreasing.  ln(f_n/f_m) = ln Gamma(m) - ln Gamma(n) + (n-m) ln s.</dd><dt><a href="#L-327">def example_5_1(n, m, k, a, t, dps=30)</a> <span class="meta">line 327</span></dt><dd>Example 5.1 (lines 508-519), exponential parent with rate a.
+
+First display: H &lt;= ln((k a t)^(n-m) Gamma(m; s)/Gamma(n; s)), s = k a t.
+Second display: H_tot &gt;= ln((k a t)^(n-m) Gamma(m)/Gamma(n)).</dd><dt><a href="#L-342">def example_5_2(n, m, k, t, dps=30)</a> <span class="meta">line 342</span></dt><dd>Example 5.2 (lines 521-533), f(x) = 2x on (0, 1].
+
+First display: H &gt;= ln((-k ln(1-t^2))^(n-m) Gamma(m; s)/Gamma(n; s)).
+Second display: H_tot &lt;= ln((-k ln(1-t^2))^(n-m) Gamma(m)/Gamma(n)).</dd><dt><a href="#L-359">def example_thresholds(n=2, k=1, a=1)</a> <span class="meta">line 359</span></dt><dd>Exact failure thresholds of the second displays (n &gt; m):
+
+* Example 5.1 fails for t &gt; e^{psi(n)}/(k a);
+* Example 5.2 fails for t &lt; sqrt(1 - exp(-e^{psi(n)}/k)).</dd><dt><a href="#L-369">def property3_claim(P, n1, n2, n3, k, t, rates=&#x27;reverse&#x27;, dps=30)</a> <span class="meta">line 369</span></dt><dd>Property 3 (lines 271-280): if (a) f_{n1,k}/f_{n3,k} is increasing and (b) the rate of
+X_{n2,k} is at most that of X_{n1,k}, then H(f_{n1,k}/f_{n3,k}; t) &lt;= H(f_{n2,k}/f_{n3,k}; t).
+
+``rates=&quot;reverse&quot;`` is the printed version (reverse hazard rates, line 273); ``rates=&quot;hazard&quot;``
+is the corrected one.  Inside the k-record family f_{n1}/f_{n3} is proportional to
+Lambda^(n1-n3), so (a) holds iff n1 &gt;= n3 (trivially when equal); reverse hazard rates
+increase with n and hazard rates decrease with n, so (b) holds iff n2 &lt;= n1 (reverse) or
+n2 &gt;= n1 (hazard).  Hypothesis (b) is also checked numerically at t.</dd></dl></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

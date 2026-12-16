@@ -1,0 +1,2963 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study 3: ECOMOR and largest-claims treaties - krecord-kl documentation</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../../../assets/code.css"></head>
+<body data-root="../../../">
+<div id="archnavbar"><a class="logo" href="../../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../../index.html">Main page</a></li><li><a href="../../../docs/theory.html">Theory</a></li><li><a href="../../../docs/api.html">Library</a></li><li><a href="../../../docs/apps.html">Applications</a></li><li><a href="../../../data/README.html">Data</a></li><li><a href="../../../docs/verification.html">Verification</a></li><li><a href="../../../results-index.html">Results</a></li><li><a href="../../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../../index.html">krecord-kl</a></li><li><a href="../../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../../docs/api.html">API reference</a></li><li><a href="../../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li class=cur><a href="report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../../../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../../../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../../docs/decisions.html">Decision log</a></li><li><a href="../../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../../CHANGELOG.html">Changelog</a></li><li><a href="../../../results-index.html">Result files</a></li><li><a href="../../../figures.html">Figure gallery</a></li><li><a href="../../../source.html">Source code</a></li><li><a href="../../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../../index.html">Main page</a> / <a href="../../index.html">results/</a> / <a href="../index.html">apps/</a> / <a href="index.html">insurance/</a></div><h1 class="firstHeading">Case study 3: ECOMOR and largest-claims treaties</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">results/apps/insurance/report.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="../../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#decision"><span class="tocnumber">1</span> Decision</a></li><li><a href="#domain-results"><span class="tocnumber">2</span> Domain results</a></li><li><a href="#gates"><span class="tocnumber">3</span> Gates</a></li><li><a href="#coordinate"><span class="tocnumber">4</span> Coordinate</a></li><li><a href="#what-the-measure-adds"><span class="tocnumber">5</span> What the measure adds</a></li><li><a href="#what-it-cannot-do"><span class="tocnumber">6</span> What it cannot do</a></li><li><a href="#sensitivity-stationarity-or-poisson-counts-rejected"><span class="tocnumber">7</span> sensitivity: stationarity or Poisson counts rejected</a></li><li><a href="#provenance"><span class="tocnumber">8</span> Provenance</a></li></ol></div><hr />
+<p>case_id: insurance
+kinds: poisson
+synthetic: false</p>
+<hr />
+<h1 id="case-study-3-ecomor-and-largest-claims-treaties">Case study 3: ECOMOR and largest-claims treaties</h1>
+<h2 id="decision">Decision</h2>
+<p>The treaty order r through its expected annual cost and spread, and ECOMOR against LCR (Table 3.4). Danish fire: xi-hat = 0.497 (95 % Wald interval 0.23 to 0.764) above 10 million DKK; gate rejected. Secura Re: xi-hat = 0.221 (95 % Wald interval -0.0343 to 0.477) above 2.5 million EUR; gate rejected. Because the gate rejects for Danish fire and Secura Re, the premiums are reported only as a sensitivity analysis.</p>
+<h2 id="domain-results">Domain results</h2>
+<p><strong>Table <code>tables/data_cards.csv</code>.</strong> Data cards of the two portfolios: claims, periods, reporting threshold, inflation basis, ties in time and in size, licence.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>portfolio</th>
+<th>claims</th>
+<th>periods</th>
+<th>first_year</th>
+<th>last_year</th>
+<th>reporting_threshold</th>
+<th>unit</th>
+<th>inflation_basis</th>
+<th>claims_sharing_a_time</th>
+<th>tied_sizes</th>
+<th>licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danish fire</td>
+<td>2167</td>
+<td>11</td>
+<td>1980</td>
+<td>1990</td>
+<td>1</td>
+<td>million DKK</td>
+<td>1985 values (adjusted by the source)</td>
+<td>948</td>
+<td>746</td>
+<td>GPL (&gt;= 2) (package DESCRIPTION)</td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>371</td>
+<td>14</td>
+<td>1988</td>
+<td>2001</td>
+<td>1.2</td>
+<td>million EUR</td>
+<td>inflation-corrected by the source</td>
+<td>371</td>
+<td>2</td>
+<td>GPL (&gt;= 2) (package DESCRIPTION)</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/tail_fit.png" alt="Mean excess against threshold on a 50-point grid (a, c) and GPD quantile plots of the excesses above the fixed threshold (b, d; observations drawn in the image only, sources as in the data cards, GPL &gt;= 2)." loading="lazy"><figcaption>Mean excess against threshold on a 50-point grid (a, c) and GPD quantile plots of the excesses above the fixed threshold (b, d; observations drawn in the image only, sources as in the data cards, GPL &gt;= 2).</figcaption></figure>
+<p><em>Figure <code>figures/tail_fit.png</code>.</em> Mean excess against threshold on a 50-point grid (a, c) and GPD quantile plots of the excesses above the fixed threshold (b, d; observations drawn in the image only, sources as in the data cards, GPL &gt;= 2).</p>
+<ul>
+<li><strong>Danish fire</strong> (2167 claims in 11 years, nu-hat = 197 per year). ECOMOR r = 1: median 14.53 million DKK, mean 38.2; r = 5: median 66.78. Empirical mean yearly ECOMOR payout for r = 1: 49.36. variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment).</li>
+<li><strong>Secura Re</strong> (371 claims in 14 years, nu-hat = 26.5 per year). ECOMOR r = 1: median 0.7999 million EUR, mean 1.401; r = 5: median 4.549. Empirical mean yearly ECOMOR payout for r = 1: 0.8537. fourth moment may be infinite (upper limit of xi &gt;= 0.25).</li>
+</ul>
+<h2 id="gates">Gates</h2>
+<p>One Holm family per portfolio at alpha = 0.05: G1 (Kendall's tau between claim size and time), G2 (lag-1 rank autocorrelation; Danish only, the largest p-value over random orders of claims that share a date) and the dispersion test of the yearly counts above each level.
+Verdict (Danish fire): rejected
+- G1 Mann-Kendall: statistic -0.08842, p = 6.969e-10, Holm-adjusted 4.181e-09
+- G2 lag-1 rank autocorrelation: statistic 0.01292, p = 0.5118, Holm-adjusted 1
+- dispersion above 1: statistic 48.58, p = 0.0001, Holm-adjusted 0.0005
+- dispersion above 10: statistic 8.367, p = 0.6012, Holm-adjusted 1
+- dispersion above 20: statistic 17.17, p = 0.0745, Holm-adjusted 0.298
+- dispersion above 50: statistic 7.143, p = 0.912, Holm-adjusted 1</p>
+<p>Verdict (Secura Re): rejected
+- G1 Mann-Kendall: statistic 0.1109, p = 0.0026, Holm-adjusted 0.0104
+- dispersion above 1.2: statistic 54.7, p = 0.0001, Holm-adjusted 0.0005
+- dispersion above 2.5: statistic 20.29, p = 0.0884, Holm-adjusted 0.1768
+- dispersion above 5: statistic 23, p = 0.0469, Holm-adjusted 0.1407
+- dispersion above 7.5: statistic 13, p = 1, Holm-adjusted 1
+- note: G2 omitted: no observation has a time of its own</p>
+<p><strong>Table <code>tables/gates.csv</code>.</strong> Gate tests with raw and Holm-adjusted p-values, whether each test rejects at the Holm-adjusted level (test_rejects) and the verdict of the portfolio's family (verdict), followed by the descriptive record counts (k = 1, 2, 5; forward and backward), which do not enter the verdict.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>portfolio</th>
+<th>test</th>
+<th>statistic</th>
+<th>p_value</th>
+<th>holm_adjusted</th>
+<th>null</th>
+<th>test_rejects</th>
+<th>verdict</th>
+<th>role</th>
+<th>expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danish fire</td>
+<td>G1 Mann-Kendall</td>
+<td>-0.08842</td>
+<td>6.969e-10</td>
+<td>4.181e-09</td>
+<td>asymptotic</td>
+<td>yes</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.01292</td>
+<td>0.5118</td>
+<td>1</td>
+<td>asymptotic</td>
+<td>no</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>dispersion above 1</td>
+<td>48.58</td>
+<td>0.0001</td>
+<td>0.0005</td>
+<td>conditional-mc</td>
+<td>yes</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>dispersion above 10</td>
+<td>8.367</td>
+<td>0.6012</td>
+<td>1</td>
+<td>conditional-mc</td>
+<td>no</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>dispersion above 20</td>
+<td>17.17</td>
+<td>0.0745</td>
+<td>0.298</td>
+<td>conditional-mc</td>
+<td>no</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>dispersion above 50</td>
+<td>7.143</td>
+<td>0.912</td>
+<td>1</td>
+<td>conditional-mc</td>
+<td>no</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>records upper forward k=1 (random within-time orders)</td>
+<td>8</td>
+<td>1</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>8.259</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>records upper backward k=1 (random within-time orders)</td>
+<td>8</td>
+<td>1</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>8.259</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>records upper forward k=2 (random within-time orders)</td>
+<td>15</td>
+<td>0.992</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>14.52</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>records upper backward k=2 (random within-time orders)</td>
+<td>11</td>
+<td>0.564</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>14.52</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>records upper forward k=5 (random within-time orders)</td>
+<td>27</td>
+<td>0.504</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>30.88</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>records upper backward k=5 (random within-time orders)</td>
+<td>31</td>
+<td>1</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>30.88</td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>G1 Mann-Kendall</td>
+<td>0.1109</td>
+<td>0.0026</td>
+<td>0.0104</td>
+<td>permutation</td>
+<td>yes</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>dispersion above 1.2</td>
+<td>54.7</td>
+<td>0.0001</td>
+<td>0.0005</td>
+<td>conditional-mc</td>
+<td>yes</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>dispersion above 2.5</td>
+<td>20.29</td>
+<td>0.0884</td>
+<td>0.1768</td>
+<td>conditional-mc</td>
+<td>no</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>dispersion above 5</td>
+<td>23</td>
+<td>0.0469</td>
+<td>0.1407</td>
+<td>conditional-mc</td>
+<td>no</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>dispersion above 7.5</td>
+<td>13</td>
+<td>1</td>
+<td>1</td>
+<td>conditional-mc</td>
+<td>no</td>
+<td>rejected</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>records upper forward k=1 (random within-time orders)</td>
+<td>4</td>
+<td>1</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>6.495</td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>records upper backward k=1 (random within-time orders)</td>
+<td>12</td>
+<td>0.612</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>6.495</td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>records upper forward k=2 (random within-time orders)</td>
+<td>7</td>
+<td>1</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>10.99</td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>records upper backward k=2 (random within-time orders)</td>
+<td>18</td>
+<td>0.391</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>10.99</td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>records upper forward k=5 (random within-time orders)</td>
+<td>16</td>
+<td>0.926</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>22.06</td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>records upper backward k=5 (random within-time orders)</td>
+<td>27</td>
+<td>0.885</td>
+<td></td>
+<td>permutation</td>
+<td></td>
+<td></td>
+<td>descriptive</td>
+<td>22.06</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="coordinate">Coordinate</h2>
+<p><strong>Table <code>tables/retention.csv</code>.</strong> At each retention level t (fixed in advance): claims above t, the expected number of claims above t per year mu with its Garwood interval (Poisson model) and year-block interval (approximate), F-bar(t) among the claims with its Clopper-Pearson interval, the model mu, and the retention measure D-bar_{r+1,r'+1}(mu) of treaties r and r' (Proposition E) with its end-point interval and the conditioning probabilities P(G_{r+1} &lt; mu) and P(G_{r'+1} &lt; mu). (Template F: threshold fixed in advance)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>portfolio</th>
+<th>t</th>
+<th>claims_above</th>
+<th>mu</th>
+<th>mu_low</th>
+<th>mu_high</th>
+<th>mu_yearblock_low</th>
+<th>mu_yearblock_high</th>
+<th>F_bar</th>
+<th>F_bar_low</th>
+<th>F_bar_high</th>
+<th>mu_model</th>
+<th>r</th>
+<th>r_prime</th>
+<th>measure</th>
+<th>measure_low</th>
+<th>measure_high</th>
+<th>cond_prob_n</th>
+<th>cond_prob_m</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>109</td>
+<td>9.909</td>
+<td>8.136</td>
+<td>11.95</td>
+<td>8.727</td>
+<td>11.64</td>
+<td>0.0503</td>
+<td>0.04148</td>
+<td>0.06036</td>
+<td>9.909</td>
+<td>1</td>
+<td>2</td>
+<td>0.269</td>
+<td>0.2654</td>
+<td>0.2701</td>
+<td>0.9995</td>
+<td>0.997</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>109</td>
+<td>9.909</td>
+<td>8.136</td>
+<td>11.95</td>
+<td>8.727</td>
+<td>11.64</td>
+<td>0.0503</td>
+<td>0.04148</td>
+<td>0.06036</td>
+<td>9.909</td>
+<td>2</td>
+<td>3</td>
+<td>0.1721</td>
+<td>0.1652</td>
+<td>0.1749</td>
+<td>0.997</td>
+<td>0.989</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>109</td>
+<td>9.909</td>
+<td>8.136</td>
+<td>11.95</td>
+<td>8.727</td>
+<td>11.64</td>
+<td>0.0503</td>
+<td>0.04148</td>
+<td>0.06036</td>
+<td>9.909</td>
+<td>5</td>
+<td>6</td>
+<td>0.06839</td>
+<td>0.05691</td>
+<td>0.07766</td>
+<td>0.9294</td>
+<td>0.864</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>36</td>
+<td>3.273</td>
+<td>2.292</td>
+<td>4.531</td>
+<td>2.091</td>
+<td>4.455</td>
+<td>0.01661</td>
+<td>0.01166</td>
+<td>0.02293</td>
+<td>3.357</td>
+<td>1</td>
+<td>2</td>
+<td>0.1967</td>
+<td>0.1666</td>
+<td>0.2278</td>
+<td>0.8381</td>
+<td>0.6351</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>36</td>
+<td>3.273</td>
+<td>2.292</td>
+<td>4.531</td>
+<td>2.091</td>
+<td>4.455</td>
+<td>0.01661</td>
+<td>0.01166</td>
+<td>0.02293</td>
+<td>3.357</td>
+<td>2</td>
+<td>3</td>
+<td>0.09986</td>
+<td>0.08149</td>
+<td>0.123</td>
+<td>0.6351</td>
+<td>0.4136</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>36</td>
+<td>3.273</td>
+<td>2.292</td>
+<td>4.531</td>
+<td>2.091</td>
+<td>4.455</td>
+<td>0.01661</td>
+<td>0.01166</td>
+<td>0.02293</td>
+<td>3.357</td>
+<td>5</td>
+<td>6</td>
+<td>0.02465</td>
+<td>0.02013</td>
+<td>0.03167</td>
+<td>0.1139</td>
+<td>0.04918</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>50</td>
+<td>7</td>
+<td>0.6364</td>
+<td>0.2559</td>
+<td>1.311</td>
+<td>0.2727</td>
+<td>1</td>
+<td>0.00323</td>
+<td>0.0013</td>
+<td>0.006644</td>
+<td>0.6577</td>
+<td>1</td>
+<td>2</td>
+<td>0.1132</td>
+<td>0.1018</td>
+<td>0.1345</td>
+<td>0.134</td>
+<td>0.02686</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>50</td>
+<td>7</td>
+<td>0.6364</td>
+<td>0.2559</td>
+<td>1.311</td>
+<td>0.2727</td>
+<td>1</td>
+<td>0.00323</td>
+<td>0.0013</td>
+<td>0.006644</td>
+<td>0.6577</td>
+<td>2</td>
+<td>3</td>
+<td>0.0542</td>
+<td>0.04895</td>
+<td>0.06452</td>
+<td>0.02686</td>
+<td>0.00413</td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>50</td>
+<td>7</td>
+<td>0.6364</td>
+<td>0.2559</td>
+<td>1.311</td>
+<td>0.2727</td>
+<td>1</td>
+<td>0.00323</td>
+<td>0.0013</td>
+<td>0.006644</td>
+<td>0.6577</td>
+<td>5</td>
+<td>6</td>
+<td>0.01426</td>
+<td>0.01319</td>
+<td>0.01641</td>
+<td>5.363e-05</td>
+<td>4.817e-06</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>2.5</td>
+<td>101</td>
+<td>7.214</td>
+<td>5.876</td>
+<td>8.766</td>
+<td>5.5</td>
+<td>9.071</td>
+<td>0.2722</td>
+<td>0.2276</td>
+<td>0.3206</td>
+<td>7.214</td>
+<td>1</td>
+<td>2</td>
+<td>0.2612</td>
+<td>0.2495</td>
+<td>0.2672</td>
+<td>0.994</td>
+<td>0.9748</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>2.5</td>
+<td>101</td>
+<td>7.214</td>
+<td>5.876</td>
+<td>8.766</td>
+<td>5.5</td>
+<td>9.071</td>
+<td>0.2722</td>
+<td>0.2276</td>
+<td>0.3206</td>
+<td>7.214</td>
+<td>2</td>
+<td>3</td>
+<td>0.1586</td>
+<td>0.1439</td>
+<td>0.1684</td>
+<td>0.9748</td>
+<td>0.9287</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>2.5</td>
+<td>101</td>
+<td>7.214</td>
+<td>5.876</td>
+<td>8.766</td>
+<td>5.5</td>
+<td>9.071</td>
+<td>0.2722</td>
+<td>0.2276</td>
+<td>0.3206</td>
+<td>7.214</td>
+<td>5</td>
+<td>6</td>
+<td>0.05022</td>
+<td>0.04054</td>
+<td>0.06126</td>
+<td>0.7258</td>
+<td>0.5817</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>5</td>
+<td>12</td>
+<td>0.8571</td>
+<td>0.4429</td>
+<td>1.497</td>
+<td>0.2143</td>
+<td>1.571</td>
+<td>0.03235</td>
+<td>0.01682</td>
+<td>0.05582</td>
+<td>0.6086</td>
+<td>1</td>
+<td>2</td>
+<td>0.12</td>
+<td>0.1073</td>
+<td>0.1406</td>
+<td>0.2119</td>
+<td>0.05599</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>5</td>
+<td>12</td>
+<td>0.8571</td>
+<td>0.4429</td>
+<td>1.497</td>
+<td>0.2143</td>
+<td>1.571</td>
+<td>0.03235</td>
+<td>0.01682</td>
+<td>0.05582</td>
+<td>0.6086</td>
+<td>2</td>
+<td>3</td>
+<td>0.05744</td>
+<td>0.05147</td>
+<td>0.06758</td>
+<td>0.05599</td>
+<td>0.01145</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>5</td>
+<td>12</td>
+<td>0.8571</td>
+<td>0.4429</td>
+<td>1.497</td>
+<td>0.2143</td>
+<td>1.571</td>
+<td>0.03235</td>
+<td>0.01682</td>
+<td>0.05582</td>
+<td>0.6086</td>
+<td>5</td>
+<td>6</td>
+<td>0.01493</td>
+<td>0.0137</td>
+<td>0.01705</td>
+<td>0.0002657</td>
+<td>3.201e-05</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>7.5</td>
+<td>1</td>
+<td>0.07143</td>
+<td>0.001808</td>
+<td>0.398</td>
+<td>0</td>
+<td>0.2143</td>
+<td>0.002695</td>
+<td>6.824e-05</td>
+<td>0.01493</td>
+<td>0.1242</td>
+<td>1</td>
+<td>2</td>
+<td>0.09653</td>
+<td>0.09459</td>
+<td>0.106</td>
+<td>0.002433</td>
+<td>5.758e-05</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>7.5</td>
+<td>1</td>
+<td>0.07143</td>
+<td>0.001808</td>
+<td>0.398</td>
+<td>0</td>
+<td>0.2143</td>
+<td>0.002695</td>
+<td>6.824e-05</td>
+<td>0.01493</td>
+<td>0.1242</td>
+<td>2</td>
+<td>3</td>
+<td>0.04655</td>
+<td>0.04567</td>
+<td>0.05086</td>
+<td>5.758e-05</td>
+<td>1.024e-06</td>
+<td></td>
+</tr>
+<tr>
+<td>Secura Re</td>
+<td>7.5</td>
+<td>1</td>
+<td>0.07143</td>
+<td>0.001808</td>
+<td>0.398</td>
+<td>0</td>
+<td>0.2143</td>
+<td>0.002695</td>
+<td>6.824e-05</td>
+<td>0.01493</td>
+<td>0.1242</td>
+<td>5</td>
+<td>6</td>
+<td>0.0127</td>
+<td>0.01252</td>
+<td>0.01358</td>
+<td>1.735e-10</td>
+<td>1.768e-12</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/retention_kl.png" alt="Data-free retention measure of three treaty pairs against mu (Proposition E), with each portfolio&#x27;s estimated mu(t) at the fixed retention levels and its Garwood interval." loading="lazy"><figcaption>Data-free retention measure of three treaty pairs against mu (Proposition E), with each portfolio&#x27;s estimated mu(t) at the fixed retention levels and its Garwood interval.</figcaption></figure>
+<p><em>Figure <code>figures/retention_kl.png</code>.</em> Data-free retention measure of three treaty pairs against mu (Proposition E), with each portfolio's estimated mu(t) at the fixed retention levels and its Garwood interval.</p>
+<p>Retention levels with no exceedances print 'no exceedances' and no measure.</p>
+<h2 id="what-the-measure-adds">What the measure adds</h2>
+<p>At a retention level defined by its expected exceedance count mu, the retention measure of treaties r and r' is D-bar_{r+1,r'+1}(mu) for every claim-size law (Proposition E): an exact, distribution-free reading under Poisson claim counts independent of the sizes (Table 3.3, Figure 3.3).</p>
+<blockquote>
+<p>For fixed treaty orders, the retention measure at a fixed level t is a function of μ(t) = νF̄(t) alone, the expected number of claims above t per period; it carries no information about the claim-size law beyond μ(t), and it assumes Poisson claim counts independent of the claim sizes.</p>
+</blockquote>
+<h2 id="what-it-cannot-do">What it cannot do</h2>
+<p>Two tails with the same mu(20) have identical retention measures but different ECOMOR premiums (Table 3.5, Figure 3.4): the measure says nothing about the size of the payouts. Claims from one fire may be dependent, which the Poisson model ignores; the year-block intervals are printed beside the Poisson-model ones for that reason.</p>
+<h2 id="sensitivity-stationarity-or-poisson-counts-rejected">sensitivity: stationarity or Poisson counts rejected</h2>
+<p><strong>Table <code>tables/premiums.csv</code>.</strong> Expected annual payout (none where xi or the upper 95 % Wald limit of xi, column xi_upper_rule, reaches 1), standard deviation (none where xi or that limit reaches 0.5), median and 90 % quantile with standard errors, the parametric and year-block bootstrap intervals of the median, P(N &lt; r + 1) (a period with fewer than r + 1 claims has retention 0, so the ECOMOR treaty pays the sum of its claims), and the mean of the empirical yearly payouts, for ECOMOR and LCR treaties of order r = 1-10; then the threshold-sensitivity runs. The main rows give the number B of bootstrap replicates and how many parametric and year-block refits failed or did not converge; those are excluded from the intervals.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>portfolio</th>
+<th>threshold</th>
+<th>run</th>
+<th>r</th>
+<th>treaty</th>
+<th>mean</th>
+<th>sd</th>
+<th>median</th>
+<th>q90</th>
+<th>mc_se_mean</th>
+<th>mc_se_median</th>
+<th>p_fewer</th>
+<th>xi</th>
+<th>xi_upper_rule</th>
+<th>note</th>
+<th>median_param_low</th>
+<th>median_param_high</th>
+<th>median_yearblock_low</th>
+<th>median_yearblock_high</th>
+<th>empirical_mean_payout</th>
+<th>xi_low</th>
+<th>xi_high</th>
+<th>frac_param_xi_ge_0_5</th>
+<th>frac_param_xi_ge_1</th>
+<th>frac_yearblock_xi_ge_0_5</th>
+<th>bootstrap_B</th>
+<th>bootstrap_failed_param</th>
+<th>bootstrap_failed_yearblock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>1</td>
+<td>ecomor</td>
+<td>38.2</td>
+<td></td>
+<td>14.53</td>
+<td>82.95</td>
+<td></td>
+<td>0.05605</td>
+<td>5.504e-84</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>8.431</td>
+<td>23.44</td>
+<td>8.597</td>
+<td>21.01</td>
+<td>49.36</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>1</td>
+<td>lcr</td>
+<td>73.02</td>
+<td></td>
+<td>48.61</td>
+<td>130.5</td>
+<td></td>
+<td>0.08219</td>
+<td>5.504e-84</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>35.85</td>
+<td>68.01</td>
+<td>37.74</td>
+<td>61.84</td>
+<td>80.06</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>2</td>
+<td>ecomor</td>
+<td>57.48</td>
+<td></td>
+<td>30.84</td>
+<td>119.8</td>
+<td></td>
+<td>0.08563</td>
+<td>5.449e-82</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>19.14</td>
+<td>48.08</td>
+<td>19.78</td>
+<td>43.66</td>
+<td>62.93</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>2</td>
+<td>lcr</td>
+<td>107.8</td>
+<td></td>
+<td>80.88</td>
+<td>183.3</td>
+<td></td>
+<td>0.1263</td>
+<td>5.449e-82</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>61.7</td>
+<td>110</td>
+<td>64.43</td>
+<td>100.1</td>
+<td>110.8</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>3</td>
+<td>ecomor</td>
+<td>72.04</td>
+<td></td>
+<td>44.42</td>
+<td>143.9</td>
+<td></td>
+<td>0.1109</td>
+<td>3.596e-80</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>28.96</td>
+<td>67.26</td>
+<td>30.3</td>
+<td>61.2</td>
+<td>74.54</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>3</td>
+<td>lcr</td>
+<td>133</td>
+<td></td>
+<td>105.4</td>
+<td>218</td>
+<td></td>
+<td>0.1408</td>
+<td>3.596e-80</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>82.51</td>
+<td>140.2</td>
+<td>85.24</td>
+<td>128</td>
+<td>134.7</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>4</td>
+<td>ecomor</td>
+<td>84.15</td>
+<td></td>
+<td>56.2</td>
+<td>162.3</td>
+<td></td>
+<td>0.1208</td>
+<td>1.78e-78</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>38</td>
+<td>83.24</td>
+<td>39.8</td>
+<td>75.36</td>
+<td>84.19</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>4</td>
+<td>lcr</td>
+<td>153.3</td>
+<td></td>
+<td>125.7</td>
+<td>244.7</td>
+<td></td>
+<td>0.1502</td>
+<td>1.78e-78</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>99.76</td>
+<td>164.5</td>
+<td>102.6</td>
+<td>151</td>
+<td>154.7</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>5</td>
+<td>ecomor</td>
+<td>94.86</td>
+<td></td>
+<td>66.78</td>
+<td>177.6</td>
+<td></td>
+<td>0.127</td>
+<td>7.051e-77</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>46.6</td>
+<td>96.66</td>
+<td>49.33</td>
+<td>87.66</td>
+<td>93.76</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>5</td>
+<td>lcr</td>
+<td>170.6</td>
+<td></td>
+<td>143</td>
+<td>266.6</td>
+<td></td>
+<td>0.1591</td>
+<td>7.051e-77</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>114.4</td>
+<td>184.9</td>
+<td>117.9</td>
+<td>170.4</td>
+<td>172.4</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>6</td>
+<td>ecomor</td>
+<td>104.7</td>
+<td></td>
+<td>76.58</td>
+<td>191.2</td>
+<td></td>
+<td>0.1402</td>
+<td>2.327e-75</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>55.09</td>
+<td>109.7</td>
+<td>58.1</td>
+<td>98.74</td>
+<td>106.2</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>6</td>
+<td>lcr</td>
+<td>185.8</td>
+<td></td>
+<td>158.4</td>
+<td>285.1</td>
+<td></td>
+<td>0.1764</td>
+<td>2.327e-75</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>127.4</td>
+<td>202.6</td>
+<td>131.2</td>
+<td>186.9</td>
+<td>188.1</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>7</td>
+<td>ecomor</td>
+<td>113.8</td>
+<td></td>
+<td>85.6</td>
+<td>203.5</td>
+<td></td>
+<td>0.1496</td>
+<td>6.583e-74</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>63.22</td>
+<td>121.3</td>
+<td>66.64</td>
+<td>108.8</td>
+<td>116.7</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>7</td>
+<td>lcr</td>
+<td>199.3</td>
+<td></td>
+<td>172.1</td>
+<td>301.4</td>
+<td></td>
+<td>0.179</td>
+<td>6.583e-74</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>139.5</td>
+<td>218.1</td>
+<td>143.5</td>
+<td>202.4</td>
+<td>201.8</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>8</td>
+<td>ecomor</td>
+<td>122.6</td>
+<td></td>
+<td>94.43</td>
+<td>214.4</td>
+<td></td>
+<td>0.1531</td>
+<td>1.63e-72</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>70.55</td>
+<td>132.7</td>
+<td>75.03</td>
+<td>118.6</td>
+<td>124.5</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>8</td>
+<td>lcr</td>
+<td>211.5</td>
+<td></td>
+<td>184.4</td>
+<td>316.1</td>
+<td></td>
+<td>0.1871</td>
+<td>1.63e-72</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>149.9</td>
+<td>231.8</td>
+<td>154.8</td>
+<td>216.5</td>
+<td>213.9</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>9</td>
+<td>ecomor</td>
+<td>130.9</td>
+<td></td>
+<td>102.9</td>
+<td>224.8</td>
+<td></td>
+<td>0.1599</td>
+<td>3.586e-71</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>77.4</td>
+<td>142.3</td>
+<td>83</td>
+<td>127.2</td>
+<td>133.3</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>9</td>
+<td>lcr</td>
+<td>222.6</td>
+<td></td>
+<td>195.7</td>
+<td>329.4</td>
+<td></td>
+<td>0.2067</td>
+<td>3.586e-71</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>159.2</td>
+<td>244.5</td>
+<td>164.9</td>
+<td>229.4</td>
+<td>225.1</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>10</td>
+<td>ecomor</td>
+<td>139</td>
+<td></td>
+<td>111.1</td>
+<td>235.1</td>
+<td></td>
+<td>0.1732</td>
+<td>7.102e-70</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>84.13</td>
+<td>151.5</td>
+<td>90.69</td>
+<td>136</td>
+<td>140.7</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>10</td>
+<td>main</td>
+<td>10</td>
+<td>lcr</td>
+<td>232.8</td>
+<td></td>
+<td>206.1</td>
+<td>341.5</td>
+<td></td>
+<td>0.2</td>
+<td>7.102e-70</td>
+<td>0.497</td>
+<td>0.7641</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>168.7</td>
+<td>255.9</td>
+<td>174.3</td>
+<td>241.2</td>
+<td>235.3</td>
+<td>0.2299</td>
+<td>0.7641</td>
+<td>0.4372</td>
+<td>0</td>
+<td>0.5126</td>
+<td>199</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>1</td>
+<td>ecomor</td>
+<td>66.4</td>
+<td></td>
+<td>18.01</td>
+<td>123.8</td>
+<td></td>
+<td>0.0706</td>
+<td>5.504e-84</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>1</td>
+<td>lcr</td>
+<td>104.5</td>
+<td></td>
+<td>54.3</td>
+<td>179.8</td>
+<td></td>
+<td>0.1188</td>
+<td>5.504e-84</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>2</td>
+<td>ecomor</td>
+<td>91.25</td>
+<td></td>
+<td>37.65</td>
+<td>174.7</td>
+<td></td>
+<td>0.1251</td>
+<td>5.449e-82</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>2</td>
+<td>lcr</td>
+<td>142.6</td>
+<td></td>
+<td>88.29</td>
+<td>242.7</td>
+<td></td>
+<td>0.1566</td>
+<td>5.449e-82</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>3</td>
+<td>ecomor</td>
+<td>108.2</td>
+<td></td>
+<td>53.12</td>
+<td>204</td>
+<td></td>
+<td>0.1413</td>
+<td>3.596e-80</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>3</td>
+<td>lcr</td>
+<td>168.3</td>
+<td></td>
+<td>113</td>
+<td>279.6</td>
+<td></td>
+<td>0.1826</td>
+<td>3.596e-80</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>4</td>
+<td>ecomor</td>
+<td>121.5</td>
+<td></td>
+<td>65.71</td>
+<td>225.9</td>
+<td></td>
+<td>0.163</td>
+<td>1.78e-78</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>4</td>
+<td>lcr</td>
+<td>188.3</td>
+<td></td>
+<td>132.9</td>
+<td>306.7</td>
+<td></td>
+<td>0.1999</td>
+<td>1.78e-78</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>5</td>
+<td>ecomor</td>
+<td>132.7</td>
+<td></td>
+<td>76.82</td>
+<td>242.1</td>
+<td></td>
+<td>0.1775</td>
+<td>7.051e-77</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>5</td>
+<td>lcr</td>
+<td>205</td>
+<td></td>
+<td>149.6</td>
+<td>328.4</td>
+<td></td>
+<td>0.2151</td>
+<td>7.051e-77</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>6</td>
+<td>ecomor</td>
+<td>142.5</td>
+<td></td>
+<td>86.52</td>
+<td>256.2</td>
+<td></td>
+<td>0.1815</td>
+<td>2.327e-75</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>6</td>
+<td>lcr</td>
+<td>219.5</td>
+<td></td>
+<td>164.1</td>
+<td>346.6</td>
+<td></td>
+<td>0.2226</td>
+<td>2.327e-75</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>7</td>
+<td>ecomor</td>
+<td>151.3</td>
+<td></td>
+<td>95.31</td>
+<td>268.2</td>
+<td></td>
+<td>0.181</td>
+<td>6.583e-74</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>7</td>
+<td>lcr</td>
+<td>232.3</td>
+<td></td>
+<td>177.1</td>
+<td>362</td>
+<td></td>
+<td>0.2288</td>
+<td>6.583e-74</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>8</td>
+<td>ecomor</td>
+<td>159.2</td>
+<td></td>
+<td>103.3</td>
+<td>278.8</td>
+<td></td>
+<td>0.1922</td>
+<td>1.63e-72</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>8</td>
+<td>lcr</td>
+<td>243.9</td>
+<td></td>
+<td>188.8</td>
+<td>375.6</td>
+<td></td>
+<td>0.2347</td>
+<td>1.63e-72</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>9</td>
+<td>ecomor</td>
+<td>166.5</td>
+<td></td>
+<td>110.7</td>
+<td>288.3</td>
+<td></td>
+<td>0.2067</td>
+<td>3.586e-71</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>9</td>
+<td>lcr</td>
+<td>254.4</td>
+<td></td>
+<td>199.6</td>
+<td>388</td>
+<td></td>
+<td>0.2166</td>
+<td>3.586e-71</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>10</td>
+<td>ecomor</td>
+<td>173.3</td>
+<td></td>
+<td>117.6</td>
+<td>297.2</td>
+<td></td>
+<td>0.2123</td>
+<td>7.102e-70</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>5</td>
+<td>threshold sensitivity</td>
+<td>10</td>
+<td>lcr</td>
+<td>264.2</td>
+<td></td>
+<td>209.5</td>
+<td>399.4</td>
+<td></td>
+<td>0.2252</td>
+<td>7.102e-70</td>
+<td>0.6315</td>
+<td>0.8503</td>
+<td>infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>1</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>14.25</td>
+<td>105.2</td>
+<td></td>
+<td>0.06014</td>
+<td>5.504e-84</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>1</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>46.77</td>
+<td>154.5</td>
+<td></td>
+<td>0.08929</td>
+<td>5.504e-84</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>2</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>29.32</td>
+<td>145.3</td>
+<td></td>
+<td>0.092</td>
+<td>5.449e-82</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>2</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>77.67</td>
+<td>208.2</td>
+<td></td>
+<td>0.1297</td>
+<td>5.449e-82</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>3</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>41.41</td>
+<td>168.7</td>
+<td></td>
+<td>0.1099</td>
+<td>3.596e-80</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>3</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>101.5</td>
+<td>241.8</td>
+<td></td>
+<td>0.1424</td>
+<td>3.596e-80</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>4</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>52.14</td>
+<td>186</td>
+<td></td>
+<td>0.1271</td>
+<td>1.78e-78</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>4</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>121.6</td>
+<td>267</td>
+<td></td>
+<td>0.1591</td>
+<td>1.78e-78</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>5</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>62.17</td>
+<td>199.9</td>
+<td></td>
+<td>0.1404</td>
+<td>7.051e-77</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>5</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>139.1</td>
+<td>288.1</td>
+<td></td>
+<td>0.1687</td>
+<td>7.051e-77</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>6</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>71.84</td>
+<td>212.3</td>
+<td></td>
+<td>0.1481</td>
+<td>2.327e-75</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>6</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>154.7</td>
+<td>306.3</td>
+<td></td>
+<td>0.1661</td>
+<td>2.327e-75</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>7</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>81.3</td>
+<td>223.9</td>
+<td></td>
+<td>0.1513</td>
+<td>6.583e-74</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>7</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>168.8</td>
+<td>322.7</td>
+<td></td>
+<td>0.1679</td>
+<td>6.583e-74</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>8</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>90.51</td>
+<td>235.1</td>
+<td></td>
+<td>0.1595</td>
+<td>1.63e-72</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>8</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>181.5</td>
+<td>337.1</td>
+<td></td>
+<td>0.1888</td>
+<td>1.63e-72</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>9</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>99.38</td>
+<td>245.9</td>
+<td></td>
+<td>0.1694</td>
+<td>3.586e-71</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>9</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>193</td>
+<td>350.4</td>
+<td></td>
+<td>0.1968</td>
+<td>3.586e-71</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>10</td>
+<td>ecomor</td>
+<td></td>
+<td></td>
+<td>107.9</td>
+<td>255.7</td>
+<td></td>
+<td>0.1644</td>
+<td>7.102e-70</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Danish fire</td>
+<td>20</td>
+<td>threshold sensitivity</td>
+<td>10</td>
+<td>lcr</td>
+<td></td>
+<td></td>
+<td>203.6</td>
+<td>362.5</td>
+<td></td>
+<td>0.2015</td>
+<td>7.102e-70</td>
+<td>0.6842</td>
+<td>1.223</td>
+<td>expected payout may be infinite (upper limit of xi &gt;= 1); infinite variance (xi &gt;= 0.5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>60 further rows in the CSV.</em></p>
+<p><strong>Table <code>tables/matched_tails.csv</code>.</strong> A GPD tail (xi = 0.497) and a lognormal tail (sigma = 1) matched to the Danish mu(20) = 3.273 claims per year: identical retention measures (Proposition E), different ECOMOR premiums. The conditioning probabilities are those of the pair (1, 2). (Template F: threshold fixed in advance)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>family</th>
+<th>xi_rule</th>
+<th>mu_at_20</th>
+<th>r</th>
+<th>ecomor_median</th>
+<th>ecomor_mean</th>
+<th>note</th>
+<th>retention_12</th>
+<th>retention_23</th>
+<th>retention_56</th>
+<th>cond_prob_n</th>
+<th>cond_prob_m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>1</td>
+<td>13.67</td>
+<td>36.39</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>2</td>
+<td>29.23</td>
+<td>54.72</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>3</td>
+<td>42.06</td>
+<td>68.45</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>4</td>
+<td>53.11</td>
+<td>79.9</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>5</td>
+<td>63</td>
+<td>89.93</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>6</td>
+<td>72.09</td>
+<td>98.97</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>7</td>
+<td>80.37</td>
+<td>107.2</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>8</td>
+<td>88.07</td>
+<td>114.9</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>9</td>
+<td>95.32</td>
+<td>122.1</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>genpareto</td>
+<td>0.497</td>
+<td>3.273</td>
+<td>10</td>
+<td>102.2</td>
+<td>129</td>
+<td>variance may be infinite (upper limit of xi &gt;= 0.5); Monte Carlo error unstable (infinite fourth moment)</td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>1</td>
+<td>7.25</td>
+<td>12.68</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>2</td>
+<td>16.47</td>
+<td>22.56</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>3</td>
+<td>24.93</td>
+<td>31.21</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>4</td>
+<td>32.83</td>
+<td>39.15</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>5</td>
+<td>40.2</td>
+<td>46.58</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>6</td>
+<td>47.17</td>
+<td>53.59</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>7</td>
+<td>53.94</td>
+<td>60.33</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>8</td>
+<td>60.44</td>
+<td>66.79</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>9</td>
+<td>66.71</td>
+<td>73.05</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+<tr>
+<td>lognormal</td>
+<td>0</td>
+<td>3.273</td>
+<td>10</td>
+<td>72.77</td>
+<td>79.1</td>
+<td></td>
+<td>0.1967</td>
+<td>0.09986</td>
+<td>0.02465</td>
+<td>0.8381</td>
+<td>0.6351</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/premiums.png" alt="Median annual payout of ECOMOR and LCR treaties against the order r (lines), with the parametric bootstrap band (shaded) and the year-block bootstrap band (dotted); means as open squares where they are finite." loading="lazy"><figcaption>Median annual payout of ECOMOR and LCR treaties against the order r (lines), with the parametric bootstrap band (shaded) and the year-block bootstrap band (dotted); means as open squares where they are finite.</figcaption></figure>
+<p><em>Figure <code>figures/premiums.png</code>.</em> Median annual payout of ECOMOR and LCR treaties against the order r (lines), with the parametric bootstrap band (shaded) and the year-block bootstrap band (dotted); means as open squares where they are finite.</p>
+<figure><img src="figures/matched_tails.png" alt="A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b)." loading="lazy"><figcaption>A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b).</figcaption></figure>
+<p><em>Figure <code>figures/matched_tails.png</code>.</em> A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b).</p>
+<h2 id="provenance">Provenance</h2>
+<p>The environment, data hashes, seeds and fixed choices are in <code>provenance.csv</code>; warnings and timings are in <code>run_log.txt</code>.</p></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../../search-index.js"></script><script src="../../../assets/search.js"></script></body></html>

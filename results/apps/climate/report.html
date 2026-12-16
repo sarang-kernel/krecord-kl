@@ -1,0 +1,4573 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study 2: record extremes in climate and hydrology - krecord-kl documentation</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../../../assets/code.css"></head>
+<body data-root="../../../">
+<div id="archnavbar"><a class="logo" href="../../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../../index.html">Main page</a></li><li><a href="../../../docs/theory.html">Theory</a></li><li><a href="../../../docs/api.html">Library</a></li><li><a href="../../../docs/apps.html">Applications</a></li><li><a href="../../../data/README.html">Data</a></li><li><a href="../../../docs/verification.html">Verification</a></li><li><a href="../../../results-index.html">Results</a></li><li><a href="../../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../../index.html">krecord-kl</a></li><li><a href="../../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../../docs/api.html">API reference</a></li><li><a href="../../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li class=cur><a href="report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../../../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../../../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../../docs/decisions.html">Decision log</a></li><li><a href="../../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../../CHANGELOG.html">Changelog</a></li><li><a href="../../../results-index.html">Result files</a></li><li><a href="../../../figures.html">Figure gallery</a></li><li><a href="../../../source.html">Source code</a></li><li><a href="../../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../../index.html">Main page</a> / <a href="../../index.html">results/</a> / <a href="../index.html">apps/</a> / <a href="index.html">climate/</a></div><h1 class="firstHeading">Case study 2: record extremes in climate and hydrology</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">results/apps/climate/report.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="../../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#decision"><span class="tocnumber">1</span> Decision</a></li><li><a href="#domain-results"><span class="tocnumber">2</span> Domain results</a></li><li><a href="#gates"><span class="tocnumber">3</span> Gates</a></li><li><a href="#coordinate"><span class="tocnumber">4</span> Coordinate</a></li><li><a href="#what-the-measure-adds"><span class="tocnumber">5</span> What the measure adds</a></li><li><a href="#what-it-cannot-do"><span class="tocnumber">6</span> What it cannot do</a></li><li><a href="#provenance"><span class="tocnumber">7</span> Provenance</a></li></ol></div><hr />
+<p>case_id: climate
+kinds: upper
+synthetic: false</p>
+<hr />
+<h1 id="case-study-2-record-extremes-in-climate-and-hydrology">Case study 2: record extremes in climate and hydrology</h1>
+<h2 id="decision">Decision</h2>
+<p>For each series, whether a stationary analysis can be reported. Fort Collins precipitation: gate not rejected (G1 p_adj = 0.59, G2 p_adj = 0.055). Venice sea level: gate rejected (G1 p_adj = 0.0004, G2 p_adj = 0.0004). Fort Collins TMAX: gate rejected (G1 p_adj = 0.0004, G2 p_adj = 0.0004). Central Park TMAX: gate not rejected (G1 p_adj = 0.17, G2 p_adj = 0.74). Central Park precipitation: gate not rejected (G1 p_adj = 0.38, G2 p_adj = 0.38). Potomac discharge: gate not rejected (G1 p_adj = 0.98, G2 p_adj = 0.59). Venice: after a linear trend in location the residual gate is not rejected for every J, so the trend model is reported (Table 2.6). For Venice sea level, Fort Collins TMAX non-stationarity is the finding; no stationary return levels are reported.</p>
+<h2 id="domain-results">Domain results</h2>
+<p><strong>Table <code>tables/data_cards.csv</code>.</strong> Data cards: source, first and last year, years dropped for fewer than 90 % valid days, ties among the annual maxima and their resolution, licence.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>series</th>
+<th>source</th>
+<th>unit</th>
+<th>first_year</th>
+<th>last_year</th>
+<th>years</th>
+<th>dropped_years</th>
+<th>tied_maxima</th>
+<th>distinct_maxima</th>
+<th>resolution</th>
+<th>licence</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>daily precipitation, R package extRemes data set Fort</td>
+<td>in</td>
+<td>1900</td>
+<td>1999</td>
+<td>100</td>
+<td>none</td>
+<td>42</td>
+<td>78</td>
+<td>0.01</td>
+<td>package License field (recorded from DESCRIPTION at fetch)</td>
+<td></td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>annual maximum (rank 1) of venice2, R package evd</td>
+<td>cm</td>
+<td>1887</td>
+<td>2011</td>
+<td>125</td>
+<td>none</td>
+<td>101</td>
+<td>61</td>
+<td>1</td>
+<td>package License field (recorded from DESCRIPTION at fetch)</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>GHCN-Daily USC00053005 TMAX</td>
+<td>deg C</td>
+<td>1895</td>
+<td>2025</td>
+<td>131</td>
+<td>1893 1894</td>
+<td>130</td>
+<td>14</td>
+<td>0.5</td>
+<td>US federal data (17 U.S.C. 105); US stations only</td>
+<td>station moves and inhomogeneities not corrected; values lie on the whole-degree Fahrenheit grid converted to deg C (steps of 5/9 deg C)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>GHCN-Daily USW00094728 TMAX</td>
+<td>deg C</td>
+<td>1869</td>
+<td>2025</td>
+<td>157</td>
+<td>none</td>
+<td>155</td>
+<td>16</td>
+<td>0.5</td>
+<td>US federal data (17 U.S.C. 105); US stations only</td>
+<td>station moves and inhomogeneities not corrected; values lie on the whole-degree Fahrenheit grid converted to deg C (steps of 5/9 deg C)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>GHCN-Daily USW00094728 PRCP</td>
+<td>mm</td>
+<td>1869</td>
+<td>2025</td>
+<td>157</td>
+<td>none</td>
+<td>63</td>
+<td>122</td>
+<td>0.2</td>
+<td>US federal data (17 U.S.C. 105); US stations only</td>
+<td>station moves and inhomogeneities not corrected</td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>USGS-01646500 daily mean discharge, water years (October to September)</td>
+<td>ft3/s</td>
+<td>1931</td>
+<td>2025</td>
+<td>95</td>
+<td>1930</td>
+<td>16</td>
+<td>86</td>
+<td>100</td>
+<td>US federal data; provisional values may be revised</td>
+<td>regulation and withdrawals upstream not corrected; all values approved</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table <code>tables/return_levels.csv</code>.</strong> GEV T-year levels t-hat_T with approximate (parametric percentile bootstrap) intervals; the measure at the T-year level, D_{n,m}(k ln T), which is the same for every data set; and the 5 %, 50 % and 95 % points of the true exceedance probability at the estimated level (nominal 1/T); the 95 % profile-likelihood interval of the level (t_profile_low, t_profile_high; Coles 2001, section 3.3.3), beside the bootstrap interval (an infinite end: the deviance stays below the chi-squared point over the whole search range); and the number of the B GEV refits that failed or did not converge, which are excluded. A series whose gate rejects has one row, 'gate rejected'. (Template D: threshold chosen from the data)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>series</th>
+<th>T</th>
+<th>t_hat</th>
+<th>t_low</th>
+<th>t_high</th>
+<th>t_profile_low</th>
+<th>t_profile_high</th>
+<th>k</th>
+<th>n</th>
+<th>m</th>
+<th>s</th>
+<th>measure_data_free</th>
+<th>cond_prob_n</th>
+<th>cond_prob_m</th>
+<th>nominal_exceedance</th>
+<th>true_exceedance_q05</th>
+<th>true_exceedance_q50</th>
+<th>true_exceedance_q95</th>
+<th>bootstrap_B</th>
+<th>bootstrap_failed</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>10</td>
+<td>2.814</td>
+<td>2.445</td>
+<td>3.206</td>
+<td>2.487</td>
+<td>3.352</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.04019</td>
+<td>0.3303</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.06797</td>
+<td>0.1014</td>
+<td>0.1485</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>10</td>
+<td>2.814</td>
+<td>2.445</td>
+<td>3.206</td>
+<td>2.487</td>
+<td>3.352</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.1904</td>
+<td>0.5954</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.06797</td>
+<td>0.1014</td>
+<td>0.1485</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>10</td>
+<td>2.814</td>
+<td>2.445</td>
+<td>3.206</td>
+<td>2.487</td>
+<td>3.352</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.01454</td>
+<td>0.05605</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.06797</td>
+<td>0.1014</td>
+<td>0.1485</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>10</td>
+<td>2.814</td>
+<td>2.445</td>
+<td>3.206</td>
+<td>2.487</td>
+<td>3.352</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.06742</td>
+<td>0.1621</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.06797</td>
+<td>0.1014</td>
+<td>0.1485</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>10</td>
+<td>2.814</td>
+<td>2.445</td>
+<td>3.206</td>
+<td>2.487</td>
+<td>3.352</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>6.908</td>
+<td>0.007465</td>
+<td>0.007908</td>
+<td>0.001</td>
+<td>0.1</td>
+<td>0.06797</td>
+<td>0.1014</td>
+<td>0.1485</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>10</td>
+<td>2.814</td>
+<td>2.445</td>
+<td>3.206</td>
+<td>2.487</td>
+<td>3.352</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>6.908</td>
+<td>0.0337</td>
+<td>0.03177</td>
+<td>0.001</td>
+<td>0.1</td>
+<td>0.06797</td>
+<td>0.1014</td>
+<td>0.1485</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>50</td>
+<td>4.32</td>
+<td>3.388</td>
+<td>5.673</td>
+<td>3.498</td>
+<td>6.173</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>3.912</td>
+<td>0.01876</td>
+<td>0.09824</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.00808</td>
+<td>0.02044</td>
+<td>0.04531</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>50</td>
+<td>4.32</td>
+<td>3.388</td>
+<td>5.673</td>
+<td>3.498</td>
+<td>6.173</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>3.912</td>
+<td>0.08774</td>
+<td>0.2513</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.00808</td>
+<td>0.02044</td>
+<td>0.04531</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>50</td>
+<td>4.32</td>
+<td>3.388</td>
+<td>5.673</td>
+<td>3.498</td>
+<td>6.173</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>7.824</td>
+<td>0.006031</td>
+<td>0.00353</td>
+<td>0.0004</td>
+<td>0.02</td>
+<td>0.00808</td>
+<td>0.02044</td>
+<td>0.04531</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>50</td>
+<td>4.32</td>
+<td>3.388</td>
+<td>5.673</td>
+<td>3.498</td>
+<td>6.173</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>7.824</td>
+<td>0.02699</td>
+<td>0.01577</td>
+<td>0.0004</td>
+<td>0.02</td>
+<td>0.00808</td>
+<td>0.02044</td>
+<td>0.04531</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>50</td>
+<td>4.32</td>
+<td>3.388</td>
+<td>5.673</td>
+<td>3.498</td>
+<td>6.173</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>11.74</td>
+<td>0.002945</td>
+<td>0.0001019</td>
+<td>8e-06</td>
+<td>0.02</td>
+<td>0.00808</td>
+<td>0.02044</td>
+<td>0.04531</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>50</td>
+<td>4.32</td>
+<td>3.388</td>
+<td>5.673</td>
+<td>3.498</td>
+<td>6.173</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>11.74</td>
+<td>0.01283</td>
+<td>0.0006528</td>
+<td>8e-06</td>
+<td>0.02</td>
+<td>0.00808</td>
+<td>0.02044</td>
+<td>0.04531</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>100</td>
+<td>5.099</td>
+<td>3.782</td>
+<td>7.239</td>
+<td>3.927</td>
+<td>7.996</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.01454</td>
+<td>0.05605</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>0.002998</td>
+<td>0.01036</td>
+<td>0.02877</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>100</td>
+<td>5.099</td>
+<td>3.782</td>
+<td>7.239</td>
+<td>3.927</td>
+<td>7.996</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.06742</td>
+<td>0.1621</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>0.002998</td>
+<td>0.01036</td>
+<td>0.02877</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>100</td>
+<td>5.099</td>
+<td>3.782</td>
+<td>7.239</td>
+<td>3.927</td>
+<td>7.996</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>9.21</td>
+<td>0.004537</td>
+<td>0.001021</td>
+<td>0.0001</td>
+<td>0.01</td>
+<td>0.002998</td>
+<td>0.01036</td>
+<td>0.02877</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>100</td>
+<td>5.099</td>
+<td>3.782</td>
+<td>7.239</td>
+<td>3.927</td>
+<td>7.996</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>9.21</td>
+<td>0.02008</td>
+<td>0.005263</td>
+<td>0.0001</td>
+<td>0.01</td>
+<td>0.002998</td>
+<td>0.01036</td>
+<td>0.02877</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>100</td>
+<td>5.099</td>
+<td>3.782</td>
+<td>7.239</td>
+<td>3.927</td>
+<td>7.996</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>13.82</td>
+<td>0.002189</td>
+<td>1.482e-05</td>
+<td>1e-06</td>
+<td>0.01</td>
+<td>0.002998</td>
+<td>0.01036</td>
+<td>0.02877</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>100</td>
+<td>5.099</td>
+<td>3.782</td>
+<td>7.239</td>
+<td>3.927</td>
+<td>7.996</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>13.82</td>
+<td>0.009441</td>
+<td>0.0001102</td>
+<td>1e-06</td>
+<td>0.01</td>
+<td>0.002998</td>
+<td>0.01036</td>
+<td>0.02877</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>gate rejected</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>gate rejected</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>10</td>
+<td>38.38</td>
+<td>37.96</td>
+<td>38.79</td>
+<td>37.99</td>
+<td>38.86</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.04019</td>
+<td>0.3303</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.07419</td>
+<td>0.1025</td>
+<td>0.1354</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>10</td>
+<td>38.38</td>
+<td>37.96</td>
+<td>38.79</td>
+<td>37.99</td>
+<td>38.86</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.1904</td>
+<td>0.5954</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.07419</td>
+<td>0.1025</td>
+<td>0.1354</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>10</td>
+<td>38.38</td>
+<td>37.96</td>
+<td>38.79</td>
+<td>37.99</td>
+<td>38.86</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.01454</td>
+<td>0.05605</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.07419</td>
+<td>0.1025</td>
+<td>0.1354</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>10</td>
+<td>38.38</td>
+<td>37.96</td>
+<td>38.79</td>
+<td>37.99</td>
+<td>38.86</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.06742</td>
+<td>0.1621</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.07419</td>
+<td>0.1025</td>
+<td>0.1354</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>10</td>
+<td>38.38</td>
+<td>37.96</td>
+<td>38.79</td>
+<td>37.99</td>
+<td>38.86</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>6.908</td>
+<td>0.007465</td>
+<td>0.007908</td>
+<td>0.001</td>
+<td>0.1</td>
+<td>0.07419</td>
+<td>0.1025</td>
+<td>0.1354</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>10</td>
+<td>38.38</td>
+<td>37.96</td>
+<td>38.79</td>
+<td>37.99</td>
+<td>38.86</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>6.908</td>
+<td>0.0337</td>
+<td>0.03177</td>
+<td>0.001</td>
+<td>0.1</td>
+<td>0.07419</td>
+<td>0.1025</td>
+<td>0.1354</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>50</td>
+<td>39.93</td>
+<td>39.22</td>
+<td>40.61</td>
+<td>39.37</td>
+<td>40.95</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>3.912</td>
+<td>0.01876</td>
+<td>0.09824</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.009362</td>
+<td>0.02153</td>
+<td>0.0396</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>50</td>
+<td>39.93</td>
+<td>39.22</td>
+<td>40.61</td>
+<td>39.37</td>
+<td>40.95</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>3.912</td>
+<td>0.08774</td>
+<td>0.2513</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.009362</td>
+<td>0.02153</td>
+<td>0.0396</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>50</td>
+<td>39.93</td>
+<td>39.22</td>
+<td>40.61</td>
+<td>39.37</td>
+<td>40.95</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>7.824</td>
+<td>0.006031</td>
+<td>0.00353</td>
+<td>0.0004</td>
+<td>0.02</td>
+<td>0.009362</td>
+<td>0.02153</td>
+<td>0.0396</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>50</td>
+<td>39.93</td>
+<td>39.22</td>
+<td>40.61</td>
+<td>39.37</td>
+<td>40.95</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>7.824</td>
+<td>0.02699</td>
+<td>0.01577</td>
+<td>0.0004</td>
+<td>0.02</td>
+<td>0.009362</td>
+<td>0.02153</td>
+<td>0.0396</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>50</td>
+<td>39.93</td>
+<td>39.22</td>
+<td>40.61</td>
+<td>39.37</td>
+<td>40.95</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>11.74</td>
+<td>0.002945</td>
+<td>0.0001019</td>
+<td>8e-06</td>
+<td>0.02</td>
+<td>0.009362</td>
+<td>0.02153</td>
+<td>0.0396</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>50</td>
+<td>39.93</td>
+<td>39.22</td>
+<td>40.61</td>
+<td>39.37</td>
+<td>40.95</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>11.74</td>
+<td>0.01283</td>
+<td>0.0006528</td>
+<td>8e-06</td>
+<td>0.02</td>
+<td>0.009362</td>
+<td>0.02153</td>
+<td>0.0396</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>100</td>
+<td>40.46</td>
+<td>39.59</td>
+<td>41.32</td>
+<td>39.79</td>
+<td>41.79</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.01454</td>
+<td>0.05605</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>0.003388</td>
+<td>0.01135</td>
+<td>0.02544</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>100</td>
+<td>40.46</td>
+<td>39.59</td>
+<td>41.32</td>
+<td>39.79</td>
+<td>41.79</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.06742</td>
+<td>0.1621</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>0.003388</td>
+<td>0.01135</td>
+<td>0.02544</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>100</td>
+<td>40.46</td>
+<td>39.59</td>
+<td>41.32</td>
+<td>39.79</td>
+<td>41.79</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>9.21</td>
+<td>0.004537</td>
+<td>0.001021</td>
+<td>0.0001</td>
+<td>0.01</td>
+<td>0.003388</td>
+<td>0.01135</td>
+<td>0.02544</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>100</td>
+<td>40.46</td>
+<td>39.59</td>
+<td>41.32</td>
+<td>39.79</td>
+<td>41.79</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>9.21</td>
+<td>0.02008</td>
+<td>0.005263</td>
+<td>0.0001</td>
+<td>0.01</td>
+<td>0.003388</td>
+<td>0.01135</td>
+<td>0.02544</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>100</td>
+<td>40.46</td>
+<td>39.59</td>
+<td>41.32</td>
+<td>39.79</td>
+<td>41.79</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>13.82</td>
+<td>0.002189</td>
+<td>1.482e-05</td>
+<td>1e-06</td>
+<td>0.01</td>
+<td>0.003388</td>
+<td>0.01135</td>
+<td>0.02544</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>100</td>
+<td>40.46</td>
+<td>39.59</td>
+<td>41.32</td>
+<td>39.79</td>
+<td>41.79</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>13.82</td>
+<td>0.009441</td>
+<td>0.0001102</td>
+<td>1e-06</td>
+<td>0.01</td>
+<td>0.003388</td>
+<td>0.01135</td>
+<td>0.02544</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>10</td>
+<td>118.9</td>
+<td>108.7</td>
+<td>129.3</td>
+<td>109.9</td>
+<td>131.5</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.04019</td>
+<td>0.3303</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.07356</td>
+<td>0.1027</td>
+<td>0.1374</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>10</td>
+<td>118.9</td>
+<td>108.7</td>
+<td>129.3</td>
+<td>109.9</td>
+<td>131.5</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.1904</td>
+<td>0.5954</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.07356</td>
+<td>0.1027</td>
+<td>0.1374</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>10</td>
+<td>118.9</td>
+<td>108.7</td>
+<td>129.3</td>
+<td>109.9</td>
+<td>131.5</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.01454</td>
+<td>0.05605</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.07356</td>
+<td>0.1027</td>
+<td>0.1374</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>10</td>
+<td>118.9</td>
+<td>108.7</td>
+<td>129.3</td>
+<td>109.9</td>
+<td>131.5</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.06742</td>
+<td>0.1621</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.07356</td>
+<td>0.1027</td>
+<td>0.1374</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>10</td>
+<td>118.9</td>
+<td>108.7</td>
+<td>129.3</td>
+<td>109.9</td>
+<td>131.5</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>6.908</td>
+<td>0.007465</td>
+<td>0.007908</td>
+<td>0.001</td>
+<td>0.1</td>
+<td>0.07356</td>
+<td>0.1027</td>
+<td>0.1374</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>10</td>
+<td>118.9</td>
+<td>108.7</td>
+<td>129.3</td>
+<td>109.9</td>
+<td>131.5</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>6.908</td>
+<td>0.0337</td>
+<td>0.03177</td>
+<td>0.001</td>
+<td>0.1</td>
+<td>0.07356</td>
+<td>0.1027</td>
+<td>0.1374</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>50</td>
+<td>166.3</td>
+<td>141.1</td>
+<td>194.1</td>
+<td>146.2</td>
+<td>201.9</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>3.912</td>
+<td>0.01876</td>
+<td>0.09824</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.009728</td>
+<td>0.02141</td>
+<td>0.04134</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>50</td>
+<td>166.3</td>
+<td>141.1</td>
+<td>194.1</td>
+<td>146.2</td>
+<td>201.9</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>3.912</td>
+<td>0.08774</td>
+<td>0.2513</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.009728</td>
+<td>0.02141</td>
+<td>0.04134</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>50</td>
+<td>166.3</td>
+<td>141.1</td>
+<td>194.1</td>
+<td>146.2</td>
+<td>201.9</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>7.824</td>
+<td>0.006031</td>
+<td>0.00353</td>
+<td>0.0004</td>
+<td>0.02</td>
+<td>0.009728</td>
+<td>0.02141</td>
+<td>0.04134</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>50</td>
+<td>166.3</td>
+<td>141.1</td>
+<td>194.1</td>
+<td>146.2</td>
+<td>201.9</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>7.824</td>
+<td>0.02699</td>
+<td>0.01577</td>
+<td>0.0004</td>
+<td>0.02</td>
+<td>0.009728</td>
+<td>0.02141</td>
+<td>0.04134</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>50</td>
+<td>166.3</td>
+<td>141.1</td>
+<td>194.1</td>
+<td>146.2</td>
+<td>201.9</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>11.74</td>
+<td>0.002945</td>
+<td>0.0001019</td>
+<td>8e-06</td>
+<td>0.02</td>
+<td>0.009728</td>
+<td>0.02141</td>
+<td>0.04134</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>50</td>
+<td>166.3</td>
+<td>141.1</td>
+<td>194.1</td>
+<td>146.2</td>
+<td>201.9</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>11.74</td>
+<td>0.01283</td>
+<td>0.0006528</td>
+<td>8e-06</td>
+<td>0.02</td>
+<td>0.009728</td>
+<td>0.02141</td>
+<td>0.04134</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>188.7</td>
+<td>153.8</td>
+<td>230.2</td>
+<td>161.4</td>
+<td>240.7</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.01454</td>
+<td>0.05605</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>0.003891</td>
+<td>0.01071</td>
+<td>0.0262</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>188.7</td>
+<td>153.8</td>
+<td>230.2</td>
+<td>161.4</td>
+<td>240.7</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.06742</td>
+<td>0.1621</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>0.003891</td>
+<td>0.01071</td>
+<td>0.0262</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>188.7</td>
+<td>153.8</td>
+<td>230.2</td>
+<td>161.4</td>
+<td>240.7</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>9.21</td>
+<td>0.004537</td>
+<td>0.001021</td>
+<td>0.0001</td>
+<td>0.01</td>
+<td>0.003891</td>
+<td>0.01071</td>
+<td>0.0262</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>188.7</td>
+<td>153.8</td>
+<td>230.2</td>
+<td>161.4</td>
+<td>240.7</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>9.21</td>
+<td>0.02008</td>
+<td>0.005263</td>
+<td>0.0001</td>
+<td>0.01</td>
+<td>0.003891</td>
+<td>0.01071</td>
+<td>0.0262</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>188.7</td>
+<td>153.8</td>
+<td>230.2</td>
+<td>161.4</td>
+<td>240.7</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>13.82</td>
+<td>0.002189</td>
+<td>1.482e-05</td>
+<td>1e-06</td>
+<td>0.01</td>
+<td>0.003891</td>
+<td>0.01071</td>
+<td>0.0262</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>188.7</td>
+<td>153.8</td>
+<td>230.2</td>
+<td>161.4</td>
+<td>240.7</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>13.82</td>
+<td>0.009441</td>
+<td>0.0001102</td>
+<td>1e-06</td>
+<td>0.01</td>
+<td>0.003891</td>
+<td>0.01071</td>
+<td>0.0262</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>10</td>
+<td>2.045e+05</td>
+<td>1.748e+05</td>
+<td>2.403e+05</td>
+<td>1.784e+05</td>
+<td>2.464e+05</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.04019</td>
+<td>0.3303</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.06482</td>
+<td>0.1034</td>
+<td>0.148</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>10</td>
+<td>2.045e+05</td>
+<td>1.748e+05</td>
+<td>2.403e+05</td>
+<td>1.784e+05</td>
+<td>2.464e+05</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>2.303</td>
+<td>0.1904</td>
+<td>0.5954</td>
+<td>0.1</td>
+<td>0.1</td>
+<td>0.06482</td>
+<td>0.1034</td>
+<td>0.148</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>10</td>
+<td>2.045e+05</td>
+<td>1.748e+05</td>
+<td>2.403e+05</td>
+<td>1.784e+05</td>
+<td>2.464e+05</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.01454</td>
+<td>0.05605</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.06482</td>
+<td>0.1034</td>
+<td>0.148</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>10</td>
+<td>2.045e+05</td>
+<td>1.748e+05</td>
+<td>2.403e+05</td>
+<td>1.784e+05</td>
+<td>2.464e+05</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>4.605</td>
+<td>0.06742</td>
+<td>0.1621</td>
+<td>0.01</td>
+<td>0.1</td>
+<td>0.06482</td>
+<td>0.1034</td>
+<td>0.148</td>
+<td>999</td>
+<td>0</td>
+<td>approximate (parametric percentile bootstrap)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>14 further rows in the CSV.</em></p>
+<p><strong>Table <code>tables/venice_rlargest.csv</code>.</strong> Venice r-largest GEV fits (J = 1, 2, 3; without and with a linear trend in location): parameters with observed-information standard errors, log-likelihood, the 2011 100-year level t_100 with its approximate (parametric percentile bootstrap) interval and width, and the gate on the standardised residuals of the trend fits.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>J</th>
+<th>trend</th>
+<th>mu0</th>
+<th>mu0_se</th>
+<th>mu1_per_year</th>
+<th>mu1_se</th>
+<th>sigma</th>
+<th>sigma_se</th>
+<th>xi</th>
+<th>xi_se</th>
+<th>loglik</th>
+<th>converged</th>
+<th>t100_2011</th>
+<th>t100_low</th>
+<th>t100_high</th>
+<th>t100_width</th>
+<th>bootstrap_failed</th>
+<th>bootstrap_note</th>
+<th>residual_gate</th>
+<th>residual_G1_p_adj</th>
+<th>residual_G2_p_adj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>none</td>
+<td>105.3</td>
+<td>1.878</td>
+<td>0</td>
+<td></td>
+<td>19.36</td>
+<td>1.278</td>
+<td>-0.1464</td>
+<td>0.04177</td>
+<td>-555.6</td>
+<td>true</td>
+<td>170.1</td>
+<td>154.9</td>
+<td>182.1</td>
+<td>27.24</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>none</td>
+<td>110.5</td>
+<td>1.459</td>
+<td>0</td>
+<td></td>
+<td>17.64</td>
+<td>0.7862</td>
+<td>-0.1535</td>
+<td>0.02853</td>
+<td>-962.5</td>
+<td>true</td>
+<td>168.6</td>
+<td>156.9</td>
+<td>179.5</td>
+<td>22.59</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>none</td>
+<td>113.7</td>
+<td>1.288</td>
+<td>0</td>
+<td></td>
+<td>16.45</td>
+<td>0.5961</td>
+<td>-0.1577</td>
+<td>0.02152</td>
+<td>-1296</td>
+<td>true</td>
+<td>167.5</td>
+<td>155.6</td>
+<td>178.3</td>
+<td>22.63</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>linear in location</td>
+<td>106.9</td>
+<td>1.456</td>
+<td>0.3415</td>
+<td>0.03821</td>
+<td>15.04</td>
+<td>0.9841</td>
+<td>-0.1092</td>
+<td>0.03888</td>
+<td>-526</td>
+<td>true</td>
+<td>182.4</td>
+<td>169.3</td>
+<td>197.1</td>
+<td>27.72</td>
+<td>0</td>
+<td></td>
+<td>not rejected</td>
+<td>0.9096</td>
+<td>0.0856</td>
+</tr>
+<tr>
+<td>2</td>
+<td>linear in location</td>
+<td>109.1</td>
+<td>1.143</td>
+<td>0.3095</td>
+<td>0.02568</td>
+<td>13.89</td>
+<td>0.6559</td>
+<td>-0.1036</td>
+<td>0.03058</td>
+<td>-909.8</td>
+<td>true</td>
+<td>179.2</td>
+<td>167.6</td>
+<td>190.3</td>
+<td>22.73</td>
+<td>0</td>
+<td></td>
+<td>not rejected</td>
+<td>0.4322</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>3</td>
+<td>linear in location</td>
+<td>111</td>
+<td>1.022</td>
+<td>0.3068</td>
+<td>0.02089</td>
+<td>13.14</td>
+<td>0.5192</td>
+<td>-0.1083</td>
+<td>0.02374</td>
+<td>-1218</td>
+<td>true</td>
+<td>177.6</td>
+<td>167.2</td>
+<td>188.6</td>
+<td>21.38</td>
+<td>0</td>
+<td></td>
+<td>not rejected</td>
+<td>0.4008</td>
+<td>0.0692</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table <code>tables/records_only_fit.csv</code>.</strong> Gumbel fitted from the k = 1 records with their times (the survivor-count likelihood, correct for a fixed-length series) against the Gumbel fit to the full series: parameters with observed-information standard errors and the 100-year level; what records alone lose.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>series</th>
+<th>fit</th>
+<th>values_used</th>
+<th>loc</th>
+<th>loc_se</th>
+<th>sigma</th>
+<th>sigma_se</th>
+<th>t100</th>
+<th>converged</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>Gumbel, full series</td>
+<td>100</td>
+<td>1.399</td>
+<td>0.0606</td>
+<td>0.5785</td>
+<td>0.04736</td>
+<td>4.06</td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>Gumbel, k = 1 records with times</td>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>skipped: fewer than 5 records</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>Gumbel, full series</td>
+<td>125</td>
+<td>103.8</td>
+<td>1.815</td>
+<td>19.17</td>
+<td>1.249</td>
+<td></td>
+<td>true</td>
+<td>gate rejected: comparison of records-only and full-series fits only</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>Gumbel, k = 1 records with times</td>
+<td>9</td>
+<td>91.74</td>
+<td>7.081</td>
+<td>15.16</td>
+<td>3.239</td>
+<td></td>
+<td>true</td>
+<td>gate rejected: comparison of records-only and full-series fits only</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>Gumbel, full series</td>
+<td>131</td>
+<td>35.13</td>
+<td>0.1321</td>
+<td>1.425</td>
+<td>0.08959</td>
+<td></td>
+<td>true</td>
+<td>gate rejected: comparison of records-only and full-series fits only</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>Gumbel, k = 1 records with times</td>
+<td>6</td>
+<td>35.31</td>
+<td>0.3784</td>
+<td>0.7673</td>
+<td>0.1535</td>
+<td></td>
+<td>true</td>
+<td>gate rejected: comparison of records-only and full-series fits only</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>Gumbel, full series</td>
+<td>157</td>
+<td>35.19</td>
+<td>0.1333</td>
+<td>1.579</td>
+<td>0.09507</td>
+<td>42.45</td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>Gumbel, k = 1 records with times</td>
+<td>6</td>
+<td>34.61</td>
+<td>0.6496</td>
+<td>1.141</td>
+<td>0.2539</td>
+<td>39.86</td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>Gumbel, full series</td>
+<td>157</td>
+<td>66.95</td>
+<td>1.834</td>
+<td>21.92</td>
+<td>1.4</td>
+<td>167.8</td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>Gumbel, k = 1 records with times</td>
+<td>5</td>
+<td>67.69</td>
+<td>11.05</td>
+<td>22.88</td>
+<td>5.419</td>
+<td>172.9</td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>Gumbel, full series</td>
+<td>95</td>
+<td>9.336e+04</td>
+<td>4853</td>
+<td>4.534e+04</td>
+<td>3788</td>
+<td>3.019e+05</td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>Gumbel, k = 1 records with times</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>skipped: fewer than 5 records</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="figures/record_break.png" alt="Probability that the current record is broken by an annual maximum above t within L = 10 and 30 years, 1 - F(max(t, record))^L, from the GEV fit with its approximate (parametric percentile bootstrap) band; dotted lines mark the fixed levels. A series whose gate rejects shows &#x27;gate rejected&#x27;." loading="lazy"><figcaption>Probability that the current record is broken by an annual maximum above t within L = 10 and 30 years, 1 - F(max(t, record))^L, from the GEV fit with its approximate (parametric percentile bootstrap) band; dotted lines mark the fixed levels. A series whose gate rejects shows &#x27;gate rejected&#x27;.</figcaption></figure>
+<p><em>Figure <code>figures/record_break.png</code>.</em> Probability that the current record is broken by an annual maximum above t within L = 10 and 30 years, 1 - F(max(t, record))^L, from the GEV fit with its approximate (parametric percentile bootstrap) band; dotted lines mark the fixed levels. A series whose gate rejects shows 'gate rejected'.</p>
+<figure><img src="figures/venice.png" alt="Venice annual maxima (drawn in the image only; R package evd, GPL-3) with the fitted location of the trend models (a), and the 2011 100-year level with its approximate interval against J (b)." loading="lazy"><figcaption>Venice annual maxima (drawn in the image only; R package evd, GPL-3) with the fitted location of the trend models (a), and the 2011 100-year level with its approximate interval against J (b).</figcaption></figure>
+<p><em>Figure <code>figures/venice.png</code>.</em> Venice annual maxima (drawn in the image only; R package evd, GPL-3) with the fitted location of the trend models (a), and the 2011 100-year level with its approximate interval against J (b).</p>
+<ul>
+<li><strong>Fort Collins precipitation</strong> (100 years): t-hat_100 = 5.099 in (approximate interval 3.782 to 7.239); P(record broken within 30 years) = 0.37.</li>
+<li><strong>Central Park TMAX</strong> (157 years): t-hat_100 = 40.46 deg C (approximate interval 39.59 to 41.32); P(record broken within 30 years) = 0.11.</li>
+<li><strong>Central Park precipitation</strong> (157 years): t-hat_100 = 188.7 mm (approximate interval 153.8 to 230.2); P(record broken within 30 years) = 0.15.</li>
+<li><strong>Potomac discharge</strong> (95 years): t-hat_100 = 3.875e+05 ft3/s (approximate interval 2.783e+05 to 5.624e+05); P(record broken within 30 years) = 0.18.</li>
+<li><strong>Venice sea level</strong>: gate rejected; no stationary return levels.</li>
+<li><strong>Fort Collins TMAX</strong>: gate rejected; no stationary return levels.</li>
+</ul>
+<h2 id="gates">Gates</h2>
+<p>Primary gate per series: G1 (Mann-Kendall) and G2 (lag-1 rank autocorrelation) with Holm at alpha = 0.05. For tied series the p-values are also shown over random jitterings within the resolution (a sensitivity run only).
+Verdict (Fort Collins precipitation): not rejected
+- G1 Mann-Kendall: statistic 0.03605, p = 0.5866, Holm-adjusted 0.5866
+- G2 lag-1 rank autocorrelation: statistic -0.2302, p = 0.0276, Holm-adjusted 0.0552</p>
+<p>Verdict (Venice sea level): rejected
+- G1 Mann-Kendall: statistic 0.4576, p = 0.0002, Holm-adjusted 0.0004
+- G2 lag-1 rank autocorrelation: statistic 0.5497, p = 0.0002, Holm-adjusted 0.0004</p>
+<p>Verdict (Fort Collins TMAX): rejected
+- G1 Mann-Kendall: statistic 0.3988, p = 0.0002, Holm-adjusted 0.0004
+- G2 lag-1 rank autocorrelation: statistic 0.3683, p = 0.0002, Holm-adjusted 0.0004</p>
+<p>Verdict (Central Park TMAX): not rejected
+- G1 Mann-Kendall: statistic 0.09676, p = 0.0852, Holm-adjusted 0.1704
+- G2 lag-1 rank autocorrelation: statistic 0.01827, p = 0.7352, Holm-adjusted 0.7352</p>
+<p>Verdict (Central Park precipitation): not rejected
+- G1 Mann-Kendall: statistic 0.0634, p = 0.2328, Holm-adjusted 0.3768
+- G2 lag-1 rank autocorrelation: statistic 0.09951, p = 0.1884, Holm-adjusted 0.3768</p>
+<p>Verdict (Potomac discharge): not rejected
+- G1 Mann-Kendall: statistic -0.004036, p = 0.9756, Holm-adjusted 0.9756
+- G2 lag-1 rank autocorrelation: statistic 0.09735, p = 0.2934, Holm-adjusted 0.5868</p>
+<p>Verdict (Venice residuals, J = 1 trend fit): not rejected
+- G1 Mann-Kendall: statistic -0.00671, p = 0.9096, Holm-adjusted 0.9096
+- G2 lag-1 rank autocorrelation: statistic 0.176, p = 0.0428, Holm-adjusted 0.0856</p>
+<p>Verdict (Venice residuals, J = 2 trend fit): not rejected
+- G1 Mann-Kendall: statistic 0.04826, p = 0.4322, Holm-adjusted 0.4322
+- G2 lag-1 rank autocorrelation: statistic 0.1834, p = 0.035, Holm-adjusted 0.07</p>
+<p>Verdict (Venice residuals, J = 3 trend fit): not rejected
+- G1 Mann-Kendall: statistic 0.05161, p = 0.4008, Holm-adjusted 0.4008
+- G2 lag-1 rank autocorrelation: statistic 0.184, p = 0.0346, Holm-adjusted 0.0692</p>
+<p><strong>Table <code>tables/gates.csv</code>.</strong> G1 and G2 statistics, raw and Holm-adjusted p-values, whether each test rejects at the Holm-adjusted level (test_rejects), the verdict of the series' family (verdict), and the range of p-values over jitterings; the Venice standardised residuals of the trend fits follow.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>series</th>
+<th>test</th>
+<th>statistic</th>
+<th>p_value</th>
+<th>holm_adjusted</th>
+<th>null</th>
+<th>test_rejects</th>
+<th>verdict</th>
+<th>jitter_p_min</th>
+<th>jitter_p_max</th>
+<th>jitterings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>G1 Mann-Kendall</td>
+<td>0.03605</td>
+<td>0.5866</td>
+<td>0.5866</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.5634</td>
+<td>0.6202</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>-0.2302</td>
+<td>0.0276</td>
+<td>0.0552</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.026</td>
+<td>0.0322</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>G1 Mann-Kendall</td>
+<td>0.4576</td>
+<td>0.0002</td>
+<td>0.0004</td>
+<td>permutation</td>
+<td>yes</td>
+<td>rejected</td>
+<td>0.0002</td>
+<td>0.0002</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.5497</td>
+<td>0.0002</td>
+<td>0.0004</td>
+<td>permutation</td>
+<td>yes</td>
+<td>rejected</td>
+<td>0.0002</td>
+<td>0.0002</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>G1 Mann-Kendall</td>
+<td>0.3988</td>
+<td>0.0002</td>
+<td>0.0004</td>
+<td>permutation</td>
+<td>yes</td>
+<td>rejected</td>
+<td>0.0002</td>
+<td>0.0002</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.3683</td>
+<td>0.0002</td>
+<td>0.0004</td>
+<td>permutation</td>
+<td>yes</td>
+<td>rejected</td>
+<td>0.0002</td>
+<td>0.0002</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>G1 Mann-Kendall</td>
+<td>0.09676</td>
+<td>0.0852</td>
+<td>0.1704</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.0518</td>
+<td>0.1306</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.01827</td>
+<td>0.7352</td>
+<td>0.7352</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.4244</td>
+<td>0.9988</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>G1 Mann-Kendall</td>
+<td>0.0634</td>
+<td>0.2328</td>
+<td>0.3768</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.2212</td>
+<td>0.2472</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.09951</td>
+<td>0.1884</td>
+<td>0.3768</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.1712</td>
+<td>0.194</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>G1 Mann-Kendall</td>
+<td>-0.004036</td>
+<td>0.9756</td>
+<td>0.9756</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.9254</td>
+<td>0.9698</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Potomac discharge</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.09735</td>
+<td>0.2934</td>
+<td>0.5868</td>
+<td>permutation</td>
+<td>no</td>
+<td>not rejected</td>
+<td>0.2756</td>
+<td>0.3256</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Venice standardised residuals (J = 1, trend)</td>
+<td>G1 Mann-Kendall</td>
+<td>-0.00671</td>
+<td>0.9096</td>
+<td>0.9096</td>
+<td>permutation-cached</td>
+<td>no</td>
+<td>not rejected</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Venice standardised residuals (J = 1, trend)</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.176</td>
+<td>0.0428</td>
+<td>0.0856</td>
+<td>permutation-cached</td>
+<td>no</td>
+<td>not rejected</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Venice standardised residuals (J = 2, trend)</td>
+<td>G1 Mann-Kendall</td>
+<td>0.04826</td>
+<td>0.4322</td>
+<td>0.4322</td>
+<td>permutation-cached</td>
+<td>no</td>
+<td>not rejected</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Venice standardised residuals (J = 2, trend)</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.1834</td>
+<td>0.035</td>
+<td>0.07</td>
+<td>permutation-cached</td>
+<td>no</td>
+<td>not rejected</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Venice standardised residuals (J = 3, trend)</td>
+<td>G1 Mann-Kendall</td>
+<td>0.05161</td>
+<td>0.4008</td>
+<td>0.4008</td>
+<td>permutation-cached</td>
+<td>no</td>
+<td>not rejected</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Venice standardised residuals (J = 3, trend)</td>
+<td>G2 lag-1 rank autocorrelation</td>
+<td>0.184</td>
+<td>0.0346</td>
+<td>0.0692</td>
+<td>permutation-cached</td>
+<td>no</td>
+<td>not rejected</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table <code>tables/record_statistics.csv</code>.</strong> Descriptive record statistics per series and k: the four Foster-Stuart counts with their expectations and two-sided p-values (exact for untied series, permutation for tied), the record trend statistic, and the spacing test of the k = 1 records against the GEV fit.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>series</th>
+<th>test</th>
+<th>k</th>
+<th>statistic</th>
+<th>expected</th>
+<th>p_value</th>
+<th>null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records upper forward k=1</td>
+<td>1</td>
+<td>4</td>
+<td>5.187</td>
+<td>0.783</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records upper backward k=1</td>
+<td>1</td>
+<td>2</td>
+<td>5.187</td>
+<td>0.12</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records lower forward k=1</td>
+<td>1</td>
+<td>6</td>
+<td>5.187</td>
+<td>0.6256</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records lower backward k=1</td>
+<td>1</td>
+<td>8</td>
+<td>5.187</td>
+<td>0.1352</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>record trend k=1</td>
+<td></td>
+<td>4</td>
+<td></td>
+<td>0.4006</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records upper forward k=2</td>
+<td>2</td>
+<td>6</td>
+<td>8.375</td>
+<td>0.4648</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records upper backward k=2</td>
+<td>2</td>
+<td>5</td>
+<td>8.375</td>
+<td>0.2372</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records lower forward k=2</td>
+<td>2</td>
+<td>10</td>
+<td>8.375</td>
+<td>0.4098</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records lower backward k=2</td>
+<td>2</td>
+<td>9</td>
+<td>8.375</td>
+<td>0.6844</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>record trend k=2</td>
+<td></td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records upper forward k=3</td>
+<td>3</td>
+<td>7</td>
+<td>11.06</td>
+<td>0.2052</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records upper backward k=3</td>
+<td>3</td>
+<td>7</td>
+<td>11.06</td>
+<td>0.2048</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records lower forward k=3</td>
+<td>3</td>
+<td>14</td>
+<td>11.06</td>
+<td>0.2536</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>records lower backward k=3</td>
+<td>3</td>
+<td>12</td>
+<td>11.06</td>
+<td>0.6718</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>record trend k=3</td>
+<td></td>
+<td>-2</td>
+<td></td>
+<td>0.8264</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>spacing KS (k = 1, GEV)</td>
+<td>1</td>
+<td>0.333</td>
+<td></td>
+<td>0.45</td>
+<td>parametric-bootstrap</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records upper forward k=1</td>
+<td>1</td>
+<td>9</td>
+<td>5.41</td>
+<td>0.116</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records upper backward k=1</td>
+<td>1</td>
+<td>7</td>
+<td>5.41</td>
+<td>0.5048</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records lower forward k=1</td>
+<td>1</td>
+<td>6</td>
+<td>5.41</td>
+<td>0.893</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records lower backward k=1</td>
+<td>1</td>
+<td>10</td>
+<td>5.41</td>
+<td>0.0362</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>record trend k=1</td>
+<td></td>
+<td>6</td>
+<td></td>
+<td>0.2184</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records upper forward k=2</td>
+<td>2</td>
+<td>12</td>
+<td>8.819</td>
+<td>0.2292</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records upper backward k=2</td>
+<td>2</td>
+<td>7</td>
+<td>8.819</td>
+<td>0.6758</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records lower forward k=2</td>
+<td>2</td>
+<td>7</td>
+<td>8.819</td>
+<td>0.6618</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records lower backward k=2</td>
+<td>2</td>
+<td>13</td>
+<td>8.819</td>
+<td>0.1198</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>record trend k=2</td>
+<td></td>
+<td>11</td>
+<td></td>
+<td>0.0666</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records upper forward k=3</td>
+<td>3</td>
+<td>15</td>
+<td>11.73</td>
+<td>0.2638</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records upper backward k=3</td>
+<td>3</td>
+<td>7</td>
+<td>11.73</td>
+<td>0.1374</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records lower forward k=3</td>
+<td>3</td>
+<td>9</td>
+<td>11.73</td>
+<td>0.4844</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>records lower backward k=3</td>
+<td>3</td>
+<td>18</td>
+<td>11.73</td>
+<td>0.0382</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>record trend k=3</td>
+<td></td>
+<td>17</td>
+<td></td>
+<td>0.0124</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td>spacing KS (k = 1, GEV)</td>
+<td>1</td>
+<td>0.3685</td>
+<td></td>
+<td>0.39</td>
+<td>parametric-bootstrap</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records upper forward k=1</td>
+<td>1</td>
+<td>6</td>
+<td>5.456</td>
+<td>0.4216</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records upper backward k=1</td>
+<td>1</td>
+<td>3</td>
+<td>5.456</td>
+<td>0.51</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records lower forward k=1</td>
+<td>1</td>
+<td>4</td>
+<td>5.456</td>
+<td>1</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records lower backward k=1</td>
+<td>1</td>
+<td>6</td>
+<td>5.456</td>
+<td>0.3558</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>record trend k=1</td>
+<td></td>
+<td>5</td>
+<td></td>
+<td>0.152</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records upper forward k=2</td>
+<td>2</td>
+<td>9</td>
+<td>8.912</td>
+<td>0.3762</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records upper backward k=2</td>
+<td>2</td>
+<td>4</td>
+<td>8.912</td>
+<td>0.206</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records lower forward k=2</td>
+<td>2</td>
+<td>7</td>
+<td>8.912</td>
+<td>1</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records lower backward k=2</td>
+<td>2</td>
+<td>13</td>
+<td>8.912</td>
+<td>0.0108</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>record trend k=2</td>
+<td></td>
+<td>11</td>
+<td></td>
+<td>0.0238</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records upper forward k=3</td>
+<td>3</td>
+<td>11</td>
+<td>11.87</td>
+<td>0.5436</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records upper backward k=3</td>
+<td>3</td>
+<td>6</td>
+<td>11.87</td>
+<td>0.2146</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records lower forward k=3</td>
+<td>3</td>
+<td>9</td>
+<td>11.87</td>
+<td>0.9692</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>records lower backward k=3</td>
+<td>3</td>
+<td>16</td>
+<td>11.87</td>
+<td>0.011</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>record trend k=3</td>
+<td></td>
+<td>12</td>
+<td></td>
+<td>0.0342</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td>spacing KS (k = 1, GEV)</td>
+<td>1</td>
+<td>0.2272</td>
+<td></td>
+<td>0.865</td>
+<td>parametric-bootstrap</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records upper forward k=1</td>
+<td>1</td>
+<td>6</td>
+<td>5.637</td>
+<td>0.5746</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records upper backward k=1</td>
+<td>1</td>
+<td>4</td>
+<td>5.637</td>
+<td>0.9216</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records lower forward k=1</td>
+<td>1</td>
+<td>5</td>
+<td>5.637</td>
+<td>0.976</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records lower backward k=1</td>
+<td>1</td>
+<td>6</td>
+<td>5.637</td>
+<td>0.4704</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>record trend k=1</td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>0.4472</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records upper forward k=2</td>
+<td>2</td>
+<td>10</td>
+<td>9.273</td>
+<td>0.3042</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records upper backward k=2</td>
+<td>2</td>
+<td>8</td>
+<td>9.273</td>
+<td>0.9782</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records lower forward k=2</td>
+<td>2</td>
+<td>7</td>
+<td>9.273</td>
+<td>1</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records lower backward k=2</td>
+<td>2</td>
+<td>8</td>
+<td>9.273</td>
+<td>0.7862</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>record trend k=2</td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>0.5866</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records upper forward k=3</td>
+<td>3</td>
+<td>15</td>
+<td>12.41</td>
+<td>0.072</td>
+<td>permutation</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>records upper backward k=3</td>
+<td>3</td>
+<td>10</td>
+<td>12.41</td>
+<td>1</td>
+<td>permutation</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>36 further rows in the CSV.</em></p>
+<figure><img src="figures/record_counts.png" alt="Cumulative number of upper records against the number of years read, forward from the first year and backward from the last, with the 95 % null band (exact for untied series, permutation for tied) and its expectation (dashed)." loading="lazy"><figcaption>Cumulative number of upper records against the number of years read, forward from the first year and backward from the last, with the 95 % null band (exact for untied series, permutation for tied) and its expectation (dashed).</figcaption></figure>
+<p><em>Figure <code>figures/record_counts.png</code>.</em> Cumulative number of upper records against the number of years read, forward from the first year and backward from the last, with the 95 % null band (exact for untied series, permutation for tied) and its expectation (dashed).</p>
+<figure><img src="figures/trend_power.png" alt="Power against a linear trend (N = 100, Gumbel noise, 1000 series per slope) of G1, the upper forward record-count test and the record trend test, k = 1, 2, 3; bars are two Monte Carlo standard errors." loading="lazy"><figcaption>Power against a linear trend (N = 100, Gumbel noise, 1000 series per slope) of G1, the upper forward record-count test and the record trend test, k = 1, 2, 3; bars are two Monte Carlo standard errors.</figcaption></figure>
+<p><em>Figure <code>figures/trend_power.png</code>.</em> Power against a linear trend (N = 100, Gumbel noise, 1000 series per slope) of G1, the upper forward record-count test and the record trend test, k = 1, 2, 3; bars are two Monte Carlo standard errors.</p>
+<h2 id="coordinate">Coordinate</h2>
+<p><strong>Table <code>tables/fixed_levels.csv</code>.</strong> At each level t fixed before the data were fetched and each order k: F-bar(t) (Clopper-Pearson, exact; GEV parametric bootstrap, approximate), s = -k ln F-bar(t), the measure D_{n,m}(s) with its end-point interval and the conditioning probabilities P(U_n &gt; s) and P(U_m &gt; s); and the probability that the current record is broken by a value above t within 10 and 30 years, 1 - F(max(t, record))^L, with its approximate (parametric percentile bootstrap) interval; ties_at_t, the number of annual maxima equal to t, F_bar_ge, the empirical F-bar(t) when maxima equal to t count as exceedances (F_bar is the share above t), and F_bar_jitter_low and F_bar_jitter_high, the range of the empirical F-bar(t) over random jitterings within the resolution (review findings N31, M40). A series whose gate rejects has one row, 'gate rejected'. (Template F: threshold fixed in advance)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>series</th>
+<th>t</th>
+<th>k</th>
+<th>method</th>
+<th>F_bar</th>
+<th>F_bar_low</th>
+<th>F_bar_high</th>
+<th>s</th>
+<th>s_low</th>
+<th>s_high</th>
+<th>n</th>
+<th>m</th>
+<th>measure</th>
+<th>measure_low</th>
+<th>measure_high</th>
+<th>cond_prob_n</th>
+<th>cond_prob_m</th>
+<th>break_10y</th>
+<th>break_10y_low</th>
+<th>break_10y_high</th>
+<th>break_30y</th>
+<th>break_30y_low</th>
+<th>break_30y_high</th>
+<th>ties_at_t</th>
+<th>F_bar_ge</th>
+<th>F_bar_jitter_low</th>
+<th>F_bar_jitter_high</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.29</td>
+<td>0.2036</td>
+<td>0.3893</td>
+<td>1.238</td>
+<td>0.9435</td>
+<td>1.592</td>
+<td>2</td>
+<td>1</td>
+<td>0.08466</td>
+<td>0.06391</td>
+<td>0.111</td>
+<td>0.649</td>
+<td>0.29</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.29</td>
+<td>0.29</td>
+<td>0.29</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.29</td>
+<td>0.2036</td>
+<td>0.3893</td>
+<td>1.238</td>
+<td>0.9435</td>
+<td>1.592</td>
+<td>3</td>
+<td>1</td>
+<td>0.387</td>
+<td>0.2987</td>
+<td>0.4901</td>
+<td>0.8712</td>
+<td>0.29</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.29</td>
+<td>0.29</td>
+<td>0.29</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2804</td>
+<td>0.2062</td>
+<td>0.3514</td>
+<td>1.272</td>
+<td>1.046</td>
+<td>1.579</td>
+<td>2</td>
+<td>1</td>
+<td>0.08226</td>
+<td>0.06452</td>
+<td>0.1006</td>
+<td>0.6369</td>
+<td>0.2804</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2804</td>
+<td>0.2062</td>
+<td>0.3514</td>
+<td>1.272</td>
+<td>1.046</td>
+<td>1.579</td>
+<td>3</td>
+<td>1</td>
+<td>0.3771</td>
+<td>0.3013</td>
+<td>0.4505</td>
+<td>0.8636</td>
+<td>0.2804</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.29</td>
+<td>0.2036</td>
+<td>0.3893</td>
+<td>2.476</td>
+<td>1.887</td>
+<td>3.183</td>
+<td>2</td>
+<td>1</td>
+<td>0.03645</td>
+<td>0.02554</td>
+<td>0.05199</td>
+<td>0.2923</td>
+<td>0.0841</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.29</td>
+<td>0.29</td>
+<td>0.29</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.29</td>
+<td>0.2036</td>
+<td>0.3893</td>
+<td>2.476</td>
+<td>1.887</td>
+<td>3.183</td>
+<td>3</td>
+<td>1</td>
+<td>0.1727</td>
+<td>0.1205</td>
+<td>0.2452</td>
+<td>0.55</td>
+<td>0.0841</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.29</td>
+<td>0.29</td>
+<td>0.29</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2804</td>
+<td>0.2062</td>
+<td>0.3514</td>
+<td>2.543</td>
+<td>2.091</td>
+<td>3.158</td>
+<td>2</td>
+<td>1</td>
+<td>0.03513</td>
+<td>0.02585</td>
+<td>0.04561</td>
+<td>0.2785</td>
+<td>0.0786</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2804</td>
+<td>0.2062</td>
+<td>0.3514</td>
+<td>2.543</td>
+<td>2.091</td>
+<td>3.158</td>
+<td>3</td>
+<td>1</td>
+<td>0.1664</td>
+<td>0.122</td>
+<td>0.2158</td>
+<td>0.5327</td>
+<td>0.0786</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.29</td>
+<td>0.2036</td>
+<td>0.3893</td>
+<td>3.714</td>
+<td>2.83</td>
+<td>4.775</td>
+<td>2</td>
+<td>1</td>
+<td>0.02031</td>
+<td>0.01373</td>
+<td>0.03025</td>
+<td>0.115</td>
+<td>0.02439</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.29</td>
+<td>0.29</td>
+<td>0.29</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.29</td>
+<td>0.2036</td>
+<td>0.3893</td>
+<td>3.714</td>
+<td>2.83</td>
+<td>4.775</td>
+<td>3</td>
+<td>1</td>
+<td>0.09523</td>
+<td>0.0635</td>
+<td>0.1431</td>
+<td>0.2831</td>
+<td>0.02439</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.29</td>
+<td>0.29</td>
+<td>0.29</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2804</td>
+<td>0.2062</td>
+<td>0.3514</td>
+<td>3.815</td>
+<td>3.137</td>
+<td>4.737</td>
+<td>2</td>
+<td>1</td>
+<td>0.01949</td>
+<td>0.0139</td>
+<td>0.02609</td>
+<td>0.1061</td>
+<td>0.02204</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>2</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2804</td>
+<td>0.2062</td>
+<td>0.3514</td>
+<td>3.815</td>
+<td>3.137</td>
+<td>4.737</td>
+<td>3</td>
+<td>1</td>
+<td>0.09129</td>
+<td>0.06436</td>
+<td>0.1232</td>
+<td>0.2665</td>
+<td>0.02204</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.09</td>
+<td>0.04198</td>
+<td>0.164</td>
+<td>2.408</td>
+<td>1.808</td>
+<td>3.17</td>
+<td>2</td>
+<td>1</td>
+<td>0.03785</td>
+<td>0.02569</td>
+<td>0.05483</td>
+<td>0.3067</td>
+<td>0.09</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.09</td>
+<td>0.09</td>
+<td>0.09</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.09</td>
+<td>0.04198</td>
+<td>0.164</td>
+<td>2.408</td>
+<td>1.808</td>
+<td>3.17</td>
+<td>3</td>
+<td>1</td>
+<td>0.1793</td>
+<td>0.1212</td>
+<td>0.258</td>
+<td>0.5676</td>
+<td>0.09</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.09</td>
+<td>0.09</td>
+<td>0.09</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.08016</td>
+<td>0.0399</td>
+<td>0.1207</td>
+<td>2.524</td>
+<td>2.114</td>
+<td>3.221</td>
+<td>2</td>
+<td>1</td>
+<td>0.0355</td>
+<td>0.0251</td>
+<td>0.04498</td>
+<td>0.2825</td>
+<td>0.08016</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.08016</td>
+<td>0.0399</td>
+<td>0.1207</td>
+<td>2.524</td>
+<td>2.114</td>
+<td>3.221</td>
+<td>3</td>
+<td>1</td>
+<td>0.1682</td>
+<td>0.1184</td>
+<td>0.2128</td>
+<td>0.5377</td>
+<td>0.08016</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.09</td>
+<td>0.04198</td>
+<td>0.164</td>
+<td>4.816</td>
+<td>3.616</td>
+<td>6.341</td>
+<td>2</td>
+<td>1</td>
+<td>0.01354</td>
+<td>0.008625</td>
+<td>0.02114</td>
+<td>0.04711</td>
+<td>0.0081</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.09</td>
+<td>0.09</td>
+<td>0.09</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.09</td>
+<td>0.04198</td>
+<td>0.164</td>
+<td>4.816</td>
+<td>3.616</td>
+<td>6.341</td>
+<td>3</td>
+<td>1</td>
+<td>0.06261</td>
+<td>0.03917</td>
+<td>0.09926</td>
+<td>0.141</td>
+<td>0.0081</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.09</td>
+<td>0.09</td>
+<td>0.09</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.08016</td>
+<td>0.0399</td>
+<td>0.1207</td>
+<td>5.047</td>
+<td>4.229</td>
+<td>6.443</td>
+<td>2</td>
+<td>1</td>
+<td>0.01256</td>
+<td>0.008397</td>
+<td>0.01663</td>
+<td>0.03886</td>
+<td>0.006426</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.08016</td>
+<td>0.0399</td>
+<td>0.1207</td>
+<td>5.047</td>
+<td>4.229</td>
+<td>6.443</td>
+<td>3</td>
+<td>1</td>
+<td>0.05789</td>
+<td>0.03809</td>
+<td>0.07748</td>
+<td>0.1207</td>
+<td>0.006426</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.09</td>
+<td>0.04198</td>
+<td>0.164</td>
+<td>7.224</td>
+<td>5.424</td>
+<td>9.511</td>
+<td>2</td>
+<td>1</td>
+<td>0.006917</td>
+<td>0.004287</td>
+<td>0.01117</td>
+<td>0.005995</td>
+<td>0.000729</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.09</td>
+<td>0.09</td>
+<td>0.09</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.09</td>
+<td>0.04198</td>
+<td>0.164</td>
+<td>7.224</td>
+<td>5.424</td>
+<td>9.511</td>
+<td>3</td>
+<td>1</td>
+<td>0.03113</td>
+<td>0.01893</td>
+<td>0.05127</td>
+<td>0.02502</td>
+<td>0.000729</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td>0.09</td>
+<td>0.09</td>
+<td>0.09</td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.08016</td>
+<td>0.0399</td>
+<td>0.1207</td>
+<td>7.571</td>
+<td>6.343</td>
+<td>9.664</td>
+<td>2</td>
+<td>1</td>
+<td>0.006382</td>
+<td>0.004168</td>
+<td>0.008621</td>
+<td>0.004415</td>
+<td>0.0005151</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fort Collins precipitation</td>
+<td>3</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.08016</td>
+<td>0.0399</td>
+<td>0.1207</td>
+<td>7.571</td>
+<td>6.343</td>
+<td>9.664</td>
+<td>3</td>
+<td>1</td>
+<td>0.02863</td>
+<td>0.01839</td>
+<td>0.03915</td>
+<td>0.01918</td>
+<td>0.0005151</td>
+<td>0.1405</td>
+<td>0.02303</td>
+<td>0.3004</td>
+<td>0.3651</td>
+<td>0.0675</td>
+<td>0.6576</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Venice sea level</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>gate rejected</td>
+</tr>
+<tr>
+<td>Fort Collins TMAX</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>gate rejected</td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.6369</td>
+<td>0.5565</td>
+<td>0.7121</td>
+<td>0.4511</td>
+<td>0.3395</td>
+<td>0.5861</td>
+<td>2</td>
+<td>1</td>
+<td>0.1957</td>
+<td>0.1644</td>
+<td>0.2292</td>
+<td>0.9243</td>
+<td>0.6369</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td>0.7643</td>
+<td>0.6624</td>
+<td>0.7261</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.6369</td>
+<td>0.5565</td>
+<td>0.7121</td>
+<td>0.4511</td>
+<td>0.3395</td>
+<td>0.5861</td>
+<td>3</td>
+<td>1</td>
+<td>0.7584</td>
+<td>0.6697</td>
+<td>0.842</td>
+<td>0.9891</td>
+<td>0.6369</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td>0.7643</td>
+<td>0.6624</td>
+<td>0.7261</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.7076</td>
+<td>0.6494</td>
+<td>0.766</td>
+<td>0.3459</td>
+<td>0.2666</td>
+<td>0.4317</td>
+<td>2</td>
+<td>1</td>
+<td>0.227</td>
+<td>0.2009</td>
+<td>0.2564</td>
+<td>0.9523</td>
+<td>0.7076</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.7076</td>
+<td>0.6494</td>
+<td>0.766</td>
+<td>0.3459</td>
+<td>0.2666</td>
+<td>0.4317</td>
+<td>3</td>
+<td>1</td>
+<td>0.837</td>
+<td>0.7723</td>
+<td>0.9019</td>
+<td>0.9947</td>
+<td>0.7076</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.6369</td>
+<td>0.5565</td>
+<td>0.7121</td>
+<td>0.9022</td>
+<td>0.6791</td>
+<td>1.172</td>
+<td>2</td>
+<td>1</td>
+<td>0.1157</td>
+<td>0.08963</td>
+<td>0.1472</td>
+<td>0.7717</td>
+<td>0.4057</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td>0.7643</td>
+<td>0.6624</td>
+<td>0.7261</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.6369</td>
+<td>0.5565</td>
+<td>0.7121</td>
+<td>0.9022</td>
+<td>0.6791</td>
+<td>1.172</td>
+<td>3</td>
+<td>1</td>
+<td>0.5074</td>
+<td>0.4073</td>
+<td>0.6159</td>
+<td>0.9368</td>
+<td>0.4057</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td>0.7643</td>
+<td>0.6624</td>
+<td>0.7261</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.7076</td>
+<td>0.6494</td>
+<td>0.766</td>
+<td>0.6918</td>
+<td>0.5332</td>
+<td>0.8634</td>
+<td>2</td>
+<td>1</td>
+<td>0.145</td>
+<td>0.1203</td>
+<td>0.1756</td>
+<td>0.847</td>
+<td>0.5007</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.7076</td>
+<td>0.6494</td>
+<td>0.766</td>
+<td>0.6918</td>
+<td>0.5332</td>
+<td>0.8634</td>
+<td>3</td>
+<td>1</td>
+<td>0.6089</td>
+<td>0.5243</td>
+<td>0.7029</td>
+<td>0.9668</td>
+<td>0.5007</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.6369</td>
+<td>0.5565</td>
+<td>0.7121</td>
+<td>1.353</td>
+<td>1.019</td>
+<td>1.758</td>
+<td>2</td>
+<td>1</td>
+<td>0.07689</td>
+<td>0.05674</td>
+<td>0.1032</td>
+<td>0.6081</td>
+<td>0.2584</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td>0.7643</td>
+<td>0.6624</td>
+<td>0.7261</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.6369</td>
+<td>0.5565</td>
+<td>0.7121</td>
+<td>1.353</td>
+<td>1.019</td>
+<td>1.758</td>
+<td>3</td>
+<td>1</td>
+<td>0.3546</td>
+<td>0.2667</td>
+<td>0.4606</td>
+<td>0.8447</td>
+<td>0.2584</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td>0.7643</td>
+<td>0.6624</td>
+<td>0.7261</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.7076</td>
+<td>0.6494</td>
+<td>0.766</td>
+<td>1.038</td>
+<td>0.7998</td>
+<td>1.295</td>
+<td>2</td>
+<td>1</td>
+<td>0.1013</td>
+<td>0.08066</td>
+<td>0.1287</td>
+<td>0.7219</td>
+<td>0.3543</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>35</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.7076</td>
+<td>0.6494</td>
+<td>0.766</td>
+<td>1.038</td>
+<td>0.7998</td>
+<td>1.295</td>
+<td>3</td>
+<td>1</td>
+<td>0.4534</td>
+<td>0.3704</td>
+<td>0.5538</td>
+<td>0.9126</td>
+<td>0.3543</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.293</td>
+<td>0.2232</td>
+<td>0.3708</td>
+<td>1.228</td>
+<td>0.992</td>
+<td>1.5</td>
+<td>2</td>
+<td>1</td>
+<td>0.08541</td>
+<td>0.06848</td>
+<td>0.1058</td>
+<td>0.6527</td>
+<td>0.293</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td>0.293</td>
+<td>0.2548</td>
+<td>0.293</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.293</td>
+<td>0.2232</td>
+<td>0.3708</td>
+<td>1.228</td>
+<td>0.992</td>
+<td>1.5</td>
+<td>3</td>
+<td>1</td>
+<td>0.3901</td>
+<td>0.3187</td>
+<td>0.4707</td>
+<td>0.8734</td>
+<td>0.293</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td>0.293</td>
+<td>0.2548</td>
+<td>0.293</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2802</td>
+<td>0.2252</td>
+<td>0.3422</td>
+<td>1.272</td>
+<td>1.072</td>
+<td>1.491</td>
+<td>2</td>
+<td>1</td>
+<td>0.08222</td>
+<td>0.06897</td>
+<td>0.0981</td>
+<td>0.6367</td>
+<td>0.2802</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2802</td>
+<td>0.2252</td>
+<td>0.3422</td>
+<td>1.272</td>
+<td>1.072</td>
+<td>1.491</td>
+<td>3</td>
+<td>1</td>
+<td>0.3769</td>
+<td>0.3207</td>
+<td>0.4409</td>
+<td>0.8635</td>
+<td>0.2802</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.293</td>
+<td>0.2232</td>
+<td>0.3708</td>
+<td>2.455</td>
+<td>1.984</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>0.03686</td>
+<td>0.02784</td>
+<td>0.04881</td>
+<td>0.2966</td>
+<td>0.08585</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td>0.293</td>
+<td>0.2548</td>
+<td>0.293</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.293</td>
+<td>0.2232</td>
+<td>0.3708</td>
+<td>2.455</td>
+<td>1.984</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>0.1747</td>
+<td>0.1316</td>
+<td>0.2305</td>
+<td>0.5554</td>
+<td>0.08585</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td>0.293</td>
+<td>0.2548</td>
+<td>0.293</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2802</td>
+<td>0.2252</td>
+<td>0.3422</td>
+<td>2.544</td>
+<td>2.145</td>
+<td>2.981</td>
+<td>2</td>
+<td>1</td>
+<td>0.0351</td>
+<td>0.02809</td>
+<td>0.04415</td>
+<td>0.2783</td>
+<td>0.07852</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2802</td>
+<td>0.2252</td>
+<td>0.3422</td>
+<td>2.544</td>
+<td>2.145</td>
+<td>2.981</td>
+<td>3</td>
+<td>1</td>
+<td>0.1663</td>
+<td>0.1328</td>
+<td>0.2089</td>
+<td>0.5325</td>
+<td>0.07852</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.293</td>
+<td>0.2232</td>
+<td>0.3708</td>
+<td>3.683</td>
+<td>2.976</td>
+<td>4.5</td>
+<td>2</td>
+<td>1</td>
+<td>0.02056</td>
+<td>0.01508</td>
+<td>0.02816</td>
+<td>0.1178</td>
+<td>0.02515</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td>0.293</td>
+<td>0.2548</td>
+<td>0.293</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.293</td>
+<td>0.2232</td>
+<td>0.3708</td>
+<td>3.683</td>
+<td>2.976</td>
+<td>4.5</td>
+<td>3</td>
+<td>1</td>
+<td>0.09647</td>
+<td>0.07004</td>
+<td>0.1331</td>
+<td>0.2884</td>
+<td>0.02515</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td>0.293</td>
+<td>0.2548</td>
+<td>0.293</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2802</td>
+<td>0.2252</td>
+<td>0.3422</td>
+<td>3.817</td>
+<td>3.217</td>
+<td>4.472</td>
+<td>2</td>
+<td>1</td>
+<td>0.01948</td>
+<td>0.01523</td>
+<td>0.02515</td>
+<td>0.106</td>
+<td>0.022</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park TMAX</td>
+<td>37</td>
+<td>3</td>
+<td>GEV parametric bootstrap</td>
+<td>0.2802</td>
+<td>0.2252</td>
+<td>0.3422</td>
+<td>3.817</td>
+<td>3.217</td>
+<td>4.472</td>
+<td>3</td>
+<td>1</td>
+<td>0.09123</td>
+<td>0.07074</td>
+<td>0.1186</td>
+<td>0.2662</td>
+<td>0.022</td>
+<td>0.03676</td>
+<td>1.063e-05</td>
+<td>0.1181</td>
+<td>0.1063</td>
+<td>3.189e-05</td>
+<td>0.3141</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.2038</td>
+<td>0.1438</td>
+<td>0.2754</td>
+<td>1.591</td>
+<td>1.29</td>
+<td>1.939</td>
+<td>2</td>
+<td>1</td>
+<td>0.06397</td>
+<td>0.05023</td>
+<td>0.08103</td>
+<td>0.528</td>
+<td>0.2038</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>1</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.2038</td>
+<td>0.1438</td>
+<td>0.2754</td>
+<td>1.591</td>
+<td>1.29</td>
+<td>1.939</td>
+<td>3</td>
+<td>1</td>
+<td>0.2989</td>
+<td>0.2371</td>
+<td>0.372</td>
+<td>0.7858</td>
+<td>0.2038</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.199</td>
+<td>0.1478</td>
+<td>0.2482</td>
+<td>1.614</td>
+<td>1.394</td>
+<td>1.912</td>
+<td>2</td>
+<td>1</td>
+<td>0.06286</td>
+<td>0.05115</td>
+<td>0.07442</td>
+<td>0.5203</td>
+<td>0.199</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>1</td>
+<td>GEV parametric bootstrap</td>
+<td>0.199</td>
+<td>0.1478</td>
+<td>0.2482</td>
+<td>1.614</td>
+<td>1.394</td>
+<td>1.912</td>
+<td>3</td>
+<td>1</td>
+<td>0.294</td>
+<td>0.2413</td>
+<td>0.3442</td>
+<td>0.7796</td>
+<td>0.199</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.2038</td>
+<td>0.1438</td>
+<td>0.2754</td>
+<td>3.181</td>
+<td>2.579</td>
+<td>3.879</td>
+<td>2</td>
+<td>1</td>
+<td>0.02557</td>
+<td>0.019</td>
+<td>0.03445</td>
+<td>0.1737</td>
+<td>0.04154</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>2</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.2038</td>
+<td>0.1438</td>
+<td>0.2754</td>
+<td>3.181</td>
+<td>2.579</td>
+<td>3.879</td>
+<td>3</td>
+<td>1</td>
+<td>0.1206</td>
+<td>0.08893</td>
+<td>0.1632</td>
+<td>0.3839</td>
+<td>0.04154</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.199</td>
+<td>0.1478</td>
+<td>0.2482</td>
+<td>3.229</td>
+<td>2.787</td>
+<td>3.824</td>
+<td>2</td>
+<td>1</td>
+<td>0.02502</td>
+<td>0.01942</td>
+<td>0.03091</td>
+<td>0.1675</td>
+<td>0.0396</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>2</td>
+<td>GEV parametric bootstrap</td>
+<td>0.199</td>
+<td>0.1478</td>
+<td>0.2482</td>
+<td>3.229</td>
+<td>2.787</td>
+<td>3.824</td>
+<td>3</td>
+<td>1</td>
+<td>0.118</td>
+<td>0.09096</td>
+<td>0.1463</td>
+<td>0.3739</td>
+<td>0.0396</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.2038</td>
+<td>0.1438</td>
+<td>0.2754</td>
+<td>4.772</td>
+<td>3.869</td>
+<td>5.818</td>
+<td>2</td>
+<td>1</td>
+<td>0.01374</td>
+<td>0.009954</td>
+<td>0.01908</td>
+<td>0.04887</td>
+<td>0.008467</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td></td>
+</tr>
+<tr>
+<td>Central Park precipitation</td>
+<td>100</td>
+<td>3</td>
+<td>Clopper-Pearson (exact)</td>
+<td>0.2038</td>
+<td>0.1438</td>
+<td>0.2754</td>
+<td>4.772</td>
+<td>3.869</td>
+<td>5.818</td>
+<td>3</td>
+<td>1</td>
+<td>0.06358</td>
+<td>0.04547</td>
+<td>0.0893</td>
+<td>0.1453</td>
+<td>0.008467</td>
+<td>0.05228</td>
+<td>0.003869</td>
+<td>0.1339</td>
+<td>0.1488</td>
+<td>0.01156</td>
+<td>0.3504</td>
+<td>0</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td>0.2038</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>38 further rows in the CSV.</em></p>
+<p>Central Park TMAX, t = 35: 20 annual maxima equal t, so the empirical F-bar(t) depends on the tie convention: 0.637 with x &gt; t and 0.764 with x &gt;= t; between 0.662 and 0.726 over 200 jitterings within the resolution (GEV: 0.708). Potomac discharge, t = 100000: 1 annual maximum equals t, so the empirical F-bar(t) depends on the tie convention: 0.526 with x &gt; t and 0.537 with x &gt;= t; between 0.526 and 0.537 over 200 jitterings within the resolution (GEV: 0.538).</p>
+<p>Rows marked 'no exceedances' have F-bar(t) = 0 in the sample and no measure.</p>
+<h2 id="what-the-measure-adds">What the measure adds</h2>
+<p>At the T-year level the measure is data-free: D_{3,1}(ln 100) = 0.06742 and, for k = 2, D_{3,1}(2 ln 100) = 0.02008. At a fixed level it is a function of F-bar(t) only (Table 2.4). Trend detection comes from G1, not from the measure or the record counts (Figure 2.2).</p>
+<blockquote>
+<p>For fixed n, m and k, the measure at a fixed threshold t is a function of F̄(t) alone, through s = −k ln F̄(t); it carries no information about the parent beyond F̄(t).</p>
+</blockquote>
+<h2 id="what-it-cannot-do">What it cannot do</h2>
+<figure><img src="figures/matched_parents.png" alt="A GEV (fitted xi and sigma), a Gumbel (fitted sigma) and a lognormal (sigma = 0.5) parent matched to the Fort Collins F-bar(3 in) = 0.09: the measure agrees at 3 in (b), while the 1000-year levels differ (a)." loading="lazy"><figcaption>A GEV (fitted xi and sigma), a Gumbel (fitted sigma) and a lognormal (sigma = 0.5) parent matched to the Fort Collins F-bar(3 in) = 0.09: the measure agrees at 3 in (b), while the 1000-year levels differ (a).</figcaption></figure>
+<p><em>Figure <code>figures/matched_parents.png</code>.</em> A GEV (fitted xi and sigma), a Gumbel (fitted sigma) and a lognormal (sigma = 0.5) parent matched to the Fort Collins F-bar(3 in) = 0.09: the measure agrees at 3 in (b), while the 1000-year levels differ (a).</p>
+<p>Parents that agree at one level have the same measure there and different extreme quantiles (Figure 2.5); a single series gives about ln N + 0.58 records, so record-count tests have little power and record trend tests are less powerful than a rank test (Figure 2.2) and records-only fits are imprecise (Table 2.7).</p>
+<h2 id="provenance">Provenance</h2>
+<p>The environment, data hashes, seeds and fixed choices are in <code>provenance.csv</code>; warnings and timings are in <code>run_log.txt</code>.</p></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../../search-index.js"></script><script src="../../../assets/search.js"></script></body></html>

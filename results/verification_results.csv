@@ -1,0 +1,250 @@
+check,paper_item,params,paper_value,direct_value,status,note
+C1,(1.4)/(1.5) and k-record definition,"n=1,k=2,20000 reps; upper: Exp(1) parent, k*Y; lower: Uniform(0,1) parent, -k ln F(Y)",,KS p=0.447/0.459,OK,
+C1,(1.4)/(1.5) and k-record definition,"n=3,k=2,20000 reps; upper: Exp(1) parent, k*Y; lower: Uniform(0,1) parent, -k ln F(Y)",,KS p=0.085/0.252,OK,
+C1,(1.4)/(1.5) and k-record definition,"n=4,k=3,20000 reps; upper: Exp(1) parent, k*Y; lower: Uniform(0,1) parent, -k ln F(Y)",,KS p=0.650/0.829,OK,
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=3,m=1,k=2,t=0.2",0.661322404541,0.661322404541,OK,psi(s)=0.661322404541
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=3,m=1,k=2,t=0.7",0.214630405436,0.214630405436,OK,psi(s)=0.214630405436
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=3,m=1,k=2,t=1.4",0.0783309766643,0.0783309766643,OK,psi(s)=0.0783309766643
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=2,m=5,k=1,t=0.2",1.69866387428,1.69866387428,OK,psi(s)=1.69866387428
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=2,m=5,k=1,t=0.7",1.05171582163,1.05171582163,OK,psi(s)=1.05171582163
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=2,m=5,k=1,t=1.4",0.552187681466,0.552187681466,OK,psi(s)=0.552187681466
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=4,m=2,k=3,t=0.2",0.520928902708,0.520928902708,OK,psi(s)=0.520928902708
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=4,m=2,k=3,t=0.7",0.15323661246,0.15323661246,OK,psi(s)=0.15323661246
+C2,Lemma 4.1 / reduction,"exponential(a=1.5),n=4,m=2,k=3,t=1.4",0.0478646576471,0.0478646576471,OK,psi(s)=0.0478646576471
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=3,m=1,k=2,t=0.2",0.893959112808,0.893959112808,OK,psi(s)=0.893959112808
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=3,m=1,k=2,t=0.7",0.444293708275,0.444293708275,OK,psi(s)=0.444293708275
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=3,m=1,k=2,t=1.4",0.169061335928,0.169061335928,OK,psi(s)=0.169061335928
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=2,m=5,k=1,t=0.2",1.84168055984,1.84168055984,OK,psi(s)=1.84168055984
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=2,m=5,k=1,t=0.7",1.47635013134,1.47635013134,OK,psi(s)=1.47635013134
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=2,m=5,k=1,t=1.4",0.919546984284,0.919546984284,OK,psi(s)=0.919546984284
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=4,m=2,k=3,t=0.2",0.658032375751,0.658032375751,OK,psi(s)=0.658032375751
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=4,m=2,k=3,t=0.7",0.349509665506,0.349509665506,OK,psi(s)=0.349509665506
+C2,Lemma 4.1 / reduction,"finite-range(a=2,b=3),n=4,m=2,k=3,t=1.4",0.116123797432,0.116123797432,OK,psi(s)=0.116123797432
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=3,m=1,k=2,t=0.2",0.950578074235,0.950578074235,OK,psi(s)=0.950578074235
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=3,m=1,k=2,t=0.7",0.525158303075,0.525158303075,OK,psi(s)=0.525158303075
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=3,m=1,k=2,t=1.4",0.179332200492,0.179332200492,OK,psi(s)=0.179332200492
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=2,m=5,k=1,t=0.2",1.86518038871,1.86518038871,OK,psi(s)=1.86518038871
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=2,m=5,k=1,t=0.7",1.57240685886,1.57240685886,OK,psi(s)=1.57240685886
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=2,m=5,k=1,t=1.4",0.951593351387,0.951593351387,OK,psi(s)=0.951593351387
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=4,m=2,k=3,t=0.2",0.681104773703,0.681104773703,OK,psi(s)=0.681104773703
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=4,m=2,k=3,t=0.7",0.416689742045,0.416689742045,OK,psi(s)=0.416689742045
+C2,Lemma 4.1 / reduction,"finite-range(a=1,b=2),n=4,m=2,k=3,t=1.4",0.124362587324,0.124362587324,OK,psi(s)=0.124362587324
+C2,Lemma 4.1 / reduction,"f(x)=2x on (0,1],n=3,m=1,k=2,t=0.2",1.07150567436,1.07150567436,OK,psi(s)=1.07150567436
+C2,Lemma 4.1 / reduction,"f(x)=2x on (0,1],n=3,m=1,k=2,t=0.7",0.356362211271,0.356362211271,OK,psi(s)=0.356362211271
+C2,Lemma 4.1 / reduction,"f(x)=2x on (0,1],n=2,m=5,k=1,t=0.2",1.90046706262,1.90046706262,OK,psi(s)=1.90046706262
+C2,Lemma 4.1 / reduction,"f(x)=2x on (0,1],n=2,m=5,k=1,t=0.7",1.34698135989,1.34698135989,OK,psi(s)=1.34698135989
+C2,Lemma 4.1 / reduction,"f(x)=2x on (0,1],n=4,m=2,k=3,t=0.2",0.713607802862,0.713607802862,OK,psi(s)=0.713607802862
+C2,Lemma 4.1 / reduction,"f(x)=2x on (0,1],n=4,m=2,k=3,t=0.7",0.274127339259,0.274127339259,OK,psi(s)=0.274127339259
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=3,m=1,k=2,t=0.2",1.07311064738,1.07311064738,OK,psi(s)=1.07311064738
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=3,m=1,k=2,t=0.7",0.475416680981,0.475416680981,OK,psi(s)=0.475416680981
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=3,m=1,k=2,t=1.4",0.0874611834871,0.0874611834871,OK,psi(s)=0.0874611834871
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=2,m=5,k=1,t=0.2",1.90078327562,1.90078327562,OK,psi(s)=1.90078327562
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=2,m=5,k=1,t=0.7",1.51555327616,1.51555327616,OK,psi(s)=1.51555327616
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=2,m=5,k=1,t=1.4",0.598229129266,0.598229129266,OK,psi(s)=0.598229129266
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=4,m=2,k=3,t=0.2",0.71386941927,0.71386941927,OK,psi(s)=0.71386941927
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=4,m=2,k=3,t=0.7",0.375701883273,0.375701883273,OK,psi(s)=0.375701883273
+C2,Lemma 4.1 / reduction,"weibull(c=2),n=4,m=2,k=3,t=1.4",0.0542764471402,0.0542764471402,OK,psi(s)=0.0542764471402
+C3,(4.2) / (4.4),"finite-range(a=2,b=3),n=3,m=1,k=2,t=0.7 ; E read as partial expectation (1/Gamma(n)) int_s^inf u^(n-1)e^-u ln u",(4.2):0.4442937083 (4.4):-0.6074618044,0.4442937083,(4.2) OK,
+C3,(4.2) / (4.4),"finite-range(a=2,b=3),n=3,m=1,k=2,t=0.7 ; E read as conditional E[ln U | U>s], U~Gamma(n,1)",(4.2):0.657961438 (4.4):-0.5006279396,0.4442937083,neither,
+C3,(4.2) / (4.4),"finite-range(a=2,b=3),n=3,m=1,k=2,t=0.7 ; E read as E ln V, V~Gamma(shape n, scale s)",(4.2):0.5080317187 (4.4):-0.5755927992,0.4442937083,neither,
+C3,(4.2) / (4.4),"finite-range(a=2,b=3),n=3,m=1,k=2,t=0.7 ; E read as E ln V, V~Gamma(shape n, rate s)",(4.2):0.2396045753 (4.4):-0.7098063709,0.4442937083,neither,
+C4,"Lemma 4.2, (4.3)","exponential(a=1.5),n=2,k=1,l=3,t=0.2",1.72072658283,1.72072658283,OK,
+C4,"Lemma 4.2, (4.3)","exponential(a=1.5),n=2,k=1,l=3,t=0.7",1.48365371985,1.48365371985,OK,
+C4,"Lemma 4.2, (4.3)","exponential(a=1.5),n=2,k=1,l=3,t=1.4",1.30440894965,1.30440894965,OK,
+C4,"Lemma 4.2, (4.3)","exponential(a=1.5),n=3,k=4,l=2,t=0.2",0.536526084224,0.536526084224,OK,
+C4,"Lemma 4.2, (4.3)","exponential(a=1.5),n=3,k=4,l=2,t=0.7",0.386493735991,0.386493735991,OK,
+C4,"Lemma 4.2, (4.3)","exponential(a=1.5),n=3,k=4,l=2,t=1.4",0.304017279882,0.304017279882,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=2,b=3),n=2,k=1,l=3,t=0.2",1.7773991963,1.7773991963,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=2,b=3),n=2,k=1,l=3,t=0.7",1.63586355962,1.63586355962,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=2,b=3),n=2,k=1,l=3,t=1.4",1.43738192919,1.43738192919,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=2,b=3),n=3,k=4,l=2,t=0.2",0.57072990884,0.57072990884,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=2,b=3),n=3,k=4,l=2,t=0.7",0.478854661629,0.478854661629,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=2,b=3),n=3,k=4,l=2,t=1.4",0.362588887218,0.362588887218,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=1,b=2),n=2,k=1,l=3,t=0.2",1.78662710974,1.78662710974,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=1,b=2),n=2,k=1,l=3,t=0.7",1.6719666727,1.6719666727,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=1,b=2),n=2,k=1,l=3,t=1.4",1.44860999637,1.44860999637,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=1,b=2),n=3,k=4,l=2,t=0.2",0.5748847585,0.5748847585,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=1,b=2),n=3,k=4,l=2,t=0.7",0.503321190581,0.503321190581,OK,
+C4,"Lemma 4.2, (4.3)","finite-range(a=1,b=2),n=3,k=4,l=2,t=1.4",0.36821183767,0.36821183767,OK,
+C4,"Lemma 4.2, (4.3)","f(x)=2x on (0,1],n=2,k=1,l=3,t=0.2",1.79985084154,1.79985084154,OK,
+C4,"Lemma 4.2, (4.3)","f(x)=2x on (0,1],n=2,k=1,l=3,t=0.7",1.58843015891,1.58843015891,OK,
+C4,"Lemma 4.2, (4.3)","f(x)=2x on (0,1],n=3,k=4,l=2,t=0.2",0.579073674378,0.579073674378,OK,
+C4,"Lemma 4.2, (4.3)","f(x)=2x on (0,1],n=3,k=4,l=2,t=0.7",0.447920504331,0.447920504331,OK,
+C4,"Lemma 4.2, (4.3)","weibull(c=2),n=2,k=1,l=3,t=0.2",1.79996031789,1.79996031789,OK,
+C4,"Lemma 4.2, (4.3)","weibull(c=2),n=2,k=1,l=3,t=0.7",1.65049933254,1.65049933254,OK,
+C4,"Lemma 4.2, (4.3)","weibull(c=2),n=2,k=1,l=3,t=1.4",1.32188048195,1.32188048195,OK,
+C4,"Lemma 4.2, (4.3)","weibull(c=2),n=3,k=4,l=2,t=0.2",0.579093988558,0.579093988558,OK,
+C4,"Lemma 4.2, (4.3)","weibull(c=2),n=3,k=4,l=2,t=0.7",0.488703846834,0.488703846834,OK,
+C4,"Lemma 4.2, (4.3)","weibull(c=2),n=3,k=4,l=2,t=1.4",0.310922456946,0.310922456946,OK,
+C4,(4.5),"finite-range(a=2,b=3),n=3,k=2,l=5,t=0.9",1.39793556125,1.39793556125,OK,
+C4,Lemma 4.2 at t=0,"n=3,k=2,l=5",1.75112780438,1.75112780438,info,"limit is n[ln(k/l) + l/k - 1], KL of Gamma(n, rate k) vs Gamma(n, rate l)"
+C5,H' identity (proof of Theorem 2.2),"weibull(c=2),n=3,m=1,k=2,t=0.2",-0.781334984367,-0.781334984367,OK,
+C5,c(t) as printed,"weibull(c=2),n=3,m=1,k=2,t=0.2",0.00147710487445,0.00295420974889,FAIL,"s^(n-m) Gu(m,s)/Gu(n,s) = 0.00295420974889; paper/true = 0.5"
+C5,"(2.5), bracket restored, true c","weibull(c=2),t=0.2",-3.595491339,-3.595491339,OK,
+C5,"f(t,y) as printed vs lambda_m'","weibull(c=2),t=0.2",4.048357061,4.0,FAIL,corrected f gives 4.0
+C5,H' identity (proof of Theorem 2.2),"weibull(c=2),n=3,m=1,k=2,t=0.7",-1.1007389708,-1.1007389708,OK,
+C5,c(t) as printed,"weibull(c=2),n=3,m=1,k=2,t=0.7",0.0975936915698,0.19518738314,FAIL,"s^(n-m) Gu(m,s)/Gu(n,s) = 0.19518738314; paper/true = 0.5"
+C5,"(2.5), bracket restored, true c","weibull(c=2),t=0.7",1.815336706,1.815336706,OK,
+C5,"f(t,y) as printed vs lambda_m'","weibull(c=2),t=0.7",10.34155612,4.0,FAIL,corrected f gives 4.0
+C5,H' identity (proof of Theorem 2.2),"weibull(c=2),n=3,m=1,k=2,t=1.4",-0.197945374469,-0.197945374469,OK,
+C5,c(t) as printed,"weibull(c=2),n=3,m=1,k=2,t=1.4",0.30481147645,0.609622952901,FAIL,"s^(n-m) Gu(m,s)/Gu(n,s) = 0.609622952901; paper/true = 0.5"
+C5,"(2.5), bracket restored, true c","weibull(c=2),t=1.4",0.5169688633,0.5169688633,OK,
+C5,"f(t,y) as printed vs lambda_m'","weibull(c=2),t=1.4",87.92670488,4.0,FAIL,corrected f gives 4.0
+C5,c(t) depends on F,"t=0.7,n=3,m=1,k=2",,"[('exponential(a=1.5)', '0.41564562'), ('weibull(c=2)', '0.19518738')]",info,c(t) is a function of Fbar(t); the IVP argument treats it as common to F1 and F2
+C6,monotonicity of H in t (not in paper),"n=2,m=1",,psi(0.001)=0.42178875 psi(100)=4.86983e-5,decreasing,"KL(Gamma(n)||Gamma(m))=0.42278434; s^2 D(s) at s=100: 0.48698278, at s=1000: 0.49866991 vs (n-m)^2/2=0.5; two-term expansion rel. error at s=1000: 6.5e-6"
+C6,monotonicity of H in t (not in paper),"n=3,m=1",,psi(0.001)=1.1514215 psi(100)=0.000197315,decreasing,"KL(Gamma(n)||Gamma(m))=1.1524215; s^2 D(s) at s=100: 1.9731504, at s=1000: 1.9973314 vs (n-m)^2/2=2.0; two-term expansion rel. error at s=1000: 9.93e-7"
+C6,monotonicity of H in t (not in paper),"n=5,m=2",,psi(0.001)=1.3402987 psi(100)=0.000458609,decreasing,"KL(Gamma(n)||Gamma(m))=1.3402992; s^2 D(s) at s=100: 4.5860946, at s=1000: 4.5089617 vs (n-m)^2/2=4.5; two-term expansion rel. error at s=1000: 8.5e-6"
+C6,monotonicity of H in t (not in paper),"n=10,m=3",,psi(0.001)=3.6535878 psi(100)=0.00268786,decreasing,"KL(Gamma(n)||Gamma(m))=3.6535878; s^2 D(s) at s=100: 26.878608, at s=1000: 24.729608 vs (n-m)^2/2=24.5; two-term expansion rel. error at s=1000: 3.81e-5"
+C6,monotonicity of H in t (not in paper),"n=1,m=2",,psi(0.001)=0.57088071 psi(100)=4.83886e-5,decreasing,"KL(Gamma(n)||Gamma(m))=0.57721566; s^2 D(s) at s=100: 0.48388566, at s=1000: 0.49833906 vs (n-m)^2/2=0.5; two-term expansion rel. error at s=1000: 1.15e-5"
+C6,monotonicity of H in t (not in paper),"n=1,m=3",,psi(0.001)=1.8339096 psi(100)=0.000194802,decreasing,"KL(Gamma(n)||Gamma(m))=1.8475785; s^2 D(s) at s=100: 1.9480193, at s=1000: 1.9946806 vs (n-m)^2/2=2.0; two-term expansion rel. error at s=1000: 6.99e-6"
+C6,monotonicity of H in t (not in paper),"n=2,m=5",,psi(0.001)=1.9096896 psi(100)=0.000449756,decreasing,"KL(Gamma(n)||Gamma(m))=1.9097008; s^2 D(s) at s=100: 4.4975645, at s=1000: 4.4999753 vs (n-m)^2/2=4.5; two-term expansion rel. error at s=1000: 5.49e-6"
+C6,monotonicity of H in t (not in paper),"n=3,m=10",,psi(0.001)=5.6491899 psi(100)=0.00256502,decreasing,"KL(Gamma(n)||Gamma(m))=5.64919; s^2 D(s) at s=100: 25.65016, at s=1000: 24.614417 vs (n-m)^2/2=24.5; two-term expansion rel. error at s=1000: 3.42e-6"
+C6,characterization by inverting psi,"weibull(c=2),n=3,m=1,k=2",,max |Fbar_hat - Fbar| = 2.96e-31,OK,Fbar(t) = exp(-psi^{-1}(H(t))/k)
+C6,"monotonicity, dense grid","30 (n,m) pairs, 200 s-points in [1e-4, 1e4]",,"0 non-decreasing steps; 0 violations of D < r-1-ln r, i.e. of D' < 0 (all 200 pts/pair)",decreasing,
+C7,"Property 2, (3.1)","phi(x)=x^2,t=0.5",0.339015321648,0.339015321648,OK,the proof's g(y)=f(x)phi'(x) should read f(x)/phi'(x)
+C7,"Property 2, (3.1)","phi(x)=x^2,t=2.0",0.143291262531,0.143291262531,OK,the proof's g(y)=f(x)phi'(x) should read f(x)/phi'(x)
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(3,5,1),k=2,t=0.2",H(n1/n3)=1.0731106,H(n2/n3)=2.7664173,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(3,5,1),k=2,t=0.7",H(n1/n3)=0.47541668,H(n2/n3)=1.8934865,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(3,5,1),k=2,t=1.4",H(n1/n3)=0.087461183,H(n2/n3)=0.47204641,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(2,4,1),k=2,t=0.2",H(n1/n3)=0.3563464,H(n2/n3)=1.8966145,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(2,4,1),k=2,t=0.7",H(n1/n3)=0.10707499,H(n2/n3)=1.0998199,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(2,4,1),k=2,t=1.4",H(n1/n3)=0.018697632,H(n2/n3)=0.22953686,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(4,6,2),k=2,t=0.2",H(n1/n3)=0.71745143,H(n2/n3)=2.03394,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(4,6,2),k=2,t=0.7",H(n1/n3)=0.49837246,H(n2/n3)=1.7447134,OK,
+C8,Property 3,"weibull(c=2),(n1,n2,n3)=(4,6,2),k=2,t=1.4",H(n1/n3)=0.10913586,H(n2/n3)=0.56953659,OK,
+C8,hazard order of k-records,"weibull(c=2),k=2,t=0.7",,"['2.8', '1.38586', '0.546525', '0.16783']",info,"lambda_{n,k} decreases in n: X_{n,k} increases in hr order"
+C9,"Bound 1, (5.1)/(5.3)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=0.2",claim H <= -2.2914118,0.6613224,FAIL,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=0.7",claim H <= -0.87792226,0.21463041,FAIL,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=1.4",claim H <= -0.46346301,0.078330977,FAIL,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","exponential(a=1.5) [decreasing],n=2,m=5,k=2,t=0.2",claim H not stated (paper: n>m only) 4.8401325,1.4127573,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","exponential(a=1.5) [decreasing],n=2,m=5,k=2,t=0.7",claim H not stated (paper: n>m only) 1.8566999,0.55218768,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","exponential(a=1.5) [decreasing],n=2,m=5,k=2,t=1.4",claim H not stated (paper: n>m only) 0.89621566,0.20507574,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=2,b=3) [decreasing],n=3,m=1,k=2,t=0.2",claim H <= -3.5411778,0.89395911,FAIL,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=2,b=3) [decreasing],n=3,m=1,k=2,t=0.7",claim H <= -1.5373796,0.44429371,FAIL,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=2,b=3) [decreasing],n=3,m=1,k=2,t=1.4",claim H <= -0.74751411,0.16906134,FAIL,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=2,b=3) [decreasing],n=2,m=5,k=2,t=0.2",claim H not stated (paper: n>m only) 7.0726801,1.7214311,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=2,b=3) [decreasing],n=2,m=5,k=2,t=0.7",claim H not stated (paper: n>m only) 3.3293118,1.042947,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=2,b=3) [decreasing],n=2,m=5,k=2,t=1.4",claim H not stated (paper: n>m only) 1.5520791,0.44054338,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=1,b=2) [constant],n=3,m=1,k=2,t=0.2",claim H none -4.016975,0.95057807,info,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=1,b=2) [constant],n=3,m=1,k=2,t=0.7",claim H none -1.7943725,0.5251583,info,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=1,b=2) [constant],n=3,m=1,k=2,t=1.4",claim H none -0.77726682,0.1793322,info,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=1,b=2) [constant],n=2,m=5,k=2,t=0.2",claim H not stated (paper: n>m only) 7.8692163,1.7812474,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=1,b=2) [constant],n=2,m=5,k=2,t=0.7",claim H not stated (paper: n>m only) 3.8632667,1.1902892,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","finite-range(a=1,b=2) [constant],n=2,m=5,k=2,t=1.4",claim H not stated (paper: n>m only) 1.6216818,0.46613118,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","f(x)=2x on (0,1] [increasing],n=3,m=1,k=2,t=0.2",claim H >= -5.78548,1.0715057,OK,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","f(x)=2x on (0,1] [increasing],n=3,m=1,k=2,t=0.7",claim H >= -1.2775727,0.35636221,OK,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","f(x)=2x on (0,1] [increasing],n=2,m=5,k=2,t=0.2",claim H not stated (paper: n>m only) 10.697377,1.8802058,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","f(x)=2x on (0,1] [increasing],n=2,m=5,k=2,t=0.7",claim H not stated (paper: n>m only) 2.7664629,0.86850568,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","weibull(c=2) [neither],n=3,m=1,k=2,t=0.2",claim H none -5.8245241,1.0731106,info,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","weibull(c=2) [neither],n=3,m=1,k=2,t=0.7",claim H none -1.6337952,0.47541668,info,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","weibull(c=2) [neither],n=3,m=1,k=2,t=1.4",claim H none -0.49491462,0.087461183,info,actual: H >= bound; bound sign <=0
+C9,"Bound 1, (5.1)/(5.3)","weibull(c=2) [neither],n=2,m=5,k=2,t=0.2",claim H not stated (paper: n>m only) 10.758279,1.8811704,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","weibull(c=2) [neither],n=2,m=5,k=2,t=0.7",claim H not stated (paper: n>m only) 3.5321971,1.1010734,info,actual: H <= bound; bound sign >0
+C9,"Bound 1, (5.1)/(5.3)","weibull(c=2) [neither],n=2,m=5,k=2,t=1.4",claim H not stated (paper: n>m only) 0.96713103,0.22938751,info,actual: H <= bound; bound sign >0
+C10,"Bound 2, (5.4)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=0.2",claim Hpast >= 1.2565923,0.50985796,FAIL,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=0.7",claim Hpast >= 1.7088682,0.71545034,FAIL,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=1.4",claim Hpast >= 2.3979364,0.95635517,FAIL,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","finite-range(a=2,b=3) [decreasing],n=3,m=1,k=2,t=0.2",claim Hpast >= 1.1693266,0.46710428,FAIL,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","finite-range(a=2,b=3) [decreasing],n=3,m=1,k=2,t=0.7",claim Hpast >= 1.3885168,0.57286292,FAIL,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","finite-range(a=2,b=3) [decreasing],n=3,m=1,k=2,t=1.4",claim Hpast >= 1.8433596,0.77008036,FAIL,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","finite-range(a=1,b=2) [constant],n=3,m=1,k=2,t=0.2",claim Hpast none 1.1522997,0.45867696,info,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","finite-range(a=1,b=2) [constant],n=3,m=1,k=2,t=0.7",claim Hpast none 1.3301592,0.54525645,info,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","finite-range(a=1,b=2) [constant],n=3,m=1,k=2,t=1.4",claim Hpast none 1.8085733,0.75627563,info,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","f(x)=2x on (0,1] [increasing],n=3,m=1,k=2,t=0.2",claim Hpast <= 1.1191755,0.44221132,OK,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","f(x)=2x on (0,1] [increasing],n=3,m=1,k=2,t=0.7",claim Hpast <= 1.4732003,0.61210113,OK,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","weibull(c=2) [neither],n=3,m=1,k=2,t=0.2",claim Hpast none 1.1187584,0.44200344,info,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","weibull(c=2) [neither],n=3,m=1,k=2,t=0.7",claim Hpast none 1.3643259,0.5614728,info,actual: Hpast <= bound
+C10,"Bound 2, (5.4)","weibull(c=2) [neither],n=3,m=1,k=2,t=1.4",claim Hpast none 2.3067593,0.93032116,info,actual: Hpast <= bound
+C11,total KL is distribution- and k-free,"exponential(a=1.5),n=3,m=1,k=2",1.15242148964,1.15242148964,OK,ln Gamma(m) - ln Gamma(n) + (n-m) digamma(n)
+C11,(4.6),"exponential(a=1.5),t=0.6",1.15242148964,1.15242148964,OK,
+C11,total KL is distribution- and k-free,"f(x)=2x on (0,1],n=3,m=1,k=2",1.15242148964,1.15242148964,OK,ln Gamma(m) - ln Gamma(n) + (n-m) digamma(n)
+C11,(4.6),"f(x)=2x on (0,1],t=0.6",1.15242148964,1.15242148964,OK,
+C12,"Bound 3, (5.5)/(5.6)","f(x)=2x on (0,1] [increasing],n=3,m=1,k=2,t=0.05",claim KL <= -11.287279,1.1524215,FAIL,
+C12,"Bound 3, (5.5)/(5.6)","f(x)=2x on (0,1] [increasing],n=3,m=1,k=2,t=0.3",claim KL <= -4.0291745,1.1524215,FAIL,
+C12,"Bound 3, (5.5)/(5.6)","f(x)=2x on (0,1] [increasing],n=3,m=1,k=2,t=0.9",claim KL <= 1.7076632,1.1524215,OK,
+C12,"Bound 3, (5.5)/(5.6)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=0.05",claim KL >= -4.4873872,1.1524215,OK,
+C12,"Bound 3, (5.5)/(5.6)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=0.3",claim KL >= -0.90386821,1.1524215,OK,
+C12,"Bound 3, (5.5)/(5.6)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=0.9",claim KL >= 1.2933564,1.1524215,FAIL,
+C12,"Bound 3, (5.5)/(5.6)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=3.0",claim KL >= 3.701302,1.1524215,FAIL,
+C12,"Bound 3, (5.5)/(5.6)","exponential(a=1.5) [decreasing],n=3,m=1,k=2,t=8.0",claim KL >= 5.6629605,1.1524215,FAIL,
+C12,"Example 5.1 (residual, claimed <=)","exp(a=1.5),n=3,m=1,k=2,t=0.2",claim H <= -2.2914118,0.6613224,FAIL,
+C12,"Example 5.1 (residual, claimed <=)","exp(a=1.5),n=3,m=1,k=2,t=1.0",claim H <= -0.63598877,0.13156035,FAIL,
+C12,"Example 5.1 (residual, claimed <=)","exp(a=1.5),n=3,m=1,k=2,t=3.0",claim H <= -0.22067136,0.020946933,FAIL,
+C12,"Example 5.2 (residual, claimed >=)","2x,n=3,m=1,k=2,t=0.3",claim H >= -4.2168238,0.97048314,OK,"bound <= 0, so weaker than H >= 0"
+C12,"Example 5.2 (residual, claimed >=)","2x,n=3,m=1,k=2,t=0.8",claim H >= -0.89928281,0.22220012,OK,"bound <= 0, so weaker than H >= 0"
+C1,"(1.4), second simulation","n=1,k=2,100000 reps,seed 20261127; upper, Exp(1) parent, k*Y",,"KS p=0.155, mean=1.0038",OK,
+C1,"(1.4), second simulation","n=3,k=2,100000 reps,seed 20261127; upper, Exp(1) parent, k*Y",,"KS p=0.054, mean=3.0079",OK,
+C1,"(1.4), second simulation","n=4,k=3,100000 reps,seed 20261127; upper, Exp(1) parent, k*Y",,"KS p=0.750, mean=4.0029",OK,
+C13,Lemma 4.2 with n = 1,"exponential(a=1.5),k=2,l=5,t=0.1/0.5/0.9",0.583709268126,"['0.583709268126', '0.583709268126', '0.583709268126']",OK,ln(k/l) + l/k - 1 for every t and every parent
+C13,Lemma 4.2 with n = 1,"weibull(c=2),k=2,l=5,t=0.1/0.5/0.9",0.583709268126,"['0.583709268126', '0.583709268126', '0.583709268126']",OK,ln(k/l) + l/k - 1 for every t and every parent
+C13,Lemma 4.2 with n = 1,"f(x)=2x on (0,1],k=2,l=5,t=0.1/0.5/0.9",0.583709268126,"['0.583709268126', '0.583709268126', '0.583709268126']",OK,ln(k/l) + l/k - 1 for every t and every parent
+C14,Example 5.1 second display,"exp(a=1),n=2,m=1,k=1",KL >= ln t,KL=0.4227843351; fails for t > 1.5262051,FAIL,threshold e^(1-gamma)
+C14,Example 5.2 second display,"2x,n=2,m=1,k=1",KL <= ln(-ln(1-t^2)),fails for t < 0.88467002,FAIL,
+C14,Example 5.1 first display,"exp(a=1),n=2,m=1,k=1,t=0.5",claim H <= ln(t/(1+t)) = -1.0986123,0.18332813,FAIL,right side < 0 for every t
+C14,Example 5.1 first display,"exp(a=1),n=2,m=1,k=1,t=2.0",claim H <= ln(t/(1+t)) = -0.40546511,0.048311098,FAIL,right side < 0 for every t
+C15,past KL closed form,"exponential(a=1.5),n=3,m=1,k=2,t=0.3",0.55050830701,0.55050830701,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"exponential(a=1.5),n=3,m=1,k=2,t=0.8",0.755238562816,0.755238562816,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"exponential(a=1.5),n=2,m=5,k=1,t=0.3",0.662029700361,0.662029700361,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"exponential(a=1.5),n=2,m=5,k=1,t=0.8",0.805694817728,0.805694817728,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"weibull(c=2),n=3,m=1,k=2,t=0.3",0.454732809536,0.454732809536,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"weibull(c=2),n=3,m=1,k=2,t=0.8",0.602867216729,0.602867216729,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"weibull(c=2),n=2,m=5,k=1,t=0.3",0.59884521743,0.59884521743,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"weibull(c=2),n=2,m=5,k=1,t=0.8",0.696992031678,0.696992031678,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"f(x)=2x on (0,1],n=3,m=1,k=2,t=0.3",0.455838116638,0.455838116638,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"f(x)=2x on (0,1],n=3,m=1,k=2,t=0.8",0.707809000809,0.707809000809,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"f(x)=2x on (0,1],n=2,m=5,k=1,t=0.3",0.5995769629,0.5995769629,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C15,past KL closed form,"f(x)=2x on (0,1],n=2,m=5,k=1,t=0.8",0.770242173147,0.770242173147,OK,"ln(g(m,s)/g(n,s)) + (n-m) int_0^s u^(n-1)e^-u ln u du / g(n,s), g = lower incomplete gamma"
+C16,Bound 3 threshold,"n=2,m=1",s*=1.5262051,"holds at 0.99 s*: False, at 1.01 s*: True",OK,
+C16,Bound 3 threshold,"n=3,m=1",s*=2.5162868,"holds at 0.99 s*: False, at 1.01 s*: True",OK,
+C16,Bound 3 threshold,"n=5,m=2",s*=4.5091906,"holds at 0.99 s*: False, at 1.01 s*: True",OK,
+C1,"(1.4), third simulation","n=3,k=2,1000000 reps,seed 777; upper, Exp(1) parent, k*Y",,"KS p=0.982, mean=2.99986 (z=-0.08), var=2.9991",OK,
+C17,Lemma 4.2 on the gamma scale,"24 cases, 4 parents",,max |diff| = 7.89e-31,OK,"ln[G(n,ls/k)/G(n,s)] + n ln(k/l) + (l/k-1) G(n+1,s)/G(n,s)"
+C18,reverse hazard order,"weibull(c=2),k=2,t=0.1",,"['19.8007', '39.7338', '59.7003']",OK,"r_{1,k} < r_{2,k} < r_{3,k}"
+C18,reverse hazard order,"weibull(c=2),k=2,t=0.5",,"['3.08299', '6.72399', '10.5391']",OK,"r_{1,k} < r_{2,k} < r_{3,k}"
+C18,reverse hazard order,"weibull(c=2),k=2,t=1.0",,"['0.626071', '1.82272', '3.3486']",OK,"r_{1,k} < r_{2,k} < r_{3,k}"
+C18,reverse hazard order,"weibull(c=2),k=2,t=2.0",,"['0.0026846', '0.0215346', '0.0870761']",OK,"r_{1,k} < r_{2,k} < r_{3,k}"
+C19,recurrence and expansion,"n=2,m=1,s=0.5",0.183328132987711,0.183328132987711,OK,two-term expansion rel. error 48.3
+C19,recurrence and expansion,"n=2,m=1,s=100.0",4.86982783837292e-5,4.86982783837292e-5,OK,two-term expansion rel. error 0.000649
+C19,recurrence and expansion,"n=2,m=1,s=10000.0",4.9986669915747e-9,4.9986669915747e-9,OK,two-term expansion rel. error 6.5e-8
+C19,recurrence and expansion,"n=3,m=1,s=0.5",0.724786805595362,0.724786805595362,OK,two-term expansion rel. error 19.4
+C19,recurrence and expansion,"n=3,m=1,s=100.0",0.000197315039002593,0.000197315039002593,OK,two-term expansion rel. error 9.27e-5
+C19,recurrence and expansion,"n=3,m=1,s=10000.0",1.99973331335093e-8,1.99973331335093e-8,OK,two-term expansion rel. error 9.99e-9
+C19,recurrence and expansion,"n=2,m=5,s=0.5",1.50603686850861,1.50603686850861,OK,two-term expansion rel. error 11.0
+C19,recurrence and expansion,"n=2,m=5,s=100.0",0.000449756449267182,0.000449756449267182,OK,two-term expansion rel. error 0.000542
+C19,recurrence and expansion,"n=2,m=5,s=10000.0",4.4999997525396e-8,4.4999997525396e-8,OK,two-term expansion rel. error 5.5e-8
+C19,recurrence and expansion,"n=10,m=3,s=0.5",3.63909564354735,3.63909564354735,OK,two-term expansion rel. error 529.0
+C19,recurrence and expansion,"n=10,m=3,s=100.0",0.00268786079963729,0.00268786079963729,OK,two-term expansion rel. error 0.00342
+C19,recurrence and expansion,"n=10,m=3,s=10000.0",2.45228760973191e-7,2.45228760973191e-7,OK,two-term expansion rel. error 3.85e-7
+C20,stable double-precision form,"n=3,m=1,s=0.01",1.1424235944338e+00,1.1424235944338,OK,rel. error 5.0e-16
+C20,stable double-precision form,"n=3,m=1,s=1.0",4.6763997742446e-01,0.46763997742445,OK,rel. error 3.9e-16
+C20,stable double-precision form,"n=3,m=1,s=100.0",1.9731503900224e-04,0.00019731503900259,OK,rel. error 1.8e-12
+C20,stable double-precision form,"n=3,m=1,s=1000.0",1.9973313508011e-06,1.9973313508775e-6,OK,rel. error 3.8e-11
+C20,stable double-precision form,"n=2,m=5,s=0.01",1.9089266016471e+00,1.9089266016471,OK,rel. error 1.4e-15
+C20,stable double-precision form,"n=2,m=5,s=1.0",1.0867190458509e+00,1.0867190458509,OK,rel. error 2.7e-16
+C20,stable double-precision form,"n=2,m=5,s=100.0",4.4975644926745e-04,0.00044975644926718,OK,rel. error 5.9e-13
+C20,stable double-precision form,"n=2,m=5,s=1000.0",4.4999752897776e-06,4.4999752895868e-6,OK,rel. error 4.2e-11
+C21,"Property 3 counterexample (n1,n2,n3)=(3,2,1)",s=0.2,claim D_31 <= D_21,"D_31=0.9601896554, D_21=0.2860311532",FAIL,(a) holds (n1 > n3); (b) holds for reverse hazards (C18)
+C21,"Property 3 counterexample (n1,n2,n3)=(3,2,1)",s=1.0,claim D_31 <= D_21,"D_31=0.4676399774, D_21=0.1050265006",FAIL,(a) holds (n1 > n3); (b) holds for reverse hazards (C18)
+C21,"Property 3 counterexample (n1,n2,n3)=(3,2,1)",s=5.0,claim D_31 <= D_21,"D_31=0.05881436371, D_21=0.01274880592",FAIL,(a) holds (n1 > n3); (b) holds for reverse hazards (C18)
+C22,past measure limits,"n=3,m=1","lim0=0.431945622, H_tot=1.15242149","Hpast(1e-8)=0.4319456233, Hpast(80)=1.15242149",OK,
+C22,past measure limits,"n=2,m=5","lim0=0.5837092681, H_tot=1.909700825","Hpast(1e-8)=0.5837092698, Hpast(80)=1.909700825",OK,
+C23,D'(s),"n=3,m=1,s=1.0e-6",,-1.0,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=3,m=1,s=0.1",,-0.96628126,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=3,m=1,s=1.0",,-0.38458442,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=3,m=2,s=1.0e-6",,-9.9999113e-7,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=3,m=2,s=0.1",,-0.071787277,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=3,m=2,s=1.0",,-0.092292211,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=2,m=3,s=1.0e-6",,-1.3238282e-5,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=2,m=3,s=0.1",,-0.16275981,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=2,m=3,s=1.0",,-0.099086841,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=1,m=3,s=1.0e-6",,-25.476618,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=1,m=3,s=0.1",,-3.03381,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C23,D'(s),"n=1,m=3,s=1.0",,-0.39269472,OK,"D'(0+) is 0 when min(n,m) >= 2, -1 when m = 1 < n, -inf when n = 1 < m"
+C24,double-precision backend (not in paper),"D; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 1.25e-12 over 672 points,OK,"worst at (1, 0.5, 1)"
+C24,double-precision backend (not in paper),"D_prime; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 1.20e-11 over 672 points,OK,"worst at (0.5, 1, 100)"
+C24,double-precision backend (not in paper),"D_past; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e6]",target 1e-10,max rel. error 1.24e-13 over 630 points,OK,"worst at (2, 3, 2.1)"
+C24,double-precision backend (not in paper),"D_kvl; orders [0.5, 1, 2, 3, 5, 10, 20]; s in [1e-6, 1e8]",target 1e-10,max rel. error 2.53e-13 over 448 points,OK,"worst at (0.5, (1, 2), 1)"
+C24,closed form in double precision (design Alternative C),"n=3,m=1,s=100",1.9731503900289e-04,0.00019731503900259,info,closed-form rel. error 1.5e-12; library float backend 2.7e-16
+C24,closed form in double precision (design Alternative C),"n=3,m=1,s=1000",1.9973313492017e-06,1.9973313508775e-6,info,closed-form rel. error 8.4e-10; library float backend 2.1e-16
+C24,closed form in double precision (design Alternative C),"n=3,m=1,s=10000",1.9997337119548e-08,1.9997333133509e-8,info,closed-form rel. error 2.0e-07; library float backend 0.0e+00
+C24,closed form in double precision (design Alternative C),"n=3,m=1,s=1e+06",1.9966250874859e-12,1.9999973333313e-12,info,closed-form rel. error 1.7e-03; library float backend 0.0e+00

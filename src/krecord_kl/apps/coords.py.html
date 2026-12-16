@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/krecord_kl/apps/coords.py - krecord-kl documentation</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../../../assets/code.css"></head>
+<body data-root="../../../">
+<div id="archnavbar"><a class="logo" href="../../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../../index.html">Main page</a></li><li><a href="../../../docs/theory.html">Theory</a></li><li><a href="../../../docs/api.html">Library</a></li><li><a href="../../../docs/apps.html">Applications</a></li><li><a href="../../../data/README.html">Data</a></li><li><a href="../../../docs/verification.html">Verification</a></li><li><a href="../../../results-index.html">Results</a></li><li><a href="../../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../../index.html">krecord-kl</a></li><li><a href="../../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../../docs/api.html">API reference</a></li><li><a href="../../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../../../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../../../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../../docs/decisions.html">Decision log</a></li><li><a href="../../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../../CHANGELOG.html">Changelog</a></li><li><a href="../../../results-index.html">Result files</a></li><li><a href="../../../figures.html">Figure gallery</a></li><li><a href="../../../source.html">Source code</a></li><li><a href="../../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../../index.html">Main page</a> / <a href="../../index.html">src/</a> / <a href="../index.html">krecord_kl/</a> / <a href="index.html">apps/</a></div><h1 class="firstHeading">src/krecord_kl/apps/coords.py</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">326 lines &middot; <a href="coords.py">raw file</a> &middot; outline below the listing</p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">  1</a></span>
+<span class="normal"><a href="#L-2">  2</a></span>
+<span class="normal"><a href="#L-3">  3</a></span>
+<span class="normal"><a href="#L-4">  4</a></span>
+<span class="normal"><a href="#L-5">  5</a></span>
+<span class="normal"><a href="#L-6">  6</a></span>
+<span class="normal"><a href="#L-7">  7</a></span>
+<span class="normal"><a href="#L-8">  8</a></span>
+<span class="normal"><a href="#L-9">  9</a></span>
+<span class="normal"><a href="#L-10"> 10</a></span>
+<span class="normal"><a href="#L-11"> 11</a></span>
+<span class="normal"><a href="#L-12"> 12</a></span>
+<span class="normal"><a href="#L-13"> 13</a></span>
+<span class="normal"><a href="#L-14"> 14</a></span>
+<span class="normal"><a href="#L-15"> 15</a></span>
+<span class="normal"><a href="#L-16"> 16</a></span>
+<span class="normal"><a href="#L-17"> 17</a></span>
+<span class="normal"><a href="#L-18"> 18</a></span>
+<span class="normal"><a href="#L-19"> 19</a></span>
+<span class="normal"><a href="#L-20"> 20</a></span>
+<span class="normal"><a href="#L-21"> 21</a></span>
+<span class="normal"><a href="#L-22"> 22</a></span>
+<span class="normal"><a href="#L-23"> 23</a></span>
+<span class="normal"><a href="#L-24"> 24</a></span>
+<span class="normal"><a href="#L-25"> 25</a></span>
+<span class="normal"><a href="#L-26"> 26</a></span>
+<span class="normal"><a href="#L-27"> 27</a></span>
+<span class="normal"><a href="#L-28"> 28</a></span>
+<span class="normal"><a href="#L-29"> 29</a></span>
+<span class="normal"><a href="#L-30"> 30</a></span>
+<span class="normal"><a href="#L-31"> 31</a></span>
+<span class="normal"><a href="#L-32"> 32</a></span>
+<span class="normal"><a href="#L-33"> 33</a></span>
+<span class="normal"><a href="#L-34"> 34</a></span>
+<span class="normal"><a href="#L-35"> 35</a></span>
+<span class="normal"><a href="#L-36"> 36</a></span>
+<span class="normal"><a href="#L-37"> 37</a></span>
+<span class="normal"><a href="#L-38"> 38</a></span>
+<span class="normal"><a href="#L-39"> 39</a></span>
+<span class="normal"><a href="#L-40"> 40</a></span>
+<span class="normal"><a href="#L-41"> 41</a></span>
+<span class="normal"><a href="#L-42"> 42</a></span>
+<span class="normal"><a href="#L-43"> 43</a></span>
+<span class="normal"><a href="#L-44"> 44</a></span>
+<span class="normal"><a href="#L-45"> 45</a></span>
+<span class="normal"><a href="#L-46"> 46</a></span>
+<span class="normal"><a href="#L-47"> 47</a></span>
+<span class="normal"><a href="#L-48"> 48</a></span>
+<span class="normal"><a href="#L-49"> 49</a></span>
+<span class="normal"><a href="#L-50"> 50</a></span>
+<span class="normal"><a href="#L-51"> 51</a></span>
+<span class="normal"><a href="#L-52"> 52</a></span>
+<span class="normal"><a href="#L-53"> 53</a></span>
+<span class="normal"><a href="#L-54"> 54</a></span>
+<span class="normal"><a href="#L-55"> 55</a></span>
+<span class="normal"><a href="#L-56"> 56</a></span>
+<span class="normal"><a href="#L-57"> 57</a></span>
+<span class="normal"><a href="#L-58"> 58</a></span>
+<span class="normal"><a href="#L-59"> 59</a></span>
+<span class="normal"><a href="#L-60"> 60</a></span>
+<span class="normal"><a href="#L-61"> 61</a></span>
+<span class="normal"><a href="#L-62"> 62</a></span>
+<span class="normal"><a href="#L-63"> 63</a></span>
+<span class="normal"><a href="#L-64"> 64</a></span>
+<span class="normal"><a href="#L-65"> 65</a></span>
+<span class="normal"><a href="#L-66"> 66</a></span>
+<span class="normal"><a href="#L-67"> 67</a></span>
+<span class="normal"><a href="#L-68"> 68</a></span>
+<span class="normal"><a href="#L-69"> 69</a></span>
+<span class="normal"><a href="#L-70"> 70</a></span>
+<span class="normal"><a href="#L-71"> 71</a></span>
+<span class="normal"><a href="#L-72"> 72</a></span>
+<span class="normal"><a href="#L-73"> 73</a></span>
+<span class="normal"><a href="#L-74"> 74</a></span>
+<span class="normal"><a href="#L-75"> 75</a></span>
+<span class="normal"><a href="#L-76"> 76</a></span>
+<span class="normal"><a href="#L-77"> 77</a></span>
+<span class="normal"><a href="#L-78"> 78</a></span>
+<span class="normal"><a href="#L-79"> 79</a></span>
+<span class="normal"><a href="#L-80"> 80</a></span>
+<span class="normal"><a href="#L-81"> 81</a></span>
+<span class="normal"><a href="#L-82"> 82</a></span>
+<span class="normal"><a href="#L-83"> 83</a></span>
+<span class="normal"><a href="#L-84"> 84</a></span>
+<span class="normal"><a href="#L-85"> 85</a></span>
+<span class="normal"><a href="#L-86"> 86</a></span>
+<span class="normal"><a href="#L-87"> 87</a></span>
+<span class="normal"><a href="#L-88"> 88</a></span>
+<span class="normal"><a href="#L-89"> 89</a></span>
+<span class="normal"><a href="#L-90"> 90</a></span>
+<span class="normal"><a href="#L-91"> 91</a></span>
+<span class="normal"><a href="#L-92"> 92</a></span>
+<span class="normal"><a href="#L-93"> 93</a></span>
+<span class="normal"><a href="#L-94"> 94</a></span>
+<span class="normal"><a href="#L-95"> 95</a></span>
+<span class="normal"><a href="#L-96"> 96</a></span>
+<span class="normal"><a href="#L-97"> 97</a></span>
+<span class="normal"><a href="#L-98"> 98</a></span>
+<span class="normal"><a href="#L-99"> 99</a></span>
+<span class="normal"><a href="#L-100">100</a></span>
+<span class="normal"><a href="#L-101">101</a></span>
+<span class="normal"><a href="#L-102">102</a></span>
+<span class="normal"><a href="#L-103">103</a></span>
+<span class="normal"><a href="#L-104">104</a></span>
+<span class="normal"><a href="#L-105">105</a></span>
+<span class="normal"><a href="#L-106">106</a></span>
+<span class="normal"><a href="#L-107">107</a></span>
+<span class="normal"><a href="#L-108">108</a></span>
+<span class="normal"><a href="#L-109">109</a></span>
+<span class="normal"><a href="#L-110">110</a></span>
+<span class="normal"><a href="#L-111">111</a></span>
+<span class="normal"><a href="#L-112">112</a></span>
+<span class="normal"><a href="#L-113">113</a></span>
+<span class="normal"><a href="#L-114">114</a></span>
+<span class="normal"><a href="#L-115">115</a></span>
+<span class="normal"><a href="#L-116">116</a></span>
+<span class="normal"><a href="#L-117">117</a></span>
+<span class="normal"><a href="#L-118">118</a></span>
+<span class="normal"><a href="#L-119">119</a></span>
+<span class="normal"><a href="#L-120">120</a></span>
+<span class="normal"><a href="#L-121">121</a></span>
+<span class="normal"><a href="#L-122">122</a></span>
+<span class="normal"><a href="#L-123">123</a></span>
+<span class="normal"><a href="#L-124">124</a></span>
+<span class="normal"><a href="#L-125">125</a></span>
+<span class="normal"><a href="#L-126">126</a></span>
+<span class="normal"><a href="#L-127">127</a></span>
+<span class="normal"><a href="#L-128">128</a></span>
+<span class="normal"><a href="#L-129">129</a></span>
+<span class="normal"><a href="#L-130">130</a></span>
+<span class="normal"><a href="#L-131">131</a></span>
+<span class="normal"><a href="#L-132">132</a></span>
+<span class="normal"><a href="#L-133">133</a></span>
+<span class="normal"><a href="#L-134">134</a></span>
+<span class="normal"><a href="#L-135">135</a></span>
+<span class="normal"><a href="#L-136">136</a></span>
+<span class="normal"><a href="#L-137">137</a></span>
+<span class="normal"><a href="#L-138">138</a></span>
+<span class="normal"><a href="#L-139">139</a></span>
+<span class="normal"><a href="#L-140">140</a></span>
+<span class="normal"><a href="#L-141">141</a></span>
+<span class="normal"><a href="#L-142">142</a></span>
+<span class="normal"><a href="#L-143">143</a></span>
+<span class="normal"><a href="#L-144">144</a></span>
+<span class="normal"><a href="#L-145">145</a></span>
+<span class="normal"><a href="#L-146">146</a></span>
+<span class="normal"><a href="#L-147">147</a></span>
+<span class="normal"><a href="#L-148">148</a></span>
+<span class="normal"><a href="#L-149">149</a></span>
+<span class="normal"><a href="#L-150">150</a></span>
+<span class="normal"><a href="#L-151">151</a></span>
+<span class="normal"><a href="#L-152">152</a></span>
+<span class="normal"><a href="#L-153">153</a></span>
+<span class="normal"><a href="#L-154">154</a></span>
+<span class="normal"><a href="#L-155">155</a></span>
+<span class="normal"><a href="#L-156">156</a></span>
+<span class="normal"><a href="#L-157">157</a></span>
+<span class="normal"><a href="#L-158">158</a></span>
+<span class="normal"><a href="#L-159">159</a></span>
+<span class="normal"><a href="#L-160">160</a></span>
+<span class="normal"><a href="#L-161">161</a></span>
+<span class="normal"><a href="#L-162">162</a></span>
+<span class="normal"><a href="#L-163">163</a></span>
+<span class="normal"><a href="#L-164">164</a></span>
+<span class="normal"><a href="#L-165">165</a></span>
+<span class="normal"><a href="#L-166">166</a></span>
+<span class="normal"><a href="#L-167">167</a></span>
+<span class="normal"><a href="#L-168">168</a></span>
+<span class="normal"><a href="#L-169">169</a></span>
+<span class="normal"><a href="#L-170">170</a></span>
+<span class="normal"><a href="#L-171">171</a></span>
+<span class="normal"><a href="#L-172">172</a></span>
+<span class="normal"><a href="#L-173">173</a></span>
+<span class="normal"><a href="#L-174">174</a></span>
+<span class="normal"><a href="#L-175">175</a></span>
+<span class="normal"><a href="#L-176">176</a></span>
+<span class="normal"><a href="#L-177">177</a></span>
+<span class="normal"><a href="#L-178">178</a></span>
+<span class="normal"><a href="#L-179">179</a></span>
+<span class="normal"><a href="#L-180">180</a></span>
+<span class="normal"><a href="#L-181">181</a></span>
+<span class="normal"><a href="#L-182">182</a></span>
+<span class="normal"><a href="#L-183">183</a></span>
+<span class="normal"><a href="#L-184">184</a></span>
+<span class="normal"><a href="#L-185">185</a></span>
+<span class="normal"><a href="#L-186">186</a></span>
+<span class="normal"><a href="#L-187">187</a></span>
+<span class="normal"><a href="#L-188">188</a></span>
+<span class="normal"><a href="#L-189">189</a></span>
+<span class="normal"><a href="#L-190">190</a></span>
+<span class="normal"><a href="#L-191">191</a></span>
+<span class="normal"><a href="#L-192">192</a></span>
+<span class="normal"><a href="#L-193">193</a></span>
+<span class="normal"><a href="#L-194">194</a></span>
+<span class="normal"><a href="#L-195">195</a></span>
+<span class="normal"><a href="#L-196">196</a></span>
+<span class="normal"><a href="#L-197">197</a></span>
+<span class="normal"><a href="#L-198">198</a></span>
+<span class="normal"><a href="#L-199">199</a></span>
+<span class="normal"><a href="#L-200">200</a></span>
+<span class="normal"><a href="#L-201">201</a></span>
+<span class="normal"><a href="#L-202">202</a></span>
+<span class="normal"><a href="#L-203">203</a></span>
+<span class="normal"><a href="#L-204">204</a></span>
+<span class="normal"><a href="#L-205">205</a></span>
+<span class="normal"><a href="#L-206">206</a></span>
+<span class="normal"><a href="#L-207">207</a></span>
+<span class="normal"><a href="#L-208">208</a></span>
+<span class="normal"><a href="#L-209">209</a></span>
+<span class="normal"><a href="#L-210">210</a></span>
+<span class="normal"><a href="#L-211">211</a></span>
+<span class="normal"><a href="#L-212">212</a></span>
+<span class="normal"><a href="#L-213">213</a></span>
+<span class="normal"><a href="#L-214">214</a></span>
+<span class="normal"><a href="#L-215">215</a></span>
+<span class="normal"><a href="#L-216">216</a></span>
+<span class="normal"><a href="#L-217">217</a></span>
+<span class="normal"><a href="#L-218">218</a></span>
+<span class="normal"><a href="#L-219">219</a></span>
+<span class="normal"><a href="#L-220">220</a></span>
+<span class="normal"><a href="#L-221">221</a></span>
+<span class="normal"><a href="#L-222">222</a></span>
+<span class="normal"><a href="#L-223">223</a></span>
+<span class="normal"><a href="#L-224">224</a></span>
+<span class="normal"><a href="#L-225">225</a></span>
+<span class="normal"><a href="#L-226">226</a></span>
+<span class="normal"><a href="#L-227">227</a></span>
+<span class="normal"><a href="#L-228">228</a></span>
+<span class="normal"><a href="#L-229">229</a></span>
+<span class="normal"><a href="#L-230">230</a></span>
+<span class="normal"><a href="#L-231">231</a></span>
+<span class="normal"><a href="#L-232">232</a></span>
+<span class="normal"><a href="#L-233">233</a></span>
+<span class="normal"><a href="#L-234">234</a></span>
+<span class="normal"><a href="#L-235">235</a></span>
+<span class="normal"><a href="#L-236">236</a></span>
+<span class="normal"><a href="#L-237">237</a></span>
+<span class="normal"><a href="#L-238">238</a></span>
+<span class="normal"><a href="#L-239">239</a></span>
+<span class="normal"><a href="#L-240">240</a></span>
+<span class="normal"><a href="#L-241">241</a></span>
+<span class="normal"><a href="#L-242">242</a></span>
+<span class="normal"><a href="#L-243">243</a></span>
+<span class="normal"><a href="#L-244">244</a></span>
+<span class="normal"><a href="#L-245">245</a></span>
+<span class="normal"><a href="#L-246">246</a></span>
+<span class="normal"><a href="#L-247">247</a></span>
+<span class="normal"><a href="#L-248">248</a></span>
+<span class="normal"><a href="#L-249">249</a></span>
+<span class="normal"><a href="#L-250">250</a></span>
+<span class="normal"><a href="#L-251">251</a></span>
+<span class="normal"><a href="#L-252">252</a></span>
+<span class="normal"><a href="#L-253">253</a></span>
+<span class="normal"><a href="#L-254">254</a></span>
+<span class="normal"><a href="#L-255">255</a></span>
+<span class="normal"><a href="#L-256">256</a></span>
+<span class="normal"><a href="#L-257">257</a></span>
+<span class="normal"><a href="#L-258">258</a></span>
+<span class="normal"><a href="#L-259">259</a></span>
+<span class="normal"><a href="#L-260">260</a></span>
+<span class="normal"><a href="#L-261">261</a></span>
+<span class="normal"><a href="#L-262">262</a></span>
+<span class="normal"><a href="#L-263">263</a></span>
+<span class="normal"><a href="#L-264">264</a></span>
+<span class="normal"><a href="#L-265">265</a></span>
+<span class="normal"><a href="#L-266">266</a></span>
+<span class="normal"><a href="#L-267">267</a></span>
+<span class="normal"><a href="#L-268">268</a></span>
+<span class="normal"><a href="#L-269">269</a></span>
+<span class="normal"><a href="#L-270">270</a></span>
+<span class="normal"><a href="#L-271">271</a></span>
+<span class="normal"><a href="#L-272">272</a></span>
+<span class="normal"><a href="#L-273">273</a></span>
+<span class="normal"><a href="#L-274">274</a></span>
+<span class="normal"><a href="#L-275">275</a></span>
+<span class="normal"><a href="#L-276">276</a></span>
+<span class="normal"><a href="#L-277">277</a></span>
+<span class="normal"><a href="#L-278">278</a></span>
+<span class="normal"><a href="#L-279">279</a></span>
+<span class="normal"><a href="#L-280">280</a></span>
+<span class="normal"><a href="#L-281">281</a></span>
+<span class="normal"><a href="#L-282">282</a></span>
+<span class="normal"><a href="#L-283">283</a></span>
+<span class="normal"><a href="#L-284">284</a></span>
+<span class="normal"><a href="#L-285">285</a></span>
+<span class="normal"><a href="#L-286">286</a></span>
+<span class="normal"><a href="#L-287">287</a></span>
+<span class="normal"><a href="#L-288">288</a></span>
+<span class="normal"><a href="#L-289">289</a></span>
+<span class="normal"><a href="#L-290">290</a></span>
+<span class="normal"><a href="#L-291">291</a></span>
+<span class="normal"><a href="#L-292">292</a></span>
+<span class="normal"><a href="#L-293">293</a></span>
+<span class="normal"><a href="#L-294">294</a></span>
+<span class="normal"><a href="#L-295">295</a></span>
+<span class="normal"><a href="#L-296">296</a></span>
+<span class="normal"><a href="#L-297">297</a></span>
+<span class="normal"><a href="#L-298">298</a></span>
+<span class="normal"><a href="#L-299">299</a></span>
+<span class="normal"><a href="#L-300">300</a></span>
+<span class="normal"><a href="#L-301">301</a></span>
+<span class="normal"><a href="#L-302">302</a></span>
+<span class="normal"><a href="#L-303">303</a></span>
+<span class="normal"><a href="#L-304">304</a></span>
+<span class="normal"><a href="#L-305">305</a></span>
+<span class="normal"><a href="#L-306">306</a></span>
+<span class="normal"><a href="#L-307">307</a></span>
+<span class="normal"><a href="#L-308">308</a></span>
+<span class="normal"><a href="#L-309">309</a></span>
+<span class="normal"><a href="#L-310">310</a></span>
+<span class="normal"><a href="#L-311">311</a></span>
+<span class="normal"><a href="#L-312">312</a></span>
+<span class="normal"><a href="#L-313">313</a></span>
+<span class="normal"><a href="#L-314">314</a></span>
+<span class="normal"><a href="#L-315">315</a></span>
+<span class="normal"><a href="#L-316">316</a></span>
+<span class="normal"><a href="#L-317">317</a></span>
+<span class="normal"><a href="#L-318">318</a></span>
+<span class="normal"><a href="#L-319">319</a></span>
+<span class="normal"><a href="#L-320">320</a></span>
+<span class="normal"><a href="#L-321">321</a></span>
+<span class="normal"><a href="#L-322">322</a></span>
+<span class="normal"><a href="#L-323">323</a></span>
+<span class="normal"><a href="#L-324">324</a></span>
+<span class="normal"><a href="#L-325">325</a></span>
+<span class="normal"><a href="#L-326">326</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a><span class="sd">"""The coordinate layer: one estimated gamma-scale number with its interval.</span>
+<a id="L-2" name="L-2"></a>
+<a id="L-3" name="L-3"></a><span class="sd">Kinds: "upper" s = -k ln Fbar(t); "lower" u = -k ln F(t); "poisson" mu = nu Fbar(t). The</span>
+<a id="L-4" name="L-4"></a><span class="sd">reporting template is not a property of a coordinate; the caller that knows where the threshold</span>
+<a id="L-5" name="L-5"></a><span class="sd">came from supplies it.</span>
+<a id="L-6" name="L-6"></a><span class="sd">"""</span>
+<a id="L-7" name="L-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<a id="L-8" name="L-8"></a>
+<a id="L-9" name="L-9"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="L-10" name="L-10"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="L-11" name="L-11"></a>
+<a id="L-12" name="L-12"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="L-13" name="L-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<a id="L-14" name="L-14"></a>
+<a id="L-15" name="L-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.sequences</span><span class="w"> </span><span class="kn">import</span> <span class="n">CensoredCountError</span><span class="p">,</span> <span class="n">count_before_passing</span><span class="p">,</span> <span class="n">passes</span>
+<a id="L-16" name="L-16"></a>
+<a id="L-17" name="L-17"></a><span class="n">KINDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"upper"</span><span class="p">,</span> <span class="s2">"lower"</span><span class="p">,</span> <span class="s2">"poisson"</span><span class="p">)</span>
+<a id="L-18" name="L-18"></a>
+<a id="L-19" name="L-19"></a>
+<a id="L-20" name="L-20"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="L-21" name="L-21"></a><span class="k">class</span><span class="w"> </span><span class="nc">Coordinate</span><span class="p">:</span>
+<a id="L-22" name="L-22"></a>    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
+<a id="L-23" name="L-23"></a>    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-24" name="L-24"></a>    <span class="n">ci_low</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-25" name="L-25"></a>    <span class="n">ci_high</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-26" name="L-26"></a>    <span class="n">level</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-27" name="L-27"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span>
+<a id="L-28" name="L-28"></a>    <span class="n">t</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-29" name="L-29"></a>    <span class="n">k</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-30" name="L-30"></a>    <span class="n">prob</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-31" name="L-31"></a>    <span class="n">prob_ci</span><span class="p">:</span> <span class="nb">tuple</span>
+<a id="L-32" name="L-32"></a>    <span class="n">n_events</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+<a id="L-33" name="L-33"></a>    <span class="n">exposure</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+<a id="L-34" name="L-34"></a>    <span class="n">notes</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">()</span>
+<a id="L-35" name="L-35"></a>
+<a id="L-36" name="L-36"></a>
+<a id="L-37" name="L-37"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="L-38" name="L-38"></a><span class="k">class</span><span class="w"> </span><span class="nc">Quantile</span><span class="p">:</span>
+<a id="L-39" name="L-39"></a>    <span class="n">q</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-40" name="L-40"></a>    <span class="n">estimate</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-41" name="L-41"></a>    <span class="n">ci</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span>
+<a id="L-42" name="L-42"></a>    <span class="n">ranks</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span>
+<a id="L-43" name="L-43"></a>    <span class="n">level</span><span class="p">:</span> <span class="nb">float</span>
+<a id="L-44" name="L-44"></a>    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span>
+<a id="L-45" name="L-45"></a>
+<a id="L-46" name="L-46"></a>
+<a id="L-47" name="L-47"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"KINDS"</span><span class="p">,</span> <span class="s2">"Coordinate"</span><span class="p">,</span> <span class="s2">"Quantile"</span><span class="p">,</span> <span class="s2">"CensoredCountError"</span><span class="p">,</span> <span class="s2">"coord_from_sample"</span><span class="p">,</span> <span class="s2">"coord_from_sequences"</span><span class="p">,</span>
+<a id="L-48" name="L-48"></a>           <span class="s2">"coord_from_stopping_counts"</span><span class="p">,</span> <span class="s2">"coord_from_counts"</span><span class="p">,</span> <span class="s2">"coord_from_product_limit"</span><span class="p">,</span> <span class="s2">"coord_from_exceedances"</span><span class="p">,</span>
+<a id="L-49" name="L-49"></a>           <span class="s2">"coord_value_from_parent"</span><span class="p">,</span> <span class="s2">"coord_from_fit"</span><span class="p">,</span> <span class="s2">"coord_bootstrap"</span><span class="p">,</span> <span class="s2">"quantile_from_sample"</span><span class="p">]</span>
+<a id="L-50" name="L-50"></a>
+<a id="L-51" name="L-51"></a>
+<a id="L-52" name="L-52"></a><span class="k">def</span><span class="w"> </span><span class="nf">_check_level</span><span class="p">(</span><span class="n">level</span><span class="p">):</span>
+<a id="L-53" name="L-53"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">level</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="L-54" name="L-54"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"level must lie in (0, 1), got </span><span class="si">{</span><span class="n">level</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-55" name="L-55"></a>
+<a id="L-56" name="L-56"></a>
+<a id="L-57" name="L-57"></a><span class="k">def</span><span class="w"> </span><span class="nf">_neglog</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<a id="L-58" name="L-58"></a>    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+<a id="L-59" name="L-59"></a>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">k</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">))</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span>
+<a id="L-60" name="L-60"></a>
+<a id="L-61" name="L-61"></a>
+<a id="L-62" name="L-62"></a><span class="k">def</span><span class="w"> </span><span class="nf">_from_prob</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">n_events</span><span class="p">,</span> <span class="n">exposure</span><span class="p">,</span> <span class="n">notes</span><span class="o">=</span><span class="p">()):</span>
+<a id="L-63" name="L-63"></a><span class="w">    </span><span class="sd">"""Coordinate -k ln p with interval [-k ln hi, -k ln lo] (upper or lower kinds)."""</span>
+<a id="L-64" name="L-64"></a>    <span class="k">return</span> <span class="n">Coordinate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">_neglog</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">ci_low</span><span class="o">=</span><span class="n">_neglog</span><span class="p">(</span><span class="n">hi</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="k">if</span> <span class="n">hi</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+<a id="L-65" name="L-65"></a>                      <span class="n">ci_high</span><span class="o">=</span><span class="n">_neglog</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">prob</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+<a id="L-66" name="L-66"></a>                      <span class="n">prob_ci</span><span class="o">=</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">lo</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">hi</span><span class="p">)),</span> <span class="n">n_events</span><span class="o">=</span><span class="n">n_events</span><span class="p">,</span> <span class="n">exposure</span><span class="o">=</span><span class="n">exposure</span><span class="p">,</span> <span class="n">notes</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">notes</span><span class="p">))</span>
+<a id="L-67" name="L-67"></a>
+<a id="L-68" name="L-68"></a>
+<a id="L-69" name="L-69"></a><span class="k">def</span><span class="w"> </span><span class="nf">_clopper_pearson</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">level</span><span class="p">):</span>
+<a id="L-70" name="L-70"></a>    <span class="n">ci</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">binomtest</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">N</span><span class="p">))</span><span class="o">.</span><span class="n">proportion_ci</span><span class="p">(</span><span class="n">confidence_level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"exact"</span><span class="p">)</span>
+<a id="L-71" name="L-71"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci</span><span class="o">.</span><span class="n">low</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci</span><span class="o">.</span><span class="n">high</span><span class="p">)</span>
+<a id="L-72" name="L-72"></a>
+<a id="L-73" name="L-73"></a>
+<a id="L-74" name="L-74"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_from_sample</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+<a id="L-75" name="L-75"></a><span class="w">    </span><span class="sd">"""Exact (Clopper-Pearson) coordinate from a full sample.</span>
+<a id="L-76" name="L-76"></a>
+<a id="L-77" name="L-77"></a><span class="sd">    p = #{x_i &gt; t}/N (upper) or #{x_i &lt;= t}/N (lower)."""</span>
+<a id="L-78" name="L-78"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"upper"</span><span class="p">,</span> <span class="s2">"lower"</span><span class="p">):</span>
+<a id="L-79" name="L-79"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"kind must be 'upper' or 'lower', got </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-80" name="L-80"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="L-81" name="L-81"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"k must be positive"</span><span class="p">)</span>
+<a id="L-82" name="L-82"></a>    <span class="n">_check_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+<a id="L-83" name="L-83"></a>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<a id="L-84" name="L-84"></a>    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="L-85" name="L-85"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"empty sample"</span><span class="p">)</span>
+<a id="L-86" name="L-86"></a>    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="L-87" name="L-87"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"x contains NaN"</span><span class="p">)</span>
+<a id="L-88" name="L-88"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+<a id="L-89" name="L-89"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"t must be finite"</span><span class="p">)</span>
+<a id="L-90" name="L-90"></a>    <span class="n">N</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+<a id="L-91" name="L-91"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">passes</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">kind</span><span class="p">)))</span>   <span class="c1"># the tie convention of sequences.passes (review finding M27)</span>
+<a id="L-92" name="L-92"></a>    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">_clopper_pearson</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+<a id="L-93" name="L-93"></a>    <span class="k">return</span> <span class="n">_from_prob</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">n</span> <span class="o">/</span> <span class="n">N</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="s2">"binomial-exact"</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+<a id="L-94" name="L-94"></a>
+<a id="L-95" name="L-95"></a>
+<a id="L-96" name="L-96"></a><span class="k">def</span><span class="w"> </span><span class="nf">_poisson_coordinate</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">level</span><span class="p">):</span>
+<a id="L-97" name="L-97"></a>    <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">level</span>
+<a id="L-98" name="L-98"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<a id="L-99" name="L-99"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<a id="L-100" name="L-100"></a>    <span class="k">return</span> <span class="n">n</span> <span class="o">/</span> <span class="n">R</span><span class="p">,</span> <span class="n">lo</span> <span class="o">/</span> <span class="n">R</span><span class="p">,</span> <span class="n">hi</span> <span class="o">/</span> <span class="n">R</span>
+<a id="L-101" name="L-101"></a>
+<a id="L-102" name="L-102"></a>
+<a id="L-103" name="L-103"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_from_sequences</span><span class="p">(</span><span class="n">seqs</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+<a id="L-104" name="L-104"></a><span class="w">    </span><span class="sd">"""Records-only exact coordinate: Garwood interval for the Poisson count of k-record values</span>
+<a id="L-105" name="L-105"></a><span class="sd">    under a declared pass-t stopping rule (R3).</span>
+<a id="L-106" name="L-106"></a>
+<a id="L-107" name="L-107"></a><span class="sd">    The Poisson law of the count holds for a continuous parent. When any sequence had tied arrivals (n_tied &gt; 0,</span>
+<a id="L-108" name="L-108"></a><span class="sd">    rounded data), ties among the record values shorten the count and the interval is biased (review finding</span>
+<a id="L-109" name="L-109"></a><span class="sd">    M34): the method is then labelled 'poisson (tied records)' instead of 'poisson-exact', the coordinate carries a</span>
+<a id="L-110" name="L-110"></a><span class="sd">    note, and a warning is issued. coord_from_stopping_counts stays valid on rounded data."""</span>
+<a id="L-111" name="L-111"></a>    <span class="n">_check_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+<a id="L-112" name="L-112"></a>    <span class="n">seqs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">seqs</span><span class="p">)</span>
+<a id="L-113" name="L-113"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">seqs</span><span class="p">:</span>
+<a id="L-114" name="L-114"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no sequences"</span><span class="p">)</span>
+<a id="L-115" name="L-115"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">({</span><span class="n">q</span><span class="o">.</span><span class="n">k</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">})</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">({</span><span class="n">q</span><span class="o">.</span><span class="n">kind</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">})</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+<a id="L-116" name="L-116"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"all sequences must have the same k and kind"</span><span class="p">)</span>
+<a id="L-117" name="L-117"></a>    <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="L-118" name="L-118"></a>    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">seqs</span><span class="p">):</span>
+<a id="L-119" name="L-119"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="L-120" name="L-120"></a>            <span class="n">n</span> <span class="o">+=</span> <span class="n">count_before_passing</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-121" name="L-121"></a>        <span class="k">except</span> <span class="n">CensoredCountError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="L-122" name="L-122"></a>            <span class="k">raise</span> <span class="n">CensoredCountError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sequence </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+<a id="L-123" name="L-123"></a>    <span class="n">R</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seqs</span><span class="p">)</span>
+<a id="L-124" name="L-124"></a>    <span class="n">k</span><span class="p">,</span> <span class="n">kind</span> <span class="o">=</span> <span class="n">seqs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">seqs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span>
+<a id="L-125" name="L-125"></a>    <span class="n">v</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">_poisson_coordinate</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+<a id="L-126" name="L-126"></a>    <span class="n">tied</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="s2">"n_tied"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">)</span>
+<a id="L-127" name="L-127"></a>    <span class="n">notes</span><span class="p">,</span> <span class="n">method</span> <span class="o">=</span> <span class="p">(),</span> <span class="s2">"poisson-exact"</span>
+<a id="L-128" name="L-128"></a>    <span class="k">if</span> <span class="n">tied</span><span class="p">:</span>
+<a id="L-129" name="L-129"></a>        <span class="n">method</span> <span class="o">=</span> <span class="s2">"poisson (tied records)"</span>
+<a id="L-130" name="L-130"></a>        <span class="n">notes</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tied</span><span class="si">}</span><span class="s2"> tied arrivals among the records: the Poisson law of the record count assumes a continuous "</span>
+<a id="L-131" name="L-131"></a>                 <span class="sa">f</span><span class="s2">"parent, and ties shorten the count, so this interval is biased; coord_from_stopping_counts stays "</span>
+<a id="L-132" name="L-132"></a>                 <span class="sa">f</span><span class="s2">"valid on rounded data"</span><span class="p">,)</span>
+<a id="L-133" name="L-133"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<a id="L-134" name="L-134"></a>        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">notes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="L-135" name="L-135"></a>    <span class="k">return</span> <span class="n">Coordinate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">v</span><span class="p">,</span> <span class="n">ci_low</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">ci_high</span><span class="o">=</span><span class="n">hi</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">),</span>
+<a id="L-136" name="L-136"></a>                      <span class="n">k</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">prob</span><span class="o">=</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">v</span> <span class="o">/</span> <span class="n">k</span><span class="p">),</span> <span class="n">prob_ci</span><span class="o">=</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">hi</span> <span class="o">/</span> <span class="n">k</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">lo</span> <span class="o">/</span> <span class="n">k</span><span class="p">)),</span>
+<a id="L-137" name="L-137"></a>                      <span class="n">n_events</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">exposure</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">R</span><span class="p">),</span> <span class="n">notes</span><span class="o">=</span><span class="n">notes</span><span class="p">)</span>
+<a id="L-138" name="L-138"></a>
+<a id="L-139" name="L-139"></a>
+<a id="L-140" name="L-140"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_from_counts</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+<a id="L-141" name="L-141"></a><span class="w">    </span><span class="sd">"""Exact negative-binomial coordinate from stopping counts (design T5).</span>
+<a id="L-142" name="L-142"></a>
+<a id="L-143" name="L-143"></a><span class="sd">    L_j is the number of observations until the kth extreme of sequence j first passed t. With</span>
+<a id="L-144" name="L-144"></a><span class="sd">    n = sum L_j trials and r = R k successes the interval for p is</span>
+<a id="L-145" name="L-145"></a><span class="sd">    [Beta^-1(a/2; r, n - r + 1), Beta^-1(1 - a/2; r, n - r)], with upper limit 1 when n = r."""</span>
+<a id="L-146" name="L-146"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"upper"</span><span class="p">,</span> <span class="s2">"lower"</span><span class="p">):</span>
+<a id="L-147" name="L-147"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"kind must be 'upper' or 'lower', got </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-148" name="L-148"></a>    <span class="n">_check_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+<a id="L-149" name="L-149"></a>    <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="ow">or</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="L-150" name="L-150"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the negative-binomial interval needs an integer k &gt;= 1"</span><span class="p">)</span>
+<a id="L-151" name="L-151"></a>    <span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<a id="L-152" name="L-152"></a>    <span class="k">if</span> <span class="n">L</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">L</span> <span class="o">&lt;</span> <span class="n">k</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">L</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">L</span><span class="p">)):</span>
+<a id="L-153" name="L-153"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"L must hold integer counts, each at least k"</span><span class="p">)</span>
+<a id="L-154" name="L-154"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<a id="L-155" name="L-155"></a>    <span class="n">r</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">size</span> <span class="o">*</span> <span class="n">k</span><span class="p">))</span>
+<a id="L-156" name="L-156"></a>    <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">level</span>
+<a id="L-157" name="L-157"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<a id="L-158" name="L-158"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="n">r</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">r</span><span class="p">))</span>
+<a id="L-159" name="L-159"></a>    <span class="k">return</span> <span class="n">_from_prob</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">r</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="s2">"negbin-exact"</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+<a id="L-160" name="L-160"></a>
+<a id="L-161" name="L-161"></a>
+<a id="L-162" name="L-162"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_from_stopping_counts</span><span class="p">(</span><span class="n">seqs</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+<a id="L-163" name="L-163"></a><span class="w">    </span><span class="sd">"""Extracts the stopping counts L_j from sequences with times and a pass-t rule covering t,</span>
+<a id="L-164" name="L-164"></a><span class="sd">    and calls coord_from_counts."""</span>
+<a id="L-165" name="L-165"></a>    <span class="n">seqs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">seqs</span><span class="p">)</span>
+<a id="L-166" name="L-166"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">seqs</span><span class="p">:</span>
+<a id="L-167" name="L-167"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no sequences"</span><span class="p">)</span>
+<a id="L-168" name="L-168"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">({</span><span class="n">q</span><span class="o">.</span><span class="n">k</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">})</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">({</span><span class="n">q</span><span class="o">.</span><span class="n">kind</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">seqs</span><span class="p">})</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+<a id="L-169" name="L-169"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"all sequences must have the same k and kind"</span><span class="p">)</span>
+<a id="L-170" name="L-170"></a>    <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="L-171" name="L-171"></a>    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">seqs</span><span class="p">):</span>
+<a id="L-172" name="L-172"></a>        <span class="k">if</span> <span class="n">q</span><span class="o">.</span><span class="n">times</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-173" name="L-173"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sequence </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2"> has no record times"</span><span class="p">)</span>
+<a id="L-174" name="L-174"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="L-175" name="L-175"></a>            <span class="n">count_before_passing</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<a id="L-176" name="L-176"></a>        <span class="k">except</span> <span class="n">CensoredCountError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="L-177" name="L-177"></a>            <span class="k">raise</span> <span class="n">CensoredCountError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sequence </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+<a id="L-178" name="L-178"></a>        <span class="n">beyond</span> <span class="o">=</span> <span class="n">passes</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span>
+<a id="L-179" name="L-179"></a>        <span class="n">L</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">beyond</span><span class="p">))]))</span>
+<a id="L-180" name="L-180"></a>    <span class="k">return</span> <span class="n">coord_from_counts</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">seqs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">seqs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">)</span>
+<a id="L-181" name="L-181"></a>
+<a id="L-182" name="L-182"></a>
+<a id="L-183" name="L-183"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_from_product_limit</span><span class="p">(</span><span class="n">sf</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">):</span>
+<a id="L-184" name="L-184"></a><span class="w">    </span><span class="sd">"""Coordinate from a product-limit step survival function (approximate interval)."""</span>
+<a id="L-185" name="L-185"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"upper"</span><span class="p">,</span> <span class="s2">"lower"</span><span class="p">):</span>
+<a id="L-186" name="L-186"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"kind must be 'upper' or 'lower', got </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-187" name="L-187"></a>    <span class="n">s</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<a id="L-188" name="L-188"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"lower"</span><span class="p">:</span>
+<a id="L-189" name="L-189"></a>        <span class="n">p</span><span class="p">,</span> <span class="n">plo</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">s</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">hi</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">lo</span>
+<a id="L-190" name="L-190"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="L-191" name="L-191"></a>        <span class="n">p</span><span class="p">,</span> <span class="n">plo</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span>
+<a id="L-192" name="L-192"></a>    <span class="k">return</span> <span class="n">_from_prob</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">plo</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">k</span><span class="p">,</span> <span class="n">sf</span><span class="o">.</span><span class="n">level</span><span class="p">,</span> <span class="s2">"product-limit"</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span>
+<a id="L-193" name="L-193"></a>                      <span class="n">notes</span><span class="o">=</span><span class="p">(</span><span class="s2">"approximate (Greenwood, log-log)"</span><span class="p">,))</span>
+<a id="L-194" name="L-194"></a>
+<a id="L-195" name="L-195"></a>
+<a id="L-196" name="L-196"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_from_exceedances</span><span class="p">(</span><span class="n">n_exceed</span><span class="p">,</span> <span class="n">periods</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">n_total</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+<a id="L-197" name="L-197"></a><span class="w">    </span><span class="sd">"""Poisson coordinate mu = expected number of claims above t per period: Garwood interval</span>
+<a id="L-198" name="L-198"></a><span class="sd">    divided by the number of periods; with n_total, Fbar(t) among the claims by Clopper-Pearson."""</span>
+<a id="L-199" name="L-199"></a>    <span class="n">_check_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+<a id="L-200" name="L-200"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_exceed</span><span class="p">)</span>
+<a id="L-201" name="L-201"></a>    <span class="n">Y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">periods</span><span class="p">)</span>
+<a id="L-202" name="L-202"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">Y</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="L-203" name="L-203"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n_exceed must be &gt;= 0 and periods &gt; 0"</span><span class="p">)</span>
+<a id="L-204" name="L-204"></a>    <span class="n">v</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">_poisson_coordinate</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+<a id="L-205" name="L-205"></a>    <span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Poisson model"</span><span class="p">]</span>
+<a id="L-206" name="L-206"></a>    <span class="k">if</span> <span class="n">n_total</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-207" name="L-207"></a>        <span class="n">p</span> <span class="o">=</span> <span class="n">n</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_total</span><span class="p">)</span>
+<a id="L-208" name="L-208"></a>        <span class="n">plo</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">_clopper_pearson</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_total</span><span class="p">),</span> <span class="n">level</span><span class="p">)</span>
+<a id="L-209" name="L-209"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="L-210" name="L-210"></a>        <span class="n">p</span><span class="p">,</span> <span class="n">plo</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">nan</span>
+<a id="L-211" name="L-211"></a>        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Fbar(t) needs n_total"</span><span class="p">)</span>
+<a id="L-212" name="L-212"></a>    <span class="k">return</span> <span class="n">Coordinate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"poisson"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">v</span><span class="p">,</span> <span class="n">ci_low</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">ci_high</span><span class="o">=</span><span class="n">hi</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"poisson-exact"</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">),</span>
+<a id="L-213" name="L-213"></a>                      <span class="n">k</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">prob</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">prob_ci</span><span class="o">=</span><span class="p">(</span><span class="n">plo</span><span class="p">,</span> <span class="n">phi</span><span class="p">),</span> <span class="n">n_events</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">exposure</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">notes</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">notes</span><span class="p">))</span>
+<a id="L-214" name="L-214"></a>
+<a id="L-215" name="L-215"></a>
+<a id="L-216" name="L-216"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_value_from_parent</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="L-217" name="L-217"></a><span class="w">    </span><span class="sd">"""The coordinate of a known parent: s_of_t, u_of_t, or nu * sf(t)."""</span>
+<a id="L-218" name="L-218"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"upper"</span><span class="p">:</span>
+<a id="L-219" name="L-219"></a>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">s_of_t</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+<a id="L-220" name="L-220"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"lower"</span><span class="p">:</span>
+<a id="L-221" name="L-221"></a>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">u_of_t</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.0</span>
+<a id="L-222" name="L-222"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"poisson"</span><span class="p">:</span>
+<a id="L-223" name="L-223"></a>        <span class="k">if</span> <span class="n">nu</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-224" name="L-224"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the poisson kind needs nu"</span><span class="p">)</span>
+<a id="L-225" name="L-225"></a>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">nu</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<a id="L-226" name="L-226"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"kind must be one of </span><span class="si">{</span><span class="n">KINDS</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-227" name="L-227"></a>
+<a id="L-228" name="L-228"></a>
+<a id="L-229" name="L-229"></a><span class="k">def</span><span class="w"> </span><span class="nf">_prob_of</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">nu</span><span class="p">):</span>
+<a id="L-230" name="L-230"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"poisson"</span><span class="p">:</span>
+<a id="L-231" name="L-231"></a>        <span class="k">return</span> <span class="n">c</span> <span class="o">/</span> <span class="n">nu</span>
+<a id="L-232" name="L-232"></a>    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">c</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+<a id="L-233" name="L-233"></a>
+<a id="L-234" name="L-234"></a>
+<a id="L-235" name="L-235"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_from_fit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fits</span><span class="p">):</span>
+<a id="L-236" name="L-236"></a><span class="w">    </span><span class="sd">"""Parametric-bootstrap coordinate: point value from model.parent, percentile interval over</span>
+<a id="L-237" name="L-237"></a><span class="sd">    fits.replicates (method "inverted_cdf"). Replicates whose support does not reach t give the</span>
+<a id="L-238" name="L-238"></a><span class="sd">    coordinate at the end of its range (s = inf, u = inf, mu = 0)."""</span>
+<a id="L-239" name="L-239"></a>    <span class="n">_check_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+<a id="L-240" name="L-240"></a>    <span class="n">nu</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nu"</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"poisson"</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="L-241" name="L-241"></a>    <span class="n">v</span> <span class="o">=</span> <span class="n">coord_value_from_parent</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span>
+<a id="L-242" name="L-242"></a>    <span class="n">reps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">coord_value_from_parent</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nu"</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"poisson"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+<a id="L-243" name="L-243"></a>                     <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">fits</span><span class="o">.</span><span class="n">replicates</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="L-244" name="L-244"></a>    <span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"refits failed: </span><span class="si">{</span><span class="n">fits</span><span class="o">.</span><span class="n">n_failed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">fits</span><span class="o">.</span><span class="n">n_requested</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+<a id="L-245" name="L-245"></a>    <span class="k">if</span> <span class="n">fits</span><span class="o">.</span><span class="n">n_requested</span> <span class="ow">and</span> <span class="n">fits</span><span class="o">.</span><span class="n">n_failed</span> <span class="o">/</span> <span class="n">fits</span><span class="o">.</span><span class="n">n_requested</span> <span class="o">&gt;</span> <span class="mf">0.05</span><span class="p">:</span>
+<a id="L-246" name="L-246"></a>        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"unreliable: more than 5 </span><span class="si">% o</span><span class="s2">f refits failed"</span><span class="p">)</span>
+<a id="L-247" name="L-247"></a>    <span class="k">if</span> <span class="n">reps</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="L-248" name="L-248"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no converged replicates"</span><span class="p">)</span>
+<a id="L-249" name="L-249"></a>    <span class="n">end</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">reps</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s2">"poisson"</span> <span class="k">else</span> <span class="p">(</span><span class="n">reps</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<a id="L-250" name="L-250"></a>    <span class="k">if</span> <span class="n">end</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="L-251" name="L-251"></a>        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"threshold beyond the fitted end point in </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">end</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> replicates"</span><span class="p">)</span>
+<a id="L-252" name="L-252"></a>    <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">level</span>
+<a id="L-253" name="L-253"></a>    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">reps</span><span class="p">,</span> <span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"inverted_cdf"</span><span class="p">)),</span>
+<a id="L-254" name="L-254"></a>              <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">reps</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"inverted_cdf"</span><span class="p">)))</span>
+<a id="L-255" name="L-255"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">_prob_of</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s2">"poisson"</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<a id="L-256" name="L-256"></a>    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"poisson"</span><span class="p">:</span>
+<a id="L-257" name="L-257"></a>        <span class="n">pci</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">/</span> <span class="n">nu</span><span class="p">,</span> <span class="n">hi</span> <span class="o">/</span> <span class="n">nu</span><span class="p">)</span>
+<a id="L-258" name="L-258"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="L-259" name="L-259"></a>        <span class="n">pci</span> <span class="o">=</span> <span class="p">(</span><span class="n">_prob_of</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">_prob_of</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<a id="L-260" name="L-260"></a>    <span class="k">return</span> <span class="n">Coordinate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">v</span><span class="p">,</span> <span class="n">ci_low</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">ci_high</span><span class="o">=</span><span class="n">hi</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"parametric-bootstrap"</span><span class="p">,</span>
+<a id="L-261" name="L-261"></a>                      <span class="n">t</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">prob</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">prob_ci</span><span class="o">=</span><span class="n">pci</span><span class="p">,</span> <span class="n">n_events</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exposure</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">n</span><span class="p">),</span>
+<a id="L-262" name="L-262"></a>                      <span class="n">notes</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">notes</span><span class="p">))</span>
+<a id="L-263" name="L-263"></a>
+<a id="L-264" name="L-264"></a>
+<a id="L-265" name="L-265"></a><span class="k">def</span><span class="w"> </span><span class="nf">coord_bootstrap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"upper"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="mi">999</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<a id="L-266" name="L-266"></a><span class="w">    </span><span class="sd">"""Nonparametric percentile bootstrap of the empirical coordinate (binomial redraws of the</span>
+<a id="L-267" name="L-267"></a><span class="sd">    count); reported only beside the exact interval."""</span>
+<a id="L-268" name="L-268"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">coord_from_sample</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+<a id="L-269" name="L-269"></a>    <span class="n">N</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">exposure</span><span class="p">)</span>
+<a id="L-270" name="L-270"></a>    <span class="n">cnt</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">prob</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">B</span><span class="p">))</span>
+<a id="L-271" name="L-271"></a>    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+<a id="L-272" name="L-272"></a>        <span class="n">reps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">cnt</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">cnt</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+<a id="L-273" name="L-273"></a>    <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">level</span>
+<a id="L-274" name="L-274"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">reps</span><span class="p">,</span> <span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"inverted_cdf"</span><span class="p">))</span>
+<a id="L-275" name="L-275"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">reps</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"inverted_cdf"</span><span class="p">))</span>
+<a id="L-276" name="L-276"></a>    <span class="k">return</span> <span class="n">Coordinate</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">ci_low</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">ci_high</span><span class="o">=</span><span class="n">hi</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
+<a id="L-277" name="L-277"></a>                      <span class="n">method</span><span class="o">=</span><span class="s2">"nonparametric-bootstrap"</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">prob</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">prob</span><span class="p">,</span>
+<a id="L-278" name="L-278"></a>                      <span class="n">prob_ci</span><span class="o">=</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">hi</span> <span class="o">/</span> <span class="n">k</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">lo</span> <span class="o">/</span> <span class="n">k</span><span class="p">)),</span> <span class="n">n_events</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">n_events</span><span class="p">,</span> <span class="n">exposure</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">exposure</span><span class="p">,</span>
+<a id="L-279" name="L-279"></a>                      <span class="n">notes</span><span class="o">=</span><span class="p">(</span><span class="s2">"approximate"</span><span class="p">,))</span>
+<a id="L-280" name="L-280"></a>
+<a id="L-281" name="L-281"></a>
+<a id="L-282" name="L-282"></a><span class="k">def</span><span class="w"> </span><span class="nf">_smallest_n</span><span class="p">(</span><span class="n">ok</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<a id="L-283" name="L-283"></a><span class="w">    </span><span class="sd">"""Smallest n &gt;= 1 with ok(n), for a condition monotone in n whose boundary lies within a step of x."""</span>
+<a id="L-284" name="L-284"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<a id="L-285" name="L-285"></a>    <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">ok</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+<a id="L-286" name="L-286"></a>        <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span>
+<a id="L-287" name="L-287"></a>    <span class="k">while</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<a id="L-288" name="L-288"></a>        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="L-289" name="L-289"></a>    <span class="k">return</span> <span class="n">n</span>
+<a id="L-290" name="L-290"></a>
+<a id="L-291" name="L-291"></a>
+<a id="L-292" name="L-292"></a><span class="k">def</span><span class="w"> </span><span class="nf">quantile_from_sample</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+<a id="L-293" name="L-293"></a><span class="w">    </span><span class="sd">"""Sample q-quantile with the distribution-free order-statistic interval [X_(l), X_(u)],</span>
+<a id="L-294" name="L-294"></a><span class="sd">    l = binom.ppf(a/2, N, q), u = binom.ppf(1 - a/2, N, q) + 1; it exists only if 1 &lt;= l and u &lt;= N."""</span>
+<a id="L-295" name="L-295"></a>    <span class="n">_check_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+<a id="L-296" name="L-296"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">q</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="L-297" name="L-297"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"q must lie in (0, 1)"</span><span class="p">)</span>
+<a id="L-298" name="L-298"></a>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+<a id="L-299" name="L-299"></a>    <span class="n">N</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span>
+<a id="L-300" name="L-300"></a>    <span class="k">if</span> <span class="n">N</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="L-301" name="L-301"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"x must be a non-empty sample without NaN"</span><span class="p">)</span>
+<a id="L-302" name="L-302"></a>    <span class="n">est</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"inverted_cdf"</span><span class="p">))</span>
+<a id="L-303" name="L-303"></a>    <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">level</span>
+<a id="L-304" name="L-304"></a>
+<a id="L-305" name="L-305"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">ranks</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<a id="L-306" name="L-306"></a>        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">binom</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">q</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">binom</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+<a id="L-307" name="L-307"></a>    <span class="n">l_</span><span class="p">,</span> <span class="n">u_</span> <span class="o">=</span> <span class="n">ranks</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<a id="L-308" name="L-308"></a>    <span class="k">if</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">l_</span> <span class="ow">and</span> <span class="n">u_</span> <span class="o">&lt;=</span> <span class="n">N</span><span class="p">:</span>
+<a id="L-309" name="L-309"></a>        <span class="k">return</span> <span class="n">Quantile</span><span class="p">(</span><span class="n">q</span><span class="o">=</span><span class="n">q</span><span class="p">,</span> <span class="n">estimate</span><span class="o">=</span><span class="n">est</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">l_</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">u_</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])),</span> <span class="n">ranks</span><span class="o">=</span><span class="p">(</span><span class="n">l_</span><span class="p">,</span> <span class="n">u_</span><span class="p">),</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
+<a id="L-310" name="L-310"></a>                        <span class="n">note</span><span class="o">=</span><span class="sa">f</span><span class="s2">"distribution-free, ranks </span><span class="si">{</span><span class="n">l_</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">u_</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-311" name="L-311"></a>    <span class="c1"># smallest n with an interval: rank l &gt;= 1 needs (1 - q)^n &lt; a/2, rank u &lt;= n needs q^n &lt;= a/2. Both are</span>
+<a id="L-312" name="L-312"></a>    <span class="c1"># decided in log space (review findings O19, O25): binom.ppf is not resolved in double precision for</span>
+<a id="L-313" name="L-313"></a>    <span class="c1"># very small q, and a search driven by it ran for hours at q = 1e-12</span>
+<a id="L-314" name="L-314"></a>    <span class="n">la</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">a</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<a id="L-315" name="L-315"></a>    <span class="n">x_l</span><span class="p">,</span> <span class="n">x_u</span> <span class="o">=</span> <span class="n">la</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">q</span><span class="p">),</span> <span class="n">la</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>     <span class="c1"># float division overflows to inf, without an error</span>
+<a id="L-316" name="L-316"></a>    <span class="n">big</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">x_l</span><span class="p">,</span> <span class="n">x_u</span><span class="p">)</span>
+<a id="L-317" name="L-317"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">big</span> <span class="o">&lt;</span> <span class="mf">2.0</span> <span class="o">**</span> <span class="mi">52</span><span class="p">:</span>
+<a id="L-318" name="L-318"></a>        <span class="c1"># beyond 2^52 the conditions cannot be decided integer by integer in double precision, so the closed-form</span>
+<a id="L-319" name="L-319"></a>        <span class="c1"># boundary is given as it is (review finding O25); at q = 5e-324 it is infinite</span>
+<a id="L-320" name="L-320"></a>        <span class="n">need</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"about </span><span class="si">{</span><span class="n">big</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">big</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"more than 1e308"</span>
+<a id="L-321" name="L-321"></a>        <span class="k">return</span> <span class="n">Quantile</span><span class="p">(</span><span class="n">q</span><span class="o">=</span><span class="n">q</span><span class="p">,</span> <span class="n">estimate</span><span class="o">=</span><span class="n">est</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ranks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
+<a id="L-322" name="L-322"></a>                        <span class="n">note</span><span class="o">=</span><span class="sa">f</span><span class="s2">"no distribution-free interval with N = </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">; it needs N of </span><span class="si">{</span><span class="n">need</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-323" name="L-323"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">_smallest_n</span><span class="p">(</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">m</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">q</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">la</span><span class="p">,</span> <span class="n">x_l</span><span class="p">),</span>
+<a id="L-324" name="L-324"></a>            <span class="n">_smallest_n</span><span class="p">(</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">m</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">la</span><span class="p">,</span> <span class="n">x_u</span><span class="p">),</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="L-325" name="L-325"></a>    <span class="k">return</span> <span class="n">Quantile</span><span class="p">(</span><span class="n">q</span><span class="o">=</span><span class="n">q</span><span class="p">,</span> <span class="n">estimate</span><span class="o">=</span><span class="n">est</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ranks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
+<a id="L-326" name="L-326"></a>                    <span class="n">note</span><span class="o">=</span><span class="sa">f</span><span class="s2">"no distribution-free interval with N = </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">; it needs N &gt;= </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div><h2 id="outline">Outline</h2><pre>The coordinate layer: one estimated gamma-scale number with its interval.
+
+Kinds: &quot;upper&quot; s = -k ln Fbar(t); &quot;lower&quot; u = -k ln F(t); &quot;poisson&quot; mu = nu Fbar(t). The
+reporting template is not a property of a coordinate; the caller that knows where the threshold
+came from supplies it.</pre><dl class="outline"><dt><a href="#L-21">class Coordinate</a> <span class="meta">line 21</span></dt><dd></dd><dt><a href="#L-38">class Quantile</a> <span class="meta">line 38</span></dt><dd></dd><dt><a href="#L-52">def _check_level(level)</a> <span class="meta">line 52</span></dt><dd></dd><dt><a href="#L-57">def _neglog(p, k)</a> <span class="meta">line 57</span></dt><dd></dd><dt><a href="#L-62">def _from_prob(kind, p, lo, hi, k, level, method, t, n_events, exposure, notes=())</a> <span class="meta">line 62</span></dt><dd>Coordinate -k ln p with interval [-k ln hi, -k ln lo] (upper or lower kinds).</dd><dt><a href="#L-69">def _clopper_pearson(n, N, level)</a> <span class="meta">line 69</span></dt><dd></dd><dt><a href="#L-74">def coord_from_sample(x, t, k=1, kind=&#x27;upper&#x27;, level=0.95)</a> <span class="meta">line 74</span></dt><dd>Exact (Clopper-Pearson) coordinate from a full sample.
+
+p = #{x_i &gt; t}/N (upper) or #{x_i &lt;= t}/N (lower).</dd><dt><a href="#L-96">def _poisson_coordinate(n, R, level)</a> <span class="meta">line 96</span></dt><dd></dd><dt><a href="#L-103">def coord_from_sequences(seqs, t, level=0.95)</a> <span class="meta">line 103</span></dt><dd>Records-only exact coordinate: Garwood interval for the Poisson count of k-record values
+under a declared pass-t stopping rule (R3).
+
+The Poisson law of the count holds for a continuous parent. When any sequence had tied arrivals (n_tied &gt; 0,
+rounded data), ties among the record values shorten the count and the interval is biased (review finding
+M34): the method is then labelled &#x27;poisson (tied records)&#x27; instead of &#x27;poisson-exact&#x27;, the coordinate carries a
+note, and a warning is issued. coord_from_stopping_counts stays valid on rounded data.</dd><dt><a href="#L-140">def coord_from_counts(L, t, k=1, kind=&#x27;lower&#x27;, level=0.95)</a> <span class="meta">line 140</span></dt><dd>Exact negative-binomial coordinate from stopping counts (design T5).
+
+L_j is the number of observations until the kth extreme of sequence j first passed t. With
+n = sum L_j trials and r = R k successes the interval for p is
+[Beta^-1(a/2; r, n - r + 1), Beta^-1(1 - a/2; r, n - r)], with upper limit 1 when n = r.</dd><dt><a href="#L-162">def coord_from_stopping_counts(seqs, t, level=0.95)</a> <span class="meta">line 162</span></dt><dd>Extracts the stopping counts L_j from sequences with times and a pass-t rule covering t,
+and calls coord_from_counts.</dd><dt><a href="#L-183">def coord_from_product_limit(sf, t, k=1, kind=&#x27;lower&#x27;)</a> <span class="meta">line 183</span></dt><dd>Coordinate from a product-limit step survival function (approximate interval).</dd><dt><a href="#L-196">def coord_from_exceedances(n_exceed, periods, t, n_total=None, level=0.95)</a> <span class="meta">line 196</span></dt><dd>Poisson coordinate mu = expected number of claims above t per period: Garwood interval
+divided by the number of periods; with n_total, Fbar(t) among the claims by Clopper-Pearson.</dd><dt><a href="#L-216">def coord_value_from_parent(parent, t, k=1, kind=&#x27;upper&#x27;, nu=None)</a> <span class="meta">line 216</span></dt><dd>The coordinate of a known parent: s_of_t, u_of_t, or nu * sf(t).</dd><dt><a href="#L-229">def _prob_of(kind, c, k, nu)</a> <span class="meta">line 229</span></dt><dd></dd><dt><a href="#L-235">def coord_from_fit(model, t, k=1, kind=&#x27;upper&#x27;, level=0.95, *, fits)</a> <span class="meta">line 235</span></dt><dd>Parametric-bootstrap coordinate: point value from model.parent, percentile interval over
+fits.replicates (method &quot;inverted_cdf&quot;). Replicates whose support does not reach t give the
+coordinate at the end of its range (s = inf, u = inf, mu = 0).</dd><dt><a href="#L-265">def coord_bootstrap(x, t, k=1, kind=&#x27;upper&#x27;, level=0.95, B=999, *, rng)</a> <span class="meta">line 265</span></dt><dd>Nonparametric percentile bootstrap of the empirical coordinate (binomial redraws of the
+count); reported only beside the exact interval.</dd><dt><a href="#L-282">def _smallest_n(ok, x)</a> <span class="meta">line 282</span></dt><dd>Smallest n &gt;= 1 with ok(n), for a condition monotone in n whose boundary lies within a step of x.</dd><dt><a href="#L-292">def quantile_from_sample(x, q, level=0.95)</a> <span class="meta">line 292</span></dt><dd>Sample q-quantile with the distribution-free order-statistic interval [X_(l), X_(u)],
+l = binom.ppf(a/2, N, q), u = binom.ppf(1 - a/2, N, q) + 1; it exists only if 1 &lt;= l and u &lt;= N.</dd></dl></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../../search-index.js"></script><script src="../../../assets/search.js"></script></body></html>

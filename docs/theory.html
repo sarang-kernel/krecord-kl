@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed - krecord-kl documentation</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/code.css"></head>
+<body data-root="../">
+<div id="archnavbar"><a class="logo" href="../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../index.html">Main page</a></li><li><a href="theory.html">Theory</a></li><li><a href="api.html">Library</a></li><li><a href="apps.html">Applications</a></li><li><a href="../data/README.html">Data</a></li><li><a href="verification.html">Verification</a></li><li><a href="../results-index.html">Results</a></li><li><a href="../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../index.html">krecord-kl</a></li><li><a href="index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li class=cur><a href="theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="numerics.html">Numerical methods and measured accuracy</a></li><li><a href="methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="api.html">API reference</a></li><li><a href="api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../data/README.html">Data for the applications toolkit</a></li><li><a href="../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="decisions.html">Decision log</a></li><li><a href="reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../results-index.html">Result files</a></li><li><a href="../figures.html">Figure gallery</a></li><li><a href="../source.html">Source code</a></li><li><a href="../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../index.html">Main page</a> / <a href="index.html">docs/</a></div><h1 class="firstHeading">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">docs/theory.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="numerics.html">Numerical methods and measured accuracy</a></li><li><a href="methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="diagrams.html">Diagrams generated from the code</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#1-setting-and-notation"><span class="tocnumber">1</span> 1. Setting and notation</a></li><li><a href="#2-proposition-a-reduction-to-the-gamma-scale"><span class="tocnumber">2</span> 2. Proposition A: reduction to the gamma scale</a></li><li><a href="#3-proposition-a-lower-records"><span class="tocnumber">3</span> 3. Proposition A′: lower records</a></li><li><a href="#4-proposition-b-monotonicity-in-t-and-the-large-s-expansion"><span class="tocnumber">4</span> 4. Proposition B: monotonicity in t, and the large-s expansion</a></li><li><a href="#5-corollary-c-characterisation-by-inversion-replaces-theorem-22s-proof"><span class="tocnumber">5</span> 5. Corollary C: characterisation by inversion (replaces Theorem 2.2's proof)</a></li><li><a href="#6-corrected-bounds-and-corollary-d"><span class="tocnumber">6</span> 6. Corrected bounds and Corollary D</a></li><li><a href="#7-corrected-properties-13"><span class="tocnumber">7</span> 7. Corrected Properties 1–3</a></li><li><a href="#8-remark-41-42-example-41-44-and-example-42"><span class="tocnumber">8</span> 8. Remark 4.1, (4.2), Example 4.1, (4.4) and Example 4.2</a></li><li><a href="#9-the-examples-on-the-gamma-scale"><span class="tocnumber">9</span> 9. The examples on the gamma scale</a></li><li><a href="#10-the-plug-in-estimator-extension"><span class="tocnumber">10</span> 10. The plug-in estimator (extension)</a></li><li><a href="#11-the-applications-toolkit-mathematical-basis-r1r10"><span class="tocnumber">11</span> 11. The applications toolkit: mathematical basis (R1–R10)</a><ol><li><a href="#111-r1-k-record-values-form-a-poisson-process-on-the-coordinate-scale-classical"><span class="tocnumber">11.1</span> 11.1 R1: k-record values form a Poisson process on the coordinate scale (classical)</a></li><li><a href="#112-r2-record-times-classical"><span class="tocnumber">11.2</span> 11.2 R2: record times (classical)</a></li><li><a href="#113-r3-records-only-exact-conservative-interval-derived-here-from-r1"><span class="tocnumber">11.3</span> 11.3 R3: records-only exact (conservative) interval (derived here, from R1)</a></li><li><a href="#114-r4-orientation-repository-with-r5-and-r6"><span class="tocnumber">11.4</span> 11.4 R4: orientation (repository, with R5 and R6)</a></li><li><a href="#115-r5-proposition-b-derived-here-d-is-increasing"><span class="tocnumber">11.5</span> 11.5 R5, Proposition B′ (derived here): D̄ is increasing</a></li><li><a href="#116-r6-proposition-e-order-statistics-of-a-poisson-number-of-claims-derived-here-classical-representation"><span class="tocnumber">11.6</span> 11.6 R6, Proposition E: order statistics of a Poisson number of claims (derived here; classical representation)</a></li><li><a href="#117-r7-ecomor-oracle-classical-proof-given"><span class="tocnumber">11.7</span> 11.7 R7: ECOMOR oracle (classical; proof given)</a></li><li><a href="#118-r8-necessary-number-of-replicates-classical-inequality-applied-here"><span class="tocnumber">11.8</span> 11.8 R8: necessary number of replicates (classical inequality, applied here)</a></li><li><a href="#119-r9-efficiency-of-records-only-and-stopping-count-designs-derived-here-asymptotic"><span class="tocnumber">11.9</span> 11.9 R9: efficiency of records-only and stopping-count designs (derived here, asymptotic)</a></li><li><a href="#1110-r10-indistinguishability-radius-repository-proposition-b"><span class="tocnumber">11.10</span> 11.10 R10: indistinguishability radius (repository: Proposition B)</a></li></ol></li></ol></div>
+<p>This document states and proves every result the library implements. It covers the results of Goel and Kumar that are correct, the corrected forms of those that are not, and the new results found during the review (Propositions A, A′ and B, Corollaries C and D). Wherever a result is checked numerically, the check identifier (C1–C24) refers to <code>docs/verification.md</code>, and the code location is given.</p>
+<p>Equation numbers such as (2.1) or (5.3) are the paper's <strong>printed</strong> numbers. The LaTeX labels in the source differ; <code>docs/corrections.md</code> §0 has the table of labels.</p>
+<hr />
+<h2 id="1-setting-and-notation">1. Setting and notation</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F, F̄ = 1 − F, f</td>
+<td>parent distribution, survival function and density (F continuous)</td>
+</tr>
+<tr>
+<td>Λ(x) = −ln F̄(x)</td>
+<td>cumulative hazard of the parent; λ_F = f/F̄ is its hazard rate</td>
+</tr>
+<tr>
+<td>X_{n,k}</td>
+<td>nth upper k-record value of an i.i.d. sequence from F</td>
+</tr>
+<tr>
+<td>f_{n,k}, F̄_{n,k}</td>
+<td>density and survival function of X_{n,k}</td>
+</tr>
+<tr>
+<td>Γ(a, s) = ∫ₛ^∞ u^{a−1}e^{−u} du</td>
+<td>upper incomplete gamma function (unregularised)</td>
+</tr>
+<tr>
+<td>γ(a, s) = Γ(a) − Γ(a, s)</td>
+<td>lower incomplete gamma function</td>
+</tr>
+<tr>
+<td>J_a(s) = ∫ₛ^∞ u^{a−1}e^{−u} ln u du</td>
+<td>equal to ∂Γ(b, s)/∂b at b = a</td>
+</tr>
+<tr>
+<td>L_a(s) = ∫₀ˢ u^{a−1}e^{−u} ln u du</td>
+<td>equal to ∂γ(b, s)/∂b at b = a</td>
+</tr>
+<tr>
+<td>ψ</td>
+<td>digamma function; γ_E = 0.5772… is Euler's constant</td>
+</tr>
+<tr>
+<td>h_a(s) = s^{a−1}e^{−s}/Γ(a, s)</td>
+<td>hazard rate of Gamma(a, 1)</td>
+</tr>
+<tr>
+<td>ρ_a(s) = s^{a−1}e^{−s}/γ(a, s)</td>
+<td>reverse hazard rate of Gamma(a, 1)</td>
+</tr>
+<tr>
+<td>λ_{n,k} = f_{n,k}/F̄_{n,k}, r_{n,k} = f_{n,k}/F_{n,k}</td>
+<td>hazard and reverse hazard rates of X_{n,k}</td>
+</tr>
+<tr>
+<td>d = n − m</td>
+<td></td>
+</tr>
+<tr>
+<td>s = s(t) = −k ln F̄(t) = kΛ(t)</td>
+<td>the gamma-scale point of t</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The paper's measures:</strong></p>
+<ul>
+<li><strong>Residual measure (2.1):</strong>
+  H(t) = H(f_{n,k}/f_{m,k}; t) = ∫ₜ^∞ (f_{n,k}/F̄_{n,k}(t)) ln[(f_{n,k}(x)/F̄_{n,k}(t)) / (f_{m,k}(x)/F̄_{m,k}(t))] dx.</li>
+<li><strong>Past-lifetime measure H̄(t):</strong> the same integral over (0, t), with F_{n,k}(t) and F_{m,k}(t) in place of F̄_{n,k}(t) and F̄_{m,k}(t).</li>
+<li><strong>Unconditional divergence:</strong> H_tot = H(f_{n,k}/f_{m,k}).</li>
+<li><strong>k-versus-l measure:</strong> H(f_{n,k}/f_{n,l}; t), the residual measure between the nth k-record and the nth l-record.</li>
+</ul>
+<p><strong>Record laws.</strong>
+- Upper k-records (paper (1.4)): f_{n,k}(x) = kⁿ/Γ(n) · Λ(x)^{n−1} F̄(x)^{k−1} f(x).
+- Lower k-records (paper (1.5)): the same with −ln F in place of Λ and F in place of F̄.</p>
+<p>The orders n, m and the parameters k, l are positive integers in the record model. Every formula below holds for real n, m, k, l &gt; 0, and the library accepts real values.</p>
+<hr />
+<h2 id="2-proposition-a-reduction-to-the-gamma-scale">2. Proposition A: reduction to the gamma scale</h2>
+<p><strong>Lemma 2.1 (gamma representation).</strong> U = kΛ(X_{n,k}) has the Gamma(n, 1) law. Consequently F̄_{n,k}(t) = Γ(n, kΛ(t))/Γ(n).</p>
+<p><em>Proof.</em> Take the density (1.4) and substitute u = kΛ(x). Then du = k f(x)/F̄(x) dx and F̄(x)^k = e^{−u}, so</p>
+<p>f_{n,k}(x) dx = (1/Γ(n)) (kΛ)^{n−1} F̄^k · (k f/F̄) dx = u^{n−1}e^{−u}/Γ(n) du.</p>
+<p>Intervals on which F is flat carry no mass under F, and they carry none under f_{n,k} either. The substitution is therefore one-to-one on a set of full measure. Integrating the density over (t, ∞) gives the survival function. ∎</p>
+<p>This is the classical representation: X_{n,k} has the law of Λ⁻¹(G/k) with G ~ Gamma(n, 1). The library uses it as its sampler (<code>KRecord.sample</code>). Check C1 tests it against a simulation of the record definition (<code>_direct.simulate_upper_records</code>, <code>simulate_lower_records</code>).</p>
+<p><strong>Proposition A.</strong> For every continuous F, every n, m, k &gt; 0 and every t with F̄(t) &gt; 0,</p>
+<p>H(t) = D_{n,m}(s), with s = −k ln F̄(t), where</p>
+<p><strong>D_{n,m}(s) = ln[Γ(m, s)/Γ(n, s)] + (n − m) J_n(s)/Γ(n, s).</strong></p>
+<p>D_{n,m}(s) is the Kullback–Leibler divergence between Gamma(n, 1) and Gamma(m, 1), both left-truncated at s.</p>
+<p><em>Proof.</em>
+1. By Lemma 2.1, the map x ↦ u = kΛ(x) sends both X_{n,k} and X_{m,k} to gamma variables, U_n ~ Gamma(n, 1) and U_m ~ Gamma(m, 1). The map is the same for both, because it depends only on F and k.
+2. The event {X &gt; t} coincides, up to a null set, with {U &gt; s}.
+3. The residual laws are the laws given the event, so they map to the truncated laws of U_n and U_m given U &gt; s.
+4. KL divergence is invariant under a common bijection of the sample space. Here the bijection is the restriction of the map to the support, which is strictly increasing there.
+5. Hence H(t) is the divergence between the truncated gammas. With g_a(u) = u^{a−1}e^{−u}, it equals</p>
+<p>E[ ln( (g_n(U)/Γ(n, s)) / (g_m(U)/Γ(m, s)) ) | U &gt; s ] = ln[Γ(m, s)/Γ(n, s)] + (n − m) E[ln U | U &gt; s],</p>
+<p>where U ~ Gamma(n, 1). Finally, E[ln U | U &gt; s] = J_n(s)/Γ(n, s). ∎</p>
+<p>The paper's Lemma 4.1 (line 316) is this formula with Γ(m) F̄_{m,k}(t) written for Γ(m, s); it is correct.
+- <strong>Checks:</strong> C2 (42 cases; direct integration in x agrees to better than 10⁻³⁰) and <code>tests/test_measures.py::test_proposition_A_residual</code>.
+- <strong>Code:</strong> <code>divergence.D</code> is D_{n,m}, and <code>measures.residual_kl</code> composes it with <code>Parent.s_of_t</code>.</p>
+<p><strong>Consequences.</strong></p>
+<p><strong>(a) Distribution-free in s.</strong>
+- H depends on F only through F̄(t).
+- It depends on k and F only through the product kΛ(t).
+- If k is unknown, H determines only F̄(t)^k.
+- Figure <code>fig_collapse.png</code> shows H(t) for five parents. Against t the curves differ; against s they lie on the single curve D_{3,1}.</p>
+<figure><img src="../results/figures/fig_collapse.png" alt="H(t) for five parents with (n, m, k) = (3, 1, 2): against t the curves differ; against s = −k ln F̄(t) they lie on D_3,1(s)." loading="lazy"><figcaption>H(t) for five parents with (n, m, k) = (3, 1, 2): against t the curves differ; against s = −k ln F̄(t) they lie on D_3,1(s).</figcaption></figure>
+<p><strong>(b) Unconditional divergence.</strong> At s = 0 the truncation is void, and</p>
+<p>H_tot = D_{n,m}(0) = ln Γ(m) − ln Γ(n) + (n − m) ψ(n),</p>
+<p>using E ln U = ψ(n). This is free of k and of F.
+- For n = m + 1 it equals ψ(m + 1) − ln m, which is K(f_{m+1,k} ‖ f_{m,k}) for two consecutive upper k-records. Ahmadi and Mohtashami Borzadaran (2013, p. 7) give the same expression, K(f_{m+1,k} ‖ f_{m,k}) = ψ(m + 1) − log m, for consecutive upper k-records (checked against the paper's text on 3 December 2026; decision D5).
+- Values: 1.15242148964 for (3, 1), and 1 − γ_E = 0.4227843351 for (2, 1) (C11, C14).
+- Code: <code>total_kl</code>.</p>
+<p><strong>(c) The k-versus-l measure.</strong> With s = −k ln F̄(t), the nth l-record satisfies −k ln F̄(X_{n,l}) = (k/l) G′ with G′ ~ Gamma(n, 1). On the k-scale it is therefore Gamma(n) with rate r = l/k. The same computation as in the proof gives</p>
+<p>H(f_{n,k}/f_{n,l}; t) = ln[Γ(n, rs)/Γ(n, s)] − n ln r + (r − 1) Γ(n+1, s)/Γ(n, s),</p>
+<p>since E[U | U &gt; s] = Γ(n+1, s)/Γ(n, s). This is the paper's Lemma 4.2, (4.3), written on the gamma scale; Lemma 4.2 is correct.
+- <strong>Limits:</strong> n(r − 1 − ln r) at s = 0, and r − 1 − ln r as s → ∞. For n = 1 the value is r − 1 − ln r = ln(k/l) + l/k − 1 for every s. This is the proportional-hazards case: the first k-record has hazard kλ_F. For k = 2 and l = 5 the value is 0.583709268126 (C13).
+- <strong>Checks:</strong> C4, C17. <strong>Code:</strong> <code>D_kvl</code>, <code>k_vs_l_kl</code>.</p>
+<p><strong>(d) Past-lifetime measure.</strong> By the same argument on {U &lt; s},</p>
+<p>H̄(t) = D̄_{n,m}(s) = ln[γ(m, s)/γ(n, s)] + (n − m) L_n(s)/γ(n, s).</p>
+<ul>
+<li><strong>Limits.</strong> As s → 0, write U = sW, with W ~ Beta(n, 1) in the limit. Then D̄ tends to KL(Beta(n, 1) ‖ Beta(m, 1)) = ln(n/m) + m/n − 1, which is 0.431945622 for (3, 1). As s → ∞, D̄ tends to H_tot.</li>
+<li><strong>Checks:</strong> C15, C22. <strong>Code:</strong> <code>D_past</code>, <code>past_kl</code>.</li>
+</ul>
+<p><strong>(e) Property 2 of the paper follows at once.</strong> Let Y = φ(X) with φ strictly increasing. Then Ḡ(y) = F̄(φ⁻¹(y)), so the s of Y at t equals the s of X at φ⁻¹(t). Differentiability of φ is not needed. <strong>Check:</strong> C7, using X ~ Exp(1) and Y = X², which is Weibull(1/2).</p>
+<p><strong>(f) Decomposition (4.6).</strong> It is the chain rule for KL divergence applied to the partition {X ≤ t}, {X &gt; t}, for t with 0 &lt; F_{n,k}(t), F_{m,k}(t) &lt; 1 (so that the past and residual laws exist):</p>
+<p>H_tot = F_{n,k} H̄ + F_{n,k} ln(F_{n,k}/F_{m,k}) + F̄_{n,k} H + F̄_{n,k} ln(F̄_{n,k}/F̄_{m,k}).</p>
+<p>It is correct (C11). <strong>Code:</strong> <code>paper.eq_4_6</code>.</p>
+<hr />
+<h2 id="3-proposition-a-lower-records">3. Proposition A′: lower records</h2>
+<p>For lower k-records, put u = −k ln F(x). Then −k ln F(X^L_{n,k}) ~ Gamma(n, 1), by the proof of Lemma 2.1 with F in place of F̄. Since u is <em>decreasing</em> in x:
+- the event {X &gt; t} becomes {U &lt; u(t)};
+- the event {X &lt; t} becomes {U &gt; u(t)}.</p>
+<p><strong>Proposition A′.</strong> For lower k-records, the residual measure at t equals D̄_{n,m}(u(t)), and the past measure equals D_{n,m}(u(t)), with u(t) = −k ln F(t).</p>
+<p>The proof is that of Proposition A with the inequality reversed. It is checked by direct integration in <code>tests/test_measures.py::test_lower_record_duality</code>.</p>
+<p>The paper defines the lower-record density (1.5) but never uses it. The library implements lower records for their density, survival function and sampler (<code>KRecord(kind="lower")</code>). The paper's measures are upper-record measures, and the library's measure functions are upper-record only.</p>
+<hr />
+<h2 id="4-proposition-b-monotonicity-in-t-and-the-large-s-expansion">4. Proposition B: monotonicity in t, and the large-s expansion</h2>
+<p><strong>Proposition B.</strong> Let n, m &gt; 0 with n ≠ m. Then D_{n,m}(s) is strictly decreasing on [0, ∞). It falls from H_tot at s = 0 to 0 as s → ∞. Consequently H(t) is non-increasing in t, and strictly decreasing wherever F̄ is strictly decreasing.</p>
+<p><em>Proof.</em></p>
+<p><strong>Step 1: centred cumulant form.</strong> Let U ~ Gamma(n, 1). Let X_s be the law of ln U given U &gt; s, and X_0 that of ln U. The density ratio of the two truncated gammas is proportional to u^{m−n} = e^{−d ln u}. Hence</p>
+<p>D_{n,m}(s) = d E[X_s] + ln E[e^{−d X_s}] = ln E exp(−d (X_s − E X_s)).</p>
+<p>These expectations are finite:
+- for s &gt; 0, because e^{−dX} = U^{−d} with U &gt; s &gt; 0, and U has all moments;
+- for s = 0, because E U^{−d} = Γ(m)/Γ(n) &lt; ∞ when m &gt; 0.</p>
+<p>Step 4 below also uses E|g′(A) B| &lt; ∞ and E|φ(Y)| &lt; ∞ for g(x) = e^{−dx}; these hold for the same reason, since every moment of U and of U^{−d} is finite under the truncated gamma laws (the Lean formalisation in <code>crosscheck/lean/</code> states them as hypotheses).</p>
+<p><strong>Step 2: log-concavity.</strong> ln U has density proportional to exp(n x − eˣ). Its log has second derivative −eˣ &lt; 0, so it is strictly log-concave. A strictly log-concave density has a strictly increasing hazard rate, h(x) = f(x)/(1 − F(x)).</p>
+<p><strong>Step 3: dispersive order.</strong> Truncation at a = ln s does not change the hazard rate on (a, ∞). Let Q_s be the quantile function of X_s, and let p ∈ (0, 1). Differentiating 1 − F_s(Q_s(p)) = 1 − p gives</p>
+<p>dQ_s/dp = 1 / [(1 − p) h(Q_s(p))].</p>
+<p>For s &lt; s′, the law X_{s′} is X truncated at a larger point, so Q_{s′}(p) &gt; Q_s(p) for every p. Since h is strictly increasing, dQ_{s′}/dp &lt; dQ_s/dp. This means X_{s′} precedes X_s in the dispersive order. Equivalently, X_s has the law of φ(X_{s′}), where φ = Q_s ∘ Q_{s′}⁻¹ has φ′ &gt; 1, so φ(x) − x is strictly increasing on the support (ln s′, ∞) of X_{s′}, where φ is defined.</p>
+<p><strong>Step 4: Chebyshev's covariance inequality.</strong>
+- Let Y ~ X_{s′}, and put A = Y − E Y and B = φ(Y) − Y − E[φ(Y) − Y].
+- Then A + B = φ(Y) − E φ(Y), which has the law of X_s − E X_s.
+- For a convex g, the tangent inequality g(A + B) ≥ g(A) + g′(A) B holds. Since E B = 0, taking expectations gives</p>
+<p>E g(A + B) ≥ E g(A) + Cov(g′(A), B).</p>
+<ul>
+<li>g′(A) and B are non-decreasing functions of the single variable Y, so their covariance is non-negative (Chebyshev).</li>
+<li>If g is strictly convex, the tangent inequality is strict wherever B ≠ 0. B is non-degenerate because φ(y) − y is strictly increasing and Y is non-degenerate. Hence E g(A + B) &gt; E g(A).</li>
+</ul>
+<p><strong>Step 5.</strong> Take g(x) = e^{−dx}, which is strictly convex for d ≠ 0. Step 4 gives E exp(−d(X_s − EX_s)) &gt; E exp(−d(X_{s′} − EX_{s′})), that is, D(s) &gt; D(s′). This holds for either sign of d, and for s = 0 as well, since Step 3 holds with X_0 untruncated.</p>
+<p><strong>Step 6: limits.</strong> D(0) = H_tot by §2(b). D(s) → 0 by the expansion below. ∎</p>
+<p><strong>Remark (strict derivative).</strong> D is smooth, and Proposition B gives D′ ≤ 0. The stronger statement <strong>D′(s) &lt; 0 for every s &gt; 0</strong> follows from the infinitesimal form of Step 4.
+- Take s′ = s + ε and write a = ln s.
+- The truncated distribution function satisfies ∂F_a(y)/∂a = −h(a)(1 − F_a(y)).
+- Hence ∂φ_ε(y)/∂ε at ε = 0 equals −h(a)/(s h(y)). So B_ε/ε → β(Y) = −h(ln s)/(s h(Y)) + const, which is strictly increasing in Y because h is.
+- Step 4 gives D(s) − D(s + ε) ≥ ln(1 + Cov(g′(A_ε), B_ε)/E g(A_ε)).
+- Dividing by ε and letting ε → 0 gives −D′(s) ≥ Cov(g′(A₀), β(Y₀))/E g(A₀) &gt; 0. The limit is justified by dominated convergence, using the gamma moment bounds of Step 1.
+- The covariance of two strictly increasing functions of a non-degenerate variable is strictly positive.</p>
+<p>Corollary C does not need this remark. Corollary D needs only D′ ≤ 0, which follows from Proposition B. Check C6 found no violation of D′ &lt; 0 at 6000 points (30 pairs, 200 points for s in [10⁻⁴, 10⁴]).</p>
+<p><strong>Derivative formula.</strong>
+1. Differentiate the closed form, using
+   - d ln Γ(a, s)/ds = −h_a(s);
+   - dJ_n/ds = −s^{n−1}e^{−s} ln s;
+   - d(J_n/Γ(n, s))/ds = h_n(s)(μ(s) − ln s), where μ(s) = E[ln U | U &gt; s].</p>
+<p>This gives D′ = h_n − h_m + d h_n (μ − ln s).
+2. From the closed form, d(μ − ln s) = D − ln[s^{d} Γ(m, s)/Γ(n, s)] = D + ln r, with r = h_m/h_n.
+3. Substituting,</p>
+<p><strong>D′(s) = h_n(s) [D(s) − (r − 1 − ln r)], r = h_m(s)/h_n(s).</strong></p>
+<p>On the t-scale this reads H′(t) = λ_{n,k}[H(t) − (ρ − 1 − ln ρ)] with ρ = λ_{m,k}/λ_{n,k}, because λ_{a,k}(t) = kλ_F(t) h_a(s). This is the first-derivative identity in the paper's proof of Theorem 2.2 (lines 201–202); it is correct (C5).</p>
+<p><strong>Right limit at s = 0.</strong> As s → 0, h_a(s) ~ s^{a−1}/Γ(a), μ → ψ(n), and h_n ln s → 0 for n &gt; 1. Hence:
+- D′(0+) = 0 if n, m &gt; 1;
+- D′(0+) = −1 if m = 1 &lt; n;
+- D′(0+) = −∞ otherwise.</p>
+<p>Check C23 gives D′(10⁻⁶) = −9.9999113 × 10⁻⁷ for (3, 2), −1.0 for (3, 1) and −25.476618 for (1, 3). <strong>Code:</strong> <code>D_prime</code>, <code>residual_kl_derivative</code>.</p>
+<p><strong>Large-s expansion.</strong>
+- Write ε = 1/s and V = U − s given U &gt; s. V has density proportional to w(v) = (1 + εv)^{n−1} e^{−v} on (0, ∞), and X_s = ln s + ln(1 + εV). By Step 1,</p>
+<p>D = ln E[(1 + εV)^{−d}] + d E[ln(1 + εV)].</p>
+<ul>
+<li>Expand (1 + εv)^{n−1} as a binomial series and integrate term by term against e^{−v}. This gives the moments of V as formal power series in ε:</li>
+</ul>
+<p>E[V^j] = Σ_i C(n−1, i) εⁱ (i + j)! / Σ_i C(n−1, i) εⁱ i!.</p>
+<ul>
+<li>Substituting these into the binomial series of (1 + εV)^{−d} and the logarithmic series of ln(1 + εV), and taking the logarithm of a power series with constant term 1, gives D = Σ_{j≥2} c_j(n, m) ε^j.</li>
+<li>The first two coefficients are</li>
+</ul>
+<p><strong>c₂ = d²/2, c₃ = d²(n − 3) − d³/3,</strong></p>
+<p>so D = d²/(2s²) + [d²(n − 3) − d³/3]/s³ + O(s⁻⁴).
+- The moments grow factorially, so the series is asymptotic, not convergent.
+- The library computes c₀, …, c₁₂ exactly for each (n, m) by this power-series arithmetic at 60 digits (<code>divergence.asymptotic_coeffs</code>). Example: (n, m) = (2, 1) gives 1/2, −4/3, 13/4, −46/5, ….
+- The series is used only beyond the point where its last two kept terms fall below 10⁻¹⁵ of the leading term (<code>asymptotic_threshold</code>).
+- <strong>Checks:</strong> C6 and C19; <code>tests/test_divergence.py::test_asymptotic_coefficients_exact</code> and <code>test_asymptotic_series_against_mp</code>.
+- Figure <code>fig_D_curves.png</code> shows D_{n,m}(s) for five pairs, from H_tot at s = 0 to the d²/(2s²) law at large s.</p>
+<figure><img src="../results/figures/fig_D_curves.png" alt="D_n,m(s) for (2, 1), (3, 1), (5, 2), (1, 3) and (2, 5)." loading="lazy"><figcaption>D_n,m(s) for (2, 1), (3, 1), (5, 2), (1, 3) and (2, 5).</figcaption></figure>
+<hr />
+<h2 id="5-corollary-c-characterisation-by-inversion-replaces-theorem-22s-proof">5. Corollary C: characterisation by inversion (replaces Theorem 2.2's proof)</h2>
+<p><strong>Corollary C.</strong> Let F be continuous. Let n ≠ m and k be known, and suppose H(t) is known for t in the interior of the support. Then</p>
+<p>F̄(t) = exp(−D_{n,m}⁻¹(H(t))/k),</p>
+<p>so H determines F.</p>
+<p><em>Proof.</em> By Proposition B, D_{n,m} is a continuous strictly decreasing bijection from [0, ∞) onto (0, H_tot]. By Proposition A, H(t) = D_{n,m}(kΛ(t)). So Λ(t) = D⁻¹(H(t))/k, and Λ determines F. ∎</p>
+<p>This needs no smoothness of F beyond continuity, and no Lipschitz condition.</p>
+<p><strong>Conditioning.</strong>
+1. F̄ = e^{−s/k} gives dF̄/ds = −F̄/k, and ds/dh = 1/D′(s).
+2. Hence the relative condition number of the map h ↦ F̄ is</p>
+<p><strong>κ = |d ln F̄ / d ln h| = h / (k |D′(s)|).</strong></p>
+<ol start="3">
+<li>Near s = 0 with min(n, m) ≥ 2, D′(0+) = 0 and κ is unbounded. For (n, m, k) = (3, 2, 1), κ = 2.3 × 10⁶ at s = 10⁻⁷ (<code>results/dev_measurements.csv</code>).</li>
+<li>In the far tail, κ ≈ s/(2k) grows only linearly.</li>
+</ol>
+<p><strong>Code.</strong> <code>invert_D</code> and <code>recover_survival</code>.
+- The bracket is seeded with s₀ = |d|/√(2h), from the leading asymptotic term, and widened geometrically; <code>s_cap</code> bounds the widening only.
+- A <code>ConditioningWarning</code> is issued when κ &gt; 10⁶.
+- Check C6 inverts D for a Weibull parent with a 30-digit root find on the mp backend (<code>mpmath.findroot</code>) and recovers F̄ with error below 10⁻³⁰. The double-precision <code>invert_D</code> is tested separately, by <code>tests/test_bounds_inversion_estimation.py::test_inversion_round_trip</code> (tolerance 10⁻¹³ max(κ, 1)) and <code>test_invert_D_near_cap</code>.</p>
+<p><strong>Why the paper's proof fails</strong> (details in <code>docs/corrections.md</code> §2):
+- It treats c(t) = λ_{n,k}/λ_{m,k} as known and common to the two candidate distributions. In fact c(t) is a function of the unknown F through s(t). Showing that c is common requires that H determine s, which is the injectivity of D, the statement to be proved.
+- The printed c(t), the bracket in (2.5) and the printed f(t, y) are also wrong.</p>
+<hr />
+<h2 id="6-corrected-bounds-and-corollary-d">6. Corrected bounds and Corollary D</h2>
+<p>All the bounds below hold for every continuous F. None of them needs a condition on the shape of f.</p>
+<p><strong>Monotone likelihood ratio.</strong> By (5.2), f_{n,k}(x)/f_{m,k}(x) = k^{n−m} Γ(m)/Γ(n) · Λ(x)^{n−m}.
+- This is increasing in x for n &gt; m, and decreasing for n &lt; m, whatever f is.
+- The paper's "if f is increasing" hypothesis is therefore superfluous. Its proof never uses it.</p>
+<p><strong>Bound 1, corrected.</strong> Write the residual measure as the expectation, under the residual law of X_{n,k}, of ln[f_{n,k}(X)/f_{m,k}(X)] + ln[F̄_{m,k}(t)/F̄_{n,k}(t)].
+- For n &lt; m the ratio is at most its value at t, so</p>
+<p><strong>H(t) ≤ ln[λ_{n,k}(t)/λ_{m,k}(t)] (n &lt; m),</strong></p>
+<p>with a positive right side.
+- For n &gt; m the inequality reverses: H(t) ≥ ln(λ_{n,k}/λ_{m,k}). But here ln(λ_{n,k}/λ_{m,k}) = ln[s^{n−m}Γ(m, s)/Γ(n, s)] ≤ 0, because Γ(n, s) ≥ s^{n−m}Γ(m, s). So this bound is weaker than H ≥ 0.
+- The paper's "reversed for decreasing f" clause is false. For the exponential with rate 1.5, n = 3, m = 1, k = 2, H = 0.6613224 at t = 0.2, against a claimed upper bound of −2.2914118 (C9).
+- <strong>Code:</strong> <code>residual_hazard_bound</code>.</p>
+<p><strong>Bound 2, corrected.</strong> On (0, t) the same ratio is at most its value at t when n &gt; m, so</p>
+<p><strong>H̄(t) ≤ ln[r_{n,k}(t)/r_{m,k}(t)] (n &gt; m),</strong></p>
+<p>with r_{n,k}/r_{m,k} = s^{n−m} γ(m, s)/γ(n, s). The paper omits n &gt; m and imposes an unneeded condition on f. Its reversed claim is false: for the exponential with rate 1.5, n = 3, m = 1, k = 2 and t = 0.7, H̄ = 0.71545034 while the claimed lower bound is 1.7088682 (C10). <strong>Code:</strong> <code>past_reverse_hazard_bound</code>.</p>
+<p><strong>Corollary D (new).</strong>
+- By Proposition B, D′ ≤ 0. The derivative formula then gives D(s) ≤ r − 1 − ln r. On the t-scale,</p>
+<p><strong>H(t) ≤ ρ − 1 − ln ρ, with ρ = λ_{m,k}(t)/λ_{n,k}(t), for every n ≠ m and every t with 0 &lt; F̄(t) &lt; 1 and f(t) &gt; 0</strong> (so that s &gt; 0 and λ_F(t) &gt; 0; at s = 0 the ratio of the gamma hazards is 0/0, 0 or ∞).</p>
+<ul>
+<li>For n &lt; m we have ρ &lt; 1, and ρ − 1 − ln ρ &lt; −ln ρ, so Corollary D is sharper than Bound 1.</li>
+<li>For n &gt; m it is the only informative upper bound, since Bound 1 is then vacuous.</li>
+<li>Figure <code>fig_bounds.png</code> shows both cases. <strong>Code:</strong> <code>residual_derivative_bound</code>.</li>
+</ul>
+<figure><img src="../results/figures/fig_bounds.png" alt="The residual measure H(t) with its corrected bounds for n &lt; m and for n &gt; m (exponential(1.5) parent, k = 2)." loading="lazy"><figcaption>The residual measure H(t) with its corrected bounds for n &lt; m and for n &gt; m (exponential(1.5) parent, k = 2).</figcaption></figure>
+<p><strong>Bound 3 is false and should be replaced by the exact value.</strong>
+- The paper claims H_tot ≤ ln(f_{n,k}(t)/f_{m,k}(t)) if f is increasing, with the reverse if f is decreasing.
+- But H_tot is a constant (§2(b)), while ln(f_{n,k}/f_{m,k}) = ln Γ(m) − ln Γ(n) + (n − m) ln s takes every real value as t varies.
+- For n &gt; m, comparing with H_tot = ln Γ(m) − ln Γ(n) + d ψ(n) shows that the "≤" form holds <strong>exactly when s ≥ e^{ψ(n)}</strong>.
+- The threshold is 1.5262051 for n = 2, 2.5162868 for n = 3 and 4.5091906 for n = 5 (C16).
+- The proof fails because it substitutes the lower bound (5.1) for H into the term +F̄_{n,k}H of (4.6) while deriving an upper bound.</p>
+<hr />
+<h2 id="7-corrected-properties-13">7. Corrected Properties 1–3</h2>
+<p><strong>Property 1 (positivity).</strong>
+- H(t) ≥ 0, with equality if and only if the two residual densities coincide on (t, ∞).
+- For k-records, f_{n,k}/f_{m,k} ∝ Λ^{n−m} is not constant on (t, ∞) when n ≠ m and F̄(t) &gt; 0.
+- Hence H(t) &gt; 0 if and only if n ≠ m. By Proposition B, H &gt; 0 is immediate anyway.</p>
+<p><strong>Property 2 (monotone transformations).</strong> This is correct, and it follows from Proposition A (§2(e)). In the paper's proof, line 263 should read g(y) = f(φ⁻¹(y))/φ′(φ⁻¹(y)).</p>
+<p><strong>Property 3, corrected.</strong> The paper states it with reverse hazard rates (line 273). In that form it is false:
+- Take n₁ = 2 and n₂ = n₃ = 1. Hypothesis (a) holds, because f_{2,k}/f_{1,k} ∝ Λ is increasing.
+- Hypothesis (b) holds, because reverse hazard rates of k-records increase with n: X_{n,k} ≤_lr X_{n+1,k}.
+- But the conclusion H(f_{2,k}/f_{1,k}) ≤ 0 contradicts Property 1.
+- A counterexample with distinct indices is (3, 2, 1): D_{3,1}(1) = 0.4676399774 &gt; D_{2,1}(1) = 0.1050265006 (C21).</p>
+<p>With <strong>hazard rates</strong> the property holds. The proof:
+1. Split ln(f₂ᵗ/f₃ᵗ) = ln(f₁ᵗ/f₃ᵗ) + ln(f₂ᵗ/f₁ᵗ). Taking the expectation under f₂ᵗ gives H(f_{n₂,k}/f_{n₃,k}; t) = E₂[ln(f₁ᵗ/f₃ᵗ)] + H(f_{n₂,k}/f_{n₁,k}; t).
+2. Drop the second term, which is ≥ 0.
+3. Hypothesis (b) with hazard rates makes the residual law of X_{n₂,k} stochastically larger than that of X_{n₁,k}. By (a), ln(f₁ᵗ/f₃ᵗ) is increasing, so E₂[ln(f₁ᵗ/f₃ᵗ)] ≥ E₁[ln(f₁ᵗ/f₃ᵗ)] = H(f_{n₁,k}/f_{n₃,k}; t). ∎</p>
+<p>Inside the k-record family the hypotheses are an index order:
+- (a) holds if and only if n₁ ≥ n₃;
+- λ_{n,k} decreases in n, so (b) holds if and only if n₂ ≥ n₁.</p>
+<p>The corrected property therefore says that <strong>D_{n,n₃}(s) is non-decreasing in n for n ≥ n₃</strong> (C8). <strong>Code:</strong> <code>paper.property3_claim</code>.</p>
+<hr />
+<h2 id="8-remark-41-42-example-41-44-and-example-42">8. Remark 4.1, (4.2), Example 4.1, (4.4) and Example 4.2</h2>
+<p>The paper writes "ν* ~ Γ(n; −k ln F̄(t))" (line 348), which does not define a distribution. Each of (4.2) and (4.4) holds under one reading of E(ln ν*), but no single reading makes both hold:
+- (4.2) holds when E(ln ν*) is the partial expectation J_n(s)/Γ(n);
+- (4.4) holds only when E(ln ν*) is the unnormalised J_n(s).</p>
+<p>The table in <code>docs/corrections.md</code> §6 gives the values under five readings; check C3 records four of them (the review script's four), and <code>tests/test_paper.py</code> asserts the fifth. The correct statement, in all three places, is</p>
+<p>H(t) = ln[Γ(m, s)/Γ(n, s)] + (n − m) E[ln V | V &gt; s], V ~ Gamma(n, 1).</p>
+<p><strong>Code:</strong> <code>paper.eq_4_2</code> and <code>paper.eq_4_4</code>, with <code>reading</code> ∈ {"partial", "conditional", "scale", "rate", "unnormalised"}.</p>
+<hr />
+<h2 id="9-the-examples-on-the-gamma-scale">9. The examples on the gamma scale</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Parent</th>
+<th>F̄(x)</th>
+<th>s(t)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exponential(a)</td>
+<td>e^{−ax}</td>
+<td>kat</td>
+</tr>
+<tr>
+<td>finite range(a, b), 0 ≤ t &lt; b</td>
+<td>(1 − x/b)^a</td>
+<td>−ka ln(1 − t/b)</td>
+</tr>
+<tr>
+<td>uniform(b)</td>
+<td>1 − x/b</td>
+<td>−k ln(1 − t/b)</td>
+</tr>
+<tr>
+<td>Weibull(c)</td>
+<td>exp(−x^c)</td>
+<td>kt^c</td>
+</tr>
+<tr>
+<td>f(x) = 2x on (0, 1]</td>
+<td>1 − x²</td>
+<td>−k ln(1 − t²)</td>
+</tr>
+</tbody>
+</table></div>
+<p>By Proposition A, every example of the paper is D_{n,m} evaluated at the s(t) of this table.</p>
+<p><strong>Example 5.1 (exponential).</strong>
+- The first display bounds H above by ln[(kat)^{n−m} Γ(m, s)/Γ(n, s)] = ln(λ_{n,k}/λ_{m,k}). For n &gt; m this right side is ≤ 0, so the display is false at every t (C12, C14).
+- The second display, H_tot ≥ ln[(kat)^{n−m}Γ(m)/Γ(n)], holds exactly when ln(kat) ≤ ψ(n). So it fails for t &gt; e^{ψ(n)}/(ka). For n = 2 and k = a = 1 the threshold is e^{1−γ_E} = 1.5262051.</p>
+<p><strong>Example 5.2 (f = 2x).</strong>
+- The first display is true but vacuous, since its right side is ≤ 0.
+- The second display holds exactly when s ≥ e^{ψ(n)}, that is, for t ≥ √(1 − exp(−e^{ψ(n)}/k)). For n = 2 and k = 1 it fails for t &lt; 0.88467002 (C14).</p>
+<p><strong>Code.</strong> <code>paper.example_5_1</code>, <code>paper.example_5_2</code> and <code>paper.example_thresholds</code>. Figure <code>fig_example_5_1.png</code> shows Example 5.1.</p>
+<figure><img src="../results/figures/fig_example_5_1.png" alt="Example 5.1: the printed bounds against the true values." loading="lazy"><figcaption>Example 5.1: the printed bounds against the true values.</figcaption></figure>
+<hr />
+<h2 id="10-the-plug-in-estimator-extension">10. The plug-in estimator (extension)</h2>
+<p>By Proposition A, H(t) depends on the data only through p = F̄(t).
+- From an i.i.d. sample of size N, the natural estimate is Ĥ = D(−k ln p̂), with p̂ = #{x_i &gt; t}/N.
+- The map p ↦ D(−k ln p) is increasing on [0, 1], because D is decreasing in s and s is decreasing in p.
+- Therefore the exact Clopper–Pearson interval [p_lo, p_hi] for p maps to an interval [D(−k ln p_lo), D(−k ln p_hi)] for H. Its coverage is at least the nominal level, because the event p ∈ [p_lo, p_hi] is the same event as H ∈ [D(−k ln p_lo), D(−k ln p_hi)].
+- The delta-method standard error |D′(ŝ)| k √((1 − p̂)/(N p̂)) is reported as auxiliary. It understates the uncertainty where D′ ≈ 0.</p>
+<p><code>tests/test_bounds_inversion_estimation.py::test_estimator_coverage</code> checks the coverage with 2000 seeded replications. <strong>Code:</strong> <code>estimate_residual_kl</code>.</p>
+<hr />
+<h2 id="11-the-applications-toolkit-mathematical-basis-r1r10">11. The applications toolkit: mathematical basis (R1–R10)</h2>
+<p>The subpackage <code>krecord_kl.apps</code> (<code>docs/apps.md</code>) rests on the statements below. Each carries a status:
+- <em>repository</em>: proved in §§2–10 and checked in <code>docs/verification.md</code>;
+- <em>classical</em>: a standard result, with a reference;
+- <em>derived here</em>: proved in this section. No literature search beyond the cited sources was made, so the label does not claim novelty.</p>
+<p>Propositions B′ (R5) and E (R6) were checked by a reviewer independent of the author before the case studies were scored on them. The verdict was "accept with minor revisions": no step was wrong, two steps of Proposition E had gaps, and references and definitions were missing; all ten findings were applied (<code>docs/reviews.md</code>, "Proof review of theory.md §11").</p>
+<p>"Checks: group …" refers to the independent values in <code>docs/designs/applications_design_checks.csv</code>, computed by <code>docs/designs/applications_design_checks.py</code> without the library.</p>
+<h3 id="111-r1-k-record-values-form-a-poisson-process-on-the-coordinate-scale-classical">11.1 R1: k-record values form a Poisson process on the coordinate scale (classical)</h3>
+<p>k-record values were defined, and their marginal laws derived, by Dziubdziela and Kopociński (1976, <em>Applicationes Mathematicae</em> 15, 187–190). For continuous F, the upper k-record values have the joint law of the ordinary upper records of the law with survival function F̄^k (Arnold, Balakrishnan and Nagaraja, <em>Records</em>, Wiley 1998, chapter on k-records). Hence kΛ(X_{1,k}) &lt; kΛ(X_{2,k}) &lt; … are the points of a unit-rate Poisson process on (0, ∞). Consequences:
+- the spacings, measured from 0, are i.i.d. Exp(1);
+- under a pass-t stopping rule, the number of k-record values at or below t is Poisson with mean s(t);
+- given the current k-record value x, the next one exceeds t &gt; x with probability (F̄(t)/F̄(x))^k.</p>
+<p>For lower records, −k ln F replaces kΛ. Record <em>times</em> are not those of the F̄^k process (R2).</p>
+<p><strong>Code and tests.</strong> <code>apps.sequences.simulate_sequences</code>, <code>apps.sequences.coordinate_spacings</code>, <code>apps.checks.spacing_test</code>; <code>tests/apps/test_sequences.py::test_simulated_spacings_and_counts</code>, <code>tests/apps/test_checks.py::test_spacing_test_size</code>.</p>
+<h3 id="112-r2-record-times-classical">11.2 R2: record times (classical)</h3>
+<p>Under i.i.d. continuous sampling, observation i &gt; k sets a new upper k-record value with probability k/i, independently over i (its relative rank among the first i observations is uniform and independent of the earlier ranks; Rényi 1962, <em>Annales scientifiques de l'Université de Clermont</em> 8, 7–13, for k = 1, and Arnold, Balakrishnan and Nagaraja 1998 for k-records); the first k-record value is set at observation k. The number of k-record values among N observations is therefore Poisson-binomial, with mean 1 + Σ_{i=k+1}^{N} k/i and variance Σ_{i=k+1}^{N} (k/i)(1 − k/i). The same holds for lower records and for the reversed series. The law is distribution-free; ties invalidate it, and the toolkit then uses permutation nulls with an explicit tie rule.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>N</th>
+<th>k = 1</th>
+<th>k = 2</th>
+<th>k = 3</th>
+<th>k = 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>51</td>
+<td>4.519</td>
+<td>7.038</td>
+<td>9.056</td>
+<td>12.18</td>
+</tr>
+<tr>
+<td>63</td>
+<td>4.728</td>
+<td>7.457</td>
+<td>9.685</td>
+<td>13.22</td>
+</tr>
+<tr>
+<td>100</td>
+<td>5.187</td>
+<td>8.375</td>
+<td>11.06</td>
+<td>15.52</td>
+</tr>
+<tr>
+<td>125</td>
+<td>5.410</td>
+<td>8.819</td>
+<td>11.73</td>
+<td>16.63</td>
+</tr>
+<tr>
+<td>2167</td>
+<td>8.259</td>
+<td>14.52</td>
+<td>20.28</td>
+<td>30.88</td>
+</tr>
+</tbody>
+</table></div>
+<p>A series of 100 annual maxima has about five ordinary records, so tests built on the records of one series have little power (case study 2, Figure 2.2).</p>
+<p><strong>Code and tests.</strong> <code>apps.sequences.expected_record_count</code>, <code>record_count_variance</code>, <code>record_count_pmf</code>; <code>apps.checks.record_count_test</code>, <code>record_count_orders</code>; <code>tests/apps/test_sequences.py::test_record_count_pmf_moments</code>, <code>::test_record_counts_against_design_checks</code>, <code>tests/apps/test_checks.py::test_record_count_exact_null_by_enumeration</code>.</p>
+<h3 id="113-r3-records-only-exact-conservative-interval-derived-here-from-r1">11.3 R3: records-only exact (conservative) interval (derived here, from R1)</h3>
+<p>Let R independent sequences from the same F each run under a <em>declared</em> pass-t stopping rule. By R1 the total count N_t of k-record values at or below t is Poisson(R·s(t)). The Garwood interval [L, U] for R·s (Garwood 1936, <em>Biometrika</em> 28, 437–442) gives [L/R, U/R] for s with coverage at least nominal (it is conservative because the count is discrete), and the interval for the measure maps the end points.</p>
+<p>The hypothesis is a property of the experiment, not of the data. A sequence observed for a fixed length that happened to pass t does not satisfy it: with k = 1, F̄(t) = 1/2 and length 2, the mean count among sequences that passed is exactly 1/3, against s = ln 2. The code therefore accepts only sequences whose stopping rule was declared, and refuses censored ones.</p>
+<p><strong>Code and tests.</strong> <code>apps.coords.coord_from_sequences</code>; <code>tests/apps/test_coords.py::test_pass_t_garwood_coverage</code>, <code>tests/apps/test_sequences.py::test_guard_counterexample_of_R3</code>, <code>::test_count_before_passing_refuses_censored_sequences</code>.</p>
+<h3 id="114-r4-orientation-repository-with-r5-and-r6">11.4 R4: orientation (repository, with R5 and R6)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Coordinate</th>
+<th>Measure</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>upper k-records, threshold t</td>
+<td>s = −k ln F̄(t)</td>
+<td>D_{n,m}(s), decreasing in s</td>
+<td>Proposition A</td>
+</tr>
+<tr>
+<td>lower k-records, threshold t</td>
+<td>u = −k ln F(t)</td>
+<td>D̄_{n,m}(u), increasing in u</td>
+<td>Proposition A′, R5</td>
+</tr>
+<tr>
+<td>largest claims of a Poisson(ν) period, retention t</td>
+<td>μ = νF̄(t)</td>
+<td>D̄_{r+1,r′+1}(μ)</td>
+<td>R6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every map is monotone, so intervals are mapped through their end points.</p>
+<p><strong>Tests.</strong> <code>tests/apps/test_transforms.py::test_upper_orientation_against_direct_integration</code>, <code>::test_lower_orientation_against_direct_integration</code>, <code>::test_poisson_orientation_against_direct_integration</code>, <code>::test_endpoint_maps_contain_grid_extremes</code>.</p>
+<h3 id="115-r5-proposition-b-derived-here-d-is-increasing">11.5 R5, Proposition B′ (derived here): D̄ is increasing</h3>
+<p>For n, m &gt; 0 with n ≠ m, D̄_{n,m}(u) is strictly increasing on (0, ∞), from ln(n/m) + m/n − 1 at 0+ to H_tot as u → ∞.</p>
+<p><em>Proof.</em> Let X = ln U with U ~ Gamma(n, 1); X is the log of the index-n variable.
+1. <strong>Reversed hazard.</strong> X has density f(x) = exp(nx − eˣ)/Γ(n). Let F_X be its distribution function and q = f/F_X its reversed hazard. (ln f)′(x) = n − eˣ is strictly decreasing, and f(y) → 0 as y → −∞. Hence f(x) = ∫_{−∞}^x (ln f)′(y) f(y) dy &gt; (ln f)′(x) F_X(x), that is, f(x)² &gt; f′(x) F_X(x). So q′ = (f′F_X − f²)/F_X² &lt; 0, and q is strictly decreasing. (Log-concavity alone gives only a non-increasing q; Bagnoli and Bergstrom 2005, <em>Economic Theory</em> 26, 445–469.)
+2. <strong>Centred form.</strong> For b = ln u, let X_b be X conditioned on X ≤ b. The density ratio of Gamma(m, 1) to Gamma(n, 1), both truncated to (0, u), is proportional to e^{−dX} with d = n − m. Hence D̄(u) = d E[X_b] + ln E[e^{−dX_b}] = ln E exp(−d(X_b − E X_b)). The expectations are finite: X_b ≤ b, and the density of X is O(e^{nx}) as x → −∞, so E|X_b| &lt; ∞; and E[U^{−d}; U &lt; u] = (1/Γ(n)) ∫₀^u v^{m−1}e^{−v} dv = γ(m, u)/Γ(n) &lt; ∞ for m &gt; 0.
+3. <strong>Dispersive order.</strong> The quantile function of X_b is Q_b(p) = F_X⁻¹(p F_X(b)). Differentiating F_X(Q_b(p)) = p F_X(b) gives dQ_b/dp = 1/(p·q(Q_b(p))).
+   - For b &lt; b′ we have Q_b(p) &lt; Q_{b′}(p) for every p in (0, 1).
+   - Since q is strictly decreasing, dQ_b/dp &lt; dQ_{b′}/dp.
+   - So X_{b′} has the law of φ(X_b), with φ = Q_{b′} ∘ Q_b⁻¹ and φ′ &gt; 1. In particular φ(x) − x is strictly increasing.
+4. <strong>Chebyshev step.</strong> This repeats <code>docs/theory.md</code> §4, step 4, with the roles of the two truncation points exchanged.
+   - Let Y ~ X_b, A = Y − E Y and B = φ(Y) − Y − E[φ(Y) − Y]. Then A + B has the law of X_{b′} − E X_{b′}.
+   - For g(x) = e^{−dx}, which is strictly convex since d ≠ 0, the tangent inequality g(A + B) ≥ g(A) + g′(A)B holds, with equality only where B = 0.
+   - B is bounded. By step 3, φ(x) − x is monotone on (−∞, b), with finite limits: (1/n) ln(F_X(b′)/F_X(b)) as x → −∞, because F_X(x) ~ e^{nx}/(nΓ(n)) there, and b′ − b as x → b. Since |g′| = |d| g, E|g′(A)B| ≤ |d| sup|B| E g(A), and E g(A) = e^{d E X_b} E[e^{−dX_b}] is finite by step 2. So every expectation below exists; in particular E|φ(Y)| = E|X_{b′}| &lt; ∞ by the remark in step 2, so B can be centred.
+   - Taking expectations, with E B = 0, gives E g(A + B) ≥ E g(A) + Cov(g′(A), B).
+   - g′ is increasing (g″ = d²e^{−dx} &gt; 0) and A is increasing in Y, so g′(A) is non-decreasing in Y. B is strictly increasing in Y. Chebyshev's covariance inequality therefore gives Cov(g′(A), B) ≥ 0.
+   - B is non-degenerate, so the tangent inequality is strict with positive probability, and E g(A + B) &gt; E g(A).
+   - That is, D̄(u′) &gt; D̄(u) for u′ &gt; u, for either sign of d.
+5. <strong>Limits.</strong> D̄(u) = ln[γ(m, u)/γ(n, u)] + d E[ln U | U &lt; u].
+   - As u → ∞, γ(a, u) → Γ(a) and, by dominated convergence, E[ln U | U &lt; u] → ψ(n). So D̄ → ln Γ(m) − ln Γ(n) + dψ(n) = H_tot.
+   - As u → 0, γ(a, u) = (u^a/a)(1 + O(u)), so ln[γ(m, u)/γ(n, u)] = −d ln u + ln(n/m) + O(u). Write E[ln U | U &lt; u] = ln u + E[ln W], with W = U/u given U &lt; u. W has density proportional to w^{n−1}e^{−uw} on (0, 1); for u ≤ 1 it is bounded by n e w^{n−1}, so by dominated convergence E[ln W] → ∫₀¹ n w^{n−1} ln w dw = −1/n.
+   - Hence D̄(u) → ln(n/m) − d/n = ln(n/m) + m/n − 1, which is KL(Beta(n, 1) ‖ Beta(m, 1)) (<code>docs/theory.md</code> §2(d)). ∎</p>
+<p>Check: on a 60-point grid of u in [10⁻⁴, 10³] for eight pairs, no decrease larger than 10⁻¹² occurred. The largest downward step, 1.377 × 10⁻¹⁴ (pair (2, 6)), is quadrature rounding where D̄ has reached H_tot. The end values match the limits. For (n, m) = (3, 1): D̄(10⁻⁴) = 0.431958 against the limit 0.431946, and D̄(10³) = 1.152421490 against H_tot = 1.152421490 (checks: group <code>dbar_monotone</code>).</p>
+<p>With R5, every map in the orientation table is monotone, so intervals are mapped through their end points. A regression test compares the end-point images with a 65-point grid (<code>tests/apps/test_transforms.py::test_endpoint_maps_contain_grid_extremes</code>).</p>
+<p><strong>Code and tests.</strong> <code>D_past</code>; <code>tests/apps/test_transforms.py::test_R5_monotonicity_grid</code>.</p>
+<h3 id="116-r6-proposition-e-order-statistics-of-a-poisson-number-of-claims-derived-here-classical-representation">11.6 R6, Proposition E: order statistics of a Poisson number of claims (derived here; classical representation)</h3>
+<p>Let a period have N ~ Poisson(ν) claims, with i.i.d. continuous sizes X₁, X₂, … from F, independent of N. Let X₍ⱼ₎ be the jth largest claim; it is undefined when N &lt; j, which happens with probability P(Poisson(ν) &lt; j). Let T(x) = νF̄(x), which is non-increasing and continuous, and let G₁ &lt; G₂ &lt; … be the cumulative sums of i.i.d. Exp(1) variables. The statements are for t with F̄(t) &gt; 0, so that μ(t) = T(t) &gt; 0.</p>
+<ol>
+<li><strong>Poisson-process representation.</strong> Since F is continuous, F̄(X_i) is uniform on (0, 1). The points T(X_i), i ≤ N, are therefore N i.i.d. uniform points on (0, ν) with N ~ Poisson(ν): a unit-rate Poisson process on (0, ν) (mapping and marking theorems), whose points in increasing order are G₁ &lt; G₂ &lt; … while G_j &lt; ν. Because T is non-increasing, the jth largest claim is mapped to the jth smallest point, up to the null event of ties: V_j := T(X₍ⱼ₎) = G_j on {N ≥ j} = {G_j &lt; ν}.</li>
+<li><strong>The conditioning event.</strong> If X₍ⱼ₎ ≤ t then V_j ≥ μ(t), and if X₍ⱼ₎ &gt; t then V_j ≤ μ(t), because T is non-increasing. Hence {V_j &lt; μ(t)} ⊆ {X₍ⱼ₎ &gt; t} ⊆ {V_j ≤ μ(t)}, and P(V_j = μ(t)) = 0 since G_j is continuous. So, up to a null event, {X₍ⱼ₎ &gt; t} = {G_j &lt; μ(t)}, with P(X₍ⱼ₎ &gt; t) = P(G_j &lt; μ(t)) = P(Poisson(μ(t)) ≥ j) &gt; 0, and on this event V_j has the law of G_j given G_j &lt; μ(t), that is Gamma(j, 1) truncated to (0, μ(t)).</li>
+<li><strong>Invariance of the divergence.</strong> By the change of variable v = νF̄(x) in the Gamma(j, 1) density, the law of X₍ⱼ₎ on {N ≥ j} has density ν^j F̄(x)^{j−1} e^{−νF̄(x)}/(j − 1)! with respect to dF, so it and its conditional law given X₍ⱼ₎ &gt; t are absolutely continuous with respect to F. The maximal intervals on which F̄ is constant are countable and F-null; off their union T is injective, and that union is null under both conditional laws. KL divergence is invariant under a common map that is injective and bimeasurable on a set of full measure under both laws. Hence the KL divergence between the laws of X₍ᵢ₎ and X₍ⱼ₎, each given that it exceeds t, equals that between Gamma(i, 1) and Gamma(j, 1) truncated to (0, μ(t)), which is D̄_{i,j}(μ(t)).</li>
+<li><strong>Simulation.</strong> By step 1, X₍ⱼ₎ = F̄⁻¹(G_j/ν) while G_j &lt; ν, with F̄⁻¹ the generalised inverse, so the top r + 1 claims of a period are simulated in O(r) operations.</li>
+</ol>
+<p>The ECOMOR retention of a treaty of order r is X₍ᵣ₊₁₎ (the treaty pays the excess of the r largest claims over the (r + 1)th; Thépaut 1950, <em>Bulletin Trimestriel de l'Institut des Actuaires Français</em> 49, 273–343). The KL divergence between the residual laws of the retentions of treaties r and r′ above t is therefore D̄_{r+1,r′+1}(μ(t)).</p>
+<p>Status: step 1 is the classical Poisson-process representation of the largest claims (Poisson–gamma duality and the mapping theorem); steps 2 and 3, as a statement about treaty retentions, are derived here.</p>
+<p>Checks (checks: group <code>simulation</code>):
+- <strong>Without truncation</strong> (ν = 30, Exp(1) claims, 20 000 periods): νF̄(X₍₂₎) had mean 2.008 (z = 0.81) and variance 1.978 (z = −0.69), against 2. νF̄(X₍₃₎) had mean 3.003 (z = 0.24) and variance 2.971 (z = −0.69), against 3.
+- <strong>On the conditioning event</strong>, which case study 3 uses (ν = 3, t = ln 3, so μ = 1; 20 000 periods with X₍₂₎ &gt; t):
+  - νF̄(X₍₂₎) had mean 0.6046, against 0.6078 for Gamma(2, 1) truncated to (0, 1) (z = −1.82);
+  - the Kolmogorov–Smirnov distance to that law was 0.008445, below the 5 % critical value 0.009603.</p>
+<p>Values of D̄_{r+1,r′+1}(μ) (checks: group <code>retention_kl</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Treaties (r, r′)</th>
+<th>μ = 0.5</th>
+<th>μ = 1</th>
+<th>μ = 2</th>
+<th>μ = 5</th>
+<th>μ = 10</th>
+<th>μ = 50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1, 2)</td>
+<td>0.1090</td>
+<td>0.1245</td>
+<td>0.1571</td>
+<td>0.2367</td>
+<td>0.2691</td>
+<td>0.2704</td>
+</tr>
+<tr>
+<td>(2, 3)</td>
+<td>0.05227</td>
+<td>0.05960</td>
+<td>0.07623</td>
+<td>0.1309</td>
+<td>0.1723</td>
+<td>0.1758</td>
+</tr>
+<tr>
+<td>(5, 6)</td>
+<td>0.01387</td>
+<td>0.01538</td>
+<td>0.01894</td>
+<td>0.03462</td>
+<td>0.06890</td>
+<td>0.08564</td>
+</tr>
+</tbody>
+</table></div>
+<p>Row (r, r′) tends to H_tot(r + 1, r′ + 1) as μ grows; at μ = 50 the three rows agree with H_tot(2, 3) = 0.2704, H_tot(3, 4) = 0.1758 and H_tot(6, 7) = 0.08564 to the digits shown (checks: group <code>dbar_monotone</code>).</p>
+<p><strong>Code and tests.</strong> <code>apps.insurance.ecomor_premium</code> (simulation by step 4), <code>apps.transforms.retention_kl</code>, <code>retention_from_coord</code>; <code>tests/apps/test_insurance.py::test_proposition_E_by_simulation</code>, <code>::test_proposition_E_by_direct_integration</code>, <code>tests/apps/test_transforms.py::test_retention_from_coord_uses_ranks_r_plus_one</code>, <code>::test_retention_and_return_period_against_design_checks</code>.</p>
+<h3 id="117-r7-ecomor-oracle-classical-proof-given">11.7 R7: ECOMOR oracle (classical; proof given)</h3>
+<p>For Exp(a) claim sizes, given N ≥ r + 1 and the (r + 1)th largest claim x, the r larger claims are i.i.d. from F truncated to (x, ∞), that is x + Exp(a) by memorylessness. Their excesses over x are therefore r i.i.d. Exp(a) variables, and the ECOMOR payout, the sum of those excesses (the treaty of Thépaut 1950), is Gamma(r) with rate a. <strong>Test.</strong> <code>tests/apps/test_insurance.py::test_ecomor_oracle_R7</code>.</p>
+<h3 id="118-r8-necessary-number-of-replicates-classical-inequality-applied-here">11.8 R8: necessary number of replicates (classical inequality, applied here)</h3>
+<p>For a test on a number R of i.i.d. units fixed in advance, with laws P_n (index n) and P_m (index m), type I error α and type II error β with α + β &lt; 1, the data-processing inequality gives</p>
+<p>R ≥ max{ b(α‖1 − β)/K(P_n‖P_m), b(β‖1 − α)/K(P_m‖P_n) }</p>
+<p>(Cover and Thomas, <em>Elements of Information Theory</em>, 2nd edition, 2006), with b the binary KL divergence. The unit depends on what is observed: (a) one residual value above t, K = D_{n,m}(s); (b) one sequence with the exceedance indicator and, if it exceeded, the value, K = b(p_n‖p_m) + p_n D_{n,m}(s) by the chain rule (§2(f)); (c) one sequence with its record value in full, K = H_tot. Here p_a = Γ(a, s)/Γ(a) is the probability that the record of index a exceeds t. K in (a) and (b) is evaluated at the true s; (c) does not depend on s or F; the bounds hold for any test whose error rates hold at that F. <strong>Code and test.</strong> <code>apps.design.replicates_lower_bound</code>; <code>tests/apps/test_design.py::test_replicate_bounds_against_design_checks</code>.</p>
+<h3 id="119-r9-efficiency-of-records-only-and-stopping-count-designs-derived-here-asymptotic">11.9 R9: efficiency of records-only and stopping-count designs (derived here, asymptotic)</h3>
+<p>With p the probability that defines the coordinate, a full sample of N observations gives Var(ŝ) ≈ k²(1 − p)/(Np). R sequences under the pass-t rule cost on average Rk/p observations and give Var(ŝ) = s/R. At equal expected numbers of observations the variance ratio of records-only to full sample is ln(1/p)/(1 − p): 1.386 at p = 0.5, 2.558 at 0.1, 4.652 at 0.01 and 6.915 at 0.001. The numbers of observations each sequence needed, which a records-only analysis discards, restore full efficiency: for k = 1 the count is geometric with mean 1/p, and p̂ = R/ΣL_j has Var(ln p̂) ≈ (1 − p)/R. For general k the count is negative binomial with mean k/p, and p̂ = Rk/ΣL_j gives Var(ŝ) ≈ k(1 − p)/R, again equal to the full-sample variance at N = Rk/p. Valid for Np and R·s large; case study 4 checks it by simulation. <strong>Code and test.</strong> <code>apps.design.efficiency_table</code>; <code>tests/apps/test_design.py::test_index_offset_and_efficiency_against_design_checks</code>.</p>
+<h3 id="1110-r10-indistinguishability-radius-repository-proposition-b">11.10 R10: indistinguishability radius (repository: Proposition B)</h3>
+<p>For one direction (n, m), the radius is r_ε(n, m) = inf{s ≥ 0 : D_{n,m}(s′) ≤ ε for all s′ ≥ s}, on the coordinate scale (map it to t through s = −k ln F̄(t) for the parent in use). Because D_{n,m} decreases strictly from H_tot to 0 (Proposition B), r_ε = 0 if H_tot(n, m) ≤ ε, since the residual laws are then within ε at every threshold, and otherwise r_ε is the s_ε that solves D_{n,m}(s) = ε. The two-sided radius is the larger of the two one-sided radii. The asymptote |n − m|/√(2ε) is not accurate at moderate ε: for (2, 1) and ε = 0.01 the one-sided radius is 5.802, against 7.071, and it is also the two-sided radius of {1, 2}, since D_{1,2}(5.802) = 0.0094 &lt; 0.01. Adjacent large indices behave differently: H_tot(51, 50) = 0.009967 ≤ 0.01 and H_tot(50, 51) = 0.010033, so at ε = 0.01 their residual laws are within ε at every threshold in one direction and nearly so in the other. The radius is therefore never printed without H_tot and both conditioning probabilities, P(U_n &gt; r_ε) = Γ(n, r_ε)/Γ(n) and P(U_m &gt; r_ε) = Γ(m, r_ε)/Γ(m). <strong>Code and tests.</strong> <code>apps.design.indistinguishability_radius</code>; <code>tests/apps/test_design.py::test_radius_one_and_two_sided</code>, <code>::test_radius_against_design_checks</code>.</p></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../search-index.js"></script><script src="../assets/search.js"></script></body></html>

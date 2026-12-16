@@ -1,0 +1,121 @@
+check,status_group,rows
+C1,confirmed,7
+C1,printed statement refuted,0
+C1,"value recorded, no claim",0
+C1,monotonicity found (C6),0
+C1,reading of (4.2) or (4.4) (C3),0
+C2,confirmed,42
+C2,printed statement refuted,0
+C2,"value recorded, no claim",0
+C2,monotonicity found (C6),0
+C2,reading of (4.2) or (4.4) (C3),0
+C3,confirmed,0
+C3,printed statement refuted,0
+C3,"value recorded, no claim",0
+C3,monotonicity found (C6),0
+C3,reading of (4.2) or (4.4) (C3),4
+C4,confirmed,29
+C4,printed statement refuted,0
+C4,"value recorded, no claim",1
+C4,monotonicity found (C6),0
+C4,reading of (4.2) or (4.4) (C3),0
+C5,confirmed,6
+C5,printed statement refuted,6
+C5,"value recorded, no claim",1
+C5,monotonicity found (C6),0
+C5,reading of (4.2) or (4.4) (C3),0
+C6,confirmed,1
+C6,printed statement refuted,0
+C6,"value recorded, no claim",0
+C6,monotonicity found (C6),9
+C6,reading of (4.2) or (4.4) (C3),0
+C7,confirmed,2
+C7,printed statement refuted,0
+C7,"value recorded, no claim",0
+C7,monotonicity found (C6),0
+C7,reading of (4.2) or (4.4) (C3),0
+C8,confirmed,9
+C8,printed statement refuted,0
+C8,"value recorded, no claim",1
+C8,monotonicity found (C6),0
+C8,reading of (4.2) or (4.4) (C3),0
+C9,confirmed,2
+C9,printed statement refuted,6
+C9,"value recorded, no claim",20
+C9,monotonicity found (C6),0
+C9,reading of (4.2) or (4.4) (C3),0
+C10,confirmed,2
+C10,printed statement refuted,6
+C10,"value recorded, no claim",6
+C10,monotonicity found (C6),0
+C10,reading of (4.2) or (4.4) (C3),0
+C11,confirmed,4
+C11,printed statement refuted,0
+C11,"value recorded, no claim",0
+C11,monotonicity found (C6),0
+C11,reading of (4.2) or (4.4) (C3),0
+C12,confirmed,5
+C12,printed statement refuted,8
+C12,"value recorded, no claim",0
+C12,monotonicity found (C6),0
+C12,reading of (4.2) or (4.4) (C3),0
+C13,confirmed,3
+C13,printed statement refuted,0
+C13,"value recorded, no claim",0
+C13,monotonicity found (C6),0
+C13,reading of (4.2) or (4.4) (C3),0
+C14,confirmed,0
+C14,printed statement refuted,4
+C14,"value recorded, no claim",0
+C14,monotonicity found (C6),0
+C14,reading of (4.2) or (4.4) (C3),0
+C15,confirmed,12
+C15,printed statement refuted,0
+C15,"value recorded, no claim",0
+C15,monotonicity found (C6),0
+C15,reading of (4.2) or (4.4) (C3),0
+C16,confirmed,3
+C16,printed statement refuted,0
+C16,"value recorded, no claim",0
+C16,monotonicity found (C6),0
+C16,reading of (4.2) or (4.4) (C3),0
+C17,confirmed,1
+C17,printed statement refuted,0
+C17,"value recorded, no claim",0
+C17,monotonicity found (C6),0
+C17,reading of (4.2) or (4.4) (C3),0
+C18,confirmed,4
+C18,printed statement refuted,0
+C18,"value recorded, no claim",0
+C18,monotonicity found (C6),0
+C18,reading of (4.2) or (4.4) (C3),0
+C19,confirmed,12
+C19,printed statement refuted,0
+C19,"value recorded, no claim",0
+C19,monotonicity found (C6),0
+C19,reading of (4.2) or (4.4) (C3),0
+C20,confirmed,8
+C20,printed statement refuted,0
+C20,"value recorded, no claim",0
+C20,monotonicity found (C6),0
+C20,reading of (4.2) or (4.4) (C3),0
+C21,confirmed,0
+C21,printed statement refuted,3
+C21,"value recorded, no claim",0
+C21,monotonicity found (C6),0
+C21,reading of (4.2) or (4.4) (C3),0
+C22,confirmed,2
+C22,printed statement refuted,0
+C22,"value recorded, no claim",0
+C22,monotonicity found (C6),0
+C22,reading of (4.2) or (4.4) (C3),0
+C23,confirmed,12
+C23,printed statement refuted,0
+C23,"value recorded, no claim",0
+C23,monotonicity found (C6),0
+C23,reading of (4.2) or (4.4) (C3),0
+C24,confirmed,4
+C24,printed statement refuted,0
+C24,"value recorded, no claim",4
+C24,monotonicity found (C6),0
+C24,reading of (4.2) or (4.4) (C3),0

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design review of krecord-kl: findings and resolutions - krecord-kl documentation</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css"></head>
+<body data-root="../../">
+<div id="archnavbar"><a class="logo" href="../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../index.html">Main page</a></li><li><a href="../theory.html">Theory</a></li><li><a href="../api.html">Library</a></li><li><a href="../apps.html">Applications</a></li><li><a href="../../data/README.html">Data</a></li><li><a href="../verification.html">Verification</a></li><li><a href="../../results-index.html">Results</a></li><li><a href="../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../index.html">krecord-kl</a></li><li><a href="../index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../api.html">API reference</a></li><li><a href="../api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../reproducibility.html">Reproducibility</a></li><li><a href="../../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li class=cur><a href="design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../decisions.html">Decision log</a></li><li><a href="../reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../CHANGELOG.html">Changelog</a></li><li><a href="../../results-index.html">Result files</a></li><li><a href="../../figures.html">Figure gallery</a></li><li><a href="../../source.html">Source code</a></li><li><a href="../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../index.html">Main page</a> / <a href="../index.html">docs/</a> / <a href="index.html">designs/</a></div><h1 class="firstHeading">Design review of krecord-kl: findings and resolutions</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">docs/designs/design_review_resolution.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../decisions.html">Decision log</a></li><li><a href="../reviews.html">Reviews of the codebase</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#1-numerical-core"><span class="tocnumber">1</span> 1. Numerical core</a></li><li><a href="#2-scope-and-architecture"><span class="tocnumber">2</span> 2. Scope and architecture</a></li><li><a href="#3-verification-and-tests"><span class="tocnumber">3</span> 3. Verification and tests</a></li></ol></div>
+<ul>
+<li><strong>Document reviewed:</strong> <code>docs/designs/krecord_kl_design.md</code>, version 1 (27 Nov 2026).</li>
+<li><strong>Result:</strong> version 2 of the same file, which incorporates every resolution below.</li>
+</ul>
+<p><strong>Reviewers.</strong> Three independent reviewers received version 1 together with the referee report, the review's verification script and its results table. C reported that it did not open the results table itself and read the other three files; Z and R read all four. None saw the others' reports. Neutral labels are used:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Brief</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Z</strong></td>
+<td>Scope and architecture ("zoom out")</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Numerical soundness, API and tests ("critic")</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Implementation readiness: could a new implementer execute the plan without guessing?</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>C</strong> ran its own numerical checks.</li>
+<li><strong>Z</strong> and <strong>R</strong> could not run numerical checks, so their accuracy figures are error-propagation estimates. They label these as provisional.</li>
+</ul>
+<p><strong>Resolutions.</strong> Each finding is listed with the reviewer's id: Z-F1 is finding 1 of reviewer Z. It is marked:
+- <strong>accepted</strong>: the design changed;
+- <strong>partly accepted</strong>: part changed, and the rest is argued;
+- <strong>rebutted</strong>: the design was kept, with the reason.</p>
+<p>Every numerical resolution rests on a measurement made while building the numerical core. The measurements are in <code>results/calibration/</code> and are summarised in <code>docs/numerics.md</code>.</p>
+<h2 id="1-numerical-core">1. Numerical core</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-F2, Z-F3, R-F5, C-F3: D′, D̄ and the k-versus-l measure had no regime plan; the Appendix A form of D′ cancels at large s</td>
+<td><strong>Accepted.</strong> Each function now has its own regime split and accuracy target (design v2, choice 2; <code>docs/numerics.md</code> §3–§6). Measured worst relative errors against the mp backend on the calibration grid (latest run, after the round-2 panel-review fixes): D 1.25 × 10⁻¹², D′ 1.20 × 10⁻¹¹, D̄ 1.2 × 10⁻¹³, D̄′ 3.3 × 10⁻¹³, k-versus-l 6.0 × 10⁻¹³ (2.5 × 10⁻¹³ before D48), gamma hazards 3.7 × 10⁻¹⁴. D′ uses the closed form inside the bulk, the centred derivative h_n[D − (eˣ − 1 − x)] with x = ln(h_m/h_n) between, and the differentiated asymptotic series beyond s_asym. D̄′ uses an exact covariance form for s ≤ max(n, m, 1).</td>
+</tr>
+<tr>
+<td>Z-F4: the asymptotic regime looks unnecessary once e^Y − 1 − Y is evaluated stably</td>
+<td><strong>Partly accepted.</strong> e^Y − 1 − Y is now evaluated by a Taylor series for |Y| &lt; 0.1 (<code>special.phi2</code>). With it, Gauss–Laguerre is accurate for D up to s = 10⁸. The series is kept because D′ = h_n[D − (eˣ − 1 − x)] still cancels by a factor of order s: at s = 100 the centred derivative is good only to 1.2 × 10⁻¹¹, and by the reviewers' own estimate it would be good to about 10⁻⁶ at s = 10⁸. The differentiated series has no cancellation. The sympy-generated coefficient file is dropped: c_j(n, m) is computed exactly for each (n, m) by truncated power-series arithmetic at 60 digits, and cached (<code>divergence.asymptotic_coeffs</code>).</td>
+</tr>
+<tr>
+<td>R-F15: sympy breaks the dependency boundary</td>
+<td><strong>Accepted.</strong> Resolved by the previous item; no sympy anywhere.</td>
+</tr>
+<tr>
+<td>C-F4: the 12-term coefficients are unvalidated</td>
+<td><strong>Accepted.</strong> Tests check c₂ = d²/2 and c₃ = d²(n − 3) − d³/3 exactly. They also check the series against the mp backend just above s_asym for corner pairs, including (20, 0.5), (0.5, 20), (1, 50) and (50, 1).</td>
+</tr>
+<tr>
+<td>R-F4: s₁, s₂ and N are starting values with no procedure</td>
+<td><strong>Accepted.</strong> The boundaries are fixed by construction and measurement. s₁ = 1, because the closed form and Gauss–Laguerre cross at about 1.6 × 10⁻¹³ there. N = 80, because N = 160 is worse: numpy's weights underflow. s₂ is computed per (n, m) as the point where the last two kept terms fall below 10⁻¹⁵ of the leading term; it lies between 102 and 444 on the calibration grid, and is 6983 for (200, 150). Measured accuracy: Gauss–Laguerre (N = 80) ≤ 7 × 10⁻¹⁴ on s ∈ [2, s₂]; the closed form ≤ 1.25 × 10⁻¹² on s ≤ 1; the series ≤ 3.7 × 10⁻¹⁶ beyond s₂.</td>
+</tr>
+<tr>
+<td>C-F5: L_n by quadrature is singular for n &lt; 1 and slow</td>
+<td><strong>Accepted.</strong> L_n(s) uses the convergent series s^n Σ_j (−s)^j/j! [ln s/(n + j) − 1/(n + j)²] for s ≤ 2, as suggested.</td>
+</tr>
+<tr>
+<td>C-F11: no seam-continuity test</td>
+<td><strong>Accepted.</strong> <code>tests/test_divergence.py::test_regime_seams</code> evaluates both neighbouring regimes in bands around s₁ and s₂ for D and D′ and asserts that they agree.</td>
+</tr>
+<tr>
+<td>Z-F13, R-F19: the stated domain is wider than the tested one, n = m is in the grid, and the behaviour at t ≥ b is unspecified</td>
+<td><strong>Accepted.</strong> Near-diagonal pairs were found to lose accuracy in the closed form as ε/d², and now use a centred Gauss–Legendre rule on X = ln U for s ≤ 1. Measured: ≤ 4.7 × 10⁻¹⁵ at s ≤ 1, down to |d| = 10⁻⁴. Orders above 60 use adaptive quadrature, tested to n = 1000 after the code review (S5). The calibration grid excludes n = m (D = 0 exactly there). D(n, m, ∞) returns the limit 0. On the t-scale, F̄(t) = 0 raises <code>ValueError</code>.</td>
+</tr>
+<tr>
+<td>Z-F14: wording of "loses six digits"</td>
+<td><strong>Accepted.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-scope-and-architecture">2. Scope and architecture</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z-F1, R-F1: no phases</td>
+<td><strong>Accepted.</strong> Design v2 has five phases, each with a pass gate (design v2, section "Phases").</td>
+</tr>
+<tr>
+<td>Z-F2, C-F8, C-F9, R-F19: the estimator is speculative and fragile (delta-method SE degenerates where D′ → 0; the ½/(N+1) adjustment; an under-powered coverage test)</td>
+<td><strong>Partly accepted.</strong> The extension is kept, because the user asked for the ground to be explored, but redesigned along the lines of Z's suggestion. The point estimate is Ĥ = D(−k ln F̂̄(t)) with the plain empirical survival F̂̄ = #{x_i &gt; t}/N; D is defined on [0, ∞], so no adjustment is needed. The interval maps the exact Clopper–Pearson interval for F̄(t) through p ↦ D(−k ln p), which is increasing in p (D decreases in s, and s decreases in p), so the interval's ends map to the ends of the interval for H in the same order. This gives coverage at least nominal without D′. (Corrected after the panel review, C′-F7; this sentence first said "the decreasing function D".) The delta-method SE is reported as auxiliary, with a <code>ConditioningWarning</code> where D′ ≈ 0. The bootstrap is dropped. The coverage test uses 2000 seeded replications, an Exponential(1) parent, N = 200 and F̄(t) = 0.5, and asserts coverage ≥ 0.95 − 3 Monte Carlo SE.</td>
+</tr>
+<tr>
+<td>Z-F5, R-F6, R-F14, C-F6, R-F17: the parent hierarchy duplicates scipy.stats; parametrisations are unpinned; <code>Power2x</code> does not exist; parent draws are unspecified</td>
+<td><strong>Partly accepted.</strong> The built-in mp-capable parents are only the paper's five families, each with F̄, Λ and Λ⁻¹ written out: Exponential(rate), Weibull(c, scale = 1), FiniteRange(a, b), Uniform(b) and PowerFunction(c, b = 1). They are needed because the verification runs at 30 digits, which scipy cannot supply. <code>power2x()</code> returns PowerFunction(2, 1). Lomax and <code>Custom</code> are cut, and the documentation shows how to subclass <code>Parent</code>. Property 2 is tested with Weibull(1/2), which is the law of X² for X ~ Exp(1). <code>FromScipy</code> covers every other law in double precision, and raises an error if <code>backend="mp"</code> is requested. Parent draws are Λ⁻¹(E) with E ~ Exp(1). <strong>Rebutted in part:</strong> <code>density_shape</code> stays on the parent, because it is a property of f (increasing, decreasing or neither). The paper's bound claims use it as data about the parent.</td>
+</tr>
+<tr>
+<td>Z-F6, R-F7: lower records are scope creep; the protocol cannot support them</td>
+<td><strong>Partly accepted.</strong> The measures are upper-record only, as in the paper; <code>kind</code> is removed from them. <code>KRecord(kind="lower")</code> stays for density (1.5), survival function and sampling, so that check C1 tests (1.5) as the review did. For this the parent protocol gains <code>log_cdf</code> and the inverse of −ln F (named <code>neglogcdf_inv</code> in the code), with closed forms for the built-ins. Proposition A′ (for lower records, the residual and past measures exchange under u = −k ln F) is stated and proved in <code>docs/theory.md</code> and checked by direct integration in one test; it is not part of the API.</td>
+</tr>
+<tr>
+<td>Z-F7: test-only knobs in the public API</td>
+<td><strong>Accepted</strong> for direct integration and definition simulation, which move to the private module <code>krecord_kl._direct</code>. The regime selection is private (<code>_D_small</code>, <code>_gl_moments</code>, …). <strong>Rebutted in part:</strong> the gamma-scale functions (<code>D</code>, <code>D_prime</code>, …) remain public, because by Proposition A they are the primary mathematical objects and the paper's measures are thin wrappers of them.</td>
+</tr>
+<tr>
+<td>Z-F11: duplicate names</td>
+<td><strong>Accepted.</strong> One name each: <code>total_kl</code> (the <code>kl_total_gamma</code> alias is removed) and <code>D_kvl</code> for the k-versus-l measure. The diagram is corrected.</td>
+</tr>
+<tr>
+<td>Z-F12: altitude</td>
+<td><strong>Partly accepted.</strong> Helper lists and test inventories move to the code and to <code>docs/verification.md</code>. The measured regime constants stay in the design as one table, because they are decisions with evidence.</td>
+</tr>
+<tr>
+<td>Z-F15, R-F8: unmeasured performance numbers; "8 cores"</td>
+<td><strong>Accepted.</strong> Measured on this host (8 logical CPUs, single process): float D 12–16 µs (30 µs near the diagonal) and D′ 28–33 µs (57 µs near the diagonal) per value, vectorised over 10⁴ values of s; mp D 0.9–15 ms per value at dps = 30 (<code>results/calibration/timing_*.csv</code>, latest run, on an idle machine, after the round-2 panel-review fixes). Earlier runs gave 21–26 µs, 44–133 µs and 1.5–33 ms, and under machine load 31–50 µs, 58–142 µs and 2–37 ms. The suite is single-process; its measured run time is reported in <code>docs/reproducibility.md</code>.</td>
+</tr>
+<tr>
+<td>Z-F16, C-F7, R-F13: the inversion has an inconsistent conditioning rule and no s-bracket</td>
+<td><strong>Accepted.</strong> <code>invert_D</code> checks that 0 &lt; h ≤ H_tot (h = H_tot gives s = 0, and n = m is an error). It seeds s₀ = |d|/√(2h) from the leading asymptotic term, expands the bracket geometrically up to a cap of 10¹² (the cap bounds the widening only; since the panel review, C′-F9, the last bracket tried is the cap itself), and solves with <code>brentq</code>. The warning uses the relative condition number κ = |d ln F̄/d ln h| = h/(k|D′(s)|), with default threshold 10⁶.</td>
+</tr>
+<tr>
+<td>Z-F17: the licence was decided by the implementer</td>
+<td><strong>Rebutted.</strong> The user delegated all decisions for this task and asked not to be asked again. MIT is used and flagged in the delivery note as a choice the user can change.</td>
+</tr>
+<tr>
+<td>C-F1: no Risks and Mitigations section</td>
+<td><strong>Accepted.</strong> Added.</td>
+</tr>
+<tr>
+<td>C-F12, Z-F10, R-F16: attribution clauses and a model-family name in a project document</td>
+<td><strong>Accepted.</strong> The attribution clauses are removed from the alternatives. The review stages are described neutrally, and the drafting footer is removed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-verification-and-tests">3. Verification and tests</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z-F8, R-F3: the acceptance criterion cannot be met (status vocabulary; simulation rows; C24 cited before it existed)</td>
+<td><strong>Accepted.</strong> The status vocabulary is defined once (<code>docs/verification.md</code> §1). In it "FAIL" means "the paper's claim is refuted", which is an expected outcome; it does not mean that the software failed. <strong>Deterministic rows:</strong> compared value by value with the review table at its printed digits. <strong>Simulation rows (C1):</strong> compared on status and on the statistic within its sampling band; they use <code>numpy.random.Generator</code> with documented seeds. <strong>The 33 expected-FAIL rows</strong> are enumerated by reading the fixture, not retyped. <strong>C24</strong> is a new check that runs in the suite.</td>
+</tr>
+<tr>
+<td>C-F10, R-F9: the C24 numbers for Alternative C</td>
+<td><strong>Accepted.</strong> They are now produced by check C24 in the suite. The figures quoted in design v2 come from that run: the closed form with the exact scaled recurrence has relative error 1.5 × 10⁻¹² at s = 100, 8.4 × 10⁻¹⁰ at 10³, 2.0 × 10⁻⁷ at 10⁴ and 1.7 × 10⁻³ at 10⁶.</td>
+</tr>
+<tr>
+<td>Z-F9: reimplement versus port</td>
+<td><strong>Accepted.</strong> <code>verification.py</code> ports the check bodies of the review script; the direct-integration helpers are ported into <code>_direct.py</code>. The gamma-scale side of each check calls the library. The original script is kept byte-identical in <code>scripts/review_verify_kl_krecords.py</code>. The review CSV is the regression fixture (<code>tests/data/review_verification_results.csv</code>).</td>
+</tr>
+<tr>
+<td>R-F2: <code>paper.py</code> has no source document</td>
+<td><strong>Accepted.</strong> The paper's LaTeX source, as supplied by the user, is kept in <code>reference/paper_source.tex</code>, with a line-numbered copy. Every transcription in <code>paper.py</code> quotes its source line.</td>
+</tr>
+<tr>
+<td>R-F10: the regression fixture is undeclared</td>
+<td><strong>Accepted.</strong> There are two fixtures: <code>tests/data/review_verification_results.csv</code> (the 241 review rows), and <code>tests/data/appendix_a_values.csv</code> (the referee report's Appendix A test values and the §5 threshold constants, with tolerances).</td>
+</tr>
+<tr>
+<td>R-F11: the CLI grammar</td>
+<td><strong>Accepted.</strong> <code>exp:RATE</code>, <code>weibull:C[,SCALE]</code>, <code>finite:A,B</code>, <code>uniform:B</code> and <code>power:C[,B]</code>. <code>values</code> prints the Appendix A test-value table.</td>
+</tr>
+<tr>
+<td>R-F12: exception types and signatures</td>
+<td><strong>Accepted.</strong> Domain errors raise <code>ValueError</code>. <code>ConditioningWarning</code> (a <code>UserWarning</code>) is defined in <code>krecord_kl.characterization</code> and re-exported. The full signatures are in <code>docs/api.md</code>.</td>
+</tr>
+<tr>
+<td>R-F18: dps in CUJ 1</td>
+<td><strong>Accepted.</strong> CUJ 1 uses dps = 55 to obtain 50 digits.</td>
+</tr>
+<tr>
+<td>R-F8: the verification precision policy</td>
+<td><strong>Accepted.</strong> Direct integration in x uses mpmath at 30 digits, as in the review. The gamma-scale side uses the library's mp backend at 30 digits. The float backend is assessed separately, by C24 and the calibration tests.</td>
+</tr>
+</tbody>
+</table></div></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

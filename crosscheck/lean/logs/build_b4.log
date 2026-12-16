@@ -1,0 +1,20 @@
+⚠ [18250/18266] Replayed KRecordKL.Phi
+warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18266] Ran KRecordKL.Phi:irArts
+warning: KRecordKL/Phi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18266] Replayed KRecordKL.ChainRule
+warning: KRecordKL/ChainRule.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18266] Ran KRecordKL.ChainRule:irArts
+warning: KRecordKL/ChainRule.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18266] Replayed KRecordKL.LargeS
+warning: KRecordKL/LargeS.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18266] Ran KRecordKL.LargeS:irArts
+warning: KRecordKL/LargeS.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18266] Replayed KRecordKL.PropB
+warning: KRecordKL/PropB.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18266] Ran KRecordKL.PropB:irArts
+warning: KRecordKL/PropB.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18262/18266] Built KRecordKL.UpperGamma (3.4s)
+✔ [18264/18266] Built KRecordKL (2.9s)
+Build completed successfully (18266 jobs).
+BUILD_EXIT 0

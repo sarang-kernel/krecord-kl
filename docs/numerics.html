@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical methods and measured accuracy - krecord-kl documentation</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/code.css"></head>
+<body data-root="../">
+<div id="archnavbar"><a class="logo" href="../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../index.html">Main page</a></li><li><a href="theory.html">Theory</a></li><li><a href="api.html">Library</a></li><li><a href="apps.html">Applications</a></li><li><a href="../data/README.html">Data</a></li><li><a href="verification.html">Verification</a></li><li><a href="../results-index.html">Results</a></li><li><a href="../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../index.html">krecord-kl</a></li><li><a href="index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li class=cur><a href="numerics.html">Numerical methods and measured accuracy</a></li><li><a href="methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="api.html">API reference</a></li><li><a href="api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../data/README.html">Data for the applications toolkit</a></li><li><a href="../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="reproducibility.html">Reproducibility</a></li><li><a href="../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="decisions.html">Decision log</a></li><li><a href="reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../results-index.html">Result files</a></li><li><a href="../figures.html">Figure gallery</a></li><li><a href="../source.html">Source code</a></li><li><a href="../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../index.html">Main page</a> / <a href="index.html">docs/</a></div><h1 class="firstHeading">Numerical methods and measured accuracy</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">docs/numerics.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="diagrams.html">Diagrams generated from the code</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#1-summary-of-measured-accuracy-double-precision-backend"><span class="tocnumber">1</span> 1. Summary of measured accuracy (double-precision backend)</a></li><li><a href="#2-why-straightforward-code-fails"><span class="tocnumber">2</span> 2. Why straightforward code fails</a></li><li><a href="#3-d-regimes-and-methods"><span class="tocnumber">3</span> 3. D: regimes and methods</a><ol><li><a href="#31-closed-form-small-s"><span class="tocnumber">3.1</span> 3.1 Closed form (small s)</a></li><li><a href="#32-centred-gausslaguerre-mid-range"><span class="tocnumber">3.2</span> 3.2 Centred Gauss–Laguerre (mid-range)</a></li><li><a href="#33-asymptotic-series-large-s"><span class="tocnumber">3.3</span> 3.3 Asymptotic series (large s)</a></li><li><a href="#34-near-diagonal-pairs-at-small-s"><span class="tocnumber">3.4</span> 3.4 Near-diagonal pairs at small s</a></li><li><a href="#35-large-orders"><span class="tocnumber">3.5</span> 3.5 Large orders</a></li></ol></li><li><a href="#4-d-regimes"><span class="tocnumber">4</span> 4. D′: regimes</a></li><li><a href="#5-d-and-d-past-measure"><span class="tocnumber">5</span> 5. D̄ and D̄′ (past measure)</a></li><li><a href="#6-the-k-versus-l-measure"><span class="tocnumber">6</span> 6. The k-versus-l measure</a></li><li><a href="#7-the-mp-backend"><span class="tocnumber">7</span> 7. The mp backend</a></li><li><a href="#8-parents-numerically-stable-forms"><span class="tocnumber">8</span> 8. Parents: numerically stable forms</a></li><li><a href="#9-how-the-accuracy-is-guarded"><span class="tocnumber">9</span> 9. How the accuracy is guarded</a></li></ol></div>
+<p>This document describes how each function of the gamma-scale core is evaluated, why each method was chosen, how accurate it is, and which failure modes were found on the way.</p>
+<ul>
+<li>Every accuracy figure is a relative error against the mp backend at 25–30 significant digits. The figures come from the files in <code>results/calibration/</code> and from check C24 (<code>results/verification_results.csv</code>).</li>
+<li>The calibration grid is n, m ∈ {0.5, 1, 2, 3, 5, 10, 20} with n ≠ m (42 pairs), and the 16 values s ∈ {10⁻⁶, 10⁻³, 0.1, 0.5, 1, 1.9, 2.1, 5, 20, 100, 500, 2000, 10⁴, 10⁵, 10⁶, 10⁸}.</li>
+<li>The target is 10⁻¹⁰ for every function.</li>
+<li>Figures are rounded to two significant digits (three for the grid maxima of D and D′). The tables of §1 are generated from the files written by <code>scripts/calibrate.py</code>.</li>
+</ul>
+<h2 id="1-summary-of-measured-accuracy-double-precision-backend">1. Summary of measured accuracy (double-precision backend)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Points</th>
+<th>Max relative error</th>
+<th>Median</th>
+<th>Worst at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>672</td>
+<td>1.25 × 10⁻¹²</td>
+<td>2.0 × 10⁻¹⁶</td>
+<td>(n, m, s) = (1, 0.5, 1)</td>
+</tr>
+<tr>
+<td>D′</td>
+<td>672</td>
+<td>1.20 × 10⁻¹¹</td>
+<td>2.4 × 10⁻¹⁶</td>
+<td>(n, m, s) = (0.5, 1, 100)</td>
+</tr>
+<tr>
+<td>D̄ (past)</td>
+<td>630</td>
+<td>1.2 × 10⁻¹³</td>
+<td>3.0 × 10⁻¹⁶</td>
+<td>(n, m, s) = (2, 3, 2.1)</td>
+</tr>
+<tr>
+<td>D̄′</td>
+<td>462</td>
+<td>3.3 × 10⁻¹³</td>
+<td>1.7 × 10⁻¹⁵</td>
+<td>(n, m, s) = (5, 3, 5)</td>
+</tr>
+<tr>
+<td>D_kvl (k versus l)</td>
+<td>560</td>
+<td>6.0 × 10⁻¹³</td>
+<td>2.6 × 10⁻¹⁶</td>
+<td>(n, k, l) = (2, 1, 1.01), s = 10⁻⁶</td>
+</tr>
+<tr>
+<td>h_a (gamma hazard)</td>
+<td>112</td>
+<td>2.6 × 10⁻¹⁴</td>
+<td>1.4 × 10⁻¹⁶</td>
+<td>a = 0.5, s = 1</td>
+</tr>
+<tr>
+<td>ρ_a (gamma reverse hazard)</td>
+<td>77</td>
+<td>3.7 × 10⁻¹⁴</td>
+<td>4.1 × 10⁻¹⁶</td>
+<td>a = 10, s = 500</td>
+</tr>
+</tbody>
+</table></div>
+<p>D̄ and D̄′ are tested for s ≤ 10⁶. Points where the reference value is below 10⁻²⁹⁰ (exponentially small D̄′) are excluded, because their relative error is not meaningful. The worst error by s is in <code>results/calibration/calibration_by_s.csv</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>s</th>
+<th>D</th>
+<th>D′</th>
+<th>D̄</th>
+<th>D̄′</th>
+<th>D_kvl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10⁻⁶</td>
+<td>8.4e-16</td>
+<td>6.1e-15</td>
+<td>3.3e-14</td>
+<td>3.9e-15</td>
+<td>6.0e-13</td>
+</tr>
+<tr>
+<td>10⁻³</td>
+<td>1.5e-15</td>
+<td>1.0e-14</td>
+<td>4.0e-14</td>
+<td>6.3e-15</td>
+<td>5.6e-13</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>4.9e-15</td>
+<td>2.7e-15</td>
+<td>1.2e-14</td>
+<td>1.5e-14</td>
+<td>5.0e-13</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>2.4e-13</td>
+<td>2.2e-13</td>
+<td>4.6e-15</td>
+<td>9.7e-15</td>
+<td>4.5e-14</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.3e-12</td>
+<td>1.6e-12</td>
+<td>2.8e-15</td>
+<td>3.7e-14</td>
+<td>2.5e-13</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>7.4e-14</td>
+<td>8.4e-13</td>
+<td>8.4e-15</td>
+<td>4.4e-14</td>
+<td>1.6e-13</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>6.8e-14</td>
+<td>8.7e-13</td>
+<td>1.2e-13</td>
+<td>3.1e-13</td>
+<td>2.0e-13</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.6e-14</td>
+<td>1.2e-12</td>
+<td>7.2e-14</td>
+<td>3.3e-13</td>
+<td>3.2e-15</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1.5e-14</td>
+<td>2.9e-12</td>
+<td>1.7e-14</td>
+<td>2.0e-13</td>
+<td>9.7e-15</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1.6e-15</td>
+<td>1.2e-11</td>
+<td>8.4e-16</td>
+<td>1.2e-14</td>
+<td>4.4e-14</td>
+</tr>
+<tr>
+<td>500</td>
+<td>2.1e-16</td>
+<td>2.1e-16</td>
+<td>8.4e-16</td>
+<td>3.7e-14</td>
+<td>2.3e-14</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>2.1e-16</td>
+<td>2.1e-16</td>
+<td>8.4e-16</td>
+<td>—</td>
+<td>1.4e-14</td>
+</tr>
+<tr>
+<td>10⁴</td>
+<td>2.6e-16</td>
+<td>4.0e-16</td>
+<td>8.4e-16</td>
+<td>—</td>
+<td>1.5e-14</td>
+</tr>
+<tr>
+<td>10⁵</td>
+<td>3.7e-16</td>
+<td>4.2e-16</td>
+<td>8.4e-16</td>
+<td>—</td>
+<td>1.9e-14</td>
+</tr>
+<tr>
+<td>10⁶</td>
+<td>2.3e-16</td>
+<td>3.9e-16</td>
+<td>8.4e-16</td>
+<td>—</td>
+<td>3.1e-14</td>
+</tr>
+<tr>
+<td>10⁸</td>
+<td>2.2e-16</td>
+<td>1.8e-16</td>
+<td>—</td>
+<td>—</td>
+<td>1.5e-14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Near-diagonal pairs and large orders.</strong> These are tested at s ∈ {10⁻⁴, 0.5, 1.01, 1.2, 1.5, 5, 30, 100, 10³, 10⁵, 10⁸}; the data are in <code>results/calibration/near_diagonal_and_large_orders.csv</code>. The maxima of D for the near-diagonal pairs occur at s = 1.01, just above the small-s regime (and for the large orders at s = 10⁻⁴); the maxima of D′ occur at s = 100, and for the large orders at s = 10³, where the centred derivative is used. (80, 79) had 7.2 × 10⁻¹² at s = 0.5 before code review round 1 (N1); large orders now use the adaptive form at s ≤ 1. Large orders up to 1000, including (300, 1), (500, 2) and (1000, 1), are covered by the tests (<code>test_large_orders</code>, <code>test_large_order_closed_form_fallback</code>) and by the code review probe recorded in §3.5.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>(n, m)</th>
+<th>D</th>
+<th>D′</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(2, 2.01), (2.0001, 2), (1, 1.001), (2, 1.8), (3, 2.9), (0.5, 0.6)</td>
+<td>≤ 1.9 × 10⁻¹³</td>
+<td>≤ 1.2 × 10⁻¹¹</td>
+</tr>
+<tr>
+<td>(5, 4.999), (10, 10.2)</td>
+<td>≤ 3.4 × 10⁻¹⁴</td>
+<td>≤ 9.1 × 10⁻¹²</td>
+</tr>
+<tr>
+<td>(100, 1), (1, 100), (1, 200), (0.5, 200), (150, 200), (200, 150)</td>
+<td>≤ 1.7 × 10⁻¹⁴</td>
+<td>≤ 1.6 × 10⁻¹²</td>
+</tr>
+<tr>
+<td>(80, 79), (150, 149.7)</td>
+<td>≤ 1.1 × 10⁻¹⁴</td>
+<td>≤ 3.6 × 10⁻¹³</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regimes added after the panel review.</strong> <code>results/calibration/extended_cases.csv</code> (546 points, 30–40-digit references) covers the cases the reviews found outside the grid. The table gives the worst relative error per group.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Function</th>
+<th>Worst relative error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>past measure near the diagonal, 11 pairs from (2.0001, 2) to (1000, 999), s from 10⁻³⁰⁰ to 10⁶</td>
+<td>D̄</td>
+<td>4.2 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td></td>
+<td>D̄′</td>
+<td>2.4 × 10⁻¹³</td>
+</tr>
+<tr>
+<td>past measure for large orders near the bulk, orders 200–1000</td>
+<td>D̄</td>
+<td>1.4 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td></td>
+<td>D̄′</td>
+<td>1.5 × 10⁻¹²</td>
+</tr>
+<tr>
+<td>past measure at extreme order ratios, from (1, 1000) at s = 10⁻³⁰⁰ to (50, 40000) at s = 10⁻⁸ (D50)</td>
+<td>D̄</td>
+<td>1.6 × 10⁻¹³</td>
+</tr>
+<tr>
+<td></td>
+<td>D̄′</td>
+<td>1.9 × 10⁻¹⁵</td>
+</tr>
+<tr>
+<td>k-versus-l measure with l/k near 1, down to l/k = 1 + 10⁻⁷</td>
+<td>D_kvl</td>
+<td>2.9 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td>k-versus-l measure for orders 0.05–0.9 at s from 10⁻³⁰⁰ to 10⁻⁹ (D45)</td>
+<td>D_kvl</td>
+<td>4.2 × 10⁻¹³</td>
+</tr>
+<tr>
+<td>D′ in the bulk of large near-diagonal orders, up to (2000, 1999)</td>
+<td>D′</td>
+<td>6.6 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td>D′ just below s_asym, orders up to 60, s from 0.3 to 0.999 s_asym</td>
+<td>D′</td>
+<td>7.6 × 10⁻¹¹</td>
+</tr>
+<tr>
+<td>orders 0.05–1 paired with orders 65–1000 (both orderings), s from 10⁻³⁰⁰ to 10⁻² (D52)</td>
+<td>D</td>
+<td>4.5 × 10⁻¹³</td>
+</tr>
+<tr>
+<td></td>
+<td>D′</td>
+<td>3.7 × 10⁻¹⁴</td>
+</tr>
+<tr>
+<td>unconditional value near the diagonal, up to (1000, 1000.01)</td>
+<td>H_tot, D(n, m, 0)</td>
+<td>0 (to the printed digits)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Known accuracy limit: orders far below the calibrated range</strong> (panel review C′-F13, A′-N4; decision D43). For orders below about 0.01 the closed form at s ≤ 1 cancels as about 1/n and misses the target. Measured (<code>results/dev_measurements.csv</code>): D and D′ have 7.5 × 10⁻¹¹ and 9.7 × 10⁻¹¹ at (n, m, s) = (0.01, 1, 0.5), 9.0 × 10⁻¹⁰ and 6.4 × 10⁻¹⁰ at (0.000303, 0.641538, 0.005823), and 3.7 × 10⁻⁹ and 5.4 × 10⁻⁹ at (0.001762, 1.55577, 0.698019). At (0.05, 1, 0.5) they are 2.7 × 10⁻¹² and 3.4 × 10⁻¹², and at (0.1, 1, 0.5) 4.8 × 10⁻¹³ and 5.9 × 10⁻¹³. Record orders are integers, so the paper's cases are unaffected.</p>
+<p><strong>Limits that no longer apply.</strong> Two limits listed after code review round 1 were removed by the panel-review fixes:
+- D′ for orders 45–60 just below s_asym reached 1.1–1.7 × 10⁻¹⁰ (1.7 × 10⁻¹⁰ for (60, 59.75) at 0.999 s_asym, re-created in <code>results/dev_measurements.csv</code>). It is now at most 7.6 × 10⁻¹¹ (D37).
+- The past measure near the diagonal had no centred form. The closed form lost up to 6.3 × 10⁻⁵, at (3, 3.00001) and s = 2, and 8.2 × 10⁻⁵ for (1000, 999) at s = 10⁻³⁰⁰ (D34).</p>
+<p>One point is excluded: (61, 60) at s = 10⁻⁴. There D′ ≈ −7.2 × 10⁻³¹⁷ is subnormal, and the relative error of 2.7 × 10⁻⁷ is a consequence of subnormal arithmetic. The absolute error is 2 × 10⁻³²³, one subnormal unit (<code>results/dev_measurements.csv</code>).</p>
+<p>The Arb cross-check (<code>crosscheck/julia/REPORT.md</code>) found a second point of the same kind: D′ at (240, 239), s = 1, is −5.05 × 10⁻⁴⁶⁵, below the smallest subnormal double. The float backend returns −0.0, the correctly rounded double with the correct sign. The relative criterion cannot be met there, and the report lists the point as a failure with this explanation.</p>
+<p><strong>Speed.</strong> These were measured on this host (8 logical CPUs, one process), vectorised over 10⁴ values of s spaced logarithmically in [10⁻⁴, 10⁸] (<code>results/calibration/timing_float.csv</code> and <code>timing_mp.csv</code>). Timings vary with machine load; an earlier run under load gave 31–50 µs for D. They come from <code>scripts/calibrate.py</code>, run after the panel-review fixes (the change in D′ comes from the error-estimate choice of form, D36). The centred forms of the past measure and the k-versus-l measure take about 1–8 ms per value (<code>results/dev_measurements.csv</code>, single runs over 1000 values of s).
+- <strong>Past measure.</strong> The centred form is used near the diagonal, at large orders, and for adjacent integer orders: (n, n − 1) takes it from n = 3 at s = 10⁻⁶, n = 7 at s = 0.5, n = 10 at s = 5 and n = 14 at s = 50. Hence D̄(20, 19) costs 6.1 ms per value against 43 µs for D̄(3, 1).
+- <strong>k-versus-l measure.</strong> The centred form is used only where the closed form cancels by more than 10³ (D48). Hence (n, k, l) = (3, 5, 6) costs 36 µs and (3, 100, 101) 5.8 ms per value.
+- <strong>Correction.</strong> An earlier version of this paragraph said that only near-diagonal and large-order cases pay for these forms; that was wrong (panel review A′-R2-S4).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>per value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float D, pairs (3, 1), (2, 5), (10, 3)</td>
+<td>12–16 µs</td>
+</tr>
+<tr>
+<td>float D, near-diagonal (2, 2.01)</td>
+<td>30 µs</td>
+</tr>
+<tr>
+<td>float D′, pairs (3, 1), (2, 5), (10, 3)</td>
+<td>28–33 µs</td>
+</tr>
+<tr>
+<td>float D′, near-diagonal (2, 2.01)</td>
+<td>57 µs</td>
+</tr>
+<tr>
+<td>mp D at 30 digits, (3, 1)</td>
+<td>0.9–15 ms (slowest near s = 100)</td>
+</tr>
+<tr>
+<td>mp D′ at 30 digits, (3, 1)</td>
+<td>1.7–35 ms</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-why-straightforward-code-fails">2. Why straightforward code fails</h2>
+<p><strong>1. Cancellation in the closed form.</strong>
+- D ≈ d²/(2s²) at large s, but the closed form ln[Γ(m, s)/Γ(n, s)] + d J_n/Γ(n, s) is a difference of two terms of size d ln s.
+- Even with Γ and J_n exact to double precision, the relative error is of order ε s² ln s/|d|, with ε = 2.2 × 10⁻¹⁶.
+- Measured with the exact scaled recurrence (check C24, (n, m) = (3, 1)): 1.5 × 10⁻¹² at s = 100, 8.4 × 10⁻¹⁰ at 10³, 2.0 × 10⁻⁷ at 10⁴ and 1.7 × 10⁻³ at 10⁶. Figure <code>fig_numerics.png</code> shows this growth against the library.</p>
+<figure><img src="../results/figures/fig_numerics.png" alt="Relative error of D in double precision: the library against the plain closed form, for (3, 1) and (2, 5)." loading="lazy"><figcaption>Relative error of D in double precision: the library against the plain closed form, for (3, 1) and (2, 5).</figcaption></figure>
+<p><strong>2. Underflow.</strong> Γ(a, s) ~ s^{a−1}e^{−s} underflows beyond s ≈ 745 in double precision.</p>
+<p><strong>3. Quadrature of J_n.</strong>
+- A generic quadrature of ∫ₛ^∞ u^{n−1}e^{−u} ln u du on [s, s + 1, s + 10, ∞) loses accuracy for s &gt; 50. This happened in the review's first verification draft.
+- In the mp backend J_n is computed as ∂Γ(a, s)/∂a by <code>mpmath.diff</code>.</p>
+<p><strong>4. The uncentred stable form.</strong>
+- D = d E_w ln(1 + V/s) + ln E_w(1 + V/s)^{−d} avoids underflow, but its two terms still cancel.
+- It has error 4.2 × 10⁻¹¹ at s = 1000 with adaptive quadrature (C20).</p>
+<p><strong>5. Cancellation in the derivative.</strong>
+- D′ = h_n[D − (r − 1 − ln r)] subtracts two quantities of size d²/(2s²) to obtain d²/s³.
+- Even in centred form it loses a factor of order s.</p>
+<h2 id="3-d-regimes-and-methods">3. D: regimes and methods</h2>
+<p>The regime is chosen per point:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>Condition</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unconditional value</td>
+<td>s = 0</td>
+<td>D = H_tot = ln Γ(m) − ln Γ(n) + d ψ(n), in double precision unless its terms cancel by more than a factor of 100 (near the diagonal or at large orders), then from the mp backend at 20 digits (D39)</td>
+</tr>
+<tr>
+<td>exact</td>
+<td>s = ∞</td>
+<td>D = 0</td>
+</tr>
+<tr>
+<td>closed form</td>
+<td>0 &lt; s ≤ S_SMALL = 1, |d| ≥ 0.25, max(n, m) ≤ 60, cancellation factor ≤ <code>CANCEL_MAX</code></td>
+<td>ln Γ(m, s) − ln Γ(n, s) + d E[ln U | U &gt; s] (below)</td>
+</tr>
+<tr>
+<td>near-diagonal</td>
+<td>0 &lt; s ≤ 1, max(n, m) ≤ 60, and |d| &lt; 0.25 or a closed-form cancellation factor above <code>CANCEL_MAX</code> = 10³ (D46)</td>
+<td>centred Gauss–Legendre on X = ln U (below)</td>
+</tr>
+<tr>
+<td>centred Gauss–Laguerre</td>
+<td>1 &lt; s &lt; s_asym(n, m), max(n, m) ≤ 60</td>
+<td>log1p(E_w[e^Y − 1 − Y]) with N = 80 nodes</td>
+</tr>
+<tr>
+<td>centred adaptive</td>
+<td>0 &lt; s &lt; s_asym(n, m), max(n, m) &gt; 60</td>
+<td>same integrand, <code>scipy.integrate.quad</code>; closed form where D &gt; 50</td>
+</tr>
+<tr>
+<td>asymptotic</td>
+<td>s ≥ s_asym(n, m)</td>
+<td>Σ_{j=2}^{12} c_j s^{−j}</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="31-closed-form-small-s">3.1 Closed form (small s)</h3>
+<ul>
+<li><strong>ln Γ(a, s)</strong> = ln Q(a, s) + ln Γ(a), using <code>scipy.special.gammaincc</code> and <code>gammaln</code>; <code>special.log_upper_gamma</code>.</li>
+<li><strong>E[ln U | U &gt; s]</strong> = (ψ(n) − L_n(s)/Γ(n)) / Q(n, s), where L_n is evaluated by the convergent series</li>
+</ul>
+<p>L_n(s) = sⁿ Σ_{j≥0} (−s)^j/j! [ln s/(n + j) − 1/(n + j)²],</p>
+<p>which follows from integrating ∫₀¹ w^{n−1+j} ln w dw = −1/(n + j)² term by term. The series avoids the integrable singularity of the integrand at 0 when n &lt; 1, which a quadrature would meet (design reviewer C, F5). It is used for s ≤ 2, where its alternating terms stay below e^s in size. Code: <code>special._series_L_over_gamma</code> and <code>cond_log_mean_upper</code>.</p>
+<p><strong>Why S_SMALL = 1.</strong> At s = 0.25, Gauss–Laguerre has error 2.9 × 10⁻⁷ against 6.1 × 10⁻¹⁵ for the closed form. At s = 1 they are 1.6 × 10⁻¹³ and 1.3 × 10⁻¹². At s = 2 they are 7.1 × 10⁻¹⁴ and 1.1 × 10⁻¹². The crossover is near 1. (Worst over the 42 grid pairs; <code>scripts/dev_measurements.py</code>, <code>results/dev_measurements.csv</code>.)</p>
+<h3 id="32-centred-gausslaguerre-mid-range">3.2 Centred Gauss–Laguerre (mid-range)</h3>
+<ol>
+<li><strong>Substitution.</strong> With V = U − s given U &gt; s, the density of V is proportional to w(v) = (1 + v/s)^{n−1}e^{−v} on (0, ∞). Put L = ln(1 + V/s) and Y = −d(L − E_w L). Then</li>
+</ol>
+<p>D = ln E_w e^Y = log1p(E_w[e^Y − 1 − Y]),</p>
+<p>because E_w Y = 0. The integrand e^Y − 1 − Y is non-negative and of size Y²/2, so nothing cancels.
+2. <strong>Quadrature.</strong> E_w is computed with the N-point Gauss–Laguerre rule for the weight e^{−v}. The remaining factor (1 + x_i/s)^{n−1} is folded into normalised weights, in log space with the maximum subtracted.
+3. <strong>N = 80.</strong> Measured over 18 pairs including (50, 1), (1, 50), (60, 59) and non-integer orders, at 8 points of s ∈ [2, 0.99 s_asym] each: N = 80 gives ≤ 7.1 × 10⁻¹⁴, and N = 160 gives ≤ 1.1 × 10⁻¹². Larger rules are worse because numpy's Laguerre weights underflow; weights that underflow to 0 are dropped (<code>special.gauss_laguerre</code>). At N = 300 no weight is representable (<code>results/dev_measurements.csv</code>).
+4. <strong>e^Y − 1 − Y.</strong> It is evaluated by its Taylor series Σ_{j≥2} Y^j/j! (terms to j = 13) for |Y| &lt; 0.1, and as <code>expm1(Y) − Y</code> otherwise (<code>special.phi2</code>). Design reviewer Z (F4) showed that the plain <code>expm1(Y) − Y</code> loses accuracy as s grows.
+5. <strong>Limit.</strong> The rule is calibrated for max(n, m) ≤ 60 (<code>GL_MAX_ORDER</code>).</p>
+<h3 id="33-asymptotic-series-large-s">3.3 Asymptotic series (large s)</h3>
+<ol>
+<li><strong>Coefficients.</strong> c_j(n, m) for j ≤ 12 are computed exactly for each pair by truncated power-series arithmetic at 60 digits, and cached (<code>divergence.asymptotic_coeffs</code>). The derivation is in <code>docs/theory.md</code> §4. Exactness is checked for c₂ = d²/2 and c₃ = d²(n − 3) − d³/3.</li>
+<li><strong>Threshold.</strong> The series is used from s_asym(n, m) = (max(|c₁₂|, |c₁₁|)/(|c₂| · 10⁻¹⁵))^{1/10}, where the last two kept terms are below 10⁻¹⁵ of the leading term. On the calibration grid s_asym lies between 102, for (5, 1), and 444, for (20, 10). Off the grid it is 77 for (5, 4.999) and 6983 for (200, 150). Beyond it the series has error ≤ 3.7 × 10⁻¹⁶ (<code>results/calibration/calibration_by_s.csv</code>, s ≥ 500).</li>
+<li><strong>Why not a generated file.</strong> A symbolic expansion in free n and d to order 12 did not finish in 20 minutes (a development observation; not rerun). The exact per-pair arithmetic takes about 0.02 s for a new pair (<code>results/dev_measurements.csv</code>) and is cached.</li>
+<li><strong>D′.</strong> The differentiated series is used for D′ from a lower point, where its last kept terms fall below 10⁻¹² of the leading term (<code>PRIME_SERIES_TOL</code>, about 0.5 s_asym; §4 and D37).</li>
+</ol>
+<h3 id="34-near-diagonal-pairs-at-small-s">3.4 Near-diagonal pairs at small s</h3>
+<ul>
+<li><strong>Problem.</strong> For |d| small, D = O(d²) but the closed form's terms are O(d), so its relative error is of order ε/d². Measured: 1.8 × 10⁻⁸ at d = 10⁻⁴ ((2.0001, 2) at s = 0.5; <code>results/dev_measurements.csv</code>).</li>
+<li><strong>Method.</strong> On the scale X = ln U, the truncated density is proportional to exp(nx − eˣ) on (ln s, ∞). It is entire and decays doubly exponentially to the right and like e^{nx} to the left. An N = 256 Gauss–Legendre rule on the window</li>
+</ul>
+<p>[max(ln s, ln max(n, 1) − 45/min(n, m) − 5), ln(n + 40√n + 60)]</p>
+<p>converges exponentially.
+- <strong>Centring.</strong> D is formed as log1p(E[e^Y − 1 − Y] + E[Y]) − E[Y], with Y = −d(X − μ). The rule's own centring error then cancels. This uses ln E e^{−d(X−μ)} = D − d(EX − μ).
+- <strong>Measured:</strong> ≤ 4.7 × 10⁻¹⁵ on the near-diagonal pairs at s ≤ 1, where this rule applies (≤ 1.9 × 10⁻¹³ over all tested s). Code: <code>divergence._centred_x_gl</code>.</p>
+<h3 id="35-large-orders">3.5 Large orders</h3>
+<p>For max(n, m) &gt; 60 the centred form is integrated with <code>scipy.integrate.quad</code>, for s ≤ 1 as well as in the mid-range. At small s, the closed form cancels as ε ln Γ(n)/D for large orders, giving about 1.6 × 10⁻¹⁰ for (150, 149.7) at s = 0.5. The near-diagonal Gauss–Legendre rule degrades for orders of about 10³, giving 1.9 × 10⁻⁷ for (2000, 2000.05) at s = 0.5 (both re-created in <code>results/dev_measurements.csv</code>). Where D exceeds 50 (<code>LARGE_D</code>), the closed form is used instead: the centred form needs e^D, which overflows beyond about 709. A code review found D = inf for (1, 200) at s = 1.01; the closed form is accurate there because D ≫ 1. The closed form must be built on an accurate conditional log-mean. The first version of the fallback took it from the fixed 80-node Gauss–Laguerre rule, which is wrong for n above about 220: 120 % error for (1000, 1) (code review round 2, S5). The fallback now uses the adaptive μ = E[ln(U/s) | U &gt; s] that the centred quadrature has already computed. <code>special.cond_log_mean_upper</code> likewise uses adaptive quadrature for orders above 60 (<code>GL_MAX_ORDER_SPECIAL</code>), which also covers the D′ bulk path.
+- The integrand is evaluated in log space, as exp(Y + l) − (1 + Y)eˡ.
+- The range is split at 40√max(n, m) + 40 beyond the mode of the larger order, with break points at both modes.
+- The first version split the range at one mode only and returned NaN for (1, 100), because (1 + v/s)^{99} overflowed and the m-weighted mass lay beyond the split point (development history; that version was not kept).
+- Historical: the first measurement, before code review round 1, gave ≤ 7.2 × 10⁻¹² for D and ≤ 1.8 × 10⁻¹² for D′ up to n, m = 200; the 7.2 × 10⁻¹² was (80, 79) at s = 0.5, since fixed (N1). The current figures are in §1.
+- For orders up to 1000 (15 pairs, including (300, 1), (500, 2), (1000, 1), (1, 1000) and (240, 239), at 10 values of s from 10⁻⁶ to 1.01 s_asym): ≤ 6.4 × 10⁻¹⁴ for D and ≤ 1.1 × 10⁻¹³ for D′ against 30-digit mp (<code>results/dev_measurements.csv</code>). D′ was 1.3 × 10⁻¹² there before the error-estimate choice of form (D36).
+- The method is slower than the fixed rule.</p>
+<h2 id="4-d-regimes">4. D′: regimes</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Method</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s = 0</td>
+<td>right limit: 0 (n, m &gt; 1), −1 (m = 1 &lt; n), −∞ otherwise</td>
+<td>theory §4</td>
+</tr>
+<tr>
+<td>s ≤ 1, |d| ≥ 0.25, max(n, m) ≤ 60</td>
+<td>closed form h_n − h_m + d h_n(μ − ln s)</td>
+<td>no cancellation, since D = O(1)</td>
+</tr>
+<tr>
+<td>s ≤ 1, |d| &lt; 0.25, max(n, m) ≤ 60</td>
+<td>h_n[D − (eˣ − 1 − x)], x = d(μ − ln s) − D, from the Gauss–Legendre rule; closed form if |x| ≥ 30</td>
+<td>the closed form cancels as ε/|d|</td>
+</tr>
+<tr>
+<td>the centred regimes (1 &lt; s below the series switch; any s ≤ 1 for max(n, m) &gt; 60)</td>
+<td>the form with the smaller estimated rounding error: centred h_n[D − (eˣ − 1 − x)], about ε h_n [D + φ₂(x) + |eˣ − 1|(|d μ| + D)], or closed h_n − h_m + d h_n μ with μ = E_w L, about ε(h_n + h_m + |d h_n μ|); closed if |x| ≥ 30</td>
+<td>the forms are algebraically equal and cancel in different places: the closed form inside the bulk of near-diagonal orders, the centred one where eˣ is large (D36)</td>
+</tr>
+<tr>
+<td>s ≥ the series switch (last kept terms below 10⁻¹² of the leading term, about 0.5 s_asym)</td>
+<td>−Σ j c_j s^{−j−1}</td>
+<td>both other forms cancel by a factor of order s there; the series is accurate to about 10⁻¹² (D37)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The former rule (closed form for 1 &lt; s ≤ max(n, m) + 1 unless |d| &lt; 0.25) lost about four digits in the bulk of large near-diagonal orders: 1.1 × 10⁻⁸ for (1000, 999) at s = 990, 2.3 × 10⁻⁸ for (2000, 1999) at s = 2000 (<code>results/dev_measurements.csv</code>). The former switch to the series at s_asym left D′ at up to 1.7 × 10⁻¹⁰ just below it.</p>
+<p>h_a = exp(−ln Z_a(s)) is computed through the log-scaled function, because Z_a(s) = eˢ s^{1−a}Γ(a, s) overflows for large a at small s. That overflow was hit at (61, 60) and s = 10⁻⁴ during development.</p>
+<h2 id="5-d-and-d-past-measure">5. D̄ and D̄′ (past measure)</h2>
+<p><strong>D̄(s), closed form</strong> = ln γ(m, s) − ln γ(n, s) + d E[ln U | U &lt; s].
+- <strong>ln γ(a, s).</strong> For s &lt; a + 1 it uses the series γ(a, s) = e^{−s} s^a Σ_j s^j/(a(a+1)⋯(a+j)), which has no underflow at small s. Otherwise it uses ln Γ(a) + log1p(−Q(a, s)).
+- <strong>E[ln U | U &lt; s].</strong>
+  - s ≤ 2: by the ratio of the two alternating series (code review S3).
+  - Q(n, s) &lt; 1/2: by the complement (ψ(n) − Q E[ln U | U &gt; s])/(1 − Q).
+  - otherwise, orders ≤ 60: by quadrature on (0, 1) with algebraic and log weights, which handles the w^{n−1} endpoint exactly.
+  - otherwise, orders &gt; 60: by adaptive quadrature in v = ln(s/U), with the weight exp(−n v − s e^{−v}) in log space and the range split around its mode (<code>special.lower_v_quadrature</code>). The algebraic-weight rule cannot resolve w^{n−1} for n of a few hundred. The panel reviewers measured 6.7 × 10⁻⁷ for (500, 400) at s = 450 with it, ZeroDivisionError from order 750 and nan from order 1024 (C′-F1, A′-S2); the regression tests <code>test_past_large_orders_near_bulk</code> and <code>test_past_very_large_orders</code> cover those points.</p>
+<p><strong>D̄(s), centred form</strong> (D34). With v = ln(s/U), γ(m, s)/γ(n, s) = s^{−d} E[e^{dv}], so</p>
+<p>D̄ = ln E[e^{dv}] − d E[v] = log1p(E[e^Y − 1 − Y] + E[Y]) − E[Y],   Y = d(v − E v),</p>
+<p>with the expectations by the same adaptive quadrature. The e^Y − 1 − Y integrand is formed with the weight in log space, so that e^Y cannot overflow where the weight is negligible.
+- <strong>When.</strong> For |d| &lt; 0.25, and wherever the closed form's cancellation factor (|ln γ(m, s)| + |ln γ(n, s)| + |d μ|)/|D̄| exceeds <code>CANCEL_MAX</code> = 10³. The second condition catches large orders with |d| small relative to √n: (1000, 999) at s = 10⁻³⁰⁰ lost 8.2 × 10⁻⁵ in the closed form.
+- <strong>Why.</strong> The closed form cancels as ε|ln s|/d²: 6.3 × 10⁻⁵ for (3, 3.00001) at s = 2 and 2.4 × 10⁻⁶ for (2.0001, 2) at s = 10⁻⁴ (<code>results/dev_measurements.csv</code>).
+- <strong>Accuracy.</strong> On the grid, D̄ ≤ 1.2 × 10⁻¹³ (1.4 × 10⁻¹² before code review fix S3). Near the diagonal ≤ 4.2 × 10⁻¹⁴, and for large orders near the bulk ≤ 1.4 × 10⁻¹⁴ (<code>extended_cases.csv</code>).
+- <strong>Cost.</strong> About 1–8 ms per value, against about 40 µs for the closed form (D34 lists which inputs take it).
+- <strong>Extreme order ratios</strong> (D50). Where D̄ exceeds <code>LARGE_D</code> = 50 the closed value is kept: the centred form overflows once D̄ exceeds about 709, for example for (1, 1000) at s = 10⁻³⁰⁰. At five such points the worst error is 1.6 × 10⁻¹³ (D̄) and 1.9 × 10⁻¹⁵ (D̄′).</p>
+<p><strong>D̄′.</strong> The direct form ρ_m − ρ_n + dρ_n(ln s − E[ln U | U &lt; s]) has cancelling O(1/s) terms at small s. For (20, 10) at s = 10⁻⁶ its error is 2.5 × 10⁻⁶ (<code>results/dev_measurements.csv</code>); with the first version of the conditional log-mean, before code review fix S3, it was 1.4 × 10⁻⁴. The float backend therefore uses, for s ≤ max(n, m, 1), the exact covariance form</p>
+<p>D̄′(s) = −(E_m W − E_n W) − d · E_n W · (E_{n+1} ln W − E_n ln W),</p>
+<p>where E_a is the expectation for W ∈ (0, 1) with density proportional to w^{a−1}e^{−sw}.
+- <strong>Derivation.</strong> d/ds E[g] = −Cov(g, W), and E_n[W^{−d} h]/E_n[W^{−d}] = E_m[h].
+- <strong>Evaluation.</strong> For s ≤ 2 these moments come from the series ∫₀¹ w^{b−1}e^{−sw} dw = Σ_j (−s)^j/(j!(b + j)) and its derivative in b.
+- <strong>Beyond the bulk</strong> (s &gt; max(n, m, 1)), the true D̄′ is exponentially small, while the covariance form cancels at O(1/s). There the direct form is used instead, because its terms are themselves exponentially small.
+- <strong>Near the diagonal</strong> (where D̄ uses its centred form; D35) both forms cancel as ε/d². Inside the bulk the covariance form is centred: with W = e^{−v},</p>
+<p>D̄′ = −[E((W − E W)(e^Y − 1 − Y)) + d Cov(W, ln W) E(e^Y − 1 − Y)] / E[e^Y],</p>
+<p>where every term is O(d²) by itself. Beyond the bulk, D̄′ = ρ_n(e^x − 1 − x − D̄) with x = ln(ρ_m/ρ_n) = −ln E[e^{dv}], the mirror of D′ = h_n[D − (eˣ − 1 − x)]; that form is not used inside the bulk, where ρ_n ≈ n/s multiplies a difference of O(1) terms at small s. The uncentred covariance form had 2.2 × 10⁻⁴ for (3, 3.00001) at s = 2 (<code>results/dev_measurements.csv</code>).
+- <strong>Measured:</strong> ≤ 3.3 × 10⁻¹³ on the grid; near the diagonal ≤ 2.4 × 10⁻¹³ and for large orders near the bulk ≤ 1.5 × 10⁻¹² (<code>extended_cases.csv</code>).</p>
+<h2 id="6-the-k-versus-l-measure">6. The k-versus-l measure</h2>
+<p>With r = l/k:
+- <strong>s ≤ max(1, n + 1) or rs ≤ max(1, n + 1):</strong> the closed form ln Γ(n, rs) − ln Γ(n, s) − n ln r + (r − 1)(n + s h_n(s)).
+- <strong>Otherwise:</strong> the scaled form −ln r + (r − 1)n + ln[Z_n(rs)/Z_n(s)] − (r − 1) s (Z_n(s) − 1)/Z_n(s), with Z_n(x) − 1 = (n − 1)/x · Z_{n−1}(x) evaluated by the Legendre continued fraction. This avoids the cancellation in Z − 1, which design reviewer Z (F3) estimated at 2.6 × 10⁻⁸ at s = 10⁸ for the plain scaled form.
+- <strong>Constant case:</strong> for n = 1 the value r − 1 − ln r is returned, computed as e^y − 1 − y with y = log1p(r − 1) so that it does not cancel near r = 1.
+- <strong>Near r = 1</strong> (D38, D48): both forms above cancel as ε/(r − 1)². Each is evaluated together with its cancellation factor Σ|terms|/|value|, and where that exceeds <code>CANCEL_MAX</code> = 10³ the centred form below is used. On 2464 points the closed or scaled form's error stayed below 49 × (factor) × ε; it is 2.5 × 10⁻¹² at worst where the factor is ≤ 10³ (<code>results/dev_measurements.csv</code>). Until D48 the switch was |r − 1| &lt; 0.25, which sent accurate pairs such as l/k = 1.2 to the quadrature. Under the k-law U = kΛ(X) ~ Gamma(n, 1) given U &gt; s, and the log density ratio is linear in U, so D_kvl = ln E[e^{c(U − E U)}] with c = 1 − r. It is evaluated as log1p(E[e^Y − 1 − Y] + E[Y]) − E[Y], Y = c(V − E V), by adaptive quadrature in V = U − s (<code>special.upper_v_quadrature</code>), in about 2–6 ms per value. For n &lt; 1 and s &lt; 1 the quadrature works on the scale z = ln V, where the integrand is smooth (D45; before, n = 0.1 at s = 10⁻¹² was wrong by 7.5 × 10⁻², as measured in the panel review). The closed form had 1.6 × 10⁻⁵ at (n, k, l, s) = (1.023, 0.929, 0.929011, 1.44) and 8 × 10⁻² at l/k = 1 + 10⁻⁷ (<code>results/dev_measurements.csv</code>).
+- <strong>Measured:</strong> ≤ 6.0 × 10⁻¹³ on the grid (2.5 × 10⁻¹³ under the switch rule of D38, which used the quadrature at more points); ≤ 2.9 × 10⁻¹⁴ for l/k near 1 and ≤ 4.2 × 10⁻¹³ for orders below 1 at s from 10⁻³⁰⁰ to 10⁻⁹ (<code>extended_cases.csv</code>). Before the centred form the grid maximum was 2.15 × 10⁻¹¹, at l/k = 1.01. Check C24 measures the k-versus-l measure on four (k, l) pairs (448 points; it omits l/k = 1.01), the calibration grid on five (560 points).</p>
+<h2 id="7-the-mp-backend">7. The mp backend</h2>
+<ul>
+<li><strong>Formulas.</strong> The closed forms are evaluated with <code>mpmath.gammainc</code>. All order arithmetic (n − m, n + 1, a − 1) is done in mp numbers. A code review found that forming n − m in double precision lost up to 10 digits at large s for orders whose difference is inexact in binary, such as (0.2, 5) at s = 10⁵. It also found that the past derivative needed −log₁₀ s extra digits at small s. J_n and L_n are computed by <code>mpmath.diff</code> of the incomplete gamma functions with respect to the order.</li>
+<li><strong>Working precision.</strong> It is max(dps, current precision) plus 2 log₁₀ s + 10 digits, and twice that extra for D′, to absorb the cancellation at large s. The rule "never below the current precision" matters: an earlier version worked at a fixed dps, and <code>mpmath.diff</code> of the measures (used by <code>paper.theorem_2_2_proof_checks</code>) then returned 0 or about 10⁴², because the perturbed argument was rounded back.</li>
+<li><strong>Output precision.</strong> Results are rounded to max(dps, current precision) on return. An earlier version rounded them to the caller's current precision, so a script at mpmath's default 15 digits received a 53-bit value whatever <code>dps</code> it requested. The internal working precision was right; only the result was truncated. The example script exposed it: its "55-digit" value ended in the binary expansion of a double. Now the 55-digit value of CUJ 1, 0.21463040543633825130202384572124419198384965510518545443…, matches an independent evaluation through the exact integer recurrence for J₃ to 57 digits. <code>tests/test_measures.py::test_mp_results_carry_requested_precision</code> guards this at the default context precision.</li>
+<li><strong>Near the diagonal.</strong> The closed forms cancel as ε/d² in mp as well. 2⌈−log₁₀|n − m|⌉ guard digits are added for D, D̄, D̄′ and H_tot (and 2⌈−log₁₀|l/k − 1|⌉ for D_kvl; panel review B′-N1, A′-N3). Before, D(2, 2 + 10⁻¹², 0.5) at 30 digits had 17 correct digits. H_tot also gets ⌈log₁₀(max(n, m) + 1)⌉ digits for the size of ln Γ at large orders.</li>
+<li><strong>Inputs.</strong> Pass t as a decimal string for an exact decimal input. The float 0.7 differs from 7/10 by −4.4 × 10⁻¹⁷ (<code>results/dev_measurements.csv</code>), which changes H at the 17th digit. Orders n, m, k, l and parent parameters are taken as binary doubles in both backends (D44). Record orders and k are integers, so they are exact; a decimal order such as 0.2 is the double nearest 0.2.</li>
+<li><strong>t outside the support.</strong> As in the float backend, s = 0 for t at or below the lower end and ValueError at or beyond the upper end. A sequence of t gives a flat list (panel review A′-S4).</li>
+</ul>
+<h2 id="8-parents-numerically-stable-forms">8. Parents: numerically stable forms</h2>
+<ul>
+<li><strong>Cumulative hazard and its inverse.</strong> Λ(x) and Λ⁻¹(y) use <code>log1p</code> and <code>expm1</code>, for example −a log1p(−x/b) and −b expm1(−y/a) for the finite range.</li>
+<li><strong>ln F from ln F̄.</strong> ln F = log1p(−F̄) when F̄ &lt; 1/2, and log(−expm1(ln F̄)) otherwise. The second form alone rounds ln F to 0 in the far right tail. That made the lower-record direct integrals NaN, which <code>tests/test_measures.py::test_lower_record_duality</code> caught.</li>
+<li><strong>Parent draws.</strong> Λ⁻¹(E) with E ~ Exp(1). Record draws are Λ⁻¹(G/k) with G ~ Gamma(n, 1). Lower records use (−ln F)⁻¹(G/k).</li>
+<li>
+<p><strong>Hazard and reverse hazard</strong> (D40). Closed forms for the built-in families: rate and rate/expm1(rate·x) for the exponential; (c/scale)(x/scale)^{c−1} for the Weibull; a/(b − x) for the finite range; c x^{c−1}/(−b^c expm1(c ln(x/b))) and c/x for the power function. The reverse hazard of the first three is the hazard divided by expm1(Λ). Other parents use exp(ln f − ln F̄) and exp(ln f − ln F), and give nan where the parent's own ln F̄ has underflowed. The former pdf/sf became nan once F̄ underflowed (s/k above about 745), and was 0 at the lower end of the support, where the right limit is now returned. At that end dH/dt and the record hazards are products of right limits; where the product is 0 · ∞ (for example Weibull with c &lt; 1) they are nan (D47).</p>
+</li>
+<li>
+<p><strong>Log hazard ratios of the gamma laws</strong> (D51). ln(h_n/h_m) and ln(ρ_n/ρ_m), the right sides of the corrected bounds and the logarithms of the t-scale <code>hazard_ratio</code> and <code>reverse_hazard_ratio</code>, are formed as ln E[e^Y] by the centred quadrature where the plain or scaled form would cancel by more than 10³, and the reverse ratio by its series at s ≤ 1. The former forms lost up to 3.1 × 10⁻¹⁰ (at (60, 59, 10⁻³⁰⁰), reverse hazards); now the worst errors over 21 pairs are 3.3 × 10⁻¹³ and 4.9 × 10⁻¹⁴ (<code>results/dev_measurements.csv</code>).</p>
+</li>
+</ul>
+<h2 id="9-how-the-accuracy-is-guarded">9. How the accuracy is guarded</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Guard</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float against mp on the full grid, for D, D′, D̄ and D̄′</td>
+<td><code>tests/test_divergence.py::test_float_backend_calibration</code> (slow)</td>
+</tr>
+<tr>
+<td>fast subset of the same</td>
+<td><code>test_float_backend_calibration_fast</code></td>
+</tr>
+<tr>
+<td>k-versus-l and the hazards</td>
+<td><code>test_k_vs_l_and_hazards_calibration</code> (slow)</td>
+</tr>
+<tr>
+<td>near-diagonal and large orders</td>
+<td><code>test_near_diagonal</code>, <code>test_large_orders</code></td>
+</tr>
+<tr>
+<td>seams: closed form or near-diagonal rule against Gauss–Laguerre at s = 1; Gauss–Laguerre against the series at s_asym, for D and D′</td>
+<td><code>test_regime_seams</code></td>
+</tr>
+<tr>
+<td>exact c₂, c₃; series against mp above s_asym</td>
+<td><code>test_asymptotic_coefficients_exact</code>, <code>test_asymptotic_series_against_mp</code></td>
+</tr>
+<tr>
+<td>D′ against finite differences</td>
+<td><code>test_derivative_against_finite_difference</code></td>
+</tr>
+<tr>
+<td>monotonicity on a dense grid, with D′ &lt; 0 everywhere</td>
+<td><code>test_monotone_decreasing_dense_grid</code></td>
+</tr>
+<tr>
+<td>the suite's own float check</td>
+<td>C24</td>
+</tr>
+<tr>
+<td>unconditional value near the diagonal and at large orders</td>
+<td><code>test_total_kl_near_diagonal_and_large_orders</code></td>
+</tr>
+<tr>
+<td>past measure near the diagonal, and for large orders near the bulk</td>
+<td><code>test_past_near_diagonal</code>, <code>test_past_large_orders_near_bulk</code>, <code>test_past_very_large_orders</code></td>
+</tr>
+<tr>
+<td>D′ in the bulk of large near-diagonal orders, and just below s_asym</td>
+<td><code>test_D_prime_bulk_large_near_diagonal</code>, <code>test_D_prime_bulk_very_large_orders</code>, <code>test_D_prime_mid_range_below_s_asym</code></td>
+</tr>
+<tr>
+<td>k-versus-l measure near l/k = 1, orders below 1 at small s, and the closed-form path for moderate l/k</td>
+<td><code>test_D_kvl_near_one</code>, <code>test_D_kvl_fractional_orders_tiny_s</code>, <code>test_D_kvl_moderate_ratio_stays_on_closed_form</code></td>
+</tr>
+<tr>
+<td>past measure at extreme order ratios (above <code>LARGE_D</code>)</td>
+<td><code>test_D_past_extreme_order_ratio_no_overflow</code></td>
+</tr>
+<tr>
+<td>inversion for adjacent and nearby orders 18–30</td>
+<td><code>tests/test_bounds_inversion_estimation.py::test_invert_D_adjacent_and_nearby_orders_grid</code></td>
+</tr>
+<tr>
+<td>log hazard ratios of the bounds without cancellation</td>
+<td><code>test_log_hazard_ratios_without_cancellation</code></td>
+</tr>
+<tr>
+<td>mp digits near the diagonal</td>
+<td><code>test_mp_precision_near_diagonal</code>, <code>test_mp_digits_very_near_diagonal</code></td>
+</tr>
+<tr>
+<td>hazards in the far tail and at the lower end; bounds and hazard ratio at large s</td>
+<td><code>tests/test_parents_records.py::test_hazards_far_tail_and_lower_end</code>, <code>test_hazards_against_mp</code>; <code>test_bounds_far_tail</code>; <code>tests/test_measures.py::test_hazard_ratio_far_tail</code></td>
+</tr>
+<tr>
+<td>every file in <code>results/calibration/</code></td>
+<td>regenerated by <code>scripts/calibrate.py</code></td>
+</tr>
+</tbody>
+</table></div></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../search-index.js"></script><script src="../assets/search.js"></script></body></html>

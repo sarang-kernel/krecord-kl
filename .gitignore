@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+results/quick/
+docs_html/
+data/cache/
+
+# LaTeX build byproducts of the manuscripts
+manuscript/*/*.aux
+manuscript/*/*.log
+manuscript/*/*.out
+manuscript/*/*.toc
+/site/

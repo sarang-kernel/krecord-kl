@@ -1,0 +1,547 @@
+group,function,args,s,rel_error
+"past, near diagonal",D_past,"(2.0001, 2)",1e-300,3.3089430339925376e-16
+"past, near diagonal",D_past_prime,"(2.0001, 2)",1e-300,4.187881029141656e-16
+"past, near diagonal",D_past,"(2.0001, 2)",1e-08,1.654471512094131e-16
+"past, near diagonal",D_past_prime,"(2.0001, 2)",1e-08,2.791920681731833e-16
+"past, near diagonal",D_past,"(2.0001, 2)",0.0001,1.65442249668748e-16
+"past, near diagonal",D_past_prime,"(2.0001, 2)",0.0001,1.3959385309351736e-16
+"past, near diagonal",D_past,"(2.0001, 2)",0.5,0.0
+"past, near diagonal",D_past_prime,"(2.0001, 2)",0.5,1.3088034145820683e-16
+"past, near diagonal",D_past,"(2.0001, 2)",1.0,2.5170044673855403e-16
+"past, near diagonal",D_past_prime,"(2.0001, 2)",1.0,2.5264693627077986e-16
+"past, near diagonal",D_past,"(2.0001, 2)",2.0,4.0312054009574916e-16
+"past, near diagonal",D_past_prime,"(2.0001, 2)",2.0,3.883190294226334e-16
+"past, near diagonal",D_past,"(2.0001, 2)",5.0,0.0
+"past, near diagonal",D_past_prime,"(2.0001, 2)",5.0,4.589318211377684e-16
+"past, near diagonal",D_past,"(2.0001, 2)",20.0,5.130543137163019e-16
+"past, near diagonal",D_past_prime,"(2.0001, 2)",20.0,1.6011148503004385e-15
+"past, near diagonal",D_past,"(2.0001, 2)",100.0,3.8479057419735427e-16
+"past, near diagonal",D_past_prime,"(2.0001, 2)",100.0,7.270503919528426e-15
+"past, near diagonal",D_past,"(2.0001, 2)",10000.0,1.4108987720569658e-15
+"past, near diagonal",D_past,"(2.0001, 2)",1000000.0,0.0
+"past, near diagonal",D_past,"(5, 4.999)",1e-300,3.3082812798630384e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",1e-300,1.0718474028556965e-15
+"past, near diagonal",D_past,"(5, 4.999)",1e-08,3.3082812722047245e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",1e-08,5.359237001388071e-16
+"past, near diagonal",D_past,"(5, 4.999)",0.0001,1.6541023487883562e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",0.0001,3.5727387414237037e-16
+"past, near diagonal",D_past,"(5, 4.999)",0.5,0.0
+"past, near diagonal",D_past_prime,"(5, 4.999)",0.5,1.5873932053237392e-16
+"past, near diagonal",D_past,"(5, 4.999)",1.0,2.6238002615046023e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",1.0,0.0
+"past, near diagonal",D_past,"(5, 4.999)",2.0,2.0864131040532069e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",2.0,8.075043728528614e-16
+"past, near diagonal",D_past,"(5, 4.999)",5.0,4.512880862284121e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",5.0,1.1269862385515197e-15
+"past, near diagonal",D_past,"(5, 4.999)",20.0,1.1960911030910156e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",20.0,1.1775125773246487e-15
+"past, near diagonal",D_past,"(5, 4.999)",100.0,8.371243766450876e-16
+"past, near diagonal",D_past_prime,"(5, 4.999)",100.0,5.701631012946842e-15
+"past, near diagonal",D_past,"(5, 4.999)",10000.0,1.3154811632994232e-15
+"past, near diagonal",D_past,"(5, 4.999)",1000000.0,1.6742487532901751e-15
+"past, near diagonal",D_past,"(0.5, 0.5001)",1e-300,0.0
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",1e-300,6.979801707512269e-16
+"past, near diagonal",D_past,"(0.5, 0.5001)",1e-08,1.6545818004757387e-16
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",1e-08,5.583841390130171e-16
+"past, near diagonal",D_past,"(0.5, 0.5001)",0.0001,0.0
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",0.0001,0.0
+"past, near diagonal",D_past,"(0.5, 0.5001)",0.5,1.5520019133194567e-16
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",0.5,5.329824466214366e-16
+"past, near diagonal",D_past,"(0.5, 0.5001)",1.0,2.9628871853157976e-16
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",1.0,1.4205430564498958e-15
+"past, near diagonal",D_past,"(0.5, 0.5001)",2.0,0.0
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",2.0,4.702309234430026e-16
+"past, near diagonal",D_past,"(0.5, 0.5001)",5.0,0.0
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",5.0,0.0
+"past, near diagonal",D_past,"(0.5, 0.5001)",20.0,0.0
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",20.0,9.643711895135106e-16
+"past, near diagonal",D_past,"(0.5, 0.5001)",100.0,4.0233813886433167e-16
+"past, near diagonal",D_past_prime,"(0.5, 0.5001)",100.0,2.2195250325019928e-15
+"past, near diagonal",D_past,"(0.5, 0.5001)",10000.0,1.3411271295477723e-16
+"past, near diagonal",D_past,"(0.5, 0.5001)",1000000.0,0.0
+"past, near diagonal",D_past,"(3, 3.00001)",1e-300,0.0
+"past, near diagonal",D_past_prime,"(3, 3.00001)",1e-300,5.169891753085757e-16
+"past, near diagonal",D_past,"(3, 3.00001)",1e-08,4.3620949427046753e-16
+"past, near diagonal",D_past_prime,"(3, 3.00001)",1e-08,3.8774188060513463e-16
+"past, near diagonal",D_past,"(3, 3.00001)",0.0001,0.0
+"past, near diagonal",D_past_prime,"(3, 3.00001)",0.0001,0.0
+"past, near diagonal",D_past,"(3, 3.00001)",0.5,0.0
+"past, near diagonal",D_past_prime,"(3, 3.00001)",0.5,8.140689542696021e-16
+"past, near diagonal",D_past,"(3, 3.00001)",1.0,4.4322923184212875e-16
+"past, near diagonal",D_past_prime,"(3, 3.00001)",1.0,2.1273380712169651e-16
+"past, near diagonal",D_past,"(3, 3.00001)",2.0,0.0
+"past, near diagonal",D_past_prime,"(3, 3.00001)",2.0,1.8859649896610402e-16
+"past, near diagonal",D_past,"(3, 3.00001)",5.0,0.0
+"past, near diagonal",D_past_prime,"(3, 3.00001)",5.0,4.720752681211553e-16
+"past, near diagonal",D_past,"(3, 3.00001)",20.0,3.2726412954251093e-16
+"past, near diagonal",D_past_prime,"(3, 3.00001)",20.0,4.59749061007232e-16
+"past, near diagonal",D_past,"(3, 3.00001)",100.0,1.6363128643191786e-16
+"past, near diagonal",D_past_prime,"(3, 3.00001)",100.0,2.6368237707288655e-15
+"past, near diagonal",D_past,"(3, 3.00001)",10000.0,0.0
+"past, near diagonal",D_past,"(3, 3.00001)",1000000.0,3.272625728638357e-16
+"past, near diagonal",D_past,"(5, 5.0001)",1e-300,1.2924869400208373e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",1e-300,9.77123383701128e-16
+"past, near diagonal",D_past,"(5, 5.0001)",1e-08,1.2924869370289792e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",1e-08,2.791781089574018e-16
+"past, near diagonal",D_past,"(5, 5.0001)",0.0001,1.2924570217741462e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",0.0001,4.187570922186269e-16
+"past, near diagonal",D_past,"(5, 5.0001)",0.5,2.302054161767157e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",0.5,1.2403792178394543e-16
+"past, near diagonal",D_past,"(5, 5.0001)",1.0,0.0
+"past, near diagonal",D_past_prime,"(5, 5.0001)",1.0,2.2155280465610191e-16
+"past, near diagonal",D_past,"(5, 5.0001)",2.0,1.6302709826078292e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",2.0,5.408362238147231e-16
+"past, near diagonal",D_past,"(5, 5.0001)",5.0,3.526243668827244e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",5.0,7.54770737869411e-16
+"past, near diagonal",D_past,"(5, 5.0001)",20.0,5.607130789137671e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",20.0,1.4712518538058202e-15
+"past, near diagonal",D_past,"(5, 5.0001)",100.0,7.474929006482405e-16
+"past, near diagonal",D_past_prime,"(5, 5.0001)",100.0,5.6475330841300615e-15
+"past, near diagonal",D_past,"(5, 5.0001)",10000.0,1.3081125761344208e-15
+"past, near diagonal",D_past,"(5, 5.0001)",1000000.0,1.6818590264585412e-15
+"past, near diagonal",D_past,"(1, 1.001)",1e-300,0.0
+"past, near diagonal",D_past_prime,"(1, 1.001)",1e-300,2.1186411593202851e-16
+"past, near diagonal",D_past,"(1, 1.001)",1e-08,0.0
+"past, near diagonal",D_past_prime,"(1, 1.001)",1e-08,2.1186411612787881e-16
+"past, near diagonal",D_past,"(1, 1.001)",0.0001,4.237881980065595e-16
+"past, near diagonal",D_past_prime,"(1, 1.001)",0.0001,2.1186607464400918e-16
+"past, near diagonal",D_past,"(1, 1.001)",0.5,1.8898820956177294e-16
+"past, near diagonal",D_past_prime,"(1, 1.001)",0.5,4.543806975251167e-16
+"past, near diagonal",D_past,"(1, 1.001)",1.0,5.161131727818629e-16
+"past, near diagonal",D_past_prime,"(1, 1.001)",1.0,3.829118833666344e-16
+"past, near diagonal",D_past,"(1, 1.001)",2.0,0.0
+"past, near diagonal",D_past_prime,"(1, 1.001)",2.0,1.8384936804301678e-16
+"past, near diagonal",D_past,"(1, 1.001)",5.0,1.309422946465414e-16
+"past, near diagonal",D_past_prime,"(1, 1.001)",5.0,7.539914049603889e-16
+"past, near diagonal",D_past,"(1, 1.001)",20.0,5.151851083152832e-16
+"past, near diagonal",D_past_prime,"(1, 1.001)",20.0,4.1260168813133034e-16
+"past, near diagonal",D_past,"(1, 1.001)",100.0,1.2879627522568492e-16
+"past, near diagonal",D_past_prime,"(1, 1.001)",100.0,3.2347609843293165e-16
+"past, near diagonal",D_past,"(1, 1.001)",10000.0,0.0
+"past, near diagonal",D_past,"(1, 1.001)",1000000.0,1.2879627522568492e-16
+"past, near diagonal",D_past,"(0.25, 0.05)",1e-300,5.486390037187907e-16
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",1e-300,7.115076756936123e-16
+"past, near diagonal",D_past,"(0.25, 0.05)",1e-08,4.1147925266515204e-16
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",1e-08,5.692061454987343e-16
+"past, near diagonal",D_past,"(0.25, 0.05)",0.0001,0.0
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",0.0001,7.11569476827876e-16
+"past, near diagonal",D_past,"(0.25, 0.05)",0.5,4.065321287711411e-16
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",0.5,2.33636238335705e-15
+"past, near diagonal",D_past,"(0.25, 0.05)",1.0,4.0346185203971373e-16
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",1.0,1.0662442316261456e-15
+"past, near diagonal",D_past,"(0.25, 0.05)",2.0,2.6695450483637896e-16
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",2.0,0.0
+"past, near diagonal",D_past,"(0.25, 0.05)",5.0,0.0
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",5.0,6.437455734189135e-16
+"past, near diagonal",D_past,"(0.25, 0.05)",20.0,1.3290259179403645e-16
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",20.0,1.9656624879469259e-16
+"past, near diagonal",D_past,"(0.25, 0.05)",100.0,1.329025917889103e-16
+"past, near diagonal",D_past_prime,"(0.25, 0.05)",100.0,1.1407245122810088e-15
+"past, near diagonal",D_past,"(0.25, 0.05)",10000.0,2.658051835778206e-16
+"past, near diagonal",D_past,"(0.25, 0.05)",1000000.0,3.987077753667309e-16
+"past, near diagonal",D_past,"(60, 59)",1e-300,1.929849479676585e-16
+"past, near diagonal",D_past_prime,"(60, 59)",1e-300,2.8366286370599264e-15
+"past, near diagonal",D_past,"(60, 59)",1e-08,1.9298494790611447e-16
+"past, near diagonal",D_past_prime,"(60, 59)",1e-08,5.673257271494266e-16
+"past, near diagonal",D_past,"(60, 59)",0.0001,0.0
+"past, near diagonal",D_past_prime,"(60, 59)",0.0001,1.4183077545737387e-14
+"past, near diagonal",D_past,"(60, 59)",0.5,7.5968484344848875e-16
+"past, near diagonal",D_past_prime,"(60, 59)",0.5,1.0347034978176274e-14
+"past, near diagonal",D_past,"(60, 59)",1.0,0.0
+"past, near diagonal",D_past_prime,"(60, 59)",1.0,2.7074959861026274e-15
+"past, near diagonal",D_past,"(60, 59)",2.0,1.2662404970408358e-15
+"past, near diagonal",D_past_prime,"(60, 59)",2.0,5.3373855895172784e-15
+"past, near diagonal",D_past,"(60, 59)",5.0,1.3084655925447234e-15
+"past, near diagonal",D_past_prime,"(60, 59)",5.0,1.786103799266704e-15
+"past, near diagonal",D_past,"(60, 59)",20.0,1.826776707927997e-15
+"past, near diagonal",D_past_prime,"(60, 59)",20.0,1.6352310541662504e-14
+"past, near diagonal",D_past,"(60, 59)",100.0,1.2317731054937158e-15
+"past, near diagonal",D_past_prime,"(60, 59)",100.0,3.1993650216778324e-14
+"past, near diagonal",D_past,"(60, 59)",10000.0,3.0791584904631655e-15
+"past, near diagonal",D_past,"(60, 59)",1000000.0,1.2932465659945295e-14
+"past, near diagonal",D_past,"(80, 79)",1e-300,6.881009149759931e-16
+"past, near diagonal",D_past_prime,"(80, 79)",1e-300,4.334758870209662e-15
+"past, near diagonal",D_past,"(80, 79)",1e-08,1.0321513722143836e-15
+"past, near diagonal",D_past_prime,"(80, 79)",1e-08,1.1448209319836166e-14
+"past, near diagonal",D_past,"(80, 79)",0.0001,0.0
+"past, near diagonal",D_past_prime,"(80, 79)",0.0001,3.223270831416985e-15
+"past, near diagonal",D_past,"(80, 79)",0.5,3.399038563487582e-16
+"past, near diagonal",D_past_prime,"(80, 79)",0.5,6.114828107672927e-15
+"past, near diagonal",D_past,"(80, 79)",1.0,0.0
+"past, near diagonal",D_past_prime,"(80, 79)",1.0,1.0082744910177764e-14
+"past, near diagonal",D_past,"(80, 79)",2.0,0.0
+"past, near diagonal",D_past_prime,"(80, 79)",2.0,1.241699335805567e-15
+"past, near diagonal",D_past,"(80, 79)",5.0,3.0379908314647683e-16
+"past, near diagonal",D_past_prime,"(80, 79)",5.0,4.448355241408421e-15
+"past, near diagonal",D_past,"(80, 79)",20.0,5.97625076506488e-16
+"past, near diagonal",D_past_prime,"(80, 79)",20.0,8.043914464987027e-15
+"past, near diagonal",D_past,"(80, 79)",100.0,1.0455066466528783e-15
+"past, near diagonal",D_past_prime,"(80, 79)",100.0,1.21726739159868e-13
+"past, near diagonal",D_past,"(80, 79)",10000.0,4.2573193351249844e-15
+"past, near diagonal",D_past,"(80, 79)",1000000.0,1.0025300369810448e-14
+"past, near diagonal",D_past,"(1000, 999)",1e-300,0.0
+"past, near diagonal",D_past_prime,"(1000, 999)",1e-300,7.335196838484906e-14
+"past, near diagonal",D_past,"(1000, 999)",1e-08,4.232341057617068e-16
+"past, near diagonal",D_past_prime,"(1000, 999)",1e-08,2.2129915884937718e-13
+"past, near diagonal",D_past,"(1000, 999)",0.0001,4.2323402134869537e-16
+"past, near diagonal",D_past_prime,"(1000, 999)",0.0001,7.376636425840806e-14
+"past, near diagonal",D_past,"(1000, 999)",0.5,0.0
+"past, near diagonal",D_past_prime,"(1000, 999)",0.5,1.5414030473770034e-13
+"past, near diagonal",D_past,"(1000, 999)",1.0,2.1119515734834136e-16
+"past, near diagonal",D_past_prime,"(1000, 999)",1.0,2.4026514060407286e-13
+"past, near diagonal",D_past,"(1000, 999)",2.0,4.2154737063416784e-16
+"past, near diagonal",D_past_prime,"(1000, 999)",2.0,7.229685795604416e-14
+"past, near diagonal",D_past,"(1000, 999)",5.0,4.190236205113184e-16
+"past, near diagonal",D_past_prime,"(1000, 999)",5.0,1.898415634604944e-14
+"past, near diagonal",D_past,"(1000, 999)",20.0,4.0651921626366597e-16
+"past, near diagonal",D_past_prime,"(1000, 999)",20.0,1.240708461625683e-13
+"past, near diagonal",D_past,"(1000, 999)",100.0,2.9159053129026056e-15
+"past, near diagonal",D_past_prime,"(1000, 999)",100.0,5.4472298044178696e-15
+"past, near diagonal",D_past,"(1000, 999)",10000.0,3.488221816604632e-14
+"past, near diagonal",D_past,"(1000, 999)",1000000.0,4.224864933154678e-14
+"past, near diagonal",D_past,"(20, 19.99)",1e-300,4.233752955853997e-16
+"past, near diagonal",D_past_prime,"(20, 19.99)",1e-300,3.062748714539934e-16
+"past, near diagonal",D_past,"(20, 19.99)",1e-08,4.2337529521962e-16
+"past, near diagonal",D_past_prime,"(20, 19.99)",1e-08,1.0719620488275324e-15
+"past, near diagonal",D_past,"(20, 19.99)",0.0001,6.350574566967418e-16
+"past, near diagonal",D_past_prime,"(20, 19.99)",0.0001,2.2970345050739133e-15
+"past, near diagonal",D_past,"(20, 19.99)",0.5,0.0
+"past, near diagonal",D_past_prime,"(20, 19.99)",0.5,1.1546916563979283e-15
+"past, near diagonal",D_past,"(20, 19.99)",1.0,1.9390127486020332e-16
+"past, near diagonal",D_past_prime,"(20, 19.99)",1.0,1.087568949497838e-15
+"past, near diagonal",D_past,"(20, 19.99)",2.0,0.0
+"past, near diagonal",D_past_prime,"(20, 19.99)",2.0,1.0831438322102875e-15
+"past, near diagonal",D_past,"(20, 19.99)",5.0,1.3263798969251298e-16
+"past, near diagonal",D_past_prime,"(20, 19.99)",5.0,6.574081009014734e-16
+"past, near diagonal",D_past,"(20, 19.99)",20.0,5.591136525264612e-16
+"past, near diagonal",D_past_prime,"(20, 19.99)",20.0,1.0487434789407179e-15
+"past, near diagonal",D_past,"(20, 19.99)",100.0,0.0
+"past, near diagonal",D_past_prime,"(20, 19.99)",100.0,6.119153511829882e-15
+"past, near diagonal",D_past,"(20, 19.99)",10000.0,2.312511133899021e-15
+"past, near diagonal",D_past,"(20, 19.99)",1000000.0,1.6517936670707296e-16
+"past, large orders near the bulk",D_past,"(1000, 1)",900.0,8.950024770595025e-16
+"past, large orders near the bulk",D_past_prime,"(1000, 1)",900.0,3.2467671490123416e-15
+"past, large orders near the bulk",D_past,"(500, 400)",450.0,6.134506186878224e-15
+"past, large orders near the bulk",D_past_prime,"(500, 400)",450.0,1.1012531715110723e-15
+"past, large orders near the bulk",D_past,"(200, 150)",180.0,7.20370935588069e-15
+"past, large orders near the bulk",D_past_prime,"(200, 150)",180.0,1.546896275406557e-12
+"past, large orders near the bulk",D_past,"(300, 1)",250.0,0.0
+"past, large orders near the bulk",D_past_prime,"(300, 1)",250.0,3.4186409943843354e-13
+"past, large orders near the bulk",D_past,"(500, 1)",400.0,1.4427516649591672e-16
+"past, large orders near the bulk",D_past_prime,"(500, 1)",400.0,5.446555131962375e-13
+"past, large orders near the bulk",D_past,"(1000, 999)",950.0,1.3941375441446495e-14
+"past, large orders near the bulk",D_past_prime,"(1000, 999)",950.0,9.419252963615474e-15
+"past, large orders near the bulk",D_past,"(800, 1)",760.0,0.0
+"past, large orders near the bulk",D_past_prime,"(800, 1)",760.0,8.120052581267014e-13
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",1e-08,1.577632905374689e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",0.0326,4.2988110128466876e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",0.5,2.3165741574456023e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",1.44,4.093194183924589e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",2.0,0.0
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",30.0,0.0
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",1000.0,4.737885947193327e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.0000001)",100000000.0,0.0
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",1e-08,1.6829033746998578e-14
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",0.0326,1.6155872397118636e-15
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",0.5,4.712129449159602e-15
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",1.44,4.577497179183613e-15
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",2.0,2.2887485895918065e-15
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",30.0,1.6155872397118636e-15
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",1000.0,2.2879820629974075e-16
+"k versus l, l/k near 1",D_kvl,"(150, 1, 1.0000001)",100000000.0,3.1554344243472286e-16
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",1e-08,1.802288123286339e-16
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",0.0326,0.0
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",0.5,0.0
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",1.44,0.0
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",2.0,3.6499051951331793e-16
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",30.0,1.8411650136871855e-16
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",1000.0,5.530968577512405e-16
+"k versus l, l/k near 1",D_kvl,"(1.023, 0.929, 0.929011)",100000000.0,5.531222246996803e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1e-08,2.1091122020012788e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",0.0326,1.6370773446587475e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",0.5,1.1671027869096678e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1.44,1.9617909020519032e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",2.0,1.8621950324949984e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",30.0,1.439068726640511e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",1000.0,2.767465373752408e-16
+"k versus l, l/k near 1",D_kvl,"(0.327, 8.546, 8.54413)",100000000.0,1.3818774953640426e-16
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",1e-08,2.8253252961783275e-16
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",0.0326,0.0
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",0.5,0.0
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",1.44,0.0
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",2.0,0.0
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",30.0,5.612018576508572e-16
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",1000.0,2.1105545991180459e-16
+"k versus l, l/k near 1",D_kvl,"(3, 1000, 1001)",100000000.0,4.23798777480444e-16
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",1e-08,2.2059620199138067e-16
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",0.0326,2.205986279751397e-16
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",0.5,0.0
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",1.44,3.854914910268354e-16
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",2.0,1.4021084453462855e-16
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",30.0,7.302680218879546e-16
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",1000.0,0.0
+"k versus l, l/k near 1",D_kvl,"(3, 10000, 10001)",100000000.0,6.617885795034812e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1e-08,2.1188744075325934e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",0.0326,1.9245084679891365e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",0.5,1.5556050683683524e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1.44,4.1229284276085103e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",2.0,0.0
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",30.0,2.183926138386724e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",1000.0,2.1211064622666724e-16
+"k versus l, l/k near 1",D_kvl,"(0.5, 1, 1.001)",100000000.0,2.1189939933170942e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1e-08,3.597837069877966e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",0.0326,3.597837069877966e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",0.5,3.597837069877966e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1.44,5.996395116463283e-16
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",2.0,2.9981975582327395e-15
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",30.0,4.9935375144361395e-15
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",1000.0,2.9199291460800065e-14
+"k versus l, l/k near 1",D_kvl,"(20, 1, 0.8)",100000000.0,7.345581002441465e-15
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1e-08,1.5700237454244581e-16
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",0.0326,1.0990166235803017e-15
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",0.5,3.927923601800713e-15
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1.44,4.576869203174119e-15
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",2.0,0.0
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",30.0,1.2941279859945862e-14
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",1000.0,2.1815332508032734e-14
+"k versus l, l/k near 1",D_kvl,"(5, 1, 1.2)",100000000.0,7.0651063215496786e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-300,1.4990987791158184e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-100,1.4990987791158184e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-20,6.446124749847729e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-12,1.0493685751416128e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-10,8.994543797265937e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 5, 4)",1e-09,7.345457791882612e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-300,7.367113319907476e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-100,5.457120977709242e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-20,0.0
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-12,2.728558946876065e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-10,2.72854506914749e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.5, 1, 1.01)",1e-09,0.0
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-300,1.8294204966565553e-13
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-100,8.8773901101447e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-20,2.3118185208633598e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-12,8.01272546180005e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-10,7.0840008720334244e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.3, 10, 11)",1e-09,1.0617671126697582e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-300,1.665665310128687e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-100,1.665665310128687e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-20,1.665665310128687e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-12,1.9987983721513447e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-10,4.164163274916823e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.9, 5, 4)",1e-09,9.993991853053258e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-300,2.0464203666409638e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-100,1.0232001966078187e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-20,7.694777661006404e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-12,1.2876482980133217e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-10,1.179687320546468e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 1, 1.01)",1e-09,1.1156982282430547e-16
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-300,4.1674946059419713e-13
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-100,6.802094581627224e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-20,7.612901170395849e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-12,1.4025328263928956e-14
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-10,2.5970696050541848e-15
+"k versus l, orders below 1 at small s",D_kvl,"(0.05, 5, 4)",1e-09,5.6510858367543194e-15
+"past, extreme order ratios",D_past,"(1, 1000)",1e-300,1.145930112109539e-16
+"past, extreme order ratios",D_past_prime,"(1, 1000)",1e-300,0.0
+"past, extreme order ratios",D_past,"(2, 1500)",1e-150,2.3889582738551098e-14
+"past, extreme order ratios",D_past_prime,"(2, 1500)",1e-150,1.710999056576226e-16
+"past, extreme order ratios",D_past,"(5, 4000)",1e-60,8.580513513156569e-14
+"past, extreme order ratios",D_past_prime,"(5, 4000)",1e-60,3.847502750952149e-16
+"past, extreme order ratios",D_past,"(10, 7200)",1e-30,8.10657377130487e-14
+"past, extreme order ratios",D_past_prime,"(10, 7200)",1e-30,1.1975967375976645e-15
+"past, extreme order ratios",D_past,"(50, 40000)",1e-08,1.621401382606973e-13
+"past, extreme order ratios",D_past_prime,"(50, 40000)",1e-08,1.8527969554631755e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-300,8.540221928818201e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-300,3.653397558518922e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-20,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-20,4.01235051600406e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-12,2.4688103446277615e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-12,6.268593703665003e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-08,3.120487311103787e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-08,4.1176261076449613e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",4e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",4e-08,3.99337270425621e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",1e-06,4.3625998834214157e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.05, 65)",0.01,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.05, 65)",0.01,1.3938236254575418e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-300,7.183274971097475e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-300,1.9710400427535233e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-20,3.4890192749344383e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-20,4.735980105284266e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-12,8.276510343276203e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-08,2.0531320222512844e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-08,8.067669513156786e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",4e-08,1.0268924937847865e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",4e-08,8.808137262029811e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",1e-06,1.7469294894261168e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.5, 100)",0.01,1.1472571116613233e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.5, 100)",0.01,3.3825314811741195e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-300,3.9873008254567875e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-300,4.2593901292596586e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-20,2.7310279626416353e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-20,2.0206619163694504e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-12,1.0924111850639399e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-08,4.0965421274457286e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",4e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",4e-08,1.3964212079384789e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",1e-06,1.3655186019250886e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1.0, 100)",0.01,1.382098474554464e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1.0, 100)",0.01,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-300,6.924218008511558e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-300,2.6102040081128228e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-20,2.048585267761329e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-20,3.9924217959944967e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-12,1.9120864535250736e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-08,6.836957161805784e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-08,8.03909798783451e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",4e-08,4.1054537411978385e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",4e-08,3.6883575021054315e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",1e-06,8.246478948618548e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",1e-06,1.016600261576924e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.4193, 443.25)",0.01,0.0
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.4193, 443.25)",0.01,1.6505765893290388e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-300,6.953602649592432e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-300,4.966764118846326e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-20,1.9470087418858807e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-20,7.346412774648502e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-12,1.1125764240286498e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-12,2.44145345173859e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-08,4.172162529811496e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",4e-08,5.562886161999967e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",4e-08,4.3616104443657196e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",1e-06,2.7814709028173e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",1e-06,2.500436770993476e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(0.9, 300)",0.01,1.4120897325275533e-16
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(0.9, 300)",0.01,2.5917010218522607e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-300,4.465871818477122e-13
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-300,1.9163285425991893e-14
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-20,1.6625196756865715e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-20,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-12,2.4364512765751578e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-12,8.25362210584473e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-08,4.729587218590822e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-08,8.059277518571986e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",4e-08,8.025975324269609e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",4e-08,1.128171557188674e-15
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",1e-06,3.0097681662357214e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",1e-06,2.0127750099469714e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(100, 0.5)",0.01,3.0133596478673214e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(100, 0.5)",0.01,2.822504232677772e-16
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-300,6.100602213420513e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-300,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-20,1.8050470968547582e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-20,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-12,1.0167670355700865e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-12,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-08,1.0853131278666153e-14
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",4e-08,1.1424348714729834e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",4e-08,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",1e-06,3.1988176432102547e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",1e-06,0.0
+"D and D', order <= 1 with a partner above 60, small s",D,"(1000, 1.0)",0.01,2.1706480684744146e-15
+"D and D', order <= 1 with a partner above 60, small s",D_prime,"(1000, 1.0)",0.01,0.0
+"D', bulk of large orders",D_prime,"(1000, 999)",900.0,1.4040065687721044e-15
+"D', bulk of large orders",D_prime,"(1000, 999)",990.0,2.1120866368140265e-15
+"D', bulk of large orders",D_prime,"(1000, 999)",1000.0,2.1118630171945245e-15
+"D', bulk of large orders",D_prime,"(1000, 999)",1050.0,8.910062289320566e-16
+"D', bulk of large orders",D_prime,"(2000, 1999)",1800.0,1.0414429955052045e-15
+"D', bulk of large orders",D_prime,"(2000, 1999)",2000.0,2.276530013269087e-15
+"D', bulk of large orders",D_prime,"(500, 499)",450.0,1.8175086646553006e-15
+"D', bulk of large orders",D_prime,"(500, 499)",500.0,1.7648521181228448e-15
+"D', bulk of large orders",D_prime,"(240, 239)",230.0,1.2060526351102412e-15
+"D', bulk of large orders",D_prime,"(240, 239)",240.0,1.772841923631194e-15
+"D', bulk of large orders",D_prime,"(300, 299)",290.0,2.7227173824322513e-15
+"D', bulk of large orders",D_prime,"(300, 299)",300.0,1.3182928686375722e-15
+"D', bulk of large orders",D_prime,"(100, 99.5)",95.0,7.701417968425665e-16
+"D', bulk of large orders",D_prime,"(100, 99.5)",100.0,3.8294422460179474e-16
+"D', bulk of large orders",D_prime,"(60, 59.75)",57.0,6.586653015432614e-14
+"D', bulk of large orders",D_prime,"(60, 59.75)",60.0,3.461252050057367e-14
+"D', bulk of large orders",D_prime,"(1000, 500)",700.0,3.8207795667428155e-16
+"D', bulk of large orders",D_prime,"(1000, 500)",1000.0,1.918093642737421e-15
+"D', just below s_asym",D_prime,"(59.5, 60)",492.1879562956489,3.852016219651818e-11
+"D', just below s_asym",D_prime,"(59.5, 60)",656.2506083941986,5.6392934092577905e-11
+"D', just below s_asym",D_prime,"(59.5, 60)",738.2819344434735,6.568961558522015e-11
+"D', just below s_asym",D_prime,"(59.5, 60)",820.3132604927482,7.470446752897932e-11
+"D', just below s_asym",D_prime,"(59.5, 60)",902.3445865420231,1.5448631234605752e-13
+"D', just below s_asym",D_prime,"(59.5, 60)",1148.4385646898475,1.104007257121752e-14
+"D', just below s_asym",D_prime,"(59.5, 60)",1476.563868886947,7.402359608885466e-16
+"D', just below s_asym",D_prime,"(59.5, 60)",1638.985894464511,4.097441590320374e-16
+"D', just below s_asym",D_prime,"(60, 59.75)",496.974631051941,3.884127487271811e-11
+"D', just below s_asym",D_prime,"(60, 59.75)",662.632841402588,5.7238966648446326e-11
+"D', just below s_asym",D_prime,"(60, 59.75)",745.4619465779116,6.629064682467969e-11
+"D', just below s_asym",D_prime,"(60, 59.75)",828.291051753235,7.561898766805559e-11
+"D', just below s_asym",D_prime,"(60, 59.75)",911.1201569285586,1.401093839957227e-13
+"D', just below s_asym",D_prime,"(60, 59.75)",1159.607472454529,9.571253648252894e-15
+"D', just below s_asym",D_prime,"(60, 59.75)",1490.9238931558232,7.625199626771657e-16
+"D', just below s_asym",D_prime,"(60, 59.75)",1654.9255214029636,0.0
+"D', just below s_asym",D_prime,"(45, 46)",396.99637116491135,3.193903780779006e-11
+"D', just below s_asym",D_prime,"(45, 46)",529.3284948865485,4.6406697256519995e-11
+"D', just below s_asym",D_prime,"(45, 46)",595.494556747367,5.3835015708874666e-11
+"D', just below s_asym",D_prime,"(45, 46)",661.6606186081856,6.120417732350242e-11
+"D', just below s_asym",D_prime,"(45, 46)",727.8266804690043,2.0725767543124982e-13
+"D', just below s_asym",D_prime,"(45, 46)",926.3248660514597,1.472348529264592e-14
+"D', just below s_asym",D_prime,"(45, 46)",1190.989113494734,1.0973604026484243e-15
+"D', just below s_asym",D_prime,"(45, 46)",1321.9979159791549,2.1673885730757472e-16
+"D', just below s_asym",D_prime,"(50, 49)",413.60313993707666,3.253550477688924e-11
+"D', just below s_asym",D_prime,"(50, 49)",551.4708532494355,4.770047250631797e-11
+"D', just below s_asym",D_prime,"(50, 49)",620.404709905615,5.5378571471800753e-11
+"D', just below s_asym",D_prime,"(50, 49)",689.3385665617944,6.301700519039386e-11
+"D', just below s_asym",D_prime,"(50, 49)",758.2724232179739,3.2004085348959763e-13
+"D', just below s_asym",D_prime,"(50, 49)",965.0739931865121,2.3243877471444245e-14
+"D', just below s_asym",D_prime,"(50, 49)",1240.80941981123,1.5852428516941324e-15
+"D', just below s_asym",D_prime,"(50, 49)",1377.2984559904653,6.092063029076977e-16
+"D', just below s_asym",D_prime,"(30, 29.9)",266.86107569288873,2.1830291561928803e-11
+"D', just below s_asym",D_prime,"(30, 29.9)",355.81476759051833,3.171348204488523e-11
+"D', just below s_asym",D_prime,"(30, 29.9)",400.29161353933307,3.6759888960660936e-11
+"D', just below s_asym",D_prime,"(30, 29.9)",444.76845948814787,4.16961907801341e-11
+"D', just below s_asym",D_prime,"(30, 29.9)",489.24530543696267,8.504212383851916e-14
+"D', just below s_asym",D_prime,"(30, 29.9)",622.675843283407,6.290160520433383e-15
+"D', just below s_asym",D_prime,"(30, 29.9)",800.5832270786661,2.9937222551354225e-16
+"D', just below s_asym",D_prime,"(30, 29.9)",888.6473820573194,4.136434511822609e-16
+"D', just below s_asym",D_prime,"(3, 1)",37.39579963596601,4.349484109318483e-12
+"D', just below s_asym",D_prime,"(3, 1)",49.86106618128802,5.775961968223437e-12
+"D', just below s_asym",D_prime,"(3, 1)",56.09369945394902,6.464733102203011e-12
+"D', just below s_asym",D_prime,"(3, 1)",62.32633272661002,7.1785416456115625e-12
+"D', just below s_asym",D_prime,"(3, 1)",68.55896599927102,3.230302732829055e-13
+"D', just below s_asym",D_prime,"(3, 1)",87.25686581725402,2.3330662484847753e-14
+"D', just below s_asym",D_prime,"(3, 1)",112.18739890789804,1.2178906470091526e-15
+"D', just below s_asym",D_prime,"(3, 1)",124.52801278776681,6.234712944556225e-16
+"D', just below s_asym",D_prime,"(0.5, 1)",72.60506619071916,8.908574737433194e-12
+"D', just below s_asym",D_prime,"(0.5, 1)",96.8067549209589,1.164955403949625e-11
+"D', just below s_asym",D_prime,"(0.5, 1)",108.90759928607875,1.3040238621878512e-11
+"D', just below s_asym",D_prime,"(0.5, 1)",121.0084436511986,1.4407724451507013e-11
+"D', just below s_asym",D_prime,"(0.5, 1)",133.1092880163185,2.3803385218894366e-13
+"D', just below s_asym",D_prime,"(0.5, 1)",169.41182111167802,1.6887704376263842e-14
+"D', just below s_asym",D_prime,"(0.5, 1)",217.8151985721575,1.2705324404092653e-15
+"D', just below s_asym",D_prime,"(0.5, 1)",241.77487041509482,1.924713496093477e-16
+"D', just below s_asym",D_prime,"(20, 0.5)",126.16223381494622,1.1013959483875612e-11
+"D', just below s_asym",D_prime,"(20, 0.5)",168.21631175326164,1.5393050477312637e-11
+"D', just below s_asym",D_prime,"(20, 0.5)",189.24335072241934,1.7897612766966936e-11
+"D', just below s_asym",D_prime,"(20, 0.5)",210.27038969157704,2.0331626684445038e-11
+"D', just below s_asym",D_prime,"(20, 0.5)",231.29742866073477,2.964848532792066e-13
+"D', just below s_asym",D_prime,"(20, 0.5)",294.3785455682078,2.1204037966537318e-14
+"D', just below s_asym",D_prime,"(20, 0.5)",378.4867014448387,8.881196671354452e-16
+"D', just below s_asym",D_prime,"(20, 0.5)",420.12023860377093,3.062301734393302e-16
+unconditional value,total_kl,"(5, 4.999)",0.0,0.0
+unconditional value,D,"(5, 4.999)",0.0,0.0
+unconditional value,total_kl,"(20, 19.99)",0.0,0.0
+unconditional value,D,"(20, 19.99)",0.0,0.0
+unconditional value,total_kl,"(1, 1.001)",0.0,0.0
+unconditional value,D,"(1, 1.001)",0.0,0.0
+unconditional value,total_kl,"(150, 149.7)",0.0,0.0
+unconditional value,D,"(150, 149.7)",0.0,0.0
+unconditional value,total_kl,"(100, 99.9)",0.0,0.0
+unconditional value,D,"(100, 99.9)",0.0,0.0
+unconditional value,total_kl,"(1000, 999)",0.0,0.0
+unconditional value,D,"(1000, 999)",0.0,0.0
+unconditional value,total_kl,"(1000, 1000.01)",0.0,0.0
+unconditional value,D,"(1000, 1000.01)",0.0,0.0

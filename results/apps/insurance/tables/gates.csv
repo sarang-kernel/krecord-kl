@@ -1,0 +1,24 @@
+portfolio,test,statistic,p_value,holm_adjusted,null,test_rejects,verdict,role,expected
+Danish fire,G1 Mann-Kendall,-0.08842426287050845,6.969009201367053e-10,4.181405520820232e-09,asymptotic,yes,rejected,gate,
+Danish fire,G2 lag-1 rank autocorrelation,0.012923215406651107,0.5117578107076415,1.0,asymptotic,no,rejected,gate,
+Danish fire,dispersion above 1,48.58163265306123,0.0001,0.0005,conditional-mc,yes,rejected,gate,
+Danish fire,dispersion above 10,8.366972477064222,0.6012,1.0,conditional-mc,no,rejected,gate,
+Danish fire,dispersion above 20,17.166666666666664,0.0745,0.298,conditional-mc,no,rejected,gate,
+Danish fire,dispersion above 50,7.142857142857142,0.912,1.0,conditional-mc,no,rejected,gate,
+Danish fire,records upper forward k=1 (random within-time orders),8.0,1.0,,permutation,,,descriptive,8.258545382425146
+Danish fire,records upper backward k=1 (random within-time orders),8.0,1.0,,permutation,,,descriptive,8.258545382425146
+Danish fire,records upper forward k=2 (random within-time orders),15.0,0.992,,permutation,,,descriptive,14.51709076485029
+Danish fire,records upper backward k=2 (random within-time orders),11.0,0.564,,permutation,,,descriptive,14.51709076485029
+Danish fire,records upper forward k=5 (random within-time orders),27.0,0.504,,permutation,,,descriptive,30.876060245459062
+Danish fire,records upper backward k=5 (random within-time orders),31.0,1.0,,permutation,,,descriptive,30.876060245459062
+Secura Re,G1 Mann-Kendall,0.11094818497312936,0.0026,0.0104,permutation,yes,rejected,gate,
+Secura Re,dispersion above 1.2,54.698113207547166,0.0001,0.0005,conditional-mc,yes,rejected,gate,
+Secura Re,dispersion above 2.5,20.287128712871286,0.0884,0.1768,conditional-mc,no,rejected,gate,
+Secura Re,dispersion above 5,23.0,0.0469,0.1407,conditional-mc,no,rejected,gate,
+Secura Re,dispersion above 7.5,12.999999999999996,1.0,1.0,conditional-mc,no,rejected,gate,
+Secura Re,records upper forward k=1 (random within-time orders),4.0,1.0,,permutation,,,descriptive,6.494764830964532
+Secura Re,records upper backward k=1 (random within-time orders),12.0,0.612,,permutation,,,descriptive,6.494764830964532
+Secura Re,records upper forward k=2 (random within-time orders),7.0,1.0,,permutation,,,descriptive,10.989529661929062
+Secura Re,records upper backward k=2 (random within-time orders),18.0,0.391,,permutation,,,descriptive,10.989529661929062
+Secura Re,records upper forward k=5 (random within-time orders),16.0,0.926,,permutation,,,descriptive,22.05715748815599
+Secura Re,records upper backward k=5 (random within-time orders),27.0,0.885,,permutation,,,descriptive,22.05715748815599

@@ -1,0 +1,26 @@
+key,value
+krecord_kl,1.0.0
+git_commit,a57b947db91d333f5cc1d90a6f34dd891975904d
+git_code_state,clean
+src_sha256,1dbb185fa9b45cc5bdbfd948c3df574642688461961374f704251b424ef6c9f7
+platform,Windows-10-10.0.26200-SP0
+python,3.11.16
+numpy,2.4.6
+scipy,1.17.1
+mpmath,1.3.0
+pandas,2.3.3
+matplotlib,3.11.2
+rdata,1.1.0
+data:danish_fire,"sha256 e8b7d96303229f70e780187dafc2e1caef825bd0b739413f69eb27e08c89298d (cache/raw/danish_fire/fitdistrplus_1.2-6.tar.gz, 1.2-6)"
+data:secura,"sha256 b06f7f0784e3c5fd805b4f8b84241c3e7280aa9b7ed29b26be78477749c5822c (cache/raw/secura/ReIns_1.0.16.tar.gz, 1.0.16)"
+root_seed,20261203
+mode,full
+data,real
+fixed:GPD thresholds,"Danish 10 (5, 20); Secura 2.5 (2.0, 3.5)"
+fixed:retention levels,Danish 10 20 50 million DKK; Secura 2.5 5 7.5 million EUR
+fixed:treaties,"r = 1..10; pairs (1,2) (2,3) (5,6)"
+fixed:matched tails,"GPD with the fitted xi against lognormal sigma = 1 at mu(20), Danish"
+fixed:gate,"G1, G2 (Danish), dispersion at each level; Holm at 0.05"
+fixed:level,0.95
+start_utc,2026-12-06T15:53:30Z
+end_utc,2026-12-06T15:56:52Z

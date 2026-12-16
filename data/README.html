@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data for the applications toolkit - krecord-kl documentation</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/code.css"></head>
+<body data-root="../">
+<div id="archnavbar"><a class="logo" href="../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../index.html">Main page</a></li><li><a href="../docs/theory.html">Theory</a></li><li><a href="../docs/api.html">Library</a></li><li><a href="../docs/apps.html">Applications</a></li><li><a href="README.html">Data</a></li><li><a href="../docs/verification.html">Verification</a></li><li><a href="../results-index.html">Results</a></li><li><a href="../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../index.html">krecord-kl</a></li><li><a href="../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../docs/api.html">API reference</a></li><li><a href="../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li class=cur><a href="README.html">Data for the applications toolkit</a></li><li><a href="cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../docs/reproducibility.html">Reproducibility</a></li><li><a href="../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../docs/decisions.html">Decision log</a></li><li><a href="../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../results-index.html">Result files</a></li><li><a href="../figures.html">Figure gallery</a></li><li><a href="../source.html">Source code</a></li><li><a href="../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../index.html">Main page</a> / <a href="index.html">data/</a></div><h1 class="firstHeading">Data for the applications toolkit</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">data/README.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#fetching"><span class="tocnumber">1</span> Fetching</a></li><li><a href="#rules"><span class="tocnumber">2</span> Rules</a></li><li><a href="#current-manifest"><span class="tocnumber">3</span> Current manifest</a></li></ol></div>
+<p>No third-party data are committed to this repository. The toolkit downloads each data set into
+<code>data/cache/</code> (ignored by git), records one row per raw and processed file in <code>manifest.csv</code>, and
+writes a data card per data set in <code>cards/</code>. The manifest and the cards are committed; they record
+where every file came from, its SHA-256 and its licence.</p>
+<h2 id="fetching">Fetching</h2>
+<pre><code class="language-text">python -m krecord_kl.apps data fetch --all             # all seven data sets
+python -m krecord_kl.apps data fetch --all --required-only
+python -m krecord_kl.apps data verify                  # every cached file against its pinned SHA-256
+python -m krecord_kl.apps data show glass_fibres       # the data card and manifest rows
+</code></pre>
+<p>Hosts that need network access: <code>cran.r-project.org</code> (the five required data sets),
+<code>www.ncei.noaa.gov</code> (GHCN-Daily, optional) and <code>api.waterdata.usgs.gov</code> (USGS daily values,
+optional). If the USGS service requires an API key, it is read from the environment variable
+<code>USGS_API_KEY</code> and sent in a header that is never forwarded on a redirect.</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Pinning.</strong> CRAN tarballs are checked against the MD5 sum that CRAN publishes in <code>PACKAGES</code> on the
+  first fetch, and pinned by SHA-256 afterwards; a later fetch downloads the pinned version (from
+  <code>src/contrib/</code> or the CRAN Archive). For GHCN and USGS the processed extract (cut at 2025-12-31 and
+  2025-09-30) is the authority, trusted on first use and then pinned.</li>
+<li><strong>Drift.</strong> A file whose hash no longer matches raises <code>DataDrift</code>, and the cached files stay
+  untouched unless <code>--accept-drift</code> is given; the old files are then kept as <code>&lt;name&gt;.prev</code>.</li>
+<li><strong>Security.</strong> Downloads use the default user agent, follow redirects only to HTTPS URLs on the data
+  set's host, and stop at a byte cap. CRAN tarball members are read in memory from an allowlist
+  (<code>DESCRIPTION</code>, <code>data/&lt;object&gt;.*</code>, <code>man/&lt;topic&gt;.Rd</code>) with a size cap.</li>
+<li><strong>Committed results</strong> in <code>results/apps/</code> hold derived values only (estimates, summary statistics,
+  model curves), never individual observations; a guard in the report layer refuses columns that
+  match observations.</li>
+</ul>
+<h2 id="current-manifest">Current manifest</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Data set</th>
+<th>Role</th>
+<th>File</th>
+<th>Version or end</th>
+<th>Rows</th>
+<th>SHA-256</th>
+<th>Licence field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>danish_fire</code></td>
+<td>processed</td>
+<td><code>cache/processed/danish_fire.csv</code></td>
+<td>1.2-6</td>
+<td>2167</td>
+<td><code>8e0e90da4f0698a2…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>danish_fire</code></td>
+<td>raw</td>
+<td><code>cache/raw/danish_fire/fitdistrplus_1.2-6.tar.gz</code></td>
+<td>1.2-6</td>
+<td>0</td>
+<td><code>e8b7d96303229f70…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>fort_collins_precip</code></td>
+<td>processed</td>
+<td><code>cache/processed/fort_collins_precip.csv</code></td>
+<td>2.2-1</td>
+<td>36524</td>
+<td><code>968cbb14422284fe…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>fort_collins_precip</code></td>
+<td>raw</td>
+<td><code>cache/raw/fort_collins_precip/extRemes_2.2-1.tar.gz</code></td>
+<td>2.2-1</td>
+<td>0</td>
+<td><code>268f5d2b607437c4…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>ghcn_daily</code></td>
+<td>processed</td>
+<td><code>cache/processed/ghcn_daily.csv</code></td>
+<td>2025-12-31</td>
+<td>162435</td>
+<td><code>76c0ac99f575a4de…</code></td>
+<td>US federal data (17 U.S.C. 105); US stations only</td>
+</tr>
+<tr>
+<td><code>ghcn_daily</code></td>
+<td>raw</td>
+<td><code>cache/raw/ghcn_daily/USC00053005.csv.gz</code></td>
+<td>2025-12-31</td>
+<td>0</td>
+<td><code>2368c38eb14875c3…</code></td>
+<td>US federal data (17 U.S.C. 105); US stations only</td>
+</tr>
+<tr>
+<td><code>ghcn_daily</code></td>
+<td>raw</td>
+<td><code>cache/raw/ghcn_daily/USW00094728.csv.gz</code></td>
+<td>2025-12-31</td>
+<td>0</td>
+<td><code>c53693a27f151297…</code></td>
+<td>US federal data (17 U.S.C. 105); US stations only</td>
+</tr>
+<tr>
+<td><code>glass_fibres</code></td>
+<td>processed</td>
+<td><code>cache/processed/glass_fibres.csv</code></td>
+<td>1.43</td>
+<td>63</td>
+<td><code>719b37fe25cffd13…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>glass_fibres</code></td>
+<td>raw</td>
+<td><code>cache/raw/glass_fibres/ismev_1.43.tar.gz</code></td>
+<td>1.43</td>
+<td>0</td>
+<td><code>b2b7ddaed7994a4e…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>secura</code></td>
+<td>processed</td>
+<td><code>cache/processed/secura.csv</code></td>
+<td>1.0.16</td>
+<td>371</td>
+<td><code>50af78f5606f6fff…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>secura</code></td>
+<td>raw</td>
+<td><code>cache/raw/secura/ReIns_1.0.16.tar.gz</code></td>
+<td>1.0.16</td>
+<td>0</td>
+<td><code>b06f7f0784e3c5fd…</code></td>
+<td>GPL (&gt;= 2)</td>
+</tr>
+<tr>
+<td><code>usgs_daily</code></td>
+<td>processed</td>
+<td><code>cache/processed/usgs_daily.csv</code></td>
+<td>2025-09-30</td>
+<td>34913</td>
+<td><code>305484dd6e4400b1…</code></td>
+<td>US federal data; provisional values may be revised</td>
+</tr>
+<tr>
+<td><code>usgs_daily</code></td>
+<td>raw</td>
+<td><code>cache/raw/usgs_daily/page_000.csv</code></td>
+<td>2025-09-30</td>
+<td>0</td>
+<td><code>978e01e6174fffec…</code></td>
+<td>US federal data; provisional values may be revised</td>
+</tr>
+<tr>
+<td><code>venice</code></td>
+<td>processed</td>
+<td><code>cache/processed/venice.csv</code></td>
+<td>2.3-7.1</td>
+<td>1237</td>
+<td><code>811fc4a42d5d68fa…</code></td>
+<td>GPL-3</td>
+</tr>
+<tr>
+<td><code>venice</code></td>
+<td>raw</td>
+<td><code>cache/raw/venice/evd_2.3-7.1.tar.gz</code></td>
+<td>2.3-7.1</td>
+<td>0</td>
+<td><code>1ad134cc33b53d12…</code></td>
+<td>GPL-3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full rows, including source URLs, retrieval times and transforms, are in <code>manifest.csv</code>.</p></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../search-index.js"></script><script src="../assets/search.js"></script></body></html>

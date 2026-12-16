@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>src/krecord_kl/characterization.py - krecord-kl documentation</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css"></head>
+<body data-root="../../">
+<div id="archnavbar"><a class="logo" href="../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../index.html">Main page</a></li><li><a href="../../docs/theory.html">Theory</a></li><li><a href="../../docs/api.html">Library</a></li><li><a href="../../docs/apps.html">Applications</a></li><li><a href="../../data/README.html">Data</a></li><li><a href="../../docs/verification.html">Verification</a></li><li><a href="../../results-index.html">Results</a></li><li><a href="../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../index.html">krecord-kl</a></li><li><a href="../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../docs/api.html">API reference</a></li><li><a href="../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../docs/decisions.html">Decision log</a></li><li><a href="../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../CHANGELOG.html">Changelog</a></li><li><a href="../../results-index.html">Result files</a></li><li><a href="../../figures.html">Figure gallery</a></li><li><a href="../../source.html">Source code</a></li><li><a href="../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../index.html">Main page</a> / <a href="../index.html">src/</a> / <a href="index.html">krecord_kl/</a></div><h1 class="firstHeading">src/krecord_kl/characterization.py</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">101 lines &middot; <a href="characterization.py">raw file</a> &middot; outline below the listing</p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">  1</a></span>
+<span class="normal"><a href="#L-2">  2</a></span>
+<span class="normal"><a href="#L-3">  3</a></span>
+<span class="normal"><a href="#L-4">  4</a></span>
+<span class="normal"><a href="#L-5">  5</a></span>
+<span class="normal"><a href="#L-6">  6</a></span>
+<span class="normal"><a href="#L-7">  7</a></span>
+<span class="normal"><a href="#L-8">  8</a></span>
+<span class="normal"><a href="#L-9">  9</a></span>
+<span class="normal"><a href="#L-10"> 10</a></span>
+<span class="normal"><a href="#L-11"> 11</a></span>
+<span class="normal"><a href="#L-12"> 12</a></span>
+<span class="normal"><a href="#L-13"> 13</a></span>
+<span class="normal"><a href="#L-14"> 14</a></span>
+<span class="normal"><a href="#L-15"> 15</a></span>
+<span class="normal"><a href="#L-16"> 16</a></span>
+<span class="normal"><a href="#L-17"> 17</a></span>
+<span class="normal"><a href="#L-18"> 18</a></span>
+<span class="normal"><a href="#L-19"> 19</a></span>
+<span class="normal"><a href="#L-20"> 20</a></span>
+<span class="normal"><a href="#L-21"> 21</a></span>
+<span class="normal"><a href="#L-22"> 22</a></span>
+<span class="normal"><a href="#L-23"> 23</a></span>
+<span class="normal"><a href="#L-24"> 24</a></span>
+<span class="normal"><a href="#L-25"> 25</a></span>
+<span class="normal"><a href="#L-26"> 26</a></span>
+<span class="normal"><a href="#L-27"> 27</a></span>
+<span class="normal"><a href="#L-28"> 28</a></span>
+<span class="normal"><a href="#L-29"> 29</a></span>
+<span class="normal"><a href="#L-30"> 30</a></span>
+<span class="normal"><a href="#L-31"> 31</a></span>
+<span class="normal"><a href="#L-32"> 32</a></span>
+<span class="normal"><a href="#L-33"> 33</a></span>
+<span class="normal"><a href="#L-34"> 34</a></span>
+<span class="normal"><a href="#L-35"> 35</a></span>
+<span class="normal"><a href="#L-36"> 36</a></span>
+<span class="normal"><a href="#L-37"> 37</a></span>
+<span class="normal"><a href="#L-38"> 38</a></span>
+<span class="normal"><a href="#L-39"> 39</a></span>
+<span class="normal"><a href="#L-40"> 40</a></span>
+<span class="normal"><a href="#L-41"> 41</a></span>
+<span class="normal"><a href="#L-42"> 42</a></span>
+<span class="normal"><a href="#L-43"> 43</a></span>
+<span class="normal"><a href="#L-44"> 44</a></span>
+<span class="normal"><a href="#L-45"> 45</a></span>
+<span class="normal"><a href="#L-46"> 46</a></span>
+<span class="normal"><a href="#L-47"> 47</a></span>
+<span class="normal"><a href="#L-48"> 48</a></span>
+<span class="normal"><a href="#L-49"> 49</a></span>
+<span class="normal"><a href="#L-50"> 50</a></span>
+<span class="normal"><a href="#L-51"> 51</a></span>
+<span class="normal"><a href="#L-52"> 52</a></span>
+<span class="normal"><a href="#L-53"> 53</a></span>
+<span class="normal"><a href="#L-54"> 54</a></span>
+<span class="normal"><a href="#L-55"> 55</a></span>
+<span class="normal"><a href="#L-56"> 56</a></span>
+<span class="normal"><a href="#L-57"> 57</a></span>
+<span class="normal"><a href="#L-58"> 58</a></span>
+<span class="normal"><a href="#L-59"> 59</a></span>
+<span class="normal"><a href="#L-60"> 60</a></span>
+<span class="normal"><a href="#L-61"> 61</a></span>
+<span class="normal"><a href="#L-62"> 62</a></span>
+<span class="normal"><a href="#L-63"> 63</a></span>
+<span class="normal"><a href="#L-64"> 64</a></span>
+<span class="normal"><a href="#L-65"> 65</a></span>
+<span class="normal"><a href="#L-66"> 66</a></span>
+<span class="normal"><a href="#L-67"> 67</a></span>
+<span class="normal"><a href="#L-68"> 68</a></span>
+<span class="normal"><a href="#L-69"> 69</a></span>
+<span class="normal"><a href="#L-70"> 70</a></span>
+<span class="normal"><a href="#L-71"> 71</a></span>
+<span class="normal"><a href="#L-72"> 72</a></span>
+<span class="normal"><a href="#L-73"> 73</a></span>
+<span class="normal"><a href="#L-74"> 74</a></span>
+<span class="normal"><a href="#L-75"> 75</a></span>
+<span class="normal"><a href="#L-76"> 76</a></span>
+<span class="normal"><a href="#L-77"> 77</a></span>
+<span class="normal"><a href="#L-78"> 78</a></span>
+<span class="normal"><a href="#L-79"> 79</a></span>
+<span class="normal"><a href="#L-80"> 80</a></span>
+<span class="normal"><a href="#L-81"> 81</a></span>
+<span class="normal"><a href="#L-82"> 82</a></span>
+<span class="normal"><a href="#L-83"> 83</a></span>
+<span class="normal"><a href="#L-84"> 84</a></span>
+<span class="normal"><a href="#L-85"> 85</a></span>
+<span class="normal"><a href="#L-86"> 86</a></span>
+<span class="normal"><a href="#L-87"> 87</a></span>
+<span class="normal"><a href="#L-88"> 88</a></span>
+<span class="normal"><a href="#L-89"> 89</a></span>
+<span class="normal"><a href="#L-90"> 90</a></span>
+<span class="normal"><a href="#L-91"> 91</a></span>
+<span class="normal"><a href="#L-92"> 92</a></span>
+<span class="normal"><a href="#L-93"> 93</a></span>
+<span class="normal"><a href="#L-94"> 94</a></span>
+<span class="normal"><a href="#L-95"> 95</a></span>
+<span class="normal"><a href="#L-96"> 96</a></span>
+<span class="normal"><a href="#L-97"> 97</a></span>
+<span class="normal"><a href="#L-98"> 98</a></span>
+<span class="normal"><a href="#L-99"> 99</a></span>
+<span class="normal"><a href="#L-100">100</a></span>
+<span class="normal"><a href="#L-101">101</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a><span class="sd">"""Characterisation by inversion (Corollary C).</span>
+<a id="L-2" name="L-2"></a>
+<a id="L-3" name="L-3"></a><span class="sd">By Proposition B, D_{n,m} is strictly decreasing from H_tot at s = 0 to 0 as</span>
+<a id="L-4" name="L-4"></a><span class="sd">s -&gt; inf.  It is therefore invertible, and</span>
+<a id="L-5" name="L-5"></a>
+<a id="L-6" name="L-6"></a><span class="sd">    Fbar(t) = exp(-D_{n,m}^{-1}(H(t)) / k).</span>
+<a id="L-7" name="L-7"></a>
+<a id="L-8" name="L-8"></a><span class="sd">So H determines F when n != m and k are known.</span>
+<a id="L-9" name="L-9"></a>
+<a id="L-10" name="L-10"></a><span class="sd">The relative condition number of this map is</span>
+<a id="L-11" name="L-11"></a>
+<a id="L-12" name="L-12"></a><span class="sd">    kappa = |d ln Fbar / d ln h| = h / (k |D'(s)|).</span>
+<a id="L-13" name="L-13"></a>
+<a id="L-14" name="L-14"></a><span class="sd">kappa is large near s = 0 when min(n, m) &gt;= 2, because D'(0+) = 0 there. A</span>
+<a id="L-15" name="L-15"></a><span class="sd">:class:`ConditioningWarning` is issued when kappa exceeds a threshold.</span>
+<a id="L-16" name="L-16"></a><span class="sd">"""</span>
+<a id="L-17" name="L-17"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<a id="L-18" name="L-18"></a>
+<a id="L-19" name="L-19"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="L-20" name="L-20"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<a id="L-21" name="L-21"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="L-22" name="L-22"></a>
+<a id="L-23" name="L-23"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="L-24" name="L-24"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span>
+<a id="L-25" name="L-25"></a>
+<a id="L-26" name="L-26"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">divergence</span> <span class="k">as</span> <span class="n">dv</span>
+<a id="L-27" name="L-27"></a>
+<a id="L-28" name="L-28"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ConditioningWarning"</span><span class="p">,</span> <span class="s2">"Recovery"</span><span class="p">,</span> <span class="s2">"invert_D"</span><span class="p">,</span> <span class="s2">"recover_survival"</span><span class="p">,</span> <span class="s2">"condition_number"</span><span class="p">]</span>
+<a id="L-29" name="L-29"></a>
+<a id="L-30" name="L-30"></a>
+<a id="L-31" name="L-31"></a><span class="k">class</span><span class="w"> </span><span class="nc">ConditioningWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
+<a id="L-32" name="L-32"></a><span class="w">    </span><span class="sd">"""The requested inversion or standard error is poorly conditioned."""</span>
+<a id="L-33" name="L-33"></a>
+<a id="L-34" name="L-34"></a>
+<a id="L-35" name="L-35"></a><span class="nd">@dataclass</span>
+<a id="L-36" name="L-36"></a><span class="k">class</span><span class="w"> </span><span class="nc">Recovery</span><span class="p">:</span>
+<a id="L-37" name="L-37"></a><span class="w">    </span><span class="sd">"""Result of :func:`recover_survival` (arrays aligned with the input h values)."""</span>
+<a id="L-38" name="L-38"></a>
+<a id="L-39" name="L-39"></a>    <span class="n">sf</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1"># recovered Fbar(t_i)</span>
+<a id="L-40" name="L-40"></a>    <span class="n">s</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>         <span class="c1"># gamma-scale points s_i = D^{-1}(h_i)</span>
+<a id="L-41" name="L-41"></a>    <span class="n">cond</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>      <span class="c1"># relative condition numbers kappa_i = h_i / (k |D'(s_i)|)</span>
+<a id="L-42" name="L-42"></a>
+<a id="L-43" name="L-43"></a>
+<a id="L-44" name="L-44"></a><span class="k">def</span><span class="w"> </span><span class="nf">invert_D</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">s_cap</span><span class="o">=</span><span class="mf">1e12</span><span class="p">):</span>
+<a id="L-45" name="L-45"></a><span class="w">    </span><span class="sd">"""The s &gt;= 0 with D_{n,m}(s) = h, for 0 &lt; h &lt;= H_tot.</span>
+<a id="L-46" name="L-46"></a>
+<a id="L-47" name="L-47"></a><span class="sd">    The bracket is seeded with s0 = |n - m| / sqrt(2 h), from the leading term of the large-s</span>
+<a id="L-48" name="L-48"></a><span class="sd">    expansion D ~ (n - m)^2 / (2 s^2), and widened geometrically.  ``s_cap`` bounds the</span>
+<a id="L-49" name="L-49"></a><span class="sd">    widening only: the last bracket tried is s_cap itself, and a root found below the seed is</span>
+<a id="L-50" name="L-50"></a><span class="sd">    returned even if it exceeds s_cap (D is accurate at any s, by the asymptotic series)."""</span>
+<a id="L-51" name="L-51"></a>    <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<a id="L-52" name="L-52"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="n">m</span><span class="p">:</span>
+<a id="L-53" name="L-53"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"D_{n,n} = 0 is not invertible; n must differ from m"</span><span class="p">)</span>
+<a id="L-54" name="L-54"></a>    <span class="n">h</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+<a id="L-55" name="L-55"></a>    <span class="n">tot</span> <span class="o">=</span> <span class="n">dv</span><span class="o">.</span><span class="n">total_kl</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<a id="L-56" name="L-56"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">h</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+<a id="L-57" name="L-57"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"h must be positive (h -&gt; 0 corresponds to s -&gt; inf)"</span><span class="p">)</span>
+<a id="L-58" name="L-58"></a>    <span class="c1"># D near s = 0 and H_tot are two evaluations of the same value; a relative tolerance of</span>
+<a id="L-59" name="L-59"></a>    <span class="c1"># 1e-10 (the accuracy target) accepts D's own values there (panel review A'-S1)</span>
+<a id="L-60" name="L-60"></a>    <span class="k">if</span> <span class="n">h</span> <span class="o">&gt;</span> <span class="n">tot</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1e-10</span><span class="p">):</span>
+<a id="L-61" name="L-61"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"h = </span><span class="si">{</span><span class="n">h</span><span class="si">}</span><span class="s2"> exceeds the unconditional value H_tot = </span><span class="si">{</span><span class="n">tot</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-62" name="L-62"></a>    <span class="k">if</span> <span class="n">h</span> <span class="o">&gt;=</span> <span class="n">tot</span><span class="p">:</span>
+<a id="L-63" name="L-63"></a>        <span class="k">return</span> <span class="mf">0.0</span>
+<a id="L-64" name="L-64"></a>    <span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">dv</span><span class="o">.</span><span class="n">D</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span> <span class="o">-</span> <span class="n">h</span>
+<a id="L-65" name="L-65"></a>    <span class="c1"># H_tot (and D at s = 0) is exact while D at 0+ carries the rounding of its closed form, so</span>
+<a id="L-66" name="L-66"></a>    <span class="c1"># D - h can change sign between s = 0 and the smallest positive s.  The bracket therefore</span>
+<a id="L-67" name="L-67"></a>    <span class="c1"># starts at 1e-300: if D(1e-300) &lt;= h the root lies below 1e-300 and 0 is returned</span>
+<a id="L-68" name="L-68"></a>    <span class="c1"># (panel review A'-R2-S1; a bracket from 0 needed about 1040 bisections towards 0)</span>
+<a id="L-69" name="L-69"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="mf">1e-300</span>
+<a id="L-70" name="L-70"></a>    <span class="k">if</span> <span class="n">f</span><span class="p">(</span><span class="n">lo</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="L-71" name="L-71"></a>        <span class="k">return</span> <span class="mf">0.0</span>
+<a id="L-72" name="L-72"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">h</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+<a id="L-73" name="L-73"></a>    <span class="k">while</span> <span class="nb">float</span><span class="p">(</span><span class="n">dv</span><span class="o">.</span><span class="n">D</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">hi</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">h</span><span class="p">:</span>
+<a id="L-74" name="L-74"></a>        <span class="k">if</span> <span class="n">hi</span> <span class="o">&gt;=</span> <span class="n">s_cap</span><span class="p">:</span>
+<a id="L-75" name="L-75"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the root lies above s_cap = </span><span class="si">{</span><span class="n">s_cap</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">; pass a larger s_cap"</span><span class="p">)</span>
+<a id="L-76" name="L-76"></a>        <span class="c1"># the cap is tested after D has been evaluated at the widened bracket (panel review</span>
+<a id="L-77" name="L-77"></a>        <span class="c1"># C'-F9): previously a root just below s_cap was refused when the next x4 step passed it</span>
+<a id="L-78" name="L-78"></a>        <span class="n">hi</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">hi</span> <span class="o">*</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">s_cap</span><span class="p">)</span>
+<a id="L-79" name="L-79"></a>    <span class="c1"># a root near lo can still take up to log2(hi/1e-300), about 1000, bisection steps</span>
+<a id="L-80" name="L-80"></a>    <span class="k">return</span> <span class="n">brentq</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-300</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-15</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">1100</span><span class="p">)</span>
+<a id="L-81" name="L-81"></a>
+<a id="L-82" name="L-82"></a>
+<a id="L-83" name="L-83"></a><span class="k">def</span><span class="w"> </span><span class="nf">condition_number</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+<a id="L-84" name="L-84"></a><span class="w">    </span><span class="sd">"""kappa = h / (k |D'(s)|) (relative condition number of Fbar with respect to h)."""</span>
+<a id="L-85" name="L-85"></a>    <span class="n">dp</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">dv</span><span class="o">.</span><span class="n">D_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">)))</span>
+<a id="L-86" name="L-86"></a>    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="n">dp</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">h</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">dp</span><span class="p">)</span>
+<a id="L-87" name="L-87"></a>
+<a id="L-88" name="L-88"></a>
+<a id="L-89" name="L-89"></a><span class="k">def</span><span class="w"> </span><span class="nf">recover_survival</span><span class="p">(</span><span class="n">h_values</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">cond_warn</span><span class="o">=</span><span class="mf">1e6</span><span class="p">):</span>
+<a id="L-90" name="L-90"></a><span class="w">    </span><span class="sd">"""Recover Fbar(t_i) = exp(-D^{-1}(h_i)/k) from values h_i = H(t_i).</span>
+<a id="L-91" name="L-91"></a>
+<a id="L-92" name="L-92"></a><span class="sd">    Returns a :class:`Recovery`; warns with :class:`ConditioningWarning` where kappa &gt; ``cond_warn``."""</span>
+<a id="L-93" name="L-93"></a>    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">h_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+<a id="L-94" name="L-94"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">invert_D</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">h</span><span class="p">])</span>
+<a id="L-95" name="L-95"></a>    <span class="n">cond</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">condition_number</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">si</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span> <span class="k">for</span> <span class="n">si</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">h</span><span class="p">)])</span>
+<a id="L-96" name="L-96"></a>    <span class="n">bad</span> <span class="o">=</span> <span class="n">cond</span> <span class="o">&gt;</span> <span class="n">cond_warn</span>
+<a id="L-97" name="L-97"></a>    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">bad</span><span class="p">):</span>
+<a id="L-98" name="L-98"></a>        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">bad</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> inversions have condition number above </span><span class="si">{</span><span class="n">cond_warn</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> "</span>
+<a id="L-99" name="L-99"></a>                      <span class="sa">f</span><span class="s2">"(max </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">cond</span><span class="p">)</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">); near s = 0 with min(n, m) &gt;= 2 the inversion is poorly "</span>
+<a id="L-100" name="L-100"></a>                      <span class="s2">"conditioned"</span><span class="p">,</span> <span class="n">ConditioningWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="L-101" name="L-101"></a>    <span class="k">return</span> <span class="n">Recovery</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">/</span> <span class="n">k</span><span class="p">),</span> <span class="n">s</span><span class="p">,</span> <span class="n">cond</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div><h2 id="outline">Outline</h2><pre>Characterisation by inversion (Corollary C).
+
+By Proposition B, D_{n,m} is strictly decreasing from H_tot at s = 0 to 0 as
+s -&gt; inf.  It is therefore invertible, and
+
+    Fbar(t) = exp(-D_{n,m}^{-1}(H(t)) / k).
+
+So H determines F when n != m and k are known.
+
+The relative condition number of this map is
+
+    kappa = |d ln Fbar / d ln h| = h / (k |D&#x27;(s)|).
+
+kappa is large near s = 0 when min(n, m) &gt;= 2, because D&#x27;(0+) = 0 there. A
+:class:`ConditioningWarning` is issued when kappa exceeds a threshold.</pre><dl class="outline"><dt><a href="#L-31">class ConditioningWarning</a> <span class="meta">line 31</span></dt><dd>The requested inversion or standard error is poorly conditioned.</dd><dt><a href="#L-36">class Recovery</a> <span class="meta">line 36</span></dt><dd>Result of :func:`recover_survival` (arrays aligned with the input h values).</dd><dt><a href="#L-44">def invert_D(n, m, h, s_cap=1000000000000.0)</a> <span class="meta">line 44</span></dt><dd>The s &gt;= 0 with D_{n,m}(s) = h, for 0 &lt; h &lt;= H_tot.
+
+The bracket is seeded with s0 = |n - m| / sqrt(2 h), from the leading term of the large-s
+expansion D ~ (n - m)^2 / (2 s^2), and widened geometrically.  ``s_cap`` bounds the
+widening only: the last bracket tried is s_cap itself, and a root found below the seed is
+returned even if it exceeds s_cap (D is accurate at any s, by the asymptotic series).</dd><dt><a href="#L-83">def condition_number(n, m, k, s, h)</a> <span class="meta">line 83</span></dt><dd>kappa = h / (k |D&#x27;(s)|) (relative condition number of Fbar with respect to h).</dd><dt><a href="#L-89">def recover_survival(h_values, n, m, k, cond_warn=1000000.0)</a> <span class="meta">line 89</span></dt><dd>Recover Fbar(t_i) = exp(-D^{-1}(h_i)/k) from values h_i = H(t_i).
+
+Returns a :class:`Recovery`; warns with :class:`ConditioningWarning` where kappa &gt; ``cond_warn``.</dd></dl></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

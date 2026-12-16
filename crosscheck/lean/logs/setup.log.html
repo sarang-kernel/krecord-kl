@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crosscheck/lean/logs/setup.log - krecord-kl documentation</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../../../assets/code.css"></head>
+<body data-root="../../../">
+<div id="archnavbar"><a class="logo" href="../../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../../index.html">Main page</a></li><li><a href="../../../docs/theory.html">Theory</a></li><li><a href="../../../docs/api.html">Library</a></li><li><a href="../../../docs/apps.html">Applications</a></li><li><a href="../../../data/README.html">Data</a></li><li><a href="../../../docs/verification.html">Verification</a></li><li><a href="../../../results-index.html">Results</a></li><li><a href="../../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../../index.html">krecord-kl</a></li><li><a href="../../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../../docs/api.html">API reference</a></li><li><a href="../../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../../r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../../julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../../julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../../maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../../docs/decisions.html">Decision log</a></li><li><a href="../../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../../CHANGELOG.html">Changelog</a></li><li><a href="../../../results-index.html">Result files</a></li><li><a href="../../../figures.html">Figure gallery</a></li><li><a href="../../../source.html">Source code</a></li><li><a href="../../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../../index.html">Main page</a> / <a href="../../index.html">crosscheck/</a> / <a href="../index.html">lean/</a> / <a href="index.html">logs/</a></div><h1 class="firstHeading">crosscheck/lean/logs/setup.log</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">83 lines &middot; <a href="setup.log">raw file</a></p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<span class="normal"><a href="#L-2"> 2</a></span>
+<span class="normal"><a href="#L-3"> 3</a></span>
+<span class="normal"><a href="#L-4"> 4</a></span>
+<span class="normal"><a href="#L-5"> 5</a></span>
+<span class="normal"><a href="#L-6"> 6</a></span>
+<span class="normal"><a href="#L-7"> 7</a></span>
+<span class="normal"><a href="#L-8"> 8</a></span>
+<span class="normal"><a href="#L-9"> 9</a></span>
+<span class="normal"><a href="#L-10">10</a></span>
+<span class="normal"><a href="#L-11">11</a></span>
+<span class="normal"><a href="#L-12">12</a></span>
+<span class="normal"><a href="#L-13">13</a></span>
+<span class="normal"><a href="#L-14">14</a></span>
+<span class="normal"><a href="#L-15">15</a></span>
+<span class="normal"><a href="#L-16">16</a></span>
+<span class="normal"><a href="#L-17">17</a></span>
+<span class="normal"><a href="#L-18">18</a></span>
+<span class="normal"><a href="#L-19">19</a></span>
+<span class="normal"><a href="#L-20">20</a></span>
+<span class="normal"><a href="#L-21">21</a></span>
+<span class="normal"><a href="#L-22">22</a></span>
+<span class="normal"><a href="#L-23">23</a></span>
+<span class="normal"><a href="#L-24">24</a></span>
+<span class="normal"><a href="#L-25">25</a></span>
+<span class="normal"><a href="#L-26">26</a></span>
+<span class="normal"><a href="#L-27">27</a></span>
+<span class="normal"><a href="#L-28">28</a></span>
+<span class="normal"><a href="#L-29">29</a></span>
+<span class="normal"><a href="#L-30">30</a></span>
+<span class="normal"><a href="#L-31">31</a></span>
+<span class="normal"><a href="#L-32">32</a></span>
+<span class="normal"><a href="#L-33">33</a></span>
+<span class="normal"><a href="#L-34">34</a></span>
+<span class="normal"><a href="#L-35">35</a></span>
+<span class="normal"><a href="#L-36">36</a></span>
+<span class="normal"><a href="#L-37">37</a></span>
+<span class="normal"><a href="#L-38">38</a></span>
+<span class="normal"><a href="#L-39">39</a></span>
+<span class="normal"><a href="#L-40">40</a></span>
+<span class="normal"><a href="#L-41">41</a></span>
+<span class="normal"><a href="#L-42">42</a></span>
+<span class="normal"><a href="#L-43">43</a></span>
+<span class="normal"><a href="#L-44">44</a></span>
+<span class="normal"><a href="#L-45">45</a></span>
+<span class="normal"><a href="#L-46">46</a></span>
+<span class="normal"><a href="#L-47">47</a></span>
+<span class="normal"><a href="#L-48">48</a></span>
+<span class="normal"><a href="#L-49">49</a></span>
+<span class="normal"><a href="#L-50">50</a></span>
+<span class="normal"><a href="#L-51">51</a></span>
+<span class="normal"><a href="#L-52">52</a></span>
+<span class="normal"><a href="#L-53">53</a></span>
+<span class="normal"><a href="#L-54">54</a></span>
+<span class="normal"><a href="#L-55">55</a></span>
+<span class="normal"><a href="#L-56">56</a></span>
+<span class="normal"><a href="#L-57">57</a></span>
+<span class="normal"><a href="#L-58">58</a></span>
+<span class="normal"><a href="#L-59">59</a></span>
+<span class="normal"><a href="#L-60">60</a></span>
+<span class="normal"><a href="#L-61">61</a></span>
+<span class="normal"><a href="#L-62">62</a></span>
+<span class="normal"><a href="#L-63">63</a></span>
+<span class="normal"><a href="#L-64">64</a></span>
+<span class="normal"><a href="#L-65">65</a></span>
+<span class="normal"><a href="#L-66">66</a></span>
+<span class="normal"><a href="#L-67">67</a></span>
+<span class="normal"><a href="#L-68">68</a></span>
+<span class="normal"><a href="#L-69">69</a></span>
+<span class="normal"><a href="#L-70">70</a></span>
+<span class="normal"><a href="#L-71">71</a></span>
+<span class="normal"><a href="#L-72">72</a></span>
+<span class="normal"><a href="#L-73">73</a></span>
+<span class="normal"><a href="#L-74">74</a></span>
+<span class="normal"><a href="#L-75">75</a></span>
+<span class="normal"><a href="#L-76">76</a></span>
+<span class="normal"><a href="#L-77">77</a></span>
+<span class="normal"><a href="#L-78">78</a></span>
+<span class="normal"><a href="#L-79">79</a></span>
+<span class="normal"><a href="#L-80">80</a></span>
+<span class="normal"><a href="#L-81">81</a></span>
+<span class="normal"><a href="#L-82">82</a></span>
+<span class="normal"><a href="#L-83">83</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a>warning: $HOME differs from euid-obtained home directory: you may be using sudo
+<a id="L-2" name="L-2"></a>elan 4.5.0 (36ddaff58 2026-11-30)
+<a id="L-3" name="L-3"></a>info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+<a id="L-4" name="L-4"></a>info: installing $RUN/elan/toolchains/leanprover--lean4---v4.36.0
+<a id="L-5" name="L-5"></a>
+<a id="L-6" name="L-6"></a>leanprover/lean4:v4.36.0 installed - Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+<a id="L-7" name="L-7"></a>
+<a id="L-8" name="L-8"></a>Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+<a id="L-9" name="L-9"></a>Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+<a id="L-10" name="L-10"></a>== lake update
+<a id="L-11" name="L-11"></a>✔ [45/62] Built Cache.Upload.S3 (370ms)
+<a id="L-12" name="L-12"></a>✔ [47/62] Built Cache.Warning (371ms)
+<a id="L-13" name="L-13"></a>✔ [49/62] Built Cache.Upload.Azure:c.o (110ms)
+<a id="L-14" name="L-14"></a>✔ [50/62] Built Cache.Upload.Defs (315ms)
+<a id="L-15" name="L-15"></a>✔ [52/62] Built Cache.Upload.S3:c.o (262ms)
+<a id="L-16" name="L-16"></a>✔ [53/62] Built Cache.Warning:c.o (276ms)
+<a id="L-17" name="L-17"></a>✔ [54/62] Built Cache.Upload.Defs:c.o (143ms)
+<a id="L-18" name="L-18"></a>✔ [55/62] Built Cache.Upload (257ms)
+<a id="L-19" name="L-19"></a>✔ [57/62] Built Cache.Upload:c.o (101ms)
+<a id="L-20" name="L-20"></a>✔ [58/62] Built Cache.Main (760ms)
+<a id="L-21" name="L-21"></a>✔ [60/62] Built Cache.Requests:c.o (2.6s)
+<a id="L-22" name="L-22"></a>✔ [61/62] Built Cache.Main:c.o (884ms)
+<a id="L-23" name="L-23"></a>✔ [62/62] Built cache:exe (577ms)
+<a id="L-24" name="L-24"></a>Current branch: HEAD
+<a id="L-25" name="L-25"></a>Using cache from origin: (some leanprover-community/mathlib4)
+<a id="L-26" name="L-26"></a>Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+<a id="L-27" name="L-27"></a>
+<a id="L-28" name="L-28"></a>Downloaded: 61 file(s) [attempted 61/9117 = 0%, 1667 KB/s]
+<a id="L-29" name="L-29"></a>Downloaded: 229 file(s) [attempted 229/9117 = 2%, 1497 KB/s]
+<a id="L-30" name="L-30"></a>Downloaded: 460 file(s) [attempted 460/9117 = 5%, 327 KB/s]
+<a id="L-31" name="L-31"></a>Downloaded: 601 file(s) [attempted 601/9117 = 6%, 1476 KB/s]
+<a id="L-32" name="L-32"></a>Downloaded: 820 file(s) [attempted 820/9117 = 8%, 930 KB/s]
+<a id="L-33" name="L-33"></a>Downloaded: 1057 file(s) [attempted 1057/9117 = 11%, 1088 KB/s]
+<a id="L-34" name="L-34"></a>Downloaded: 1270 file(s) [attempted 1270/9117 = 13%, 796 KB/s]
+<a id="L-35" name="L-35"></a>Downloaded: 1387 file(s) [attempted 1387/9117 = 15%, 825 KB/s]
+<a id="L-36" name="L-36"></a>Downloaded: 1641 file(s) [attempted 1641/9117 = 17%, 1728 KB/s]
+<a id="L-37" name="L-37"></a>Downloaded: 1884 file(s) [attempted 1884/9117 = 20%, 506 KB/s]
+<a id="L-38" name="L-38"></a>Downloaded: 2121 file(s) [attempted 2121/9117 = 23%, 1400 KB/s]
+<a id="L-39" name="L-39"></a>Downloaded: 2225 file(s) [attempted 2225/9117 = 24%, 980 KB/s]
+<a id="L-40" name="L-40"></a>Downloaded: 2433 file(s) [attempted 2433/9117 = 26%, 989 KB/s]
+<a id="L-41" name="L-41"></a>Downloaded: 2669 file(s) [attempted 2669/9117 = 29%, 6705 KB/s]
+<a id="L-42" name="L-42"></a>Downloaded: 2862 file(s) [attempted 2862/9117 = 31%, 1009 KB/s]
+<a id="L-43" name="L-43"></a>Downloaded: 3041 file(s) [attempted 3041/9117 = 33%, 3762 KB/s]
+<a id="L-44" name="L-44"></a>Downloaded: 3163 file(s) [attempted 3163/9117 = 34%, 3607 KB/s]
+<a id="L-45" name="L-45"></a>Downloaded: 3364 file(s) [attempted 3364/9117 = 36%, 1916 KB/s]
+<a id="L-46" name="L-46"></a>Downloaded: 3578 file(s) [attempted 3578/9117 = 39%, 683 KB/s]
+<a id="L-47" name="L-47"></a>Downloaded: 3800 file(s) [attempted 3800/9117 = 41%, 1271 KB/s]
+<a id="L-48" name="L-48"></a>Downloaded: 3927 file(s) [attempted 3927/9117 = 43%, 1165 KB/s]
+<a id="L-49" name="L-49"></a>Downloaded: 4141 file(s) [attempted 4141/9117 = 45%, 2819 KB/s]
+<a id="L-50" name="L-50"></a>Downloaded: 4376 file(s) [attempted 4376/9117 = 47%, 2626 KB/s]
+<a id="L-51" name="L-51"></a>Downloaded: 4635 file(s) [attempted 4635/9117 = 50%, 1811 KB/s]
+<a id="L-52" name="L-52"></a>Downloaded: 4778 file(s) [attempted 4778/9117 = 52%, 368 KB/s]
+<a id="L-53" name="L-53"></a>Downloaded: 5006 file(s) [attempted 5006/9117 = 54%, 4194 KB/s]
+<a id="L-54" name="L-54"></a>Downloaded: 5259 file(s) [attempted 5259/9117 = 57%, 1243 KB/s]
+<a id="L-55" name="L-55"></a>Downloaded: 5498 file(s) [attempted 5498/9117 = 60%, 7189 KB/s]
+<a id="L-56" name="L-56"></a>Downloaded: 5632 file(s) [attempted 5632/9117 = 61%, 1472 KB/s]
+<a id="L-57" name="L-57"></a>Downloaded: 5838 file(s) [attempted 5838/9117 = 64%, 114 KB/s]
+<a id="L-58" name="L-58"></a>Downloaded: 6071 file(s) [attempted 6071/9117 = 66%, 8057 KB/s]
+<a id="L-59" name="L-59"></a>Downloaded: 6259 file(s) [attempted 6259/9117 = 68%, 664 KB/s]
+<a id="L-60" name="L-60"></a>Downloaded: 6443 file(s) [attempted 6443/9117 = 70%, 3172 KB/s]
+<a id="L-61" name="L-61"></a>Downloaded: 6607 file(s) [attempted 6607/9117 = 72%, 2476 KB/s]
+<a id="L-62" name="L-62"></a>Downloaded: 6807 file(s) [attempted 6807/9117 = 74%, 1493 KB/s]
+<a id="L-63" name="L-63"></a>Downloaded: 7037 file(s) [attempted 7037/9117 = 77%, 3182 KB/s]
+<a id="L-64" name="L-64"></a>Downloaded: 7272 file(s) [attempted 7272/9117 = 79%, 504 KB/s]
+<a id="L-65" name="L-65"></a>Downloaded: 7386 file(s) [attempted 7386/9117 = 81%, 426 KB/s]
+<a id="L-66" name="L-66"></a>Downloaded: 7593 file(s) [attempted 7593/9117 = 83%, 363 KB/s]
+<a id="L-67" name="L-67"></a>Downloaded: 7827 file(s) [attempted 7827/9117 = 85%, 1319 KB/s]
+<a id="L-68" name="L-68"></a>Downloaded: 8066 file(s) [attempted 8066/9117 = 88%, 1868 KB/s]
+<a id="L-69" name="L-69"></a>Downloaded: 8181 file(s) [attempted 8181/9117 = 89%, 182 KB/s]
+<a id="L-70" name="L-70"></a>Downloaded: 8362 file(s) [attempted 8362/9117 = 91%, 2712 KB/s]
+<a id="L-71" name="L-71"></a>Downloaded: 8549 file(s) [attempted 8549/9117 = 93%, 527 KB/s]
+<a id="L-72" name="L-72"></a>Downloaded: 8779 file(s) [attempted 8779/9117 = 96%, 6996 KB/s]
+<a id="L-73" name="L-73"></a>Downloaded: 8997 file(s) [attempted 8997/9117 = 98%, 1396 KB/s]
+<a id="L-74" name="L-74"></a>Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 1396 KB/s]
+<a id="L-75" name="L-75"></a>Still decompressing downloaded files...
+<a id="L-76" name="L-76"></a>Decompressed 9117 file(s)
+<a id="L-77" name="L-77"></a>Already decompressed 9117 file(s)
+<a id="L-78" name="L-78"></a>== cache get
+<a id="L-79" name="L-79"></a>Current branch: HEAD
+<a id="L-80" name="L-80"></a>Using cache from origin: (some leanprover-community/mathlib4)
+<a id="L-81" name="L-81"></a>No files to download
+<a id="L-82" name="L-82"></a>Already decompressed 9117 file(s)
+<a id="L-83" name="L-83"></a>== setup done
+</code></pre></div></td></tr></table></div>
+</div></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../../search-index.js"></script><script src="../../../assets/search.js"></script></body></html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>results/verification_log.txt - krecord-kl documentation</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/code.css"></head>
+<body data-root="../">
+<div id="archnavbar"><a class="logo" href="../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../index.html">Main page</a></li><li><a href="../docs/theory.html">Theory</a></li><li><a href="../docs/api.html">Library</a></li><li><a href="../docs/apps.html">Applications</a></li><li><a href="../data/README.html">Data</a></li><li><a href="../docs/verification.html">Verification</a></li><li><a href="../results-index.html">Results</a></li><li><a href="../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../index.html">krecord-kl</a></li><li><a href="../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../docs/api.html">API reference</a></li><li><a href="../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../data/README.html">Data for the applications toolkit</a></li><li><a href="../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../docs/reproducibility.html">Reproducibility</a></li><li><a href="../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../docs/decisions.html">Decision log</a></li><li><a href="../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../results-index.html">Result files</a></li><li><a href="../figures.html">Figure gallery</a></li><li><a href="../source.html">Source code</a></li><li><a href="../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../index.html">Main page</a> / <a href="index.html">results/</a></div><h1 class="firstHeading">results/verification_log.txt</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">61 lines &middot; <a href="verification_log.txt">raw file</a></p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<span class="normal"><a href="#L-2"> 2</a></span>
+<span class="normal"><a href="#L-3"> 3</a></span>
+<span class="normal"><a href="#L-4"> 4</a></span>
+<span class="normal"><a href="#L-5"> 5</a></span>
+<span class="normal"><a href="#L-6"> 6</a></span>
+<span class="normal"><a href="#L-7"> 7</a></span>
+<span class="normal"><a href="#L-8"> 8</a></span>
+<span class="normal"><a href="#L-9"> 9</a></span>
+<span class="normal"><a href="#L-10">10</a></span>
+<span class="normal"><a href="#L-11">11</a></span>
+<span class="normal"><a href="#L-12">12</a></span>
+<span class="normal"><a href="#L-13">13</a></span>
+<span class="normal"><a href="#L-14">14</a></span>
+<span class="normal"><a href="#L-15">15</a></span>
+<span class="normal"><a href="#L-16">16</a></span>
+<span class="normal"><a href="#L-17">17</a></span>
+<span class="normal"><a href="#L-18">18</a></span>
+<span class="normal"><a href="#L-19">19</a></span>
+<span class="normal"><a href="#L-20">20</a></span>
+<span class="normal"><a href="#L-21">21</a></span>
+<span class="normal"><a href="#L-22">22</a></span>
+<span class="normal"><a href="#L-23">23</a></span>
+<span class="normal"><a href="#L-24">24</a></span>
+<span class="normal"><a href="#L-25">25</a></span>
+<span class="normal"><a href="#L-26">26</a></span>
+<span class="normal"><a href="#L-27">27</a></span>
+<span class="normal"><a href="#L-28">28</a></span>
+<span class="normal"><a href="#L-29">29</a></span>
+<span class="normal"><a href="#L-30">30</a></span>
+<span class="normal"><a href="#L-31">31</a></span>
+<span class="normal"><a href="#L-32">32</a></span>
+<span class="normal"><a href="#L-33">33</a></span>
+<span class="normal"><a href="#L-34">34</a></span>
+<span class="normal"><a href="#L-35">35</a></span>
+<span class="normal"><a href="#L-36">36</a></span>
+<span class="normal"><a href="#L-37">37</a></span>
+<span class="normal"><a href="#L-38">38</a></span>
+<span class="normal"><a href="#L-39">39</a></span>
+<span class="normal"><a href="#L-40">40</a></span>
+<span class="normal"><a href="#L-41">41</a></span>
+<span class="normal"><a href="#L-42">42</a></span>
+<span class="normal"><a href="#L-43">43</a></span>
+<span class="normal"><a href="#L-44">44</a></span>
+<span class="normal"><a href="#L-45">45</a></span>
+<span class="normal"><a href="#L-46">46</a></span>
+<span class="normal"><a href="#L-47">47</a></span>
+<span class="normal"><a href="#L-48">48</a></span>
+<span class="normal"><a href="#L-49">49</a></span>
+<span class="normal"><a href="#L-50">50</a></span>
+<span class="normal"><a href="#L-51">51</a></span>
+<span class="normal"><a href="#L-52">52</a></span>
+<span class="normal"><a href="#L-53">53</a></span>
+<span class="normal"><a href="#L-54">54</a></span>
+<span class="normal"><a href="#L-55">55</a></span>
+<span class="normal"><a href="#L-56">56</a></span>
+<span class="normal"><a href="#L-57">57</a></span>
+<span class="normal"><a href="#L-58">58</a></span>
+<span class="normal"><a href="#L-59">59</a></span>
+<span class="normal"><a href="#L-60">60</a></span>
+<span class="normal"><a href="#L-61">61</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a>krecord-kl 1.0.0; Python 3.11.16; numpy 2.4.6; scipy 1.17.1; mpmath 1.3.0; quick=False
+<a id="L-2" name="L-2"></a>C1  simulation of upper and lower k-records (definition, eqs 1.4 and 1.5)
+<a id="L-3" name="L-3"></a>    n=1 k=2: mean upper 1.0017, mean lower 0.9960 (Gamma mean 1); KS p upper 0.447, lower 0.459
+<a id="L-4" name="L-4"></a>    n=3 k=2: mean upper 3.0165, mean lower 3.0052 (Gamma mean 3); KS p upper 0.085, lower 0.252
+<a id="L-5" name="L-5"></a>    n=4 k=3: mean upper 3.9966, mean lower 4.0066 (Gamma mean 4); KS p upper 0.650, lower 0.829
+<a id="L-6" name="L-6"></a>C2  Lemma 4.1 vs direct integration; H(t) = psi(s(t)) for every parent
+<a id="L-7" name="L-7"></a>    max |direct - Lemma4.1|, |direct - psi(s)| = 2.17e-31
+<a id="L-8" name="L-8"></a>C3  (4.2) and (4.4): which reading of E(ln nu*) reproduces H
+<a id="L-9" name="L-9"></a>    partial expectation (1/Gamma(n)) int_s^inf u^(n-1)e^-u ln u: (4.2)=0.4442937083 (4.4)=-0.6074618044 direct=0.4442937083
+<a id="L-10" name="L-10"></a>    conditional E[ln U | U&gt;s], U~Gamma(n,1): (4.2)=0.657961438 (4.4)=-0.5006279396 direct=0.4442937083
+<a id="L-11" name="L-11"></a>    E ln V, V~Gamma(shape n, scale s): (4.2)=0.5080317187 (4.4)=-0.5755927992 direct=0.4442937083
+<a id="L-12" name="L-12"></a>    E ln V, V~Gamma(shape n, rate s): (4.2)=0.2396045753 (4.4)=-0.7098063709 direct=0.4442937083
+<a id="L-13" name="L-13"></a>    (4.4) holds only if E(ln nu*) = int_s^inf u^(n-1) e^-u ln u du (no 1/Gamma(n)): 0.4442937083
+<a id="L-14" name="L-14"></a>C4  Lemma 4.2 (k-record vs l-record, same n) vs direct integration
+<a id="L-15" name="L-15"></a>C5  characterization proof ingredients
+<a id="L-16" name="L-16"></a>C6  psi_{n,m}(s): monotone in s?  limits s-&gt;0 and s-&gt;inf
+<a id="L-17" name="L-17"></a>    n=2 m=1: decreasing on grid=True; psi(0.001)=0.42178875 vs KL total 0.42278434; s^2 psi at 100 = 0.486983
+<a id="L-18" name="L-18"></a>    n=3 m=1: decreasing on grid=True; psi(0.001)=1.1514215 vs KL total 1.1524215; s^2 psi at 100 = 1.97315
+<a id="L-19" name="L-19"></a>    n=5 m=2: decreasing on grid=True; psi(0.001)=1.3402987 vs KL total 1.3402992; s^2 psi at 100 = 4.58609
+<a id="L-20" name="L-20"></a>    n=10 m=3: decreasing on grid=True; psi(0.001)=3.6535878 vs KL total 3.6535878; s^2 psi at 100 = 26.8786
+<a id="L-21" name="L-21"></a>    n=1 m=2: decreasing on grid=True; psi(0.001)=0.57088071 vs KL total 0.57721566; s^2 psi at 100 = 0.483886
+<a id="L-22" name="L-22"></a>    n=1 m=3: decreasing on grid=True; psi(0.001)=1.8339096 vs KL total 1.8475785; s^2 psi at 100 = 1.94802
+<a id="L-23" name="L-23"></a>    n=2 m=5: decreasing on grid=True; psi(0.001)=1.9096896 vs KL total 1.9097008; s^2 psi at 100 = 4.49756
+<a id="L-24" name="L-24"></a>    n=3 m=10: decreasing on grid=True; psi(0.001)=5.6491899 vs KL total 5.64919; s^2 psi at 100 = 25.6502
+<a id="L-25" name="L-25"></a>C6b dense grid: psi decreasing in s for all 1 &lt;= n, m &lt;= 6, n != m; s in [1e-4, 1e4]
+<a id="L-26" name="L-26"></a>    pairs=30, non-decreasing steps=0, derivative-condition violations=0
+<a id="L-27" name="L-27"></a>C7  Property 2: Y = phi(X)
+<a id="L-28" name="L-28"></a>C8  Property 3 specialised to k-records: n3 &lt;= n1 &lt;= n2 (non-trivial for n3 &lt; n1)
+<a id="L-29" name="L-29"></a>C9  Bound 1: H(t) &gt;= ln(lambda_n/lambda_m) if f increasing, reversed if decreasing
+<a id="L-30" name="L-30"></a>C10 Bound 2: past KL &lt;= ln(r_n/r_m) if f increasing, reversed if decreasing
+<a id="L-31" name="L-31"></a>C11 decomposition (4.6) and total KL
+<a id="L-32" name="L-32"></a>C12 Bound 3: total KL &lt;= ln(f_n(t)/f_m(t)) if f increasing, reversed if decreasing
+<a id="L-33" name="L-33"></a>C1b larger simulation, 100000 replicates, new seed (upper k-records, Exp(1) parent)
+<a id="L-34" name="L-34"></a>    n=1 k=2: mean 1.0038 (Gamma mean 1), KS p 0.155
+<a id="L-35" name="L-35"></a>    n=3 k=2: mean 3.0079 (Gamma mean 3), KS p 0.054
+<a id="L-36" name="L-36"></a>    n=4 k=3: mean 4.0029 (Gamma mean 4), KS p 0.750
+<a id="L-37" name="L-37"></a>C13 k-vs-l measure for n = 1 is constant in t (proportional hazards)
+<a id="L-38" name="L-38"></a>C14 failure thresholds of Examples 5.1 and 5.2 (n=2, m=1, k=1)
+<a id="L-39" name="L-39"></a>    Example 5.1 fails for t &gt; 1.5262051; Example 5.2 fails for t &lt; 0.88467002
+<a id="L-40" name="L-40"></a>C15 closed form of the past-lifetime measure (not in the paper)
+<a id="L-41" name="L-41"></a>C16 Bound 3 holds exactly when s = -k ln Fbar(t) &gt;= exp(digamma(n)) (n &gt; m)
+<a id="L-42" name="L-42"></a>C1c n=3 k=2, 1,000,000 replicates, seed 777
+<a id="L-43" name="L-43"></a>    mean 2.99986 (z=-0.08), var 2.9991, KS p 0.982
+<a id="L-44" name="L-44"></a>C17 gamma-scale form of Lemma 4.2
+<a id="L-45" name="L-45"></a>C18 reverse hazard rates of k-records increase with n (premise of the Property 3 counterexample)
+<a id="L-46" name="L-46"></a>C19 integer-n recurrence for J_n and two-term large-s expansion
+<a id="L-47" name="L-47"></a>C20 double-precision stable form (shifted variable) against the 30-digit value
+<a id="L-48" name="L-48"></a>C21 Property 3 with reverse hazard rates: counterexample with distinct indices (3, 2, 1)
+<a id="L-49" name="L-49"></a>C22 limits of the past measure: s -&gt; 0 gives ln(n/m) + m/n - 1; s -&gt; inf gives H_tot
+<a id="L-50" name="L-50"></a>C23 derivative D'(s) = lambda_n(s)[D(s) - (r - 1 - ln r)] near s = 0 (conditioning of the inversion)
+<a id="L-51" name="L-51"></a>C24 double-precision backend against the mp backend (calibration grid)
+<a id="L-52" name="L-52"></a>    D: max relative error 1.25e-12 over 672 points (at (1, 0.5, 1))
+<a id="L-53" name="L-53"></a>    D_prime: max relative error 1.20e-11 over 672 points (at (0.5, 1, 100))
+<a id="L-54" name="L-54"></a>    D_past: max relative error 1.24e-13 over 630 points (at (2, 3, 2.1))
+<a id="L-55" name="L-55"></a>    D_kvl: max relative error 2.53e-13 over 448 points (at (0.5, (1, 2), 1))
+<a id="L-56" name="L-56"></a>C24b closed form with the exact scaled recurrence in double precision, (n, m) = (3, 1)
+<a id="L-57" name="L-57"></a>    s=100: closed form rel. error 1.5e-12; library 2.7e-16
+<a id="L-58" name="L-58"></a>    s=1000: closed form rel. error 8.4e-10; library 2.1e-16
+<a id="L-59" name="L-59"></a>    s=10000: closed form rel. error 2.0e-07; library 0.0e+00
+<a id="L-60" name="L-60"></a>    s=1e+06: closed form rel. error 1.7e-03; library 0.0e+00
+<a id="L-61" name="L-61"></a>rows: 249; wall time 260.5 s
+</code></pre></div></td></tr></table></div>
+</div></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../search-index.js"></script><script src="../assets/search.js"></script></body></html>

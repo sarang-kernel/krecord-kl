@@ -1,0 +1,12 @@
+field,value
+n,63
+minimum,0.55
+maximum,2.24
+distinct values,49
+tied values,25
+largest multiplicity,4
+resolution,0.009999999999999787
+testing order,none recorded
+unit,not stated in the help page (data units)
+licence,"GPL (>= 2), package ismev (DESCRIPTION)"
+source,"Smith and Naylor (1987), Applied Statistics 36; R package ismev, data set glass"

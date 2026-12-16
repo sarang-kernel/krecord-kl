@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "krecord-kl: residual Kullback-Leibler measure between k-record values"
+abstract: "Reference implementation, corrections, independent verification and applications of the residual Kullback-Leibler measure between k-record values."
+type: software
+authors:
+  - family-names: Vehale
+    given-names: Sarang
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/sarang-kernel/krecord-kl"
+keywords:
+  - Kullback-Leibler divergence
+  - k-record values
+  - residual lifetime
+  - truncated gamma distribution

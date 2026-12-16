@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections - krecord-kl documentation</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css"></head>
+<body data-root="../../">
+<div id="archnavbar"><a class="logo" href="../../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../../index.html">Main page</a></li><li><a href="../../docs/theory.html">Theory</a></li><li><a href="../../docs/api.html">Library</a></li><li><a href="../../docs/apps.html">Applications</a></li><li><a href="../../data/README.html">Data</a></li><li><a href="../../docs/verification.html">Verification</a></li><li><a href="../../results-index.html">Results</a></li><li><a href="../../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../../index.html">krecord-kl</a></li><li><a href="../../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../../docs/api.html">API reference</a></li><li><a href="../../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../../data/README.html">Data for the applications toolkit</a></li><li><a href="../../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li class=cur><a href="REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../../docs/decisions.html">Decision log</a></li><li><a href="../../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../../CHANGELOG.html">Changelog</a></li><li><a href="../../results-index.html">Result files</a></li><li><a href="../../figures.html">Figure gallery</a></li><li><a href="../../source.html">Source code</a></li><li><a href="../../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../../index.html">Main page</a> / <a href="../index.html">crosscheck/</a> / <a href="index.html">lean/</a></div><h1 class="firstHeading">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</h1><div id="siteSub">From the krecord-kl documentation &middot; <span class="repo-path">crosscheck/lean/REPORT.md</span></div><div id="bodyContent"><div class="related"><b>Related articles</b><ul><li><a href="../../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../../docs/reproducibility.html">Reproducibility</a></li><li><a href="../r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../../tests.html">Test inventory</a></li></ul></div><div class="toc"><div class="toctitle">Contents</div><ol><li><a href="#1-result"><span class="tocnumber">1</span> 1. Result</a></li><li><a href="#2-versions-and-where-it-was-built"><span class="tocnumber">2</span> 2. Versions and where it was built</a></li><li><a href="#3-how-to-reproduce"><span class="tocnumber">3</span> 3. How to reproduce</a></li><li><a href="#4-conventions"><span class="tocnumber">4</span> 4. Conventions</a></li><li><a href="#5-theorems"><span class="tocnumber">5</span> 5. Theorems</a><ol><li><a href="#a-ρ-1-ln-ρ-krecordklphilean-6-theorems"><span class="tocnumber">5.1</span> (a) ρ - 1 - ln ρ (KRecordKL/Phi.lean, 6 theorems)</a></li><li><a href="#b-corrected-bounds-bound-3-examples-krecordklboundslean-19-theorems-krecordkluppergammalean-5-theorems"><span class="tocnumber">5.2</span> (b) Corrected bounds, Bound 3, examples (KRecordKL/Bounds.lean, 19 theorems; KRecordKL/UpperGamma.lean, 5 theorems)</a></li><li><a href="#b-derivative-formula-and-corollary-d-krecordklcorollarydlean-9-theorems"><span class="tocnumber">5.3</span> (b) Derivative formula and Corollary D (KRecordKL/CorollaryD.lean, 9 theorems)</a></li><li><a href="#c-decomposition-46-the-chain-rule-for-kl-krecordklchainrulelean-4-theorems"><span class="tocnumber">5.4</span> (c) Decomposition (4.6), the chain rule for KL (KRecordKL/ChainRule.lean, 4 theorems)</a></li><li><a href="#d-large-s-coefficients-krecordkllargeslean-16-theorems"><span class="tocnumber">5.5</span> (d) Large-s coefficients (KRecordKL/LargeS.lean, 16 theorems)</a></li><li><a href="#e-sign-argument-of-proposition-b-krecordklpropblean-7-theorems"><span class="tocnumber">5.6</span> (e) Sign argument of Proposition B (KRecordKL/PropB.lean, 7 theorems)</a></li></ol></li><li><a href="#6-what-is-proved-what-is-assumed-what-is-out-of-scope"><span class="tocnumber">6</span> 6. What is proved, what is assumed, what is out of scope</a></li><li><a href="#7-findings-on-the-documents"><span class="tocnumber">7</span> 7. Findings on the documents</a></li><li><a href="#8-files"><span class="tocnumber">8</span> 8. Files</a></li></ol></div>
+<p>This folder is a Lean 4 project (<code>KRecordKL</code>) that proves, with Mathlib, the elementary
+algebra and inequalities on which <code>docs/theory.md</code> and <code>docs/corrections.md</code> rest. Analytic facts
+about the incomplete gamma functions that are not formalised enter every theorem as explicit
+hypotheses. There are no axioms and no <code>sorry</code>.</p>
+<h2 id="1-result">1. Result</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modules</td>
+<td>7 (<code>Phi</code>, <code>ChainRule</code>, <code>Bounds</code>, <code>UpperGamma</code>, <code>CorollaryD</code>, <code>LargeS</code>, <code>PropB</code>)</td>
+<td><code>KRecordKL.lean</code></td>
+</tr>
+<tr>
+<td>Theorems</td>
+<td>66</td>
+<td><code>audit_axioms.csv</code> (one row per <code>theorem</code>)</td>
+</tr>
+<tr>
+<td>Build</td>
+<td><code>Build completed successfully (18266 jobs).</code>, exit code 0</td>
+<td><code>logs/build_b5.log</code></td>
+</tr>
+<tr>
+<td>Axioms of every theorem</td>
+<td>exactly <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (66 of 66)</td>
+<td><code>audit_output.txt</code>, <code>audit_axioms.csv</code></td>
+</tr>
+<tr>
+<td><code>sorryAx</code></td>
+<td>none</td>
+<td><code>audit_axioms.csv</code> (status <code>ok</code> for all 66)</td>
+</tr>
+<tr>
+<td>Custom axioms</td>
+<td>none</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>sorry</code> / <code>admit</code> / <code>axiom</code> keywords in the sources</td>
+<td>none</td>
+<td><code>audit.py</code> keyword scan (printed <code>keyword hits []</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three axioms are Lean's standard ones; every Mathlib result about real numbers depends on them.</p>
+<h2 id="2-versions-and-where-it-was-built">2. Versions and where it was built</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>elan</td>
+<td>4.5.0 (36ddaff58 2026-11-30)</td>
+<td><code>logs/setup.log</code></td>
+</tr>
+<tr>
+<td>Lean</td>
+<td>4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9 (<code>lean-toolchain</code>: <code>leanprover/lean4:v4.36.0</code>)</td>
+<td><code>logs/setup.log</code></td>
+</tr>
+<tr>
+<td>Lake</td>
+<td>5.0.0-src+611c117</td>
+<td><code>logs/setup.log</code></td>
+</tr>
+<tr>
+<td>Mathlib</td>
+<td>tag <code>v4.36.0</code>, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842</td>
+<td><code>lake-manifest.json</code></td>
+</tr>
+<tr>
+<td>Mathlib prebuilt cache</td>
+<td>9117 files downloaded and decompressed (<code>lake exe cache get</code>)</td>
+<td><code>logs/setup.log</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>v4.36.0 was the newest non-rc Mathlib release tag when the project was set up
+(<code>git ls-remote --tags</code> on 1 December 2026).</p>
+<p><strong>Build host.</strong> The sandboxed shell on the local Windows machine could not be started during this
+work (every attempt failed while arming the folder grants). The install and the build were
+therefore run on a remote Linux build host (CPU only, <code>nice -n 10</code>, pinned to 16 cores with
+<code>taskset -c 0-15</code>), in the run folder</p>
+<pre><code>$RUN/
+</code></pre>
+<p>(<code>$RUN</code> stands for that run folder; host-specific paths in <code>logs/</code> and <code>remote/</code> were replaced by
+<code>$RUN</code> and <code>$DATA_ROOT</code> before the files were added to the repository), which holds <code>elan/</code> (ELAN_HOME and toolchains), <code>cache/</code> (XDG_CACHE_HOME, MATHLIB_CACHE_DIR),
+<code>lean/</code> (this project with its <code>.lake</code>), the scripts and the logs. The folder is kept in place.
+The sources in this folder are the single source of truth. After the last build (b5) and the
+axiom audit, <code>sha256sum</code> on the host was run on each of the 11 source files, and every hash
+matched the SHA-256 of the local copy. Before each build the sources were uploaded as one
+tarball whose SHA-256 was checked on arrival.</p>
+<h2 id="3-how-to-reproduce">3. How to reproduce</h2>
+<pre><code># inside crosscheck/lean, with elan on PATH
+lake exe cache get        # prebuilt Mathlib
+lake build                # builds KRecordKL
+python3 audit.py lake     # #print axioms for every theorem, keyword scan, statements
+</code></pre>
+<p><code>audit.py</code> collects every <code>theorem</code> from <code>KRecordKL/*.lean</code>, writes <code>Audit.lean</code>
+(<code>#print axioms</code> for each) and <code>Statements.lean</code> (<code>#check @name</code> for each), runs both with
+<code>lake env lean</code>, and writes <code>audit_output.txt</code>, <code>audit_axioms.csv</code> and <code>statements_output.txt</code>.
+It exits with code 1 if any theorem depends on <code>sorryAx</code> or on an axiom other than the three
+standard ones, if a keyword <code>sorry</code>, <code>admit</code> or <code>axiom</code> occurs outside comments, or if Lean
+reports an error. <code>remote/setup_lean.sh</code> and <code>remote/build_lean.sh</code> are the scripts that were run on
+the build host.</p>
+<h2 id="4-conventions">4. Conventions</h2>
+<p>All statements are on the gamma scale <code>s = -k ln F̄(t)</code>, with <code>d = n - m</code>, as in
+<code>docs/theory.md</code> §1. The incomplete gamma values enter as real numbers or as abstract functions
+<code>ℝ → ℝ</code>:</p>
+<ul>
+<li><code>Dval n m Gn Gm μ = ln(Gm/Gn) + (n - m) μ</code>, with <code>Gn = Γ(n,s)</code>, <code>Gm = Γ(m,s)</code>,
+  <code>μ = J_n(s)/Γ(n,s) = E[ln U | U &gt; s]</code>; with <code>γ</code> in place of <code>Γ</code> and <code>μbar = E[ln U | U &lt; s]</code> it is
+  the past measure <code>D̄</code>.</li>
+<li><code>Dfun n m Gn Gm J u = ln(Gm u / Gn u) + (n - m) J(u)/Gn(u)</code>, with functions <code>Gn = Γ(n,·)</code>,
+  <code>Gm = Γ(m,·)</code>, <code>J = J_n</code>.</li>
+<li><code>haz a s G = s^(a-1) e^(-s)/G</code> and <code>hfun a G u = u^(a-1) e^(-u)/G(u)</code>: the hazard rate <code>h_a</code>
+  of Gamma(a, 1) (with <code>G = γ</code>: the reverse hazard rate). On the t-scale
+  <code>λ_{a,k}(t) = c · h_a(s)</code> with <code>c = k λ_F(t) &gt; 0</code>, the same for both orders.</li>
+<li><code>phi ρ = ρ - 1 - ln ρ</code>.</li>
+<li><code>upperGamma a s = ∫_s^∞ e^(-u) u^(a-1) du</code> (the only incomplete gamma function defined as an
+  integral here).</li>
+</ul>
+<p>Real powers are <code>Real.rpow</code>, so <code>n</code>, <code>m</code>, <code>k</code> are real, as in the library.</p>
+<h2 id="5-theorems">5. Theorems</h2>
+<p>Each row gives the Lean name (namespace <code>KRecordKL</code>), the informal statement, the hypotheses
+beyond positivity of the quantities that are divided by or logged, and where the result is used.
+"T" is <code>docs/theory.md</code>, "C" is <code>docs/corrections.md</code>. The elaborated statements are in
+<code>statements_output.txt</code>.</p>
+<h3 id="a-ρ-1-ln-ρ-krecordklphilean-6-theorems">(a) <code>ρ - 1 - ln ρ</code> (<code>KRecordKL/Phi.lean</code>, 6 theorems)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Statement</th>
+<th>Hypotheses</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>phi_nonneg</code></td>
+<td><code>ρ - 1 - ln ρ ≥ 0</code></td>
+<td><code>ρ &gt; 0</code></td>
+<td>T §6 Corollary D (the bound is non-negative); T §2(c) limits of the k-versus-l measure</td>
+</tr>
+<tr>
+<td><code>phi_eq_zero_iff</code></td>
+<td><code>ρ - 1 - ln ρ = 0 ↔ ρ = 1</code></td>
+<td><code>ρ &gt; 0</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>phi_pos_of_ne_one</code></td>
+<td><code>ρ - 1 - ln ρ &gt; 0</code></td>
+<td><code>ρ &gt; 0</code>, <code>ρ ≠ 1</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>phi_one</code></td>
+<td><code>phi 1 = 0</code></td>
+<td>none</td>
+<td>used by <code>phi_eq_zero_iff</code></td>
+</tr>
+<tr>
+<td><code>phi_lt_neg_log</code></td>
+<td><code>ρ - 1 - ln ρ &lt; -ln ρ</code></td>
+<td><code>ρ &lt; 1</code></td>
+<td>T §6 "for n &lt; m … Corollary D is sharper than Bound 1"; C §7 Bound 1 replacement text</td>
+</tr>
+<tr>
+<td><code>neg_log_eq_log_inv</code></td>
+<td><code>-ln ρ = ln ρ⁻¹</code></td>
+<td>none</td>
+<td>rewriting Bound 1 as <code>ln(λ_n/λ_m)</code> with <code>ρ = λ_m/λ_n</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-corrected-bounds-bound-3-examples-krecordklboundslean-19-theorems-krecordkluppergammalean-5-theorems">(b) Corrected bounds, Bound 3, examples (<code>KRecordKL/Bounds.lean</code>, 19 theorems; <code>KRecordKL/UpperGamma.lean</code>, 5 theorems)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Statement</th>
+<th>Hypotheses (analytic inputs in bold)</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>log_rpow_mul_div</code></td>
+<td><code>ln(s^d Gm/Gn) = d ln s + ln(Gm/Gn)</code></td>
+<td><code>s, Gm, Gn &gt; 0</code></td>
+<td>all bounds</td>
+</tr>
+<tr>
+<td><code>haz_ratio</code></td>
+<td><code>h_n(s)/h_m(s) = s^(n-m) Γ(m,s)/Γ(n,s)</code></td>
+<td><code>s, Gn, Gm &gt; 0</code></td>
+<td>T §6 Bound 1; C §2 corrected <code>c(t)</code>; C §7</td>
+</tr>
+<tr>
+<td><code>density_ratio</code></td>
+<td><code>f_{n,k}/f_{m,k} = k^(n-m) Γ(m)/Γ(n) · Λ^(n-m)</code> from the record density (1.4)</td>
+<td><code>k, Λ, F̄, f, Γ(n), Γ(m) &gt; 0</code></td>
+<td>T §6 "Monotone likelihood ratio", (5.2)</td>
+</tr>
+<tr>
+<td><code>mlr_increasing</code></td>
+<td><code>Λ ↦ C Λ^d</code> strictly increasing on <code>[0,∞)</code></td>
+<td><code>d &gt; 0</code>, <code>C &gt; 0</code></td>
+<td>T §6, C §7 item 1 ("if f is increasing" is superfluous)</td>
+</tr>
+<tr>
+<td><code>mlr_decreasing</code></td>
+<td><code>Λ ↦ C Λ^d</code> strictly decreasing on <code>(0,∞)</code></td>
+<td><code>d &lt; 0</code>, <code>C &gt; 0</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>bound1_gamma</code></td>
+<td><code>D_{n,m}(s) ≤ ln(s^(n-m) Γ(m,s)/Γ(n,s))</code></td>
+<td><code>n ≤ m</code>; <strong><code>ln s ≤ μ</code></strong></td>
+<td>T §6 Bound 1 corrected; C §7 replacement text</td>
+</tr>
+<tr>
+<td><code>bound1_corrected</code></td>
+<td><code>H(t) ≤ ln(λ_{n,k}(t)/λ_{m,k}(t))</code></td>
+<td><code>n ≤ m</code>, <code>c &gt; 0</code>; <strong><code>ln s ≤ μ</code></strong></td>
+<td>same (t-scale form)</td>
+</tr>
+<tr>
+<td><code>bound1_rhs_nonneg</code></td>
+<td>the right side of Bound 1 is <code>≥ 0</code></td>
+<td><strong><code>s^(m-n) Γ(n,s) ≤ Γ(m,s)</code></strong> (true for <code>n ≤ m</code>)</td>
+<td>T §6 "with a positive right side"</td>
+</tr>
+<tr>
+<td><code>bound1_reverse_vacuous</code></td>
+<td>for <code>n ≥ m</code>: <code>ln(λ_n/λ_m) ≤ H</code> and <code>ln(λ_n/λ_m) ≤ 0</code></td>
+<td><code>m ≤ n</code>; <strong><code>ln s ≤ μ</code></strong>, <strong><code>s^(n-m) Γ(m,s) ≤ Γ(n,s)</code></strong></td>
+<td>T §6 "For n &gt; m the inequality reverses … weaker than H ≥ 0"; C §7 item 2; C9</td>
+</tr>
+<tr>
+<td><code>example51_first_display_false</code></td>
+<td>a positive <code>H</code> is not <code>≤ ln(λ_n/λ_m)</code> when the latter is <code>≤ 0</code></td>
+<td><strong><code>H &gt; 0</code></strong> (Property 1 / Proposition B), <strong><code>s^(n-m) Γ(m,s) ≤ Γ(n,s)</code></strong></td>
+<td>T §9 Example 5.1 first display; C §8; C12, C14</td>
+</tr>
+<tr>
+<td><code>bound2_gamma</code></td>
+<td><code>D̄_{n,m}(s) ≤ ln(s^(n-m) γ(m,s)/γ(n,s))</code></td>
+<td><code>m ≤ n</code>; <strong><code>μbar ≤ ln s</code></strong></td>
+<td>T §6 Bound 2 corrected; C §7 replacement text; C10</td>
+</tr>
+<tr>
+<td><code>bound2_corrected</code></td>
+<td><code>H̄(t) ≤ ln(r_{n,k}(t)/r_{m,k}(t))</code></td>
+<td><code>m ≤ n</code>, <code>c &gt; 0</code>; <strong><code>μbar ≤ ln s</code></strong></td>
+<td>same (t-scale form)</td>
+</tr>
+<tr>
+<td><code>log_density_ratio</code></td>
+<td><code>ln(f_{n,k}/f_{m,k}) = ln Γ(m) - ln Γ(n) + (n - m) ln(kΛ)</code></td>
+<td><code>k, Λ, Γ(m), Γ(n) &gt; 0</code></td>
+<td>T §6 Bound 3; C §7 Bound 3</td>
+</tr>
+<tr>
+<td><code>bound3_iff</code></td>
+<td>for <code>n &gt; m</code>: <code>H_tot ≤ ln(f_n/f_m) ↔ e^{ψ(n)} ≤ s</code></td>
+<td><code>s &gt; 0</code>, <code>m &lt; n</code>; <code>H_tot = ln Γ(m) - ln Γ(n) + (n - m) ψ(n)</code> is written out in the statement</td>
+<td>T §6 Bound 3 ("holds exactly when s ≥ e^{ψ(n)}"); C §7; C16</td>
+</tr>
+<tr>
+<td><code>bound3_reverse_iff</code></td>
+<td>for <code>n &gt; m</code>: <code>H_tot ≥ ln(f_n/f_m) ↔ s ≤ e^{ψ(n)}</code></td>
+<td><code>s &gt; 0</code>, <code>m &lt; n</code></td>
+<td>T §9 Example 5.1 second display; C §8</td>
+</tr>
+<tr>
+<td><code>bound3_rhs_surjective</code></td>
+<td><code>ln Γ(m) - ln Γ(n) + d ln s</code> takes every real value on <code>s &gt; 0</code></td>
+<td><code>d ≠ 0</code></td>
+<td>T §6 "takes every real value as t varies"</td>
+</tr>
+<tr>
+<td><code>bound3_false</code></td>
+<td>for every constant <code>H_tot</code> there are <code>s &gt; 0</code> with the right side below it and <code>s &gt; 0</code> with it above</td>
+<td><code>d ≠ 0</code></td>
+<td>T §6 "Bound 3 is false"; C §7</td>
+</tr>
+<tr>
+<td><code>example51_threshold</code></td>
+<td><code>k a t ≤ e^{ψ(n)} ↔ t ≤ e^{ψ(n)}/(k a)</code></td>
+<td><code>k, a &gt; 0</code></td>
+<td>T §9 Example 5.1 ("fails for t &gt; e^{ψ(n)}/(ka)"); C14</td>
+</tr>
+<tr>
+<td><code>example52_threshold</code></td>
+<td>for <code>0 ≤ t &lt; 1</code>: <code>c ≤ -k ln(1 - t²) ↔ t ≥ √(1 - e^{-c/k})</code></td>
+<td><code>k &gt; 0</code></td>
+<td>T §9 Example 5.2 (with <code>c = e^{ψ(n)}</code>); C14</td>
+</tr>
+<tr>
+<td><code>integrableOn_upperGamma</code></td>
+<td><code>u ↦ e^{-u} u^{a-1}</code> is integrable on <code>(s, ∞)</code></td>
+<td><code>a &gt; 0</code>, <code>s ≥ 0</code></td>
+<td>from Mathlib's <code>Real.GammaIntegral_convergent</code></td>
+</tr>
+<tr>
+<td><code>upperGamma_pos</code></td>
+<td><code>Γ(a, s) &gt; 0</code></td>
+<td><code>a &gt; 0</code>, <code>s ≥ 0</code></td>
+<td>positivity inputs of the bounds</td>
+</tr>
+<tr>
+<td><code>upperGamma_comparison</code></td>
+<td><code>s^(n-m) Γ(m, s) ≤ Γ(n, s)</code></td>
+<td><code>0 &lt; m ≤ n</code>, <code>s &gt; 0</code></td>
+<td>T §6 "because Γ(n, s) ≥ s^{n−m}Γ(m, s)"</td>
+</tr>
+<tr>
+<td><code>bound1_reverse_vacuous_upperGamma</code></td>
+<td><code>bound1_reverse_vacuous</code> with <code>Gn, Gm</code> the integrals</td>
+<td><code>0 &lt; m ≤ n</code>, <code>s &gt; 0</code>; <strong><code>ln s ≤ μ</code></strong></td>
+<td>T §6, C §7 item 2</td>
+</tr>
+<tr>
+<td><code>bound1_rhs_nonneg_upperGamma</code></td>
+<td><code>bound1_rhs_nonneg</code> with <code>Gn, Gm</code> the integrals</td>
+<td><code>0 &lt; n ≤ m</code>, <code>s &gt; 0</code></td>
+<td>T §6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-derivative-formula-and-corollary-d-krecordklcorollarydlean-9-theorems">(b) Derivative formula and Corollary D (<code>KRecordKL/CorollaryD.lean</code>, 9 theorems)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Statement</th>
+<th>Hypotheses (analytic inputs in bold)</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hfun_pos</code></td>
+<td><code>h_a(s) &gt; 0</code></td>
+<td><code>s &gt; 0</code>, <code>Γ(a,s) &gt; 0</code></td>
+<td>Corollary D</td>
+</tr>
+<tr>
+<td><code>log_hazard_ratio</code></td>
+<td><code>ln(h_m/h_n) = (m - n) ln s - ln(Γ(m,s)/Γ(n,s))</code></td>
+<td><code>s, Γ(n,s), Γ(m,s) &gt; 0</code></td>
+<td>T §4 derivative formula, step 2</td>
+</tr>
+<tr>
+<td><code>mu_minus_log_identity</code></td>
+<td><code>d(μ - ln s) = D + ln r</code>, <code>r = h_m/h_n</code></td>
+<td>same</td>
+<td>T §4 step 2</td>
+</tr>
+<tr>
+<td><code>derivative_forms_agree</code></td>
+<td><code>h_n - h_m + d h_n (μ - ln s) = h_n [D - (r - 1 - ln r)]</code></td>
+<td>same</td>
+<td>T §4 steps 1–3</td>
+</tr>
+<tr>
+<td><code>hasDerivAt_Dfun</code></td>
+<td><code>D'(s) = h_n(s) [D(s) - (r - 1 - ln r)]</code></td>
+<td><strong><code>Γ(n,·)' = -s^{n-1}e^{-s}</code>, <code>Γ(m,·)' = -s^{m-1}e^{-s}</code>, <code>J_n' = -s^{n-1}e^{-s} ln s</code> at <code>s</code></strong> (fundamental theorem of calculus); <code>s &gt; 0</code></td>
+<td>T §4 derivative formula; the paper's first-derivative identity (lines 201–202); C §2; C5</td>
+</tr>
+<tr>
+<td><code>hasDerivAt_nonpos_of_antitoneOn</code></td>
+<td>a function non-increasing near <code>x</code> with derivative <code>f'</code> at <code>x</code> has <code>f' ≤ 0</code></td>
+<td>none</td>
+<td>Corollary D ("By Proposition B, D′ ≤ 0")</td>
+</tr>
+<tr>
+<td><code>corollaryD</code></td>
+<td><code>D_{n,m}(s) ≤ r - 1 - ln r</code></td>
+<td>the derivative hypotheses above; <strong><code>D</code> non-increasing on <code>(0,∞)</code></strong> (Proposition B, weak form); <code>s &gt; 0</code></td>
+<td>T §6 Corollary D; C §7 Bound 1 replacement text</td>
+</tr>
+<tr>
+<td><code>corollaryD_tscale</code></td>
+<td><code>H(t) ≤ ρ - 1 - ln ρ</code>, <code>ρ = λ_{m,k}(t)/λ_{n,k}(t)</code></td>
+<td>same, and <code>c = k λ_F(t) &gt; 0</code></td>
+<td>T §6 Corollary D (t-scale)</td>
+</tr>
+<tr>
+<td><code>corollaryD_sharper_than_bound1</code></td>
+<td><code>ρ &lt; 1</code> and <code>ρ - 1 - ln ρ &lt; -ln ρ</code></td>
+<td><strong><code>s^(m-n) Γ(n,s) &lt; Γ(m,s)</code></strong> (strict comparison; for <code>n &lt; m</code>)</td>
+<td>T §6 "for n &lt; m … sharper than Bound 1"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c-decomposition-46-the-chain-rule-for-kl-krecordklchainrulelean-4-theorems">(c) Decomposition (4.6), the chain rule for KL (<code>KRecordKL/ChainRule.lean</code>, 4 theorems)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Statement</th>
+<th>Hypotheses</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>block_identity</code></td>
+<td><code>P · KL(p|S ‖ q|S) + P ln(P/Q) = Σ_S p ln(p/q)</code></td>
+<td><code>P = p(S) ≠ 0</code>, <code>Q = q(S) ≠ 0</code>, <code>p x ≠ 0 → q x ≠ 0</code> on <code>S</code></td>
+<td>building block</td>
+</tr>
+<tr>
+<td><code>kl_chain_rule</code></td>
+<td><code>KL(p‖q) = P·KL(p|S‖q|S) + P ln(P/Q) + P'·KL(p|Sᶜ‖q|Sᶜ) + P' ln(P'/Q')</code> on a finite type split into <code>S</code> and <code>Sᶜ</code></td>
+<td>nonzero block masses; absolute continuity</td>
+<td>T §2(f); C §1 item 3; C §6 Remark 4.2; C11</td>
+</tr>
+<tr>
+<td><code>mass_compl</code></td>
+<td><code>p(Sᶜ) = 1 - p(S)</code></td>
+<td><code>Σ p = 1</code></td>
+<td><code>eq_4_6</code></td>
+</tr>
+<tr>
+<td><code>eq_4_6</code></td>
+<td><code>H_tot = F_n H̄ + F_n ln(F_n/F_m) + (1 - F_n) H + (1 - F_n) ln((1 - F_n)/(1 - F_m))</code></td>
+<td><code>p</code>, <code>q</code> probability vectors, <code>q &gt; 0</code>, <code>0 &lt; F_n, F_m &lt; 1</code></td>
+<td>T §2(f), (4.6) verbatim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here <code>S</code> plays <code>{X ≤ t}</code>, <code>Sᶜ</code> plays <code>{X &gt; t}</code>, <code>F_a = F_{a,k}(t)</code> is the mass of <code>S</code>, <code>H̄</code> is the
+past part and <code>H</code> the residual part. The first two terms are the divergence of the indicator of
+<code>{X ≤ t}</code>. <strong>The continuous case is the same algebra:</strong> the proof uses only
+<code>ln(xy) = ln x + ln y</code> for <code>x, y ≠ 0</code>, distributivity and <code>∫_S + ∫_{Sᶜ} = ∫</code>, so with sums replaced
+by integrals against the densities <code>f_{n,k}</code>, <code>f_{m,k}</code> each step holds unchanged (given that the
+three divergences are finite). The measure-theoretic version is not formalised here.</p>
+<h3 id="d-large-s-coefficients-krecordkllargeslean-16-theorems">(d) Large-s coefficients (<code>KRecordKL/LargeS.lean</code>, 16 theorems)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Statement</th>
+<th>Hypotheses</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gbinom_zero</code>, <code>gbinom_one</code>, <code>gbinom_two</code>, <code>gbinom_three</code></td>
+<td>values of the generalised binomial coefficient <code>C(a, i)</code> for <code>i ≤ 3</code></td>
+<td>none</td>
+<td>binomial series</td>
+</tr>
+<tr>
+<td><code>numCoeff_00</code> … <code>numCoeff_30</code> (9 theorems)</td>
+<td>coefficients <code>C(n-1, i)(i+j)!</code> of <code>N_j(ε)</code> for <code>i + j ≤ 3</code></td>
+<td>none</td>
+<td>(H1)</td>
+</tr>
+<tr>
+<td><code>large_s_moments</code></td>
+<td><code>E[V] = 1 + (n-1)ε + (n-1)(n-3)ε² + …</code>, <code>E[V²] = 2 + 4(n-1)ε + …</code>, <code>E[V³] = 6 + …</code></td>
+<td>(H1)</td>
+<td>T §4 large-s expansion</td>
+</tr>
+<tr>
+<td><code>large_s_coefficients</code></td>
+<td><code>c₁ = 0</code>, <code>c₂ = d²/2</code>, <code>c₃ = d²(n - 3) - d³/3</code></td>
+<td>(H1)–(H5) below</td>
+<td>T §4: <code>D = d²/(2s²) + [d²(n − 3) − d³/3]/s³ + O(s⁻⁴)</code>; C §2 Proposition B replacement text; C6, C19</td>
+</tr>
+<tr>
+<td><code>large_s_coefficients_2_1</code></td>
+<td>for <code>(n, m) = (2, 1)</code>: <code>c₂ = 1/2</code>, <code>c₃ = -4/3</code></td>
+<td>none</td>
+<td>T §4 example "(2, 1) gives 1/2, −4/3, …"</td>
+</tr>
+</tbody>
+</table></div>
+<p>The expansions, taken as hypotheses on the coefficients up to order <code>ε³</code> (<code>ε = 1/s</code>, <code>V = U - s</code>
+given <code>U &gt; s</code>):</p>
+<ul>
+<li>(H1) <code>N₀ · E[V^j] = N_j</code> coefficientwise, with <code>N_j = Σ_i C(n-1, i)(i + j)! εⁱ</code>;</li>
+<li>(H2) <code>E[(1 + εV)^{-d}] = Σ_j C(-d, j) ε^j E[V^j]</code>;</li>
+<li>(H3) <code>E[ln(1 + εV)] = Σ_j (-1)^{j+1}/j · ε^j E[V^j]</code>;</li>
+<li>(H4) <code>ln(1 + X) = X - X²/2 + X³/3 - …</code> for <code>X</code> without constant term;</li>
+<li>(H5) <code>D = ln E[(1 + εV)^{-d}] + d E[ln(1 + εV)]</code>.</li>
+</ul>
+<p>The conclusion is an identity of polynomials in <code>n</code> and <code>m</code>.</p>
+<h3 id="e-sign-argument-of-proposition-b-krecordklpropblean-7-theorems">(e) Sign argument of Proposition B (<code>KRecordKL/PropB.lean</code>, 7 theorems)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Statement</th>
+<th>Hypotheses (analytic inputs in bold)</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>centred_cumulant</code></td>
+<td><code>ln E exp(-d(X - EX)) = d EX + ln E e^{-dX}</code> on a probability space</td>
+<td><strong><code>e^{-dX}</code> integrable</strong></td>
+<td>T §4 Step 1</td>
+</tr>
+<tr>
+<td><code>D_eq_centred_cumulant</code></td>
+<td><code>ln(Γ(m,s)/Γ(n,s)) + d μ = ln E exp(-d(X_s - EX_s))</code></td>
+<td><strong><code>E e^{-dX_s} = Γ(m,s)/Γ(n,s)</code></strong>, <strong><code>EX_s = μ</code></strong>, integrability</td>
+<td>T §4 Step 1</td>
+</tr>
+<tr>
+<td><code>chebyshev_monotoneOn</code></td>
+<td><code>E[f(Y) β(Y)] ≥ 0</code> for <code>f</code> monotone, <code>β</code> monotone on a set <code>K</code> carrying <code>Y</code>, <code>E β(Y) = 0</code></td>
+<td>integrability of <code>β(Y)</code> and <code>f(Y)β(Y)</code></td>
+<td>T §4 Step 4 (Chebyshev)</td>
+</tr>
+<tr>
+<td><code>propB_sign_integral</code></td>
+<td><code>E exp(-d(Y - EY)) &lt; E exp(-d(φ(Y) - Eφ(Y)))</code></td>
+<td><code>d ≠ 0</code>; <strong><code>φ(y) - y</code> strictly increasing on <code>K</code></strong> (Step 3); <strong><code>Y</code> not a.s. constant</strong>; <strong>integrability</strong> of <code>Y</code>, <code>φ(Y)</code>, <code>g(A)</code>, <code>g(A + B)</code>, <code>g'(A) B</code></td>
+<td>T §4 Steps 4–5</td>
+</tr>
+<tr>
+<td><code>propB_sign</code></td>
+<td><code>D(s') &lt; D(s)</code> in the form <code>ln E exp(-d(X - EX))</code>, <code>X_{s'} = Y</code>, <code>X_s = φ(Y)</code></td>
+<td>same</td>
+<td>T §4 Step 5</td>
+</tr>
+<tr>
+<td><code>propB_strictAnti</code></td>
+<td><code>D</code> strictly decreasing on <code>[0, ∞)</code></td>
+<td><code>d ≠ 0</code>; <strong>for every <code>0 ≤ s &lt; s'</code> a <code>PropBInput</code></strong>: the law of <code>X_{s'}</code>, the map <code>φ</code> with <code>X_s =d φ(X_{s'})</code>, the facts above, and <code>D(s)</code>, <code>D(s')</code> in centred cumulant form</td>
+<td>T §4 Proposition B; C §2 replacement text; C6</td>
+</tr>
+<tr>
+<td><code>strictMonoOn_sub_id</code></td>
+<td><code>φ' &gt; 1</code> on the interior of a convex <code>K</code> implies <code>φ(x) - x</code> strictly increasing on <code>K</code></td>
+<td><code>φ</code> continuous on <code>K</code>, differentiable on its interior</td>
+<td>T §4 Step 3, last implication</td>
+</tr>
+</tbody>
+</table></div>
+<p>The proof follows the document: the tangent inequality for <code>g(x) = e^{-dx}</code> (from
+<code>e^x ≥ 1 + x</code>, strict for <code>x ≠ 0</code>) gives <code>E g(A + B) ≥ E g(A) + E[g'(A) B]</code>; <code>g'(A)</code> and <code>B</code> are
+non-decreasing functions of <code>Y</code>, so <code>E[g'(A) B] ≥ 0</code> (Chebyshev, proved by a crossing-point
+argument at <code>y₀ = sup{y ∈ K : β(y) &lt; 0}</code>); and the remainder <code>g(A + B) - g(A) - g'(A)B</code> has
+positive integral because <code>B ≠ 0</code> with positive probability, which follows from the strict
+monotonicity of <code>φ(y) - y</code> and the non-degeneracy of <code>Y</code>. Both signs of <code>d</code> are covered.</p>
+<h2 id="6-what-is-proved-what-is-assumed-what-is-out-of-scope">6. What is proved, what is assumed, what is out of scope</h2>
+<p><strong>Proved (no hypotheses beyond the statement):</strong>
+<code>ρ - 1 - ln ρ ≥ 0</code> with equality only at 1; the hazard-ratio, density-ratio and log identities;
+monotone likelihood ratio; the exact range of validity of Bound 3 and its falsity; the thresholds
+of Examples 5.1 and 5.2; the chain rule (4.6) for finitely supported distributions; Chebyshev's
+covariance inequality for one variable; the tangent-inequality and strictness argument of
+Proposition B; the polynomial algebra of <code>c₁, c₂, c₃</code>; <code>Γ(a, s) &gt; 0</code> and
+<code>s^{n-m} Γ(m, s) ≤ Γ(n, s)</code> from the integral definition.</p>
+<p><strong>Assumed (explicit hypotheses):</strong>
+1. <code>E[ln U | U &gt; s] ≥ ln s</code> and <code>E[ln U | U &lt; s] ≤ ln s</code> (Bounds 1 and 2).
+2. For the abstract-function forms: positivity of <code>Γ(n,s)</code>, <code>Γ(m,s)</code>, <code>γ(n,s)</code>, <code>γ(m,s)</code>; the
+   comparison <code>s^{n-m} Γ(m,s) ≤ Γ(n,s)</code> (proved separately for the integral in <code>UpperGamma</code>); its
+   strict form for Corollary D's sharpness.
+3. The derivatives of <code>Γ(n,·)</code>, <code>Γ(m,·)</code>, <code>J_n</code> at <code>s</code> (Corollary D).
+4. Proposition B in weak form (<code>D</code> non-increasing) for Corollary D.
+5. For Proposition B: the dispersive-order coupling <code>X_s =d φ(X_{s'})</code> with <code>φ(y) - y</code> strictly
+   increasing on the support (Steps 2–3: log-concavity of <code>exp(n x - eˣ)</code>, increasing hazard,
+   quantile comparison), the integrability of the five quantities, non-degeneracy, and the
+   identifications <code>E e^{-dX_s} = Γ(m,s)/Γ(n,s)</code>, <code>E X_s = μ</code>.
+6. For the large-s coefficients: the formal power-series expansions (H1)–(H5).
+7. <code>H &gt; 0</code> in <code>example51_first_display_false</code>.</p>
+<p><strong>Out of scope (not formalised):</strong> the incomplete gamma functions beyond the two facts in
+<code>UpperGamma</code> (in particular <code>J_n</code>, the derivatives, <code>γ</code>); Proposition A (the gamma-scale
+reduction and invariance of KL under a common bijection); Steps 2–3 of Proposition B; the
+strict-derivative remark <code>D'(s) &lt; 0</code>; the limits <code>D(0) = H_tot</code>, <code>D(s) → 0</code>; Corollary C
+(inversion); the asymptotic (non-convergent) nature of the large-s series and its remainder; the
+measure-theoretic chain rule; Property 3; the k-versus-l measure; the estimator of §10.</p>
+<h2 id="7-findings-on-the-documents">7. Findings on the documents</h2>
+<p>No statement in <code>docs/theory.md</code> or <code>docs/corrections.md</code> that was formalised turned out to be
+false. The algebra of <code>c₂ = d²/2</code> and <code>c₃ = d²(n - 3) - d³/3</code>, the derivative formula, the
+identity <code>d(μ - ln s) = D + ln r</code>, the Bound 3 threshold <code>s ≥ e^{ψ(n)}</code> and the Example 5.2
+threshold <code>t ≥ √(1 − exp(−e^{ψ(n)}/k))</code> are all confirmed exactly. Four places are imprecise:</p>
+<ol>
+<li><strong>Corollary D needs <code>s &gt; 0</code>.</strong> T §6 states <code>H(t) ≤ ρ - 1 - ln ρ</code> "for every n ≠ m". At <code>s = 0</code>
+   (<code>F̄(t) = 1</code>) the ratio <code>r = h_m(0)/h_n(0)</code> is <code>0/0</code>, <code>0</code> or <code>∞</code> depending on <code>n</code> and <code>m</code>, and
+   on the t-scale <code>ρ = λ_m/λ_n</code> also needs <code>λ_F(t) &gt; 0</code>. The Lean statement assumes <code>s &gt; 0</code> and
+   <code>c = k λ_F(t) &gt; 0</code>; the text should say "for every t with <code>0 &lt; F̄(t) &lt; 1</code> and <code>f(t) &gt; 0</code>".</li>
+<li><strong>Proposition B, Step 4, uses more integrability than Step 1 states.</strong> Step 1 checks that
+   <code>E e^{-dX_s}</code> is finite; Step 4 also needs <code>E|g'(A) B| &lt; ∞</code> and <code>E|φ(Y)| &lt; ∞</code> to split
+   <code>E g(A + B)</code>. These hold for truncated gamma laws (all moments of <code>U</code> and <code>U^{-d}</code> are finite),
+   but the text does not say so. <code>propB_sign_integral</code> lists them as hypotheses.</li>
+<li><strong>Proposition B, Step 3: <code>φ</code> lives on the support.</strong> <code>φ = Q_s ∘ Q_{s'}^{-1}</code> is defined on the
+   support <code>(ln s', ∞)</code> of <code>X_{s'}</code>, so "<code>φ(x) − x</code> strictly increasing" holds there, not on ℝ.
+   The Lean statements use a set <code>K</code> carrying <code>Y</code>; the argument is unaffected.</li>
+<li><strong>(4.6) needs <code>0 &lt; F_{n,k}(t), F_{m,k}(t) &lt; 1</code></strong> for the conditional (past and residual) laws
+   to exist; T §2(f) leaves this implicit. <code>eq_4_6</code> assumes it.</li>
+</ol>
+<p>In addition, T §6 says the right side of the corrected Bound 1 is positive for <code>n &lt; m</code>. The
+formalised statements prove <code>≥ 0</code> (<code>bound1_rhs_nonneg_upperGamma</code>); strict positivity needs the
+strict integral comparison for <code>s &gt; 0</code>, which is true but not formalised.</p>
+<h2 id="8-files">8. Files</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lakefile.toml</code>, <code>lean-toolchain</code>, <code>lake-manifest.json</code></td>
+<td>project, toolchain pin, resolved dependency revisions</td>
+</tr>
+<tr>
+<td><code>KRecordKL.lean</code></td>
+<td>root module</td>
+</tr>
+<tr>
+<td><code>KRecordKL/Phi.lean</code></td>
+<td>(a)</td>
+</tr>
+<tr>
+<td><code>KRecordKL/Bounds.lean</code>, <code>KRecordKL/UpperGamma.lean</code></td>
+<td>(b) bounds, Bound 3, examples, incomplete-gamma facts</td>
+</tr>
+<tr>
+<td><code>KRecordKL/CorollaryD.lean</code></td>
+<td>(b) derivative formula and Corollary D</td>
+</tr>
+<tr>
+<td><code>KRecordKL/ChainRule.lean</code></td>
+<td>(c)</td>
+</tr>
+<tr>
+<td><code>KRecordKL/LargeS.lean</code></td>
+<td>(d)</td>
+</tr>
+<tr>
+<td><code>KRecordKL/PropB.lean</code></td>
+<td>(e)</td>
+</tr>
+<tr>
+<td><code>audit.py</code></td>
+<td>axiom audit, keyword scan, statement listing</td>
+</tr>
+<tr>
+<td><code>Audit.lean</code>, <code>audit_output.txt</code>, <code>audit_axioms.csv</code></td>
+<td><code>#print axioms</code> for all 66 theorems and its parsed table</td>
+</tr>
+<tr>
+<td><code>Statements.lean</code>, <code>statements_output.txt</code></td>
+<td>elaborated statement of every theorem</td>
+</tr>
+<tr>
+<td><code>logs/setup.log</code></td>
+<td>elan, toolchain and Mathlib cache installation</td>
+</tr>
+<tr>
+<td><code>logs/build_b1.log</code> … <code>logs/build_b5.log</code></td>
+<td>the five builds: b1 failed (renamed Mathlib lemmas, a <code>simp</code> normal form, a dependent rewrite), b2 failed (a misplaced <code>omit</code>), b3–b5 succeeded</td>
+</tr>
+<tr>
+<td><code>remote/setup_lean.sh</code>, <code>remote/build_lean.sh</code></td>
+<td>scripts run on the build host</td>
+</tr>
+</tbody>
+</table></div>
+<p>Build outputs (<code>.lake/</code>, <code>.olean</code> files) are not included; they remain in the run folder on the
+build host.</p></div></div></div>
+<div id="footer">Built from commit 5139e52 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

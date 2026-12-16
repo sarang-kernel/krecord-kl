@@ -1,0 +1,109 @@
+document,quantity,value,note
+numerics.md 3.1; decisions.md,"Gauss-Laguerre N=80 at s=0.25, worst over 42 grid pairs",2.855821833e-07,
+numerics.md 3.1; decisions.md,"closed form at s=0.25, worst over 42 grid pairs",6.121941983e-15,
+numerics.md 3.1; decisions.md,"Gauss-Laguerre N=80 at s=1, worst over 42 grid pairs",1.644023241e-13,
+numerics.md 3.1; decisions.md,"closed form at s=1, worst over 42 grid pairs",1.251334335e-12,
+numerics.md 3.1; decisions.md,"Gauss-Laguerre N=80 at s=2, worst over 42 grid pairs",7.066566433e-14,
+numerics.md 3.1; decisions.md,"closed form at s=2, worst over 42 grid pairs",1.069937838e-12,
+numerics.md 3.2; methodology.md,"Gauss-Laguerre N=80 on [2, s_asym], worst over 18 pairs",7.067890239e-14,80 of 80 nodes have representable weights
+numerics.md 3.2; methodology.md,"Gauss-Laguerre N=160 on [2, s_asym], worst over 18 pairs",1.056639683e-12,160 of 160 nodes have representable weights
+numerics.md 3.2; methodology.md,Gauss-Laguerre N=300: usable nodes,0,numpy's weights all underflow; the rule cannot be used
+numerics.md 3.4; decisions.md; methodology.md,"closed form at (2.0001, 2), s=0.5 (d=1e-4)",1.813243458e-08,
+numerics.md 3.5,"closed form at (150, 149.7), s=0.5",1.647583364e-10,
+numerics.md 3.5,"near-diagonal Gauss-Legendre at (2000, 2000.05), s=0.5",1.859556232e-07,
+numerics.md 3.5,"D, 15 large-order pairs, s from 1e-6 to 1.01 s_asym",6.402025373e-14,
+numerics.md 3.5,"D', 15 large-order pairs, s from 1e-6 to 1.01 s_asym",1.074740126e-13,
+numerics.md 5; decisions.md; methodology.md,"direct form of Dbar' at (20, 10), s=1e-6",2.532333453e-06,
+numerics.md 3.3; decisions.md,time for the 12 exact series coefficients of a new pair (s),0.01356260013,
+numerics.md 7,float 0.7 minus 7/10,-4.440892099e-17,
+numerics.md 1 (known limits),"D at (n, m, s) = (0.000303, 0.641538, 0.005823)",9.00294996e-10,orders below the calibrated range
+numerics.md 1 (known limits),"D' at (n, m, s) = (0.000303, 0.641538, 0.005823)",6.37043114e-10,orders below the calibrated range
+numerics.md 1 (known limits),"D at (n, m, s) = (0.001762, 1.55577, 0.698019)",3.655932446e-09,orders below the calibrated range
+numerics.md 1 (known limits),"D' at (n, m, s) = (0.001762, 1.55577, 0.698019)",5.369713224e-09,orders below the calibrated range
+numerics.md 1 (known limits),"D at (n, m, s) = (0.02, 0.5, 1.5)",6.792196473e-14,orders below the calibrated range
+numerics.md 1 (known limits),"D' at (n, m, s) = (0.02, 0.5, 1.5)",1.080284157e-12,orders below the calibrated range
+numerics.md 1 (known limits),"D at (n, m, s) = (0.01, 1, 0.5)",7.459369224e-11,orders below the calibrated range
+numerics.md 1 (known limits),"D' at (n, m, s) = (0.01, 1, 0.5)",9.735471489e-11,orders below the calibrated range
+numerics.md 1 (known limits),"D at (n, m, s) = (0.05, 1, 0.5)",2.708278465e-12,orders below the calibrated range
+numerics.md 1 (known limits),"D' at (n, m, s) = (0.05, 1, 0.5)",3.442625311e-12,orders below the calibrated range
+numerics.md 1 (known limits),"D at (n, m, s) = (0.1, 1, 0.5)",4.819699027e-13,orders below the calibrated range
+numerics.md 1 (known limits),"D' at (n, m, s) = (0.1, 1, 0.5)",5.906339022e-13,orders below the calibrated range
+decisions.md D34,"closed form of Dbar at (n, m, s) = (3, 3.00001, 2)",6.343427235e-05,replaced by the centred form
+decisions.md D34,"closed form of Dbar at (n, m, s) = (2.0001, 2, 0.0001)",2.400710348e-06,replaced by the centred form
+decisions.md D34,"closed form of Dbar at (n, m, s) = (5, 5.0001, 3)",2.301307938e-06,replaced by the centred form
+decisions.md D34,"closed form of Dbar at (n, m, s) = (1000, 999, 1e-300)",8.174152907e-05,replaced by the centred form
+decisions.md D35,"uncentred covariance form of Dbar' at (3, 3.00001, 2)",0.0002239625988,replaced by the centred covariance form
+decisions.md D35,"uncentred covariance form of Dbar' at (2.0001, 2, 0.5)",5.414353842e-07,replaced by the centred covariance form
+decisions.md D36,"closed-form D' at (1000, 999, 990) (the former bulk rule)",1.092923688e-08,replaced by the form with the smaller error estimate
+decisions.md D36,"closed-form D' at (2000, 1999, 2000) (the former bulk rule)",2.331620376e-08,replaced by the form with the smaller error estimate
+decisions.md D36,"closed-form D' at (240, 239, 240) (the former bulk rule)",4.198239776e-10,replaced by the form with the smaller error estimate
+decisions.md D37,"centred D' at (59.5, 60), s = 0.6 s_asym",9.307910172e-11,replaced by the series from about 0.5 s_asym
+decisions.md D37,"centred D' at (59.5, 60), s = 0.999 s_asym",1.665849707e-10,replaced by the series from about 0.5 s_asym
+decisions.md D37,"centred D' at (60, 59.75), s = 0.6 s_asym",9.417315974e-11,replaced by the series from about 0.5 s_asym
+decisions.md D37,"centred D' at (60, 59.75), s = 0.999 s_asym",1.684089595e-10,replaced by the series from about 0.5 s_asym
+decisions.md D37,"centred D' at (45, 46), s = 0.6 s_asym",7.605261796e-11,replaced by the series from about 0.5 s_asym
+decisions.md D37,"centred D' at (45, 46), s = 0.999 s_asym",1.357613189e-10,replaced by the series from about 0.5 s_asym
+decisions.md D38,"closed form of D_kvl at (n, k, l, s) = (1.023, 0.929, 0.929011, 1.44)",1.644671641e-05,replaced by the centred form
+decisions.md D38,"closed form of D_kvl at (n, k, l, s) = (0.5, 1, 1.0000001, 1)",0.07995270165,replaced by the centred form
+decisions.md D38,"closed form of D_kvl at (n, k, l, s) = (3, 1000, 1001, 30)",6.812417565e-09,replaced by the centred form
+decisions.md D39,"double-precision H_tot formula at (1000, 1000.01)",1.551885143e-05,replaced by the mp value
+decisions.md D39,"double-precision H_tot formula at (5, 4.999)",4.896953972e-10,replaced by the mp value
+decisions.md D39,"double-precision H_tot formula at (20, 19.99)",1.910945723e-09,replaced by the mp value
+decisions.md D41,plain ln(h_3/h_1) at s = 1e+06,7.614494037e-06,replaced by the scaled form
+decisions.md D41,scaled ln(h_3/h_1) at s = 1e+06,4.235164736e-16,
+decisions.md D41,plain ln(h_3/h_1) at s = 1e+07,0.003484845161,replaced by the scaled form
+decisions.md D41,scaled ln(h_3/h_1) at s = 1e+07,1.32348898e-16,
+decisions.md D41,plain ln(h_3/h_1) at s = 1e+08,0.2549419403,replaced by the scaled form
+decisions.md D41,scaled ln(h_3/h_1) at s = 1e+08,3.30872245e-16,
+decisions.md D34,"time per centred Dbar value, (2.0001, 2) (ms)",3.335266607,
+decisions.md D38,"time per centred D_kvl value, (3, 1, 1.01) (ms)",2.333799998,
+"numerics.md 1, decisions.md D34","smallest n with (n, n-1) on the centred past form at s = 1e-06",3,
+"numerics.md 1, decisions.md D34","smallest n with (n, n-1) on the centred past form at s = 0.5",7,
+"numerics.md 1, decisions.md D34","smallest n with (n, n-1) on the centred past form at s = 5",10,
+"numerics.md 1, decisions.md D34","smallest n with (n, n-1) on the centred past form at s = 50",14,
+numerics.md 1,"time per value, D_past(3, 1), 1000 values of s (us)",43.15769998,single run; varies with load
+numerics.md 1,"time per value, D_past(5, 4), 1000 values of s (us)",1251.4357,single run; varies with load
+numerics.md 1,"time per value, D_past(20, 19), 1000 values of s (us)",6140.1436,single run; varies with load
+numerics.md 1,"time per value, D_past_prime(20, 19), 1000 values of s (us)",7541.1856,single run; varies with load
+numerics.md 1,"time per value, D_kvl(3, 1, 2), 1000 values of s (us)",31.85110004,single run; varies with load
+numerics.md 1,"time per value, D_kvl(3, 5, 6), 1000 values of s (us)",35.95419996,single run; varies with load
+numerics.md 1,"time per value, D_kvl(3, 10, 11), 1000 values of s (us)",33.56120014,single run; varies with load
+numerics.md 1,"time per value, D_kvl(3, 100, 101), 1000 values of s (us)",5788.1277,single run; varies with load
+decisions.md D34,"past closed form, integer n <= 40 with m in {n-2, n-1, n+1}, 21 s in [1e-6, 1e4]: worst error where 0 <= factor < 1000 (429 points)",4.03326777e-13,
+decisions.md D34,"past closed form, integer n <= 40 with m in {n-2, n-1, n+1}, 21 s in [1e-6, 1e4]: worst error where 1000 <= factor < 10000 (601 points)",1.085915584e-12,
+decisions.md D34,"past closed form, integer n <= 40 with m in {n-2, n-1, n+1}, 21 s in [1e-6, 1e4]: worst error where 10000 <= factor < 100000 (610 points)",9.35524952e-12,
+decisions.md D34,"past closed form, integer n <= 40 with m in {n-2, n-1, n+1}, 21 s in [1e-6, 1e4]: worst error where 100000 <= factor < inf (796 points)",4.256590677e-10,
+reviews.md S3,"Dbar at (50, 1, 1e-06)",1.99929422e-14,
+reviews.md S3,"Dbar at (80, 1, 0.001)",3.00855521e-14,
+reviews.md S3,"Dbar at (60, 59, 0.0001)",0,
+reviews.md S3,"Dbar at (200, 150, 1.5)",5.434551331e-16,
+decisions.md D48,k-vs-l grid: number of points,2464,
+decisions.md D48,k-vs-l grid: points with cancellation factor above CANCEL_MAX,683,
+decisions.md D48,k-vs-l grid: max of closed-form error / (cancellation factor * eps),48.53368565,
+decisions.md D48,k-vs-l grid: worst closed-form error where the factor <= CANCEL_MAX,2.460946548e-12,
+decisions.md D48,k-vs-l grid: worst centred-form error where the factor > CANCEL_MAX,4.688809333e-12,
+decisions.md D48,k-vs-l grid: worst error of D_kvl as switched,4.688809333e-12,
+decisions.md D48,k-vs-l grid: worst closed-form error where the factor <= 100,5.027336585e-13,
+decisions.md D48,k-vs-l grid: points with cancellation factor above 100,1297,
+decisions.md D49,"invert_D failures, 15 <= n, m <= 30 (n != m), s in {1, 1.5, 2} (720 points)",0,
+decisions.md D49,invert_D worst relative residual |D(root) - h|/h on that grid,7.471743059e-15,
+decisions.md D49,"|D(59.5, 60, 1e-300) - H_tot|/H_tot",6.979509258e-15,
+decisions.md D50,"Dbar at five extreme order ratios (1, 1000) ... (50, 40000): worst error",1.621401383e-13,
+decisions.md D50,Dbar' at the same five points: worst error,1.852796955e-15,
+decisions.md D51,"former form of ln(h_n/h_m) at (1000, 999, 999)",9.542143965e-11,replaced
+decisions.md D51,"ln(h_n/h_m) at (1000, 999, 999)",1.380191038e-16,
+decisions.md D51,"former form of ln(rho_n/rho_m) at (1000, 999, 1000)",1.28371576e-10,replaced
+decisions.md D51,"ln(rho_n/rho_m) at (1000, 999, 1000)",6.342075824e-15,
+decisions.md D51,"former form of ln(rho_n/rho_m) at (60, 59, 1e-300)",3.101711631e-10,replaced
+decisions.md D51,"ln(rho_n/rho_m) at (60, 59, 1e-300)",2.064272344e-16,
+decisions.md D51,"former form of ln(h_n/h_m) at (342.341, 342.342, 620)",4.521037792e-11,replaced
+decisions.md D51,"ln(h_n/h_m) at (342.341, 342.342, 620)",3.981679489e-16,
+decisions.md D51,"ln(h_n/h_m): worst error over 378 points (21 pairs, s from 1e-300 to 1e3 max(n, m))",3.285491745e-13,
+decisions.md D51,"ln(rho_n/rho_m): worst error over 376 points (21 pairs, s from 1e-300 to 1e3 max(n, m))",4.918532812e-14,
+decisions.md D51,"time of one quadrature-form ln(h_n/h_m), (1000, 999, 999) (ms)",5.952799926,single run
+numerics.md 1,"D' at (61, 60, 1e-4): reference value",-7.209789793e-317,subnormal
+numerics.md 1,"D' at (61, 60, 1e-4): relative error",2.741082112e-07,subnormal arithmetic
+numerics.md 1,"D' at (61, 60, 1e-4): absolute error",1.976262583e-323,subnormal arithmetic
+corrections.md (2.5),"printed (2.5) at t = 0.7, Weibull(2) parent, (n, m, k) = (3, 1, 2) (check C5)",4.229774557,
+corrections.md (2.5),restored (2.5) at t = 0.7 (equals the numerical second derivative),1.815336706,
+theory.md 5,"condition number kappa for (n, m, k) = (3, 2, 1) at s = 1e-7",2296373.846,

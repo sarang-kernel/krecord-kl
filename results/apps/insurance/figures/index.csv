@@ -1,0 +1,5 @@
+name,csv,caption
+figures/tail_fit.png,figures/tail_fit.csv,"Mean excess against threshold on a 50-point grid (a, c) and GPD quantile plots of the excesses above the fixed threshold (b, d; observations drawn in the image only, sources as in the data cards, GPL >= 2)."
+figures/premiums.png,figures/premiums.csv,"Median annual payout of ECOMOR and LCR treaties against the order r (lines), with the parametric bootstrap band (shaded) and the year-block bootstrap band (dotted); means as open squares where they are finite."
+figures/retention_kl.png,figures/retention_kl.csv,"Data-free retention measure of three treaty pairs against mu (Proposition E), with each portfolio's estimated mu(t) at the fixed retention levels and its Garwood interval."
+figures/matched_tails.png,figures/matched_tails.csv,"A GPD tail and a lognormal tail matched to the Danish mu(20) (a): their retention measures agree at every treaty pair (Table 3.5), while their ECOMOR premiums differ (b)."
