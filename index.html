@@ -92,7 +92,7 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 </tr>
 <tr>
 <td><code>reference/</code></td>
-<td>the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it)</td>
+<td>the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it); kept by the authors; not in the public repository until the paper is published</td>
 </tr>
 <tr>
 <td><code>examples/</code></td>
@@ -112,11 +112,11 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 </tr>
 <tr>
 <td><code>manuscript/corrected/</code></td>
-<td>the corrected manuscript (<code>corrected.tex</code>, <code>corrected.pdf</code>), the change list, the difference document and the numbers it quotes</td>
+<td>the corrected manuscript (<code>corrected.tex</code>, <code>corrected.pdf</code>), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published</td>
 </tr>
 <tr>
 <td><code>manuscript/revised/</code></td>
-<td>the full revision built on the gamma-scale results, with an applications section (<code>revised.tex</code>, <code>revised.pdf</code>) and its supplementary material (<code>supplement.tex</code>, <code>supplement.pdf</code>), their generated numbers and figures, and <code>REVISION_NOTES.md</code></td>
+<td>the full revision built on the gamma-scale results, with an applications section (<code>revised.tex</code>, <code>revised.pdf</code>) and its supplementary material (<code>supplement.tex</code>, <code>supplement.pdf</code>), their generated numbers and figures, and <code>REVISION_NOTES.md</code>; kept by the authors; not in the public repository until the paper is published</td>
 </tr>
 <tr>
 <td><code>crosscheck/</code></td>
@@ -140,6 +140,6 @@ python -m krecord_kl.apps report lint
 <h2 id="accuracy">Accuracy</h2>
 <p>The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 6.0 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸] (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders up to 1 paired with orders above 60 at small s are also measured (≤ 4.5 × 10⁻¹³). Orders below about 0.01 are a documented limit. See <code>docs/numerics.md</code>. Mp results are mpf numbers; print them with <code>mp.nstr(value, digits)</code>, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.</p>
 <h2 id="licence">Licence</h2>
-<p>MIT (see <code>LICENSE</code>). The source of the submitted paper in <code>reference/</code> belongs to its authors and is not covered by this licence; it is included with their agreement.</p></div></div></div>
-<div id="footer">Built from commit 9b22c15 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<p>MIT (see <code>LICENSE</code>). The manuscripts (<code>manuscript/</code>) and the source of the submitted paper (<code>reference/</code>) belong to their authors and are not covered by this licence. They are not in the public repository until the paper is published (decision D100): <code>.gitignore</code> keeps both folders out of git, and the scripts that build the manuscripts stay in <code>scripts/</code>.</p></div></div></div>
+<div id="footer">Built from commit ad77b19 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
 <script src="search-index.js"></script><script src="assets/search.js"></script></body></html>
