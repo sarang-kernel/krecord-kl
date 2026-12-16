@@ -195,3 +195,29 @@ def test_overleaf_bundle_is_current():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert mod.check() == []
+
+
+def test_cross_reference_files_cover_both_documents():
+    # revised.tex and supplement.tex refer to each other through the package xr; the committed label
+    # file of each (scripts/manuscript_xref.py) holds exactly the labels of that document, and every
+    # label a document refers to without defining it is in the label file of the other
+    import re
+    ms = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manuscript", "revised")
+
+    def read(name):
+        with open(os.path.join(ms, name), encoding="utf-8") as fh:
+            return fh.read()
+
+    docs = {}
+    for doc in ("revised", "supplement"):
+        tex = read(doc + ".tex")
+        defined = set(re.findall(r"\\label\{([^}]+)\}", tex))
+        used = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", tex))
+        in_file = set(re.findall(r"\\newlabel\{([^}]+)\}", read(doc + "-xref.aux")))
+        assert in_file == defined, doc
+        assert "\\externaldocument{" + ("supplement" if doc == "revised" else "revised") + "-xref}" in tex
+        docs[doc] = (defined, used)
+    for doc, other in (("revised", "supplement"), ("supplement", "revised")):
+        defined, used = docs[doc]
+        assert used - defined, doc  # each document refers to the other
+        assert used - defined <= docs[other][0], sorted(used - defined - docs[other][0])

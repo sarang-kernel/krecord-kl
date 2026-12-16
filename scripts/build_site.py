@@ -50,7 +50,8 @@ SITE_NAME = "krecord-kl documentation"
 EXCLUDE_PREFIXES = ("manuscript/", "latex/", "reference/")
 EXCLUDE_FILES = {"GUIDE.md", "docs/corrections.md", "scripts/make_overleaf.py", "scripts/manuscript_diff.py",
                  "scripts/manuscript_figure.py", "scripts/manuscript_numbers.py", "scripts/revision_figures.py",
-                 "scripts/revision_numbers.py", "scripts/check_manuscript_numbers.py"}
+                 "scripts/revision_numbers.py", "scripts/check_manuscript_numbers.py",
+                 "scripts/manuscript_xref.py"}
 
 NAV = [
     ("Start", ["README.md", "docs/index.md"]),
