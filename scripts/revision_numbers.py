@@ -559,6 +559,7 @@ def climate(c):
     c.count("cs2.cpt.nrec", int(rec["values_used"]), "records_only_fit.csv values_used (records)")
     c.fix("cs2.cpt.serec", f(rec, "loc_se"), 2, "records_only_fit.csv loc_se (records)")
     c.fix("cs2.cpt.sefull", f(full_, "loc_se"), 2, "records_only_fit.csv loc_se (full)")
+    c.fix("cs2.cpt.gumsigma", f(full_, "sigma"), 2, "records_only_fit.csv sigma (Gumbel, full series, Central Park TMAX)")
     c.fix("cs2.cpt.ratio", f(rec, "loc_se") / f(full_, "loc_se"), 1, "ratio of the two standard errors")
     tp = rows(APPS / "climate/figures/trend_power.csv")
     hi, zero = one(tp, slope="0.02"), one(tp, slope="0.0")

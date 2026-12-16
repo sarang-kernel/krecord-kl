@@ -533,7 +533,7 @@ Three council reviewers (A, B and C) read the 19-page paper and the 10-page supp
 | A5, B2, C2 | should | The summaries dropped that the matched parents and the lognormal sigma are fixed for illustration. | **Applied** in Section 9. |
 | A3, C9, B8 | should | The paper did not announce the supplementary material; its opening note mentioned S-equations, which do not exist. | **Applied.** One sentence in the Introduction; the note drops "equations" and points to the notation of Section 2. Bare S-references are kept, since the prefix is now announced. |
 | A2, B5 | should | Section S4.4 pointed to Section 7 for the planning quantities, now in Section S2. | **Applied.** |
-| A4 | should | Figure S1 was printed inside the reference list. | **Applied.** The figure now precedes Section S4.2. |
+| A4 | should | Figure S1 was printed inside the reference list. | **Applied.** The figure now sits within Section S4.2, on a page of its own, before the references. |
 | B4 | should | The extended calibration cases reach 7.6 × 10⁻¹¹ for D′; the documents gave only the grid value. | **Applied.** New generated number `num.worstDpExt`, stated in Sections 8 and S3. |
 | C3 | should | Figure 1 shows five parents from the families of Table 1 (Weibull twice), not the parents of Table 1. | **Applied** in Example 3.4 and in `integer_literals.csv`. |
 | C5 | should | The temperature maxima are heavily tied, against the continuity assumption. | **Applied.** Section S4.2 states the grid and the distinct values (new numbers) and calls these record statistics descriptive. |
@@ -551,3 +551,24 @@ Three council reviewers (A, B and C) read the 19-page paper and the 10-page supp
 | C10, C12, C14 | nit | μ used for two quantities; the strict increase of the hazard rate was cited, not shown; the k- versus l-record example omitted n = 1. | **Applied.** |
 
 The added text made the paper 20 pages; the proofs of Propositions 4.3 and 5.5 moved to Section S1, and the paper has 19 pages again, the supplementary material 11. `REVISION_NOTES.md` (Section 10) lists the changes.
+
+## Review of the split, round 2 (2026-12-16, commit 3bce48c)
+
+The same reviewers (A, B and C) checked the round-1 fixes from the diff, the archive at 3bce48c and the rebuilt PDFs; each reran `check_manuscript_numbers.py --target revised` (passes; 289 keys at that commit) and traced the six new numbers to their sources. C rechecked the expansion of Proposition 4.3 for non-integer orders at 50 digits. A full test run at 3bce48c (all but the 7 network tests: 512 tests, slow and data tests included, 13 minutes) passed apart from the two currency checks of the Overleaf bundle and the LaTeX editions, which failed only because the record files were edited during the run; both pass at the final commit.
+
+| Reviewer | Verdict | Score (of 10) | Round-1 findings | New findings |
+|---|---|---|---|---|
+| A | APPROVE | 9 | all resolved | A15 to A20 (nits) |
+| B | APPROVE | 9 | resolved; B9 partly (sizes deferred to the next run of case study 2, accepted); B11 open for the authors | B15, B16 (nits) |
+| C | APPROVE | 9 | resolved; C4 and C8 open for the authors | C15 to C19 (nits) |
+
+| Ids | Severity | Finding (summary) | Disposition |
+|---|---|---|---|
+| B16, C15, A20 | nit | Bibliography counts in `REVISION_NOTES.md`, the count of generated numbers in `GUIDE.md` and one registry reason were stale. | **Applied** (34 and 16 references, 8 shared; 290 numbers). |
+| B15, C16 | nit | The pointer after Proposition 5.5 misnamed the argument; the moved proof did not say why the residual laws are stochastically ordered. | **Applied.** "By splitting the log-likelihood ratio and a stochastic ordering"; S1.3 cites the likelihood-ratio ordering of Section 5. |
+| C17 | nit | Figure S1 is on a page of its own within S4.2; the round-1 record said it precedes S4.2. | **Applied** to the record above. |
+| C18 | nit | The extended-calibration value followed "the largest" in one sentence of Section 8. | **Applied.** A separate sentence. |
+| C19 | nit | The paper pointed to Section S1 for four proofs. | **Applied.** Pointers to S1.1, S1.2, S1.3 and S1.4. |
+| A15, A16, A17 | nit | S1.1 used U and X_s undefined; S1.2 named the density of ln U f and F_X; X_i in S2.2 clashed with Section 2. | **Applied.** S1.1 defines U and X_s; S1.2 uses w and W, as in the paper; U_i is defined through the residual value of unit i. |
+| A18 | nit | The GEV row of Table S1 is fitted to tied, rounded values. | **Applied.** S4.2 says the fit treats the rounded values as exact and that the grid step is small against the Gumbel scale of the series (new number `cs2.cpt.gumsigma`). |
+| A19 | nit | The citation years ran into the intervals; "retentions" was plural. | **Applied.** |
