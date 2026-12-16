@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (2026-12-16)
+
+- **Supplementary material (D99):** the revised paper is brought from 26 to 19 pages, references and statements included, with no change of font, spacing or text width and no result dropped. The proofs of Theorems 4.4 and 6.1, the efficiency of records-only data and the planning quantities, the numerical evaluation and the applications in full (with the climate table and the applications figure, now Table S1 and Figure S1) move to `manuscript/revised/supplement.tex` (10 pages, Sections S1 to S4); the paper keeps every statement and summarises the moved text with its main numbers. The two documents refer to each other through `xr` and committed label files written by the new `scripts/manuscript_xref.py` (`--check`), so each compiles alone, on Overleaf too; `scripts/make_overleaf.py` ships both documents and both label files, and `scripts/check_manuscript_numbers.py --target revised` checks both. `REVISION_NOTES.md` (Section 9) lists what moved where. A stale comment of `scripts/revision_numbers.py` now names the retention table as Table 3.
+- **Documentation website:** `scripts/build_site.py` builds a wiki-style static site of the documentation, results and code, without the manuscripts.
+- **Tests** (2026-12-16, on the Windows host): 519 tests, 481 of them fast (296 under `tests/`, 185 under `tests/apps/`); the new test checks the label files of the paper and its supplementary material. The 481 fast tests pass (280 s, other builds running) and the LaTeX check passes after the rebuild of the LaTeX editions; the library is unchanged, so the slow, data and network tests were not rerun.
+
 ## 1.0.0 (2026-12-09)
 
 The version submitted with the paper. The library core is unchanged since the case-study runs (a57b947).

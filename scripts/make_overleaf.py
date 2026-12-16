@@ -6,9 +6,12 @@ Usage::
     python scripts/make_overleaf.py           # writes manuscript/revised/krecord-kl-paper-overleaf.zip
     python scripts/make_overleaf.py --check   # exit 1 if the bundle differs from the current files
 
-The bundle holds exactly the files ``revised.tex`` reads (itself, ``numbers.tex`` and the figures
-named in its ``\includegraphics`` commands) and a ``README.txt`` (the text of ``OVERLEAF.md``).
-Upload it on Overleaf with New Project, Upload Project; it compiles with the default pdfLaTeX.
+The bundle holds the paper ``revised.tex`` and its supplementary material ``supplement.tex``, exactly
+the files they read (``numbers.tex``, the figures named in their ``\includegraphics`` commands and
+the label files ``revised-xref.aux`` and ``supplement-xref.aux`` named in their ``\externaldocument``
+commands, written by ``scripts/manuscript_xref.py``), and a ``README.txt`` (the text of
+``OVERLEAF.md``). Upload it on Overleaf with New Project, Upload Project; each document compiles
+on its own with the default pdfLaTeX (choose it under Menu, Main document).
 Entries are sorted and carry a fixed time stamp, so two runs give byte-identical files.
 """
 from __future__ import annotations
@@ -23,21 +26,24 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "manuscript" / "revised"
 OUT = SRC / "krecord-kl-paper-overleaf.zip"
 README = SRC / "OVERLEAF.md"
+DOCS = ("revised.tex", "supplement.tex")
 STAMP = (2026, 12, 8, 0, 0, 0)
 
 
 def members():
-    """{name in the zip: bytes} for the paper's files and the README."""
-    tex = (SRC / "revised.tex").read_text(encoding="utf-8")
-    names = ["revised.tex"]
-    names += re.findall(r"\\input\{([^}]+)\}", tex)
-    names += re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)
+    """{name in the zip: bytes} for the files of the paper and its supplement, and the README."""
     out = {}
-    for n in names:
-        p = SRC / n
-        if not p.is_file():
-            raise FileNotFoundError(f"revised.tex needs {n}, which is not in {SRC}")
-        out[n] = p.read_bytes()
+    for doc in DOCS:
+        tex = (SRC / doc).read_text(encoding="utf-8")
+        names = [doc]
+        names += re.findall(r"\\input\{([^}]+)\}", tex)
+        names += re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)
+        names += [n + ".aux" for n in re.findall(r"^\\externaldocument\{([^}]+)\}", tex, re.M)]
+        for n in names:
+            p = SRC / n
+            if not p.is_file():
+                raise FileNotFoundError(f"{doc} needs {n}, which is not in {SRC}")
+            out[n] = p.read_bytes()
     out["README.txt"] = README.read_bytes()
     return out
 

@@ -282,7 +282,7 @@ def design(c):
     c.count("des.repsmin", reps["gev-return-level"], "coverage.csv reps (GEV return level)")
     short = [r for r in cov if f(r, "coverage") < f(r, "nominal") - 3 * f(r, "coverage_se")]
     c.count("des.short", len(short), "coverage.csv rows below nominal by more than 3 SE")
-    # "four standard routes" in Section 9.4 (review finding O26)
+    # "four standard routes" in Section S4.4 of the supplementary material (review finding O26)
     assert {"np-bootstrap", "weibull-param-bootstrap", "product-limit", "gev-return-level"} <= {r["route"] for r in cov}
     gf = [r for r in short if r["route"] == "garwood-fixed"]
     npb = sorted((r for r in short if r["route"] == "np-bootstrap"), key=lambda r: int(float(r["N"])))
@@ -301,7 +301,7 @@ def design(c):
     c.count("des.npN200", int(float(npb[1]["N"])), "coverage.csv np-bootstrap N (larger short cell)")
     rb = rows(APPS / "design/tables/readback.csv")
     c.sci("des.readback", max(f(r, "rel_error") for r in rb), 2, "readback.csv max rel_error")
-    # retention measure of ECOMOR treaties (Proposition E), Table 4
+    # retention measure of ECOMOR treaties (Proposition E), Table 3
     for i, mu in enumerate(("0.5", "1", "2", "5", "10", "50"), start=1):
         c.given(f"ret.mu{i}", mu)
         for (r, rp_) in ((1, 2), (2, 3), (5, 6)):
@@ -360,7 +360,7 @@ def numerics(c):
     assert all(set(r["axioms"].split()) <= std for r in L)
     c.count("num.Lean", len(L), "crosscheck/lean/audit_axioms.csv rows (standard axioms only)")
     from krecord_kl import divergence as dv
-    # constants quoted in Section 8
+    # constants quoted in Section S3 of the supplementary material
     assert dv.CANCEL_MAX == 1e3 and dv.NEAR_DIAGONAL == 0.25 and dv.S_SMALL == 1.0
     assert dv.GL_MAX_ORDER == 60.0 and dv.ASYM_TOL == 1e-15 and dv.ASYM_ORDER == 12
 
@@ -476,7 +476,7 @@ def climate(c):
     g = rows(APPS / "climate/tables/gates.csv")
     rej = [r for r in g if r["verdict"] == "rejected"]
     assert {r["series"] for r in rej} == {"Venice sea level", "Fort Collins TMAX"}
-    # counts written as words in Section 9.2 (review finding O26): six series, of which the other four passed the
+    # counts written as words in Section S4.2 of the supplementary material (review finding O26): six series, of which the other four passed the
     # gate; three values per year in the r-largest model
     assert len(cards) == 6 and len({r["series"] for r in cards} - {r["series"] for r in rej}) == 4
     from krecord_kl.apps.cases import cs2_climate as _cs2w

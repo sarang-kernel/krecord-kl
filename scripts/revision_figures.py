@@ -50,7 +50,7 @@ WIDTH = 6.6  # \textwidth of the manuscript, in inches
 PAPER_RC = {"font.family": "serif", "font.serif": ["DejaVu Serif"], "mathtext.fontset": "dejavuserif",
             "font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9, "legend.fontsize": 8,
             "legend.title_fontsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8}
-ROUTE_NAMES = {  # interval routes of case study 4, in the order of Figure 4(d), bottom to top
+ROUTE_NAMES = {  # interval routes of case study 4, in the order of Figure S1(d) of the supplementary material, bottom to top
     "cp-upper": "Clopper–Pearson, upper records", "cp-lower": "Clopper–Pearson, lower records",
     "garwood-pass": "Garwood, stopping rule", "garwood-fixed": "Garwood, fixed length",
     "negbin-stopping": "Negative binomial stopping", "garwood-mu": "Garwood, claim rate",

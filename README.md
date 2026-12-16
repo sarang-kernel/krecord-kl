@@ -60,7 +60,7 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 | `data/` | `manifest.csv` (SHA-256 of every downloaded and processed file), one card per data set in `cards/`, and the local cache `data/cache/` (not committed; `python -m krecord_kl.apps data fetch --all` fills it) |
 | `results/apps/` | the four case studies on the real data: reports, tables, figures with their data, provenance and run logs |
 | `manuscript/corrected/` | the corrected manuscript (`corrected.tex`, `corrected.pdf`), the change list, the difference document and the numbers it quotes |
-| `manuscript/revised/` | the full revision built on the gamma-scale results, with an applications section (`revised.tex`, `revised.pdf`), its generated numbers and figures, and `REVISION_NOTES.md` |
+| `manuscript/revised/` | the full revision built on the gamma-scale results, with an applications section (`revised.tex`, `revised.pdf`) and its supplementary material (`supplement.tex`, `supplement.pdf`), their generated numbers and figures, and `REVISION_NOTES.md` |
 | `crosscheck/` | independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that was written and dry-run but never run in Maple (cancelled, D97; `docs/verification.md` §6) |
 
 ## Installation and tests

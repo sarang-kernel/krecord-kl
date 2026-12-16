@@ -10,6 +10,7 @@ data/cache/
 
 # LaTeX build byproducts of the manuscripts
 manuscript/*/*.aux
+!manuscript/revised/*-xref.aux
 manuscript/*/*.log
 manuscript/*/*.out
 manuscript/*/*.toc

@@ -6,7 +6,8 @@ Usage::
     python scripts/check_manuscript_numbers.py [--target corrected|revised]
 
 ``corrected`` (the default) checks ``manuscript/corrected/corrected.tex`` against
-``scripts/manuscript_numbers.py``; ``revised`` checks ``manuscript/revised/revised.tex``
+``scripts/manuscript_numbers.py``; ``revised`` checks ``manuscript/revised/revised.tex`` and its
+supplementary material ``manuscript/revised/supplement.tex``, which share one ``numbers.tex``,
 against ``scripts/revision_numbers.py``.
 
 Checks, each of which must pass (exit status 1 otherwise):
@@ -14,8 +15,8 @@ Checks, each of which must pass (exit status 1 otherwise):
 1. The generator, run into a temporary directory, reproduces ``numbers.tex`` and
    ``numbers_full.csv`` of the target byte for byte.
 2. Every ``\val{key}`` used in the manuscript is defined in ``numbers.tex``, and every
-   defined key is used.
-3. The body of the manuscript (between ``\begin{document}`` and the bibliography,
+   defined key is used (in at least one file of the target).
+3. The body of each file (between ``\begin{document}`` and the bibliography,
    comments removed) contains no hard-coded decimal number: every printed value
    goes through ``\val``.
 4. Every integer literal of the body that is not generated is listed, with the reason
@@ -24,7 +25,9 @@ Checks, each of which must pass (exit status 1 otherwise):
    below 10 inside mathematics (orders, indices, exponents, small constants of a
    formula) are not listed. Each occurrence must match exactly one row (the literal
    and the text just before it), and every row must match exactly as many occurrences
-   as its ``count`` column says (1 if empty),
+   as its ``count`` column says (1 if empty; the occurrences of all files of the target
+   are counted together, so a sentence that appears in both the paper and the supplement
+   has count 2),
    so a new number in the text fails the check until it is generated or classified.
    The number words three to twelve outside mathematics are listed the same way (review
    finding O26); "one" and "two" are not read, being ordinary words of the text.
@@ -41,8 +44,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {
-    "corrected": (ROOT / "manuscript" / "corrected", "corrected.tex", "manuscript_numbers.py"),
-    "revised": (ROOT / "manuscript" / "revised", "revised.tex", "revision_numbers.py"),
+    "corrected": (ROOT / "manuscript" / "corrected", ("corrected.tex",), "manuscript_numbers.py"),
+    "revised": (ROOT / "manuscript" / "revised", ("revised.tex", "supplement.tex"), "revision_numbers.py"),
 }
 MS, TEX, GENERATOR = TARGETS["corrected"]
 GENERATED = ("numbers.tex", "numbers_full.csv")
@@ -74,25 +77,31 @@ def strip_comments(text):
 
 def check_keys_and_literals():
     problems = []
-    tex = (MS / TEX).read_text(encoding="utf-8")
     defined = re.findall(r"\\setval\{([^}]+)\}", (MS / "numbers.tex").read_text(encoding="utf-8"))
-    used = re.findall(r"\\val\{([^}]+)\}", tex)
+    used = []
+    for name in TEX:
+        tex = (MS / name).read_text(encoding="utf-8")
+        used += re.findall(r"\\val\{([^}]+)\}", tex)
+        literals = _decimals(tex)
+        if literals:
+            problems.append(f"hard-coded decimal numbers in the body of {name}: {literals}")
     missing = sorted(set(used) - set(defined))
     unused = sorted(set(defined) - set(used))
     if missing:
         problems.append(f"keys used but not defined: {missing}")
     if unused:
         problems.append(f"keys defined but not used: {unused}")
+    return problems, len(set(used)), len(defined)
+
+
+def _decimals(tex):
     body = strip_comments(tex)
     body = body.split(r"\begin{document}", 1)[1].split(r"\begin{thebibliography}", 1)[0]
     body = re.sub(r"\\val\{[^}]+\}", "", body)
     body = re.sub(r"\\(label|ref|eqref|citet|citep|cite)(\[[^\]]*\])*\{[^}]*\}", "", body)  # keys such as ex:5.1 and locators such as [Section~6.2.4]
     body = re.sub(r"\\vspace\{[^}]*\}", "", body)
     body = re.sub(r"\\includegraphics(\[[^\]]*\])?\{[^}]*\}", "", body)
-    literals = re.findall(r"(?<![\w.])\d*\.\d+", body)
-    if literals:
-        problems.append(f"hard-coded decimal numbers in the manuscript body: {literals}")
-    return problems, len(set(used)), len(defined)
+    return re.findall(r"(?<![\w.])\d*\.\d+", body)
 
 
 def _body(tex):
@@ -140,7 +149,7 @@ def integer_occurrences(tex):
 
 def check_integers():
     path = MS / "integer_literals.csv"
-    occ = integer_occurrences((MS / TEX).read_text(encoding="utf-8"))
+    occ = [o for name in TEX for o in integer_occurrences((MS / name).read_text(encoding="utf-8"))]
     if not path.exists():
         return [f"{path.name} is missing ({len(occ)} integer literals to classify; run --list-integers)"], len(occ)
     import csv
@@ -170,8 +179,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     MS, TEX, GENERATOR = TARGETS[args.target]
     if args.list_integers:
-        for lit, ctx in integer_occurrences((MS / TEX).read_text(encoding="utf-8")):
-            print(f"{lit}\t{ctx}")
+        for name in TEX:
+            for lit, ctx in integer_occurrences((MS / name).read_text(encoding="utf-8")):
+                print(f"{name}\t{lit}\t{ctx}")
         return 0
     problems = check_reproducible()
     p2, n_used, n_defined = check_keys_and_literals()
@@ -183,7 +193,7 @@ def main(argv=None):
         for p in problems:
             print("-", p)
         return 1
-    print(f"OK ({TEX}): numbers.tex and numbers_full.csv reproduce byte for byte; "
+    print(f"OK ({', '.join(TEX)}): numbers.tex and numbers_full.csv reproduce byte for byte; "
           f"{n_used} keys used, {n_defined} defined; no hard-coded decimals in the body; "
           f"{n_int} integer literals and number words, each classified in integer_literals.csv")
     return 0
