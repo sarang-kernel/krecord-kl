@@ -120,7 +120,7 @@ The lesson they share: at a fixed level the measure is a known function of one n
 
 | What | Where |
 |---|---|
-| The revised paper (for submission) and its supplementary material | `manuscript/revised/revised.pdf` (19 pages) and `supplement.pdf` (10 pages), LaTeX sources `revised.tex` and `supplement.tex`; Overleaf upload `krecord-kl-paper-overleaf.zip` |
+| The revised paper (for submission) and its supplementary material | `manuscript/revised/revised.pdf` (19 pages) and `supplement.pdf` (11 pages), LaTeX sources `revised.tex` and `supplement.tex`; Overleaf upload `krecord-kl-paper-overleaf.zip` |
 | The minimally corrected paper and its marked-up difference | `manuscript/corrected/corrected.pdf`, `diff.pdf` |
 | Where each item of the original draft went in the revision | `manuscript/revised/REVISION_NOTES.md` |
 | Every correction, item by item | `docs/corrections.md` |

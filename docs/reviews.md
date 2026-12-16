@@ -515,3 +515,39 @@ The same three council reviewers (M, N and O) read the round-3 fixes, which they
 | O33 | nit | The fast-test count was stale (467, not 460). | **Applied** with M36(a). |
 
 The code fixes are commit a57b947; the four cases were rerun from it in full mode (f4a5a3e): apart from the new column and sentence of case study 2 and last-digit changes in two columns of `replicates.csv` (at most 9.1 × 10⁻¹⁶ relative), every table, figure and report is unchanged. The revision has 283 generated numbers; against the reviewed snapshot the multi-load sizes (now rounded), the two experiment counts and the run commit differ. The fixes of this round were verified here (tests, the reviewers' probes, reruns, rebuilt PDFs); they were not sent back to the reviewers.
+
+## Review of the split into paper and supplementary material, round 1 (2026-12-16, commit 3518ea0)
+
+Three council reviewers (A, B and C) read the 19-page paper and the 10-page supplementary material and traced their numbers. Each received both PDFs, the repository archive, the git bundle and the data cache. A ran `check_manuscript_numbers.py` and the documentation-builder tests, checked the archive, data and provenance hashes and re-derived the proofs by hand; B compared all 283 printed values with `numbers.tex`, their sources and the PDF text, recomputed 76 values independently and checked every cross-reference, bibliography and the git history of the split; C ran the same two checks, matched every printed number of both PDFs to `numbers.tex`, the results and the run logs, and recomputed the worked example, Tables 2 and 3 and the planning numbers. No reviewer could compile LaTeX or rerun the case studies or the slow tests on this host. Separately, every value of `numbers_full.csv` was traced: the 199 case-study values to the run outputs (177 equal to a value in the case's tables, figures or report, the others recomputed or code constants), 46 theory, example and retention values recomputed by direct integration in x at 30 to 60 digits, the calibration and cross-check counts recounted, and the source hash and the seven data hashes of the four provenance files checked against the code and the data cache.
+
+| Reviewer | Verdict | Score (of 10) | Findings |
+|---|---|---|---|
+| A | CHANGES | 8 | A1 to A5 (should); A6 to A14 (nits) |
+| B | CHANGES | 8 | B1 (blocker, wording); B2 to B4 (should); B5 to B11 (nits) |
+| C | CHANGES | 8 | C1 to C5 (should); C6 to C14 (nits) |
+
+| Ids | Severity | Finding (summary) | Disposition |
+|---|---|---|---|
+| B1, A6, C6 | blocker | Section 7.3 attributed both planning quantities to Theorem 4.1; the replicate bounds come from the data-processing inequality. | **Applied.** Theorem 4.1 gives the radius (a value of s); the data-processing inequality gives the bounds. |
+| A1, B3, C1 | should | The insurance summary said the Poisson model is rejected; it is rejected only at the reporting threshold, not at the retentions used. | **Applied** in Section 9. |
+| A5, B2, C2 | should | The summaries dropped that the matched parents and the lognormal sigma are fixed for illustration. | **Applied** in Section 9. |
+| A3, C9, B8 | should | The paper did not announce the supplementary material; its opening note mentioned S-equations, which do not exist. | **Applied.** One sentence in the Introduction; the note drops "equations" and points to the notation of Section 2. Bare S-references are kept, since the prefix is now announced. |
+| A2, B5 | should | Section S4.4 pointed to Section 7 for the planning quantities, now in Section S2. | **Applied.** |
+| A4 | should | Figure S1 was printed inside the reference list. | **Applied.** The figure now precedes Section S4.2. |
+| B4 | should | The extended calibration cases reach 7.6 × 10⁻¹¹ for D′; the documents gave only the grid value. | **Applied.** New generated number `num.worstDpExt`, stated in Sections 8 and S3. |
+| C3 | should | Figure 1 shows five parents from the families of Table 1 (Weibull twice), not the parents of Table 1. | **Applied** in Example 3.4 and in `integer_literals.csv`. |
+| C5 | should | The temperature maxima are heavily tied, against the continuity assumption. | **Applied.** Section S4.2 states the grid and the distinct values (new numbers) and calls these record statistics descriptive. |
+| C4 | should | Tag v1.0.0 holds the 26-page paper; the 19-page paper and its builders are on a later commit. | **Open for the authors:** a tag on the final commit is recommended; v1.0.0 is not moved. |
+| A10, B6, C7 | nit | "Provided as supplementary material" named the software. | **Applied.** "A separate software archive". |
+| A7, C11 | nit | The protocol named Theorem 3.1 as monotone; the library does not evaluate only the centred form. | **Applied** in both documents. |
+| A8, B7 | nit | G_i was undefined in Section S2.2. | **Applied.** U_i, the residual values on the gamma scale. |
+| A9 | nit | Two simulation sizes were not stated. | **Applied.** New numbers `cs2.powsims` and `cs2.gevB`. |
+| A11 | nit | The supplementary material used the Clopper–Pearson and Garwood intervals without citing them. | **Applied.** |
+| A12 | nit | A lead-in and Table 3 were separated from their text. | **Resolved** by the reflow. |
+| A13 | nit | Two medians of the order-1 treaty were given without saying why they differ. | **Applied** in Section S4.3. |
+| A14, B10, C13 | nit | Stale reasons in `integer_literals.csv`; an unverified page range; historical records use the old numbering; denominators of the cross-check figure. | **Applied** (reasons, open point, a note in D99); the figure's denominators are explained in `docs/diagrams.md` §5. |
+| B9 | nit | The Secura knot was labelled an input parameter; the permutation and bootstrap sizes are not in the provenance files. | **Applied** for the knot. The sizes need a rerun of case study 2 to enter `provenance.csv`; they are code constants named in `numbers_full.csv` and agree with the outputs (p-value floor 2/10 000). Left for the next run. |
+| B11, C8 | nit | Placeholders for affiliation, e-mail, ORCID and funding. | **Open for the authors.** |
+| C10, C12, C14 | nit | μ used for two quantities; the strict increase of the hazard rate was cited, not shown; the k- versus l-record example omitted n = 1. | **Applied.** |
+
+The added text made the paper 20 pages; the proofs of Propositions 4.3 and 5.5 moved to Section S1, and the paper has 19 pages again, the supplementary material 11. `REVISION_NOTES.md` (Section 10) lists the changes.

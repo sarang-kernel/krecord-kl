@@ -328,6 +328,12 @@ def numerics(c):
         c.text(key, f"\\ensuremath{{10^{{{e}}}}}", "results/diagrams/accuracy_map.csv, range of s")
     c.sci("num.worstD", wD, 2, "results/diagrams/accuracy_map.csv, D")
     c.sci("num.worstDp", wP, 2, "results/diagrams/accuracy_map.csv, D_prime (largest of all functions)")
+    # the extended cases at the edges of the regimes (review of 16 December 2026): largest error of all of them
+    ext = rows(ROOT / "results/calibration/extended_cases.csv")
+    wExt = max(f(r, "rel_error") for r in ext)
+    gExt = {r["group"] for r in ext if f(r, "rel_error") == wExt}
+    assert wP < wExt < 1e-10 and gExt == {"D', just below s_asym"}, (wExt, gExt)
+    c.sci("num.worstDpExt", wExt, 2, "results/calibration/extended_cases.csv, largest rel_error (D', just below s_asym)")
     R = rows(ROOT / "crosscheck/r/comparison.csv")
     assert all(r["mp_status"] == "ok" for r in R)
     c.count("num.Rpoints", len(R), "crosscheck/r/comparison.csv rows (all mp_status ok)")
@@ -525,6 +531,20 @@ def climate(c):
     assert any(k == f"t100_{_cs2.VENICE_YEAR}" for k in v3)
     c.count("cs2.ven.year", _cs2.VENICE_YEAR, "cs2_climate.VENICE_YEAR: year of the Venice 100-year level")
     c.count("cs2.powN", _cs2.POWER["N"], "cs2_climate.POWER['N']: annual maxima per simulated series")
+    # simulated series per trend, recovered from the binomial standard errors at slope 0 (every column agrees)
+    tp0 = next(r for r in rows(APPS / "climate/figures/trend_power.csv") if f(r, "slope") == 0.0)
+    nsim = [f(tp0, k) * (1 - f(tp0, k)) / f(tp0, "se_" + k[len("power_"):]) ** 2 for k in tp0 if k.startswith("power_")]
+    npow = round(sorted(nsim)[len(nsim) // 2], -1)
+    assert all(abs(x - npow) < 0.01 * npow for x in nsim), nsim
+    c.count("cs2.powsims", npow, "trend_power.csv: series per trend, p(1 - p)/se^2 at slope 0 in every column")
+    gevB = {int(f(r, "bootstrap_B")) for r in rows(APPS / "climate/tables/return_levels.csv") if r["bootstrap_B"].strip()}
+    assert len(gevB) == 1, gevB
+    c.count("cs2.gevB", gevB.pop(), "return_levels.csv bootstrap_B (all fits)")
+    cards = {r["series"]: r for r in rows(APPS / "climate/tables/data_cards.csv")}
+    for key, ser in (("cpt", "Central Park TMAX"), ("fct", "Fort Collins TMAX")):
+        assert "whole-degree Fahrenheit grid" in cards[ser]["note"], ser
+        c.count(f"cs2.{key}.distinct", int(f(cards[ser], "distinct_maxima")), f"data_cards distinct_maxima ({ser})")
+    c.count("cs2.fct.N", int(f(cards["Fort Collins TMAX"], "years")), "data_cards years (Fort Collins TMAX)")
     # the text says that no refit failed (review findings M28, O6); every Venice row must agree
     assert all(int(x["bootstrap_failed"]) == 0 for x in vr), [x["bootstrap_failed"] for x in vr]
     from krecord_kl.apps import checks as _checks
@@ -604,7 +624,7 @@ def insurance(c):
     # estimator (Figure 6.12(b)). The book gives the knot only as this order statistic; in the 371 claims it is
     # 2 580 026 EUR. Checked against the data when the data cache is present.
     c.given("cs3.sec.kopt", "95")
-    c.given("cs3.sec.knot", "2.58")
+    c.text("cs3.sec.knot", "2.58", "Secura claims, order statistic X_{n-95,n} = 2 580 026 EUR (data cache; asserted below when present)")
     sec = ROOT / "data" / "cache" / "processed" / "secura.csv"
     if sec.exists():
         xs = sorted(float(r["size_eur"]) for r in rows(sec))
