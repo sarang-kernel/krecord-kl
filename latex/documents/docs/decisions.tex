@@ -1219,3 +1219,29 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
     The LaTeX builder keeps headings and table lead-ins with their text, and can set plain-text TeX notation such as D\_\{n,m\}(s) as mathematics (\texttt{-\allowbreak{}-\allowbreak{}math-\allowbreak{}tokens}, used for the referee report).
   \end{itemize}
 \end{itemize}
+
+\textbf{D99. The revised paper under 20 pages: a supplementary document} (decision of the authors, 16 December 2026).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The revised paper had 26 pages at 12 pt with line spread 1.2; it was to be brought under 20 pages for submission.
+\item
+  \textbf{Alternatives:} a smaller font or tighter spacing (rejected by the authors: the layout stays as it is); cutting text or results (rejected: every result is kept); moving material to an appendix of the same file (the page count would not fall); a separate supplementary document (chosen).
+\item
+  \textbf{Rule.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{manuscript/\allowbreak{}revised/\allowbreak{}supplement.\allowbreak{}tex} holds the proofs of Theorems 4.4 and 6.1 (Section S1), the efficiency of records-only data and the planning quantities (Section S2), the numerical evaluation (Section S3) and the applications in full with Table S1 and Figure S1 (Section S4), with the preamble of the paper and the prefix S on sections, results, tables and figures. The paper keeps every statement and gives a summary with the main numbers where text moved (\texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md}, Section 9).
+  \item
+    The documents refer to each other through \texttt{xr}, reading committed label files written by \texttt{scripts/\allowbreak{}manuscript\_\allowbreak{}xref.\allowbreak{}py} (\texttt{-\allowbreak{}-\allowbreak{}check}), so each compiles alone and on Overleaf; the Overleaf bundle ships both documents and both label files. A test checks that every external reference resolves.
+  \item
+    Each document has its own bibliography of the works it cites. \texttt{scripts/\allowbreak{}check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py -\allowbreak{}-\allowbreak{}target revised} covers both documents with one \texttt{numbers.\allowbreak{}tex} and one \texttt{integer\_\allowbreak{}literals.\allowbreak{}csv}.
+  \end{itemize}
+\item
+  \textbf{Reason:} journals accept supplementary material; it moves the long proofs and the case-study details without changing a result, and the paper still states every theorem and the main numbers of every application.
+\item
+  \textbf{Evidence:} the paper has 19 pages and the supplementary material 10 (pdfTeX, TeX Live 2026), with no overfull box and no undefined reference or citation in either; the label files are stable after a second round of runs.
+\end{itemize}
