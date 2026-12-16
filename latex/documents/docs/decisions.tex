@@ -1234,7 +1234,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \begin{itemize}
   \tightlist
   \item
-    \texttt{manuscript/\allowbreak{}revised/\allowbreak{}supplement.\allowbreak{}tex} holds the proofs of Theorems 4.4 and 6.1 (Section S1), the efficiency of records-only data and the planning quantities (Section S2), the numerical evaluation (Section S3) and the applications in full with Table S1 and Figure S1 (Section S4), with the preamble of the paper and the prefix S on sections, results, tables and figures. The paper keeps every statement and gives a summary with the main numbers where text moved (\texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md}, Section 9).
+    \texttt{manuscript/\allowbreak{}revised/\allowbreak{}supplement.\allowbreak{}tex} holds the proofs of Propositions 4.3 and 5.5 and Theorems 4.4 and 6.1 (Section S1; the two propositions moved after the review of the split, to keep the paper at 19 pages), the efficiency of records-only data and the planning quantities (Section S2), the numerical evaluation (Section S3) and the applications in full with Table S1 and Figure S1 (Section S4), with the preamble of the paper and the prefix S on sections, results, tables and figures. The paper keeps every statement and gives a summary with the main numbers where text moved (\texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md}, Section 9).
   \item
     The documents refer to each other through \texttt{xr}, reading committed label files written by \texttt{scripts/\allowbreak{}manuscript\_\allowbreak{}xref.\allowbreak{}py} (\texttt{-\allowbreak{}-\allowbreak{}check}), so each compiles alone and on Overleaf; the Overleaf bundle ships both documents and both label files. A test checks that every external reference resolves.
   \item
@@ -1243,5 +1243,11 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
 \item
   \textbf{Reason:} journals accept supplementary material; it moves the long proofs and the case-study details without changing a result, and the paper still states every theorem and the main numbers of every application.
 \item
-  \textbf{Evidence:} the paper has 19 pages and the supplementary material 10 (pdfTeX, TeX Live 2026), with no overfull box and no undefined reference or citation in either; the label files are stable after a second round of runs.
+  \textbf{Evidence:} the paper has 19 pages and the supplementary material 11 (pdfTeX, TeX Live 2026, after the review of the split), with no overfull box and no undefined reference or citation in either; the label files are stable after a second round of runs.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Decision entries and changelog entries written before 16 December 2026 quote the section, proposition, table and figure numbers of the 26-page version; \texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} (Section 9) maps them to the current ones.
+  \end{itemize}
 \end{itemize}
