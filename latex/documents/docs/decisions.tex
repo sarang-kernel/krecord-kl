@@ -1269,6 +1269,8 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
     The scripts that build the manuscripts stay in \texttt{scripts/\allowbreak{}}; they need the two folders, which the authors keep with the delivery. The tests of the Overleaf bundle and the cross-reference files skip when \texttt{manuscript/\allowbreak{}} is absent. The LaTeX books contain only tracked documents, so they no longer include the manuscript notes.
   \item
     Once the paper is published, the published version (the journal\textquotesingle s or an arXiv version) can be added.
+  \item
+    The rewrite changed every commit id. The case-study run commit a57b947 is ba95d66 in the new history, with the same \texttt{src/\allowbreak{}}; the tag \texttt{run-\allowbreak{}a57b947} marks it, the revised paper cites both, and the ids in the run logs and \texttt{provenance.\allowbreak{}csv} files stay as recorded (\texttt{docs/\allowbreak{}reproducibility.\allowbreak{}md}).
   \end{itemize}
 \item
   \textbf{Reason:} the authors\textquotesingle{} request; protection of the unpublished work.
