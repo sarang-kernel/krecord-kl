@@ -668,6 +668,10 @@ def insurance(c):
     c.sig("cs3.medLN", f(ln, "ecomor_median"), 3, "matched_tails.csv ecomor_median (lognormal, r = 1)")
 
 
+# commit ids recorded before the history rewrite of decision D100 -> the same commits after it (same src/)
+REWRITTEN_COMMITS = {"a57b947": "ba95d66"}
+
+
 def software(c):
     c.given("sw.version", kk.__version__)
     commits, trees = set(), set()
@@ -677,7 +681,10 @@ def software(c):
         trees.add(pv["src_sha256"])
         assert pv.get("git_code_state", "clean") == "clean", (case, pv.get("git_code_state"))
     assert len(commits) == 1, commits
-    run = commits.pop()
+    recorded = commits.pop()
+    # D100 rewrote the history on 16 Dec 2026 to remove the manuscripts, which changed every commit id;
+    # the cases recorded the id of the old history, and the tag run-<old id> marks the same commit now
+    run = REWRITTEN_COMMITS.get(recorded, recorded)
     # the paper cites the run commit, so the code that produced the results must be the code in this tree
     # (review finding O24): src/ of the working tree must equal src/ of the run commit
     if (ROOT / ".git").exists():
@@ -691,7 +698,9 @@ def software(c):
     from krecord_kl.apps.data.provenance import src_tree_sha256
     assert len(trees) == 1 and trees.pop() == src_tree_sha256(ROOT / "src" / "krecord_kl"), \
         "src/ differs from the code that produced results/apps; rerun the cases"
-    c.text("sw.runcommit", run, "results/apps/*/provenance.csv git_commit (all four cases); src/ equal to it")
+    c.text("sw.runcommit", run, "results/apps/*/provenance.csv git_commit (all four cases), mapped through "
+           "the D100 history rewrite (REWRITTEN_COMMITS); src/ equal to it")
+    c.text("sw.runtag", f"run-{recorded}", "tag of the run commit: run- and the id recorded in provenance.csv")
 
 
 def render(c):
