@@ -1311,7 +1311,7 @@ A1, B3, C1 & should & The insurance summary said the Poisson model is rejected; 
 A5, B2, C2 & should & The summaries dropped that the matched parents and the lognormal sigma are fixed for illustration. & \textbf{Applied} in Section 9. \\
 A3, C9, B8 & should & The paper did not announce the supplementary material; its opening note mentioned S-equations, which do not exist. & \textbf{Applied.} One sentence in the Introduction; the note drops "equations" and points to the notation of Section 2. Bare S-references are kept, since the prefix is now announced. \\
 A2, B5 & should & Section S4.4 pointed to Section 7 for the planning quantities, now in Section S2. & \textbf{Applied.} \\
-A4 & should & Figure S1 was printed inside the reference list. & \textbf{Applied.} The figure now precedes Section S4.2. \\
+A4 & should & Figure S1 was printed inside the reference list. & \textbf{Applied.} The figure now sits within Section S4.2, on a page of its own, before the references. \\
 B4 & should & The extended calibration cases reach 7.6 × 10⁻¹¹ for D′; the documents gave only the grid value. & \textbf{Applied.} New generated number \texttt{num.\allowbreak{}worstDpExt}, stated in Sections 8 and S3. \\
 C3 & should & Figure 1 shows five parents from the families of Table 1 (Weibull twice), not the parents of Table 1. & \textbf{Applied} in Example 3.4 and in \texttt{integer\_\allowbreak{}literals.\allowbreak{}csv}. \\
 C5 & should & The temperature maxima are heavily tied, against the continuity assumption. & \textbf{Applied.} Section S4.2 states the grid and the distinct values (new numbers) and calls these record statistics descriptive. \\
@@ -1333,3 +1333,79 @@ C10, C12, C14 & nit & μ used for two quantities; the strict increase of the haz
 }
 
 The added text made the paper 20 pages; the proofs of Propositions 4.3 and 5.5 moved to Section S1, and the paper has 19 pages again, the supplementary material 11. \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md} (Section 10) lists the changes.
+
+\needspace{12\baselineskip}
+
+\section{Review of the split, round 2 (2026-12-16, commit 3bce48c)}\label{doc-docs-reviews--review-of-the-split-round-2-2026-12-16-commit-3bce48c}
+
+\needspace{8\baselineskip}
+
+The same reviewers (A, B and C) checked the round-1 fixes from the diff, the archive at 3bce48c and the rebuilt PDFs; each reran \texttt{check\_\allowbreak{}manuscript\_\allowbreak{}numbers.\allowbreak{}py -\allowbreak{}-\allowbreak{}target revised} (passes; 289 keys at that commit) and traced the six new numbers to their sources. C rechecked the expansion of Proposition 4.3 for non-integer orders at 50 digits. A full test run at 3bce48c (all but the 7 network tests: 512 tests, slow and data tests included, 13 minutes) passed apart from the two currency checks of the Overleaf bundle and the LaTeX editions, which failed only because the record files were edited during the run; both pass at the final commit.
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1262}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1129}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1172}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5024}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1414}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reviewer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score (of 10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Round-1 findings
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+New findings
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & APPROVE & 9 & all resolved & A15 to A20 (nits) \\
+B & APPROVE & 9 & resolved; B9 partly (sizes deferred to the next run of case study 2, accepted); B11 open for the authors & B15, B16 (nits) \\
+C & APPROVE & 9 & resolved; C4 and C8 open for the authors & C15 to C19 (nits) \\
+\end{longtable}
+}
+
+}
+
+{\small\setlength{\tabcolsep}{6pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0732}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1225}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3746}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4297}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ids
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finding (summary)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B16, C15, A20 & nit & Bibliography counts in \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md}, the count of generated numbers in \texttt{GUIDE.\allowbreak{}md} and one registry reason were stale. & \textbf{Applied} (34 and 16 references, 8 shared; 290 numbers). \\
+B15, C16 & nit & The pointer after Proposition 5.5 misnamed the argument; the moved proof did not say why the residual laws are stochastically ordered. & \textbf{Applied.} "By splitting the log-likelihood ratio and a stochastic ordering"; S1.3 cites the likelihood-ratio ordering of Section 5. \\
+C17 & nit & Figure S1 is on a page of its own within S4.2; the round-1 record said it precedes S4.2. & \textbf{Applied} to the record above. \\
+C18 & nit & The extended-calibration value followed "the largest" in one sentence of Section 8. & \textbf{Applied.} A separate sentence. \\
+C19 & nit & The paper pointed to Section S1 for four proofs. & \textbf{Applied.} Pointers to S1.1, S1.2, S1.3 and S1.4. \\
+A15, A16, A17 & nit & S1.1 used U and X\_s undefined; S1.2 named the density of ln U f and F\_X; X\_i in S2.2 clashed with Section 2. & \textbf{Applied.} S1.1 defines U and X\_s; S1.2 uses w and W, as in the paper; U\_i is defined through the residual value of unit i. \\
+A18 & nit & The GEV row of Table S1 is fitted to tied, rounded values. & \textbf{Applied.} S4.2 says the fit treats the rounded values as exact and that the grid step is small against the Gumbel scale of the series (new number \texttt{cs2.\allowbreak{}cpt.\allowbreak{}gumsigma}). \\
+A19 & nit & The citation years ran into the intervals; "retentions" was plural. & \textbf{Applied.} \\
+\end{longtable}
+}
+
+}
