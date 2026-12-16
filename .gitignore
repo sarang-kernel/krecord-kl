@@ -15,3 +15,7 @@ manuscript/*/*.log
 manuscript/*/*.out
 manuscript/*/*.toc
 /site/
+
+# The manuscripts and the original draft stay with the authors until the paper is published (D100)
+/manuscript/
+/reference/

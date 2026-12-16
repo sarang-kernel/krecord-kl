@@ -118,6 +118,8 @@ The lesson they share: at a fixed level the measure is a known function of one n
 
 ## 9. Where to find things
 
+The manuscripts and the original draft named below are kept by the authors and are not in the public repository until the paper is published.
+
 | What | Where |
 |---|---|
 | The revised paper (for submission) and its supplementary material | `manuscript/revised/revised.pdf` (19 pages) and `supplement.pdf` (11 pages), LaTeX sources `revised.tex` and `supplement.tex`; Overleaf upload `krecord-kl-paper-overleaf.zip` |

@@ -54,13 +54,13 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 | `scripts/calibrate.py`, `scripts/dev_measurements.py` | regenerate every file in `results/calibration/` and `results/dev_measurements.csv` |
 | `scripts/build_docs_html.py` | builds `docs_html/krecord-kl-documentation.html`, a single-file edition of the README and every document, with the figures embedded |
 | `scripts/build_docs_latex.py`, `latex/` | the LaTeX editions: one LaTeX file per Markdown document in `latex/documents/`, and the books `latex/documentation.pdf` (every document except the case-study reports) and `latex/case-studies.pdf` (D95) |
-| `reference/` | the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) |
+| `reference/` | the paper's LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it); kept by the authors; not in the public repository until the paper is published |
 | `examples/` | `quickstart.py`, `reproduce_paper.py`, `estimation_demo.py` |
 | `src/krecord_kl/apps/` | the applications toolkit: record sequences, coordinates and measures, the primary gate and record statistics, fits, extremes, insurance treaties, design calculations, the data layer, the report layer, four case studies and the command line `krecord-kl-apps` (`docs/apps.md`) |
 | `data/` | `manifest.csv` (SHA-256 of every downloaded and processed file), one card per data set in `cards/`, and the local cache `data/cache/` (not committed; `python -m krecord_kl.apps data fetch --all` fills it) |
 | `results/apps/` | the four case studies on the real data: reports, tables, figures with their data, provenance and run logs |
-| `manuscript/corrected/` | the corrected manuscript (`corrected.tex`, `corrected.pdf`), the change list, the difference document and the numbers it quotes |
-| `manuscript/revised/` | the full revision built on the gamma-scale results, with an applications section (`revised.tex`, `revised.pdf`) and its supplementary material (`supplement.tex`, `supplement.pdf`), their generated numbers and figures, and `REVISION_NOTES.md` |
+| `manuscript/corrected/` | the corrected manuscript (`corrected.tex`, `corrected.pdf`), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published |
+| `manuscript/revised/` | the full revision built on the gamma-scale results, with an applications section (`revised.tex`, `revised.pdf`) and its supplementary material (`supplement.tex`, `supplement.pdf`), their generated numbers and figures, and `REVISION_NOTES.md`; kept by the authors; not in the public repository until the paper is published |
 | `crosscheck/` | independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that was written and dry-run but never run in Maple (cancelled, D97; `docs/verification.md` §6) |
 
 ## Installation and tests
@@ -91,4 +91,4 @@ The double-precision backend agrees with the 25-digit backend to within 1.3 × 1
 
 ## Licence
 
-MIT (see `LICENSE`). The source of the submitted paper in `reference/` belongs to its authors and is not covered by this licence; it is included with their agreement.
+MIT (see `LICENSE`). The manuscripts (`manuscript/`) and the source of the submitted paper (`reference/`) belong to their authors and are not covered by this licence. They are not in the public repository until the paper is published (decision D100): `.gitignore` keeps both folders out of git, and the scripts that build the manuscripts stay in `scripts/`.

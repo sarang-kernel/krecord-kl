@@ -13,7 +13,7 @@
 | [api.md](api.md) | every public function, with its signature and behaviour |
 | [apps.md](apps.md) | the applications toolkit: data, the four case studies and their results, the command line, costs, deviations from the design |
 | [api_apps.md](api_apps.md) | every public function of the toolkit (generated from the code) |
-| [../manuscript/revised/REVISION_NOTES.md](../manuscript/revised/REVISION_NOTES.md) | the full revision of the paper: where each item of the submitted version went, the new results and the open points for the authors |
+| `manuscript/revised/REVISION_NOTES.md` (kept by the authors until the paper is published) | the full revision of the paper: where each item of the submitted version went, the new results and the open points for the authors |
 | [diagrams.md](diagrams.md) | figures generated from the code: evaluation regimes, accuracy maps, the import graph, the verification registry and the cross-checks |
 | [reproducibility.md](reproducibility.md) | environment, versions, commands, run times and seeds |
 | [designs/krecord_kl_design.md](designs/krecord_kl_design.md) | the design (version 2) |

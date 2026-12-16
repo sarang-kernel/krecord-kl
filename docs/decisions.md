@@ -497,3 +497,11 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 - **Reason:** journals accept supplementary material; it moves the long proofs and the case-study details without changing a result, and the paper still states every theorem and the main numbers of every application.
 - **Evidence:** the paper has 19 pages and the supplementary material 11 (pdfTeX, TeX Live 2026, after the review of the split), with no overfull box and no undefined reference or citation in either; the label files are stable after a second round of runs.
   - Decision entries and changelog entries written before 16 December 2026 quote the section, proposition, table and figure numbers of the 26-page version; `manuscript/revised/REVISION_NOTES.md` (Section 9) maps them to the current ones.
+
+**D100. The manuscripts stay out of the repository until the paper is published** (decision of the authors, 16 December 2026).
+- **Problem.** The repository on GitHub held the unpublished manuscripts: the revised paper and its supplementary material (PDF, LaTeX and the Overleaf bundle), the corrected manuscript and its marked-up difference, their revision notes, and the source of the submitted draft. A paper that is not yet published must not be exposed to copying.
+- **Rule.**
+  - `manuscript/` and `reference/` are kept by the authors, not in git: `.gitignore` excludes both folders, and they were removed from the whole history of the repository on GitHub, together with the LaTeX editions of their notes; the tag v1.0.0 and its release point to the rewritten commit. The repository was private, with no other collaborator, fork, clone or view, when this was done.
+  - The scripts that build the manuscripts stay in `scripts/`; they need the two folders, which the authors keep with the delivery. The tests of the Overleaf bundle and the cross-reference files skip when `manuscript/` is absent. The LaTeX books contain only tracked documents, so they no longer include the manuscript notes.
+  - Once the paper is published, the published version (the journal's or an arXiv version) can be added.
+- **Reason:** the authors' request; protection of the unpublished work.

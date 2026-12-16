@@ -1251,3 +1251,25 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
     Decision entries and changelog entries written before 16 December 2026 quote the section, proposition, table and figure numbers of the 26-page version; \texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} (Section 9) maps them to the current ones.
   \end{itemize}
 \end{itemize}
+
+\textbf{D100. The manuscripts stay out of the repository until the paper is published} (decision of the authors, 16 December 2026).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} The repository on GitHub held the unpublished manuscripts: the revised paper and its supplementary material (PDF, LaTeX and the Overleaf bundle), the corrected manuscript and its marked-up difference, their revision notes, and the source of the submitted draft. A paper that is not yet published must not be exposed to copying.
+\item
+  \textbf{Rule.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{manuscript/\allowbreak{}} and \texttt{reference/\allowbreak{}} are kept by the authors, not in git: \texttt{.\allowbreak{}gitignore} excludes both folders, and they were removed from the whole history of the repository on GitHub, together with the LaTeX editions of their notes; the tag v1.0.0 and its release point to the rewritten commit. The repository was private, with no other collaborator, fork, clone or view, when this was done.
+  \item
+    The scripts that build the manuscripts stay in \texttt{scripts/\allowbreak{}}; they need the two folders, which the authors keep with the delivery. The tests of the Overleaf bundle and the cross-reference files skip when \texttt{manuscript/\allowbreak{}} is absent. The LaTeX books contain only tracked documents, so they no longer include the manuscript notes.
+  \item
+    Once the paper is published, the published version (the journal\textquotesingle s or an arXiv version) can be added.
+  \end{itemize}
+\item
+  \textbf{Reason:} the authors\textquotesingle{} request; protection of the unpublished work.
+\end{itemize}

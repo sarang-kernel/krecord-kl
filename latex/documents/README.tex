@@ -69,8 +69,8 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2324}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7676}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2152}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7848}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Path
@@ -89,13 +89,13 @@ Contents
 \texttt{scripts/\allowbreak{}calibrate.\allowbreak{}py}, \texttt{scripts/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}py} & regenerate every file in \texttt{results/\allowbreak{}calibration/\allowbreak{}} and \texttt{results/\allowbreak{}dev\_\allowbreak{}measurements.\allowbreak{}csv} \\
 \texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}html.\allowbreak{}py} & builds \texttt{docs\_\allowbreak{}html/\allowbreak{}krecord-\allowbreak{}kl-\allowbreak{}documentation.\allowbreak{}html}, a single-file edition of the README and every document, with the figures embedded \\
 \texttt{scripts/\allowbreak{}build\_\allowbreak{}docs\_\allowbreak{}latex.\allowbreak{}py}, \texttt{latex/\allowbreak{}} & the LaTeX editions: one LaTeX file per Markdown document in \texttt{latex/\allowbreak{}documents/\allowbreak{}}, and the books \texttt{latex/\allowbreak{}documentation.\allowbreak{}pdf} (every document except the case-study reports) and \texttt{latex/\allowbreak{}case-\allowbreak{}studies.\allowbreak{}pdf} (D95) \\
-\texttt{reference/\allowbreak{}} & the paper\textquotesingle s LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it) \\
+\texttt{reference/\allowbreak{}} & the paper\textquotesingle s LaTeX source as supplied, with a line-numbered copy (all line references in this repository refer to it); kept by the authors; not in the public repository until the paper is published \\
 \texttt{examples/\allowbreak{}} & \texttt{quickstart.\allowbreak{}py}, \texttt{reproduce\_\allowbreak{}paper.\allowbreak{}py}, \texttt{estimation\_\allowbreak{}demo.\allowbreak{}py} \\
 \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}} & the applications toolkit: record sequences, coordinates and measures, the primary gate and record statistics, fits, extremes, insurance treaties, design calculations, the data layer, the report layer, four case studies and the command line \texttt{krecord-\allowbreak{}kl-\allowbreak{}apps} (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}) \\
 \texttt{data/\allowbreak{}} & \texttt{manifest.\allowbreak{}csv} (SHA-256 of every downloaded and processed file), one card per data set in \texttt{cards/\allowbreak{}}, and the local cache \texttt{data/\allowbreak{}cache/\allowbreak{}} (not committed; \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps data fetch -\allowbreak{}-\allowbreak{}all} fills it) \\
 \texttt{results/\allowbreak{}apps/\allowbreak{}} & the four case studies on the real data: reports, tables, figures with their data, provenance and run logs \\
-\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}} & the corrected manuscript (\texttt{corrected.\allowbreak{}tex}, \texttt{corrected.\allowbreak{}pdf}), the change list, the difference document and the numbers it quotes \\
-\texttt{manuscript/\allowbreak{}revised/\allowbreak{}} & the full revision built on the gamma-scale results, with an applications section (\texttt{revised.\allowbreak{}tex}, \texttt{revised.\allowbreak{}pdf}) and its supplementary material (\texttt{supplement.\allowbreak{}tex}, \texttt{supplement.\allowbreak{}pdf}), their generated numbers and figures, and \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md} \\
+\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}} & the corrected manuscript (\texttt{corrected.\allowbreak{}tex}, \texttt{corrected.\allowbreak{}pdf}), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published \\
+\texttt{manuscript/\allowbreak{}revised/\allowbreak{}} & the full revision built on the gamma-scale results, with an applications section (\texttt{revised.\allowbreak{}tex}, \texttt{revised.\allowbreak{}pdf}) and its supplementary material (\texttt{supplement.\allowbreak{}tex}, \texttt{supplement.\allowbreak{}pdf}), their generated numbers and figures, and \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md}; kept by the authors; not in the public repository until the paper is published \\
 \texttt{crosscheck/\allowbreak{}} & independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that was written and dry-run but never run in Maple (cancelled, D97; \texttt{docs/\allowbreak{}verification.\allowbreak{}md} §6) \\
 \end{longtable}
 }
@@ -137,4 +137,4 @@ The double-precision backend agrees with the 25-digit backend to within 1.3 × 1
 
 \section{Licence}\label{doc-readme--licence}
 
-MIT (see \texttt{LICENSE}). The source of the submitted paper in \texttt{reference/\allowbreak{}} belongs to its authors and is not covered by this licence; it is included with their agreement.
+MIT (see \texttt{LICENSE}). The manuscripts (\texttt{manuscript/\allowbreak{}}) and the source of the submitted paper (\texttt{reference/\allowbreak{}}) belong to their authors and are not covered by this licence. They are not in the public repository until the paper is published (decision D100): \texttt{.\allowbreak{}gitignore} keeps both folders out of git, and the scripts that build the manuscripts stay in \texttt{scripts/\allowbreak{}}.
