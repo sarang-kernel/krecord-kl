@@ -189,9 +189,9 @@ def test_committed_latex_editions_are_current():
 
 
 def test_overleaf_bundle_is_current():
-    if not os.path.isdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manuscript", "revised")):
+    if not os.path.isdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manuscript", "revised (to-submit)")):
         pytest.skip("manuscript/ is kept outside the public repository until the paper is published (D100)")
-    # manuscript/revised/krecord-kl-paper-overleaf.zip holds exactly the files revised.tex reads, as they are now
+    # manuscript/revised (to-submit)/krecord-kl-paper-overleaf.zip holds exactly the files revised.tex reads, as they are now
     import importlib.util
     spec = importlib.util.spec_from_file_location("make_overleaf", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "make_overleaf.py"))
     mod = importlib.util.module_from_spec(spec)
@@ -204,7 +204,7 @@ def test_cross_reference_files_cover_both_documents():
     # file of each (scripts/manuscript_xref.py) holds exactly the labels of that document, and every
     # label a document refers to without defining it is in the label file of the other
     import re
-    ms = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manuscript", "revised")
+    ms = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "manuscript", "revised (to-submit)")
     if not os.path.isdir(ms):
         pytest.skip("manuscript/ is kept outside the public repository until the paper is published (D100)")
 

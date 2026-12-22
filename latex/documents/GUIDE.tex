@@ -4,7 +4,7 @@
 \chapter{A plain-language guide to the krecord-kl project}\label{doc-guide--a-plain-language-guide-to-the-krecord-kl-project}
 \label{doc-guide}\docpath{GUIDE.md}
 
-\textbf{Author:} Sarang Vehale, December 2026. The paper it describes is by Ritu Goel, Vikas Kumar and Sarang Vehale (corresponding author).
+\textbf{Author:} Sarang Vehale, December 2026. The paper it describes is by Ritu Goel and Sarang Vehale (corresponding author); Vikas Kumar co-wrote the original draft.
 
 This guide is for readers who are not specialists. It explains what the project is, what was wrong in the original draft of the paper, how it was corrected, why the corrections are right, and how everything was checked. The technical details are in the documents it points to.
 
@@ -19,7 +19,7 @@ Ritu Goel and Vikas Kumar wrote a draft paper, "Kullback Leibler Measure Between
 \item
   lists every problem, with the evidence for it (\texttt{docs/\allowbreak{}corrections.\allowbreak{}md});
 \item
-  corrects the paper in two forms: a minimally corrected version with the original structure (\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}}), and a full revision for submission (\texttt{manuscript/\allowbreak{}revised/\allowbreak{}});
+  corrects the paper in two forms: a minimally corrected version with the original structure (\texttt{manuscript/\allowbreak{}corrected (\allowbreak{}record-\allowbreak{}only)/\allowbreak{}}), and a full revision for submission (\texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}});
 \item
   proves every corrected statement (\texttt{docs/\allowbreak{}theory.\allowbreak{}md} and the revised paper);
 \item
@@ -140,7 +140,7 @@ The record densities (1.4) and (1.5), Property 1 (the measure is never negative)
 
 \subsection{Smaller items}\label{doc-guide--smaller-items}
 
-Missing hypotheses, undefined symbols, several letters used with more than one meaning (k, f, H and λ), language errors, and bibliographic errors: a wrong author name, two wrong years, a wrong page range, an uncited item and missing references to earlier work. Each is listed in \texttt{docs/\allowbreak{}corrections.\allowbreak{}md}, and each change to the paper\textquotesingle s text is listed in \texttt{manuscript/\allowbreak{}corrected/\allowbreak{}CHANGES.\allowbreak{}md}.
+Missing hypotheses, undefined symbols, several letters used with more than one meaning (k, f, H and λ), language errors, and bibliographic errors: a wrong author name, two wrong years, a wrong page range, an uncited item and missing references to earlier work. Each is listed in \texttt{docs/\allowbreak{}corrections.\allowbreak{}md}, and each change to the paper\textquotesingle s text is listed in \texttt{manuscript/\allowbreak{}corrected (\allowbreak{}record-\allowbreak{}only)/\allowbreak{}CHANGES.\allowbreak{}md}.
 
 \needspace{12\baselineskip}
 
@@ -249,8 +249,8 @@ The manuscripts and the original draft named below are kept by the authors and a
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3435}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6565}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3324}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6676}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 What
@@ -261,9 +261,9 @@ Where
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-The revised paper (for submission) and its supplementary material & \texttt{manuscript/\allowbreak{}revised/\allowbreak{}revised.\allowbreak{}pdf} (19 pages) and \texttt{supplement.\allowbreak{}pdf} (11 pages), LaTeX sources \texttt{revised.\allowbreak{}tex} and \texttt{supplement.\allowbreak{}tex}; Overleaf upload \texttt{krecord-\allowbreak{}kl-\allowbreak{}paper-\allowbreak{}overleaf.\allowbreak{}zip} \\
-The minimally corrected paper and its marked-up difference & \texttt{manuscript/\allowbreak{}corrected/\allowbreak{}corrected.\allowbreak{}pdf}, \texttt{diff.\allowbreak{}pdf} \\
-Where each item of the original draft went in the revision & \texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} \\
+The revised paper (for submission) and its supplementary material & \texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}revised.\allowbreak{}pdf} (19 pages) and \texttt{supplement.\allowbreak{}pdf} (11 pages), LaTeX sources \texttt{revised.\allowbreak{}tex} and \texttt{supplement.\allowbreak{}tex}; Overleaf upload \texttt{krecord-\allowbreak{}kl-\allowbreak{}paper-\allowbreak{}overleaf.\allowbreak{}zip} \\
+The minimally corrected paper and its marked-up difference & \texttt{manuscript/\allowbreak{}corrected (\allowbreak{}record-\allowbreak{}only)/\allowbreak{}corrected.\allowbreak{}pdf}, \texttt{diff.\allowbreak{}pdf} \\
+Where each item of the original draft went in the revision & \texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} \\
 Every correction, item by item & \texttt{docs/\allowbreak{}corrections.\allowbreak{}md} \\
 Proofs & \texttt{docs/\allowbreak{}theory.\allowbreak{}md} \\
 Checks and cross-checks & \texttt{docs/\allowbreak{}verification.\allowbreak{}md}, \texttt{crosscheck/\allowbreak{}} \\

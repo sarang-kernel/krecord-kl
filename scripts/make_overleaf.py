@@ -3,7 +3,7 @@ r"""Build the Overleaf bundle of the revised manuscript.
 
 Usage::
 
-    python scripts/make_overleaf.py           # writes manuscript/revised/krecord-kl-paper-overleaf.zip
+    python scripts/make_overleaf.py           # writes manuscript/revised (to-submit)/krecord-kl-paper-overleaf.zip
     python scripts/make_overleaf.py --check   # exit 1 if the bundle differs from the current files
 
 The bundle holds the paper ``revised.tex`` and its supplementary material ``supplement.tex``, exactly
@@ -23,7 +23,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "manuscript" / "revised"
+SRC = ROOT / "manuscript" / "revised (to-submit)"
 OUT = SRC / "krecord-kl-paper-overleaf.zip"
 README = SRC / "OVERLEAF.md"
 DOCS = ("revised.tex", "supplement.tex")

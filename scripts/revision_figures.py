@@ -3,7 +3,7 @@
 
 Usage::
 
-    python scripts/revision_figures.py [--out-dir manuscript/revised]
+    python scripts/revision_figures.py [--out-dir manuscript/revised (to-submit)]
 
 * ``fig_collapse``: H(t) for five parents against t and against s (Theorem 3.1).
 * ``fig_monotone``: D_{n,m}(s) with the law d^2/(2 s^2), the past measure D-bar_{n,m}(u), and the
@@ -270,7 +270,7 @@ def fig_apps():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "revised"))
+    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "revised (to-submit)"))
     a = ap.parse_args(argv)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)

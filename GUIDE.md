@@ -1,6 +1,6 @@
 # A plain-language guide to the krecord-kl project
 
-**Author:** Sarang Vehale, December 2026. The paper it describes is by Ritu Goel, Vikas Kumar and Sarang Vehale (corresponding author).
+**Author:** Sarang Vehale, December 2026. The paper it describes is by Ritu Goel and Sarang Vehale (corresponding author); Vikas Kumar co-wrote the original draft.
 
 This guide is for readers who are not specialists. It explains what the project is, what was wrong in the original draft of the paper, how it was corrected, why the corrections are right, and how everything was checked. The technical details are in the documents it points to.
 
@@ -9,7 +9,7 @@ This guide is for readers who are not specialists. It explains what the project 
 Ritu Goel and Vikas Kumar wrote a draft paper, "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". Before it was sent to any journal, every formula, example and proof in it was checked in an internal review. Several results turned out to be false, and several proofs did not work. This project:
 
 - lists every problem, with the evidence for it (`docs/corrections.md`);
-- corrects the paper in two forms: a minimally corrected version with the original structure (`manuscript/corrected/`), and a full revision for submission (`manuscript/revised/`);
+- corrects the paper in two forms: a minimally corrected version with the original structure (`manuscript/corrected (record-only)/`), and a full revision for submission (`manuscript/revised (to-submit)/`);
 - proves every corrected statement (`docs/theory.md` and the revised paper);
 - checks all of it by computer, in several independent ways (`docs/verification.md`);
 - adds new results and four applications: three to public data (glass-fibre strengths, climate and river records, insurance claims) and one, by simulation, to the design of studies based on records (`docs/apps.md`, `results/apps/`);
@@ -70,7 +70,7 @@ The record densities (1.4) and (1.5), Property 1 (the measure is never negative)
 
 ### Smaller items
 
-Missing hypotheses, undefined symbols, several letters used with more than one meaning (k, f, H and λ), language errors, and bibliographic errors: a wrong author name, two wrong years, a wrong page range, an uncited item and missing references to earlier work. Each is listed in `docs/corrections.md`, and each change to the paper's text is listed in `manuscript/corrected/CHANGES.md`.
+Missing hypotheses, undefined symbols, several letters used with more than one meaning (k, f, H and λ), language errors, and bibliographic errors: a wrong author name, two wrong years, a wrong page range, an uncited item and missing references to earlier work. Each is listed in `docs/corrections.md`, and each change to the paper's text is listed in `manuscript/corrected (record-only)/CHANGES.md`.
 
 ## 5. Why the corrections are right: the proofs in plain words
 
@@ -122,9 +122,9 @@ The manuscripts and the original draft named below are kept by the authors and a
 
 | What | Where |
 |---|---|
-| The revised paper (for submission) and its supplementary material | `manuscript/revised/revised.pdf` (19 pages) and `supplement.pdf` (11 pages), LaTeX sources `revised.tex` and `supplement.tex`; Overleaf upload `krecord-kl-paper-overleaf.zip` |
-| The minimally corrected paper and its marked-up difference | `manuscript/corrected/corrected.pdf`, `diff.pdf` |
-| Where each item of the original draft went in the revision | `manuscript/revised/REVISION_NOTES.md` |
+| The revised paper (for submission) and its supplementary material | `manuscript/revised (to-submit)/revised.pdf` (19 pages) and `supplement.pdf` (11 pages), LaTeX sources `revised.tex` and `supplement.tex`; Overleaf upload `krecord-kl-paper-overleaf.zip` |
+| The minimally corrected paper and its marked-up difference | `manuscript/corrected (record-only)/corrected.pdf`, `diff.pdf` |
+| Where each item of the original draft went in the revision | `manuscript/revised (to-submit)/REVISION_NOTES.md` |
 | Every correction, item by item | `docs/corrections.md` |
 | Proofs | `docs/theory.md` |
 | Checks and cross-checks | `docs/verification.md`, `crosscheck/` |

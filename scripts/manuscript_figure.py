@@ -3,7 +3,7 @@
 
 Usage::
 
-    python scripts/manuscript_figure.py [--out-dir manuscript/corrected]
+    python scripts/manuscript_figure.py [--out-dir manuscript/corrected (record-only)]
 
 Writes ``fig_bounds.pdf`` (included by corrected.tex) and ``fig_bounds.png`` (preview).
 The parameters (rate a, k and the two (n, m) pairs) are those of Example 5.1, read
@@ -128,7 +128,7 @@ def draw(out_dir):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "corrected"))
+    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "corrected (record-only)"))
     args = ap.parse_args(argv)
     bad, outside = draw(args.out_dir)
     if bad or outside:

@@ -6,6 +6,9 @@ type: software
 authors:
   - family-names: Vehale
     given-names: Sarang
+    email: sarangvehale2@gmail.com
+    orcid: "https://orcid.org/0009-0001-5911-9503"
+    affiliation: "School of Cyber Security & Digital Forensics, National Forensic Sciences University, Delhi, India"
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/sarang-kernel/krecord-kl"

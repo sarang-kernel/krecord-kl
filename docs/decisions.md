@@ -482,21 +482,21 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 - **Rule.**
   - Authors: Ritu Goel, Vikas Kumar and Sarang Vehale, the corresponding author. His affiliation, e-mail and ORCID, and the funding statement, are placeholders for the authors to fill in. The revised paper gains author contributions, competing interests (none) and funding. The repository is to be made public on publication.
   - `GUIDE.md` explains in plain language what was wrong in the original draft, how each calculation was corrected and how the proofs were checked, with each claim cross-checked against the draft's line numbers.
-  - `scripts/make_overleaf.py` writes `manuscript/revised/krecord-kl-paper-overleaf.zip`, the seven files the paper reads; a test checks that it is current.
+  - `scripts/make_overleaf.py` writes `manuscript/revised (to-submit)/krecord-kl-paper-overleaf.zip`, the seven files the paper reads; a test checks that it is current.
   - The figures of the revised paper are drawn at the text width with 8–9 pt serif type. Figures 1 and 3 are drawn by `scripts/revision_figures.py` itself, so that their labels follow the paper's numbering (Figure 3 named "Corollary D", a label of an earlier draft), while `src/` stays as it was when the case studies were run. The measure of the matched parents is printed to three decimals, like the estimate (0.320).
-  - The corrected manuscript keeps its minimal-correction policy: only layout and typographical slips are fixed (`manuscript/corrected/CHANGES.md`, rows 80–86).
+  - The corrected manuscript keeps its minimal-correction policy: only layout and typographical slips are fixed (`manuscript/corrected (record-only)/CHANGES.md`, rows 80–86).
   - The LaTeX builder keeps headings and table lead-ins with their text, and can set plain-text TeX notation such as D_{n,m}(s) as mathematics (`--math-tokens`, used for the referee report).
 
 **D99. The revised paper under 20 pages: a supplementary document** (decision of the authors, 16 December 2026).
 - **Problem.** The revised paper had 26 pages at 12 pt with line spread 1.2; it was to be brought under 20 pages for submission.
 - **Alternatives:** a smaller font or tighter spacing (rejected by the authors: the layout stays as it is); cutting text or results (rejected: every result is kept); moving material to an appendix of the same file (the page count would not fall); a separate supplementary document (chosen).
 - **Rule.**
-  - `manuscript/revised/supplement.tex` holds the proofs of Propositions 4.3 and 5.5 and Theorems 4.4 and 6.1 (Section S1; the two propositions moved after the review of the split, to keep the paper at 19 pages), the efficiency of records-only data and the planning quantities (Section S2), the numerical evaluation (Section S3) and the applications in full with Table S1 and Figure S1 (Section S4), with the preamble of the paper and the prefix S on sections, results, tables and figures. The paper keeps every statement and gives a summary with the main numbers where text moved (`manuscript/revised/REVISION_NOTES.md`, Section 9).
+  - `manuscript/revised (to-submit)/supplement.tex` holds the proofs of Propositions 4.3 and 5.5 and Theorems 4.4 and 6.1 (Section S1; the two propositions moved after the review of the split, to keep the paper at 19 pages), the efficiency of records-only data and the planning quantities (Section S2), the numerical evaluation (Section S3) and the applications in full with Table S1 and Figure S1 (Section S4), with the preamble of the paper and the prefix S on sections, results, tables and figures. The paper keeps every statement and gives a summary with the main numbers where text moved (`manuscript/revised (to-submit)/REVISION_NOTES.md`, Section 9).
   - The documents refer to each other through `xr`, reading committed label files written by `scripts/manuscript_xref.py` (`--check`), so each compiles alone and on Overleaf; the Overleaf bundle ships both documents and both label files. A test checks that every external reference resolves.
   - Each document has its own bibliography of the works it cites. `scripts/check_manuscript_numbers.py --target revised` covers both documents with one `numbers.tex` and one `integer_literals.csv`.
 - **Reason:** journals accept supplementary material; it moves the long proofs and the case-study details without changing a result, and the paper still states every theorem and the main numbers of every application.
 - **Evidence:** the paper has 19 pages and the supplementary material 11 (pdfTeX, TeX Live 2026, after the review of the split), with no overfull box and no undefined reference or citation in either; the label files are stable after a second round of runs.
-  - Decision entries and changelog entries written before 16 December 2026 quote the section, proposition, table and figure numbers of the 26-page version; `manuscript/revised/REVISION_NOTES.md` (Section 9) maps them to the current ones.
+  - Decision entries and changelog entries written before 16 December 2026 quote the section, proposition, table and figure numbers of the 26-page version; `manuscript/revised (to-submit)/REVISION_NOTES.md` (Section 9) maps them to the current ones.
 
 **D100. The manuscripts stay out of the repository until the paper is published** (decision of the authors, 16 December 2026).
 - **Problem.** The repository on GitHub held the unpublished manuscripts: the revised paper and its supplementary material (PDF, LaTeX and the Overleaf bundle), the corrected manuscript and its marked-up difference, their revision notes, and the source of the submitted draft. A paper that is not yet published must not be exposed to copying.
@@ -506,3 +506,17 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
   - Once the paper is published, the published version (the journal's or an arXiv version) can be added.
   - The rewrite changed every commit id. The case-study run commit a57b947 is ba95d66 in the new history, with the same `src/`; the tag `run-a57b947` marks it, the revised paper cites both, and the ids in the run logs and `provenance.csv` files stay as recorded (`docs/reproducibility.md`).
 - **Reason:** the authors' request; protection of the unpublished work.
+
+**D101. Internal referee review of the revised paper** (22 December 2026).
+- **Problem.** A referee-style review found no technical error but expected a referee to question the novelty of the reduction, the weight given to applications that show what the measure cannot add, and the Wald interval of a tail index near 1/2.
+- **Rule.**
+  - The paper states what is classical (the gamma representation, parent-free information measures of records) and what is new (the analysis of D: strict monotonicity by the dispersive order, the expansion, the bounds, the Poisson-claims extension, the condition number, the planning quantities).
+  - Section 9 leads with the data-free planning uses; the data applications are reported as what the measure does not add.
+  - Tail indices near 1/2 are reported with profile-likelihood intervals (`scripts/insurance_profile.py`), and the threshold dependence of the estimate and of the payout is stated. The case studies were not rerun: the profile intervals are computed from the cached data with the library's own fit, and the other values come from the run outputs.
+  - The paper stays under 20 pages; detail moves to the supplementary material rather than being dropped.
+- **Reason:** the authors' request to address every point of the review before submission (`manuscript/revised (to-submit)/REVISION_NOTES.md`, Section 11).
+
+**D102. Authors and title of the revised paper** (decision of the authors, 22 December 2026).
+- **Rule.** The revised paper is by Ritu Goel and Sarang Vehale (corresponding author); Vikas Kumar, who co-wrote the original draft and is no longer involved, is thanked in the Acknowledgements, and the author contributions record his part in the original manuscript. The paper keeps the title of the original draft, "Kullback Leibler Measure Between Two Residual Lifetime Distributions Of k-Record Values". The research received no specific grant.
+- **Reason:** the authors' instruction.
+

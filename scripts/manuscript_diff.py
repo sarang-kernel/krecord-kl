@@ -3,11 +3,11 @@ r"""Build the marked-up diff of the corrected manuscript against the original so
 
 Usage::
 
-    python scripts/manuscript_diff.py --perl PERL --latexdiff LATEXDIFF_SO [--out-dir manuscript/corrected]
+    python scripts/manuscript_diff.py --perl PERL --latexdiff LATEXDIFF_SO [--out-dir manuscript/corrected (record-only)]
 
 Runs ``latexdiff`` (tested with the standalone script ``latexdiff-so`` 1.4.0, which
 bundles Algorithm::Diff) on ``reference/paper_source.tex`` and
-``manuscript/corrected/corrected.tex``, and writes ``diff.tex``.  Compile it in the
+``manuscript/corrected (record-only)/corrected.tex``, and writes ``diff.tex``.  Compile it in the
 same directory as ``corrected.tex`` (it reads ``numbers.tex`` and ``fig_bounds.pdf``)
 with pdflatex, three runs.
 
@@ -65,11 +65,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--perl", required=True)
     ap.add_argument("--latexdiff", required=True)
-    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "corrected"))
+    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "corrected (record-only)"))
     args = ap.parse_args(argv)
     # repository-relative paths: latexdiff copies its arguments into the header of diff.tex
     old = "reference/paper_source.tex"
-    new = "manuscript/corrected/corrected.tex"
+    new = "manuscript/corrected (record-only)/corrected.tex"
     proc = subprocess.run([args.perl, args.latexdiff, "--encoding=utf8", "--math-markup=coarse",
                            "--type=UNDERLINE", old, new], capture_output=True, cwd=ROOT)
     if proc.returncode != 0:

@@ -9,7 +9,7 @@ Usage::
 other way round, through the package ``xr``. Each document reads the labels of the other from a
 small file, ``revised-xref.aux`` or ``supplement-xref.aux``, which holds the ``\newlabel`` lines of
 that document's own ``.aux`` file. The two files are committed and go into the Overleaf bundle,
-so either document compiles on its own. Build order (see ``manuscript/revised/BUILD.md``):
+so either document compiles on its own. Build order (see ``manuscript/revised (to-submit)/BUILD.md``):
 compile both documents twice, run this script, compile both twice again, and run it with
 ``--check``, which fails if a label file differs from what the current ``.aux`` files give.
 """
@@ -19,7 +19,7 @@ import argparse
 import sys
 from pathlib import Path
 
-MS = Path(__file__).resolve().parents[1] / "manuscript" / "revised"
+MS = Path(__file__).resolve().parents[1] / "manuscript" / "revised (to-submit)"
 DOCS = ("revised", "supplement")
 
 

@@ -572,3 +572,38 @@ The same reviewers (A, B and C) checked the round-1 fixes from the diff, the arc
 | A15, A16, A17 | nit | S1.1 used U and X_s undefined; S1.2 named the density of ln U f and F_X; X_i in S2.2 clashed with Section 2. | **Applied.** S1.1 defines U and X_s; S1.2 uses w and W, as in the paper; U_i is defined through the residual value of unit i. |
 | A18 | nit | The GEV row of Table S1 is fitted to tied, rounded values. | **Applied.** S4.2 says the fit treats the rounded values as exact and that the grid step is small against the Gumbel scale of the series (new number `cs2.cpt.gumsigma`). |
 | A19 | nit | The citation years ran into the intervals; "retentions" was plural. | **Applied.** |
+
+## Internal referee review (2026-12-22)
+
+One reviewer read both documents as a referee of a Q1 journal would, checked every proof by hand and recomputed more than 60 printed values independently (30 to 45 digits). Verdict: no technical error; major revision on positioning and significance. Every point was addressed (D101; `REVISION_NOTES.md` Section 11).
+
+| Point | Finding | Outcome |
+|---|---|---|
+| Major 1 | The reduction is a short consequence of the classical gamma representation; novelty must be stated | Abstract and new paragraph *Relation to earlier work* |
+| Major 2 | The applications mostly show what the measure cannot add | Section 9 leads with planning; data applications condensed |
+| Major 3 | Danish tail index 0.497, near 1/2, with a Wald interval; threshold dependence not stated | Profile-likelihood interval 0.275 to 0.819; estimate and payout at 5, 10 and 20 million DKK |
+| Major 4 | The availability statement promises a software archive | Archive prepared for the submission |
+| Minor 1 | Past measure integrated over (0, t) | Now over (-inf, t) |
+| Minor 2 | Theorem 4.1, Step 6 relied on the later expansion | Direct argument |
+| Minor 3 | Proposition 4.2 has an integrated form | Added after Proposition 4.2 |
+| Minor 4 | Section 8 credited Lean with confirming the evaluation | Reworded |
+| Minor 5 | Conclusion quoted the grid error only | Quotes 7.6e-11 |
+| Minor 6 | Gate p-value floors unexplained | Explained in Section S4 |
+| Minor 7 | Measure at the estimated 100-year level | Range 0.0097 to 0.0221 in Section S4.2 |
+| Minor 8 | Stopping rule behind 1 + u fibres | Stated in Section S4.1 |
+| Minor 9 | Shakil et al. (2008) pages | Confirmed from the article PDF |
+
+## Second referee review: are the claims proved? (2026-12-22)
+
+The authors asked that every point be settled by a proof, not by rewording. The review re-read both documents for statements without a complete argument.
+
+| Point | Finding | Outcome |
+|---|---|---|
+| 1 | Proposition 4.3: the proof in Section S1.1 was a sketch, and "in general divergent" was asserted | Full proof with explicit remainder bounds; divergence proved for (1, 2) from a closed form |
+| 2 | The integral form after Proposition 4.2 was stated without proof | Proved in new Section S1.5 |
+| 3 | "Monotonicity is not a general property of residual divergences" had no example | Explicit example in the Introduction, checked numerically |
+| 4 | The identity for residual divergences lost its hypotheses in the first round | Restated for absolutely continuous laws at continuity points of the densities |
+| 5 | Step 6 of the proof of Theorem 4.1 compressed two cases into one clause | Both cases written out |
+| 6 | W had three meanings in the supplement | Renamed |
+| 7 | Author details were placeholders | Filled in from the authors' data |
+

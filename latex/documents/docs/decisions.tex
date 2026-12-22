@@ -1210,11 +1210,11 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \item
     \texttt{GUIDE.\allowbreak{}md} explains in plain language what was wrong in the original draft, how each calculation was corrected and how the proofs were checked, with each claim cross-checked against the draft\textquotesingle s line numbers.
   \item
-    \texttt{scripts/\allowbreak{}make\_\allowbreak{}overleaf.\allowbreak{}py} writes \texttt{manuscript/\allowbreak{}revised/\allowbreak{}krecord-\allowbreak{}kl-\allowbreak{}paper-\allowbreak{}overleaf.\allowbreak{}zip}, the seven files the paper reads; a test checks that it is current.
+    \texttt{scripts/\allowbreak{}make\_\allowbreak{}overleaf.\allowbreak{}py} writes \texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}krecord-\allowbreak{}kl-\allowbreak{}paper-\allowbreak{}overleaf.\allowbreak{}zip}, the seven files the paper reads; a test checks that it is current.
   \item
     The figures of the revised paper are drawn at the text width with 8–9 pt serif type. Figures 1 and 3 are drawn by \texttt{scripts/\allowbreak{}revision\_\allowbreak{}figures.\allowbreak{}py} itself, so that their labels follow the paper\textquotesingle s numbering (Figure 3 named "Corollary D", a label of an earlier draft), while \texttt{src/\allowbreak{}} stays as it was when the case studies were run. The measure of the matched parents is printed to three decimals, like the estimate (0.320).
   \item
-    The corrected manuscript keeps its minimal-correction policy: only layout and typographical slips are fixed (\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}CHANGES.\allowbreak{}md}, rows 80–86).
+    The corrected manuscript keeps its minimal-correction policy: only layout and typographical slips are fixed (\texttt{manuscript/\allowbreak{}corrected (\allowbreak{}record-\allowbreak{}only)/\allowbreak{}CHANGES.\allowbreak{}md}, rows 80–86).
   \item
     The LaTeX builder keeps headings and table lead-ins with their text, and can set plain-text TeX notation such as D\_\{n,m\}(s) as mathematics (\texttt{-\allowbreak{}-\allowbreak{}math-\allowbreak{}tokens}, used for the referee report).
   \end{itemize}
@@ -1234,7 +1234,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \begin{itemize}
   \tightlist
   \item
-    \texttt{manuscript/\allowbreak{}revised/\allowbreak{}supplement.\allowbreak{}tex} holds the proofs of Propositions 4.3 and 5.5 and Theorems 4.4 and 6.1 (Section S1; the two propositions moved after the review of the split, to keep the paper at 19 pages), the efficiency of records-only data and the planning quantities (Section S2), the numerical evaluation (Section S3) and the applications in full with Table S1 and Figure S1 (Section S4), with the preamble of the paper and the prefix S on sections, results, tables and figures. The paper keeps every statement and gives a summary with the main numbers where text moved (\texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md}, Section 9).
+    \texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}supplement.\allowbreak{}tex} holds the proofs of Propositions 4.3 and 5.5 and Theorems 4.4 and 6.1 (Section S1; the two propositions moved after the review of the split, to keep the paper at 19 pages), the efficiency of records-only data and the planning quantities (Section S2), the numerical evaluation (Section S3) and the applications in full with Table S1 and Figure S1 (Section S4), with the preamble of the paper and the prefix S on sections, results, tables and figures. The paper keeps every statement and gives a summary with the main numbers where text moved (\texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md}, Section 9).
   \item
     The documents refer to each other through \texttt{xr}, reading committed label files written by \texttt{scripts/\allowbreak{}manuscript\_\allowbreak{}xref.\allowbreak{}py} (\texttt{-\allowbreak{}-\allowbreak{}check}), so each compiles alone and on Overleaf; the Overleaf bundle ships both documents and both label files. A test checks that every external reference resolves.
   \item
@@ -1248,7 +1248,7 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \begin{itemize}
   \tightlist
   \item
-    Decision entries and changelog entries written before 16 December 2026 quote the section, proposition, table and figure numbers of the 26-page version; \texttt{manuscript/\allowbreak{}revised/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} (Section 9) maps them to the current ones.
+    Decision entries and changelog entries written before 16 December 2026 quote the section, proposition, table and figure numbers of the 26-page version; \texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md} (Section 9) maps them to the current ones.
   \end{itemize}
 \end{itemize}
 
@@ -1274,4 +1274,38 @@ Findings are cited by reviewer label and number (\texttt{docs/\allowbreak{}revie
   \end{itemize}
 \item
   \textbf{Reason:} the authors\textquotesingle{} request; protection of the unpublished work.
+\end{itemize}
+
+\textbf{D101. Internal referee review of the revised paper} (22 December 2026).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Problem.} A referee-style review found no technical error but expected a referee to question the novelty of the reduction, the weight given to applications that show what the measure cannot add, and the Wald interval of a tail index near 1/2.
+\item
+  \textbf{Rule.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The paper states what is classical (the gamma representation, parent-free information measures of records) and what is new (the analysis of D: strict monotonicity by the dispersive order, the expansion, the bounds, the Poisson-claims extension, the condition number, the planning quantities).
+  \item
+    Section 9 leads with the data-free planning uses; the data applications are reported as what the measure does not add.
+  \item
+    Tail indices near 1/2 are reported with profile-likelihood intervals (\texttt{scripts/\allowbreak{}insurance\_\allowbreak{}profile.\allowbreak{}py}), and the threshold dependence of the estimate and of the payout is stated. The case studies were not rerun: the profile intervals are computed from the cached data with the library\textquotesingle s own fit, and the other values come from the run outputs.
+  \item
+    The paper stays under 20 pages; detail moves to the supplementary material rather than being dropped.
+  \end{itemize}
+\item
+  \textbf{Reason:} the authors\textquotesingle{} request to address every point of the review before submission (\texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}REVISION\_\allowbreak{}NOTES.\allowbreak{}md}, Section 11).
+\end{itemize}
+
+\textbf{D102. Authors and title of the revised paper} (decision of the authors, 22 December 2026).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rule.} The revised paper is by Ritu Goel and Sarang Vehale (corresponding author); Vikas Kumar, who co-wrote the original draft and is no longer involved, is thanked in the Acknowledgements, and the author contributions record his part in the original manuscript. The paper keeps the title of the original draft, "Kullback Leibler Measure Between Two Residual Lifetime Distributions Of k-Record Values". The research received no specific grant.
+\item
+  \textbf{Reason:} the authors\textquotesingle{} instruction.
 \end{itemize}

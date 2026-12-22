@@ -1,10 +1,10 @@
 # krecord-kl
 
-This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel, Kumar and Vehale, and its complete verification.
+This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel and Vehale, and its complete verification.
 
 **New to the project?** Start with [`GUIDE.md`](GUIDE.md): a plain-language account of what was wrong in the paper, how it was corrected, why the corrections are right and how everything was checked.
 
-**Authors.** The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel, Vikas Kumar and Sarang Vehale. See `CITATION.cff` for how to cite the software.
+**Authors.** The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel and Sarang Vehale (Vikas Kumar co-wrote the original draft). See `CITATION.cff` for how to cite the software.
 
 ## The idea in one line
 
@@ -59,8 +59,8 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 | `src/krecord_kl/apps/` | the applications toolkit: record sequences, coordinates and measures, the primary gate and record statistics, fits, extremes, insurance treaties, design calculations, the data layer, the report layer, four case studies and the command line `krecord-kl-apps` (`docs/apps.md`) |
 | `data/` | `manifest.csv` (SHA-256 of every downloaded and processed file), one card per data set in `cards/`, and the local cache `data/cache/` (not committed; `python -m krecord_kl.apps data fetch --all` fills it) |
 | `results/apps/` | the four case studies on the real data: reports, tables, figures with their data, provenance and run logs |
-| `manuscript/corrected/` | the corrected manuscript (`corrected.tex`, `corrected.pdf`), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published |
-| `manuscript/revised/` | the full revision built on the gamma-scale results, with an applications section (`revised.tex`, `revised.pdf`) and its supplementary material (`supplement.tex`, `supplement.pdf`), their generated numbers and figures, and `REVISION_NOTES.md`; kept by the authors; not in the public repository until the paper is published |
+| `manuscript/corrected (record-only)/` | the corrected manuscript (`corrected.tex`, `corrected.pdf`), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published |
+| `manuscript/revised (to-submit)/` | the full revision built on the gamma-scale results, with an applications section (`revised.tex`, `revised.pdf`) and its supplementary material (`supplement.tex`, `supplement.pdf`), their generated numbers and figures, and `REVISION_NOTES.md`; kept by the authors; not in the public repository until the paper is published |
 | `crosscheck/` | independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that was written and dry-run but never run in Maple (cancelled, D97; `docs/verification.md` §6) |
 
 ## Installation and tests

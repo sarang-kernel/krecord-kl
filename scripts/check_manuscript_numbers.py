@@ -5,9 +5,9 @@ Usage::
 
     python scripts/check_manuscript_numbers.py [--target corrected|revised]
 
-``corrected`` (the default) checks ``manuscript/corrected/corrected.tex`` against
-``scripts/manuscript_numbers.py``; ``revised`` checks ``manuscript/revised/revised.tex`` and its
-supplementary material ``manuscript/revised/supplement.tex``, which share one ``numbers.tex``,
+``corrected`` (the default) checks ``manuscript/corrected (record-only)/corrected.tex`` against
+``scripts/manuscript_numbers.py``; ``revised`` checks ``manuscript/revised (to-submit)/revised.tex`` and its
+supplementary material ``manuscript/revised (to-submit)/supplement.tex``, which share one ``numbers.tex``,
 against ``scripts/revision_numbers.py``.
 
 Checks, each of which must pass (exit status 1 otherwise):
@@ -44,8 +44,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {
-    "corrected": (ROOT / "manuscript" / "corrected", ("corrected.tex",), "manuscript_numbers.py"),
-    "revised": (ROOT / "manuscript" / "revised", ("revised.tex", "supplement.tex"), "revision_numbers.py"),
+    "corrected": (ROOT / "manuscript" / "corrected (record-only)", ("corrected.tex",), "manuscript_numbers.py"),
+    "revised": (ROOT / "manuscript" / "revised (to-submit)", ("revised.tex", "supplement.tex"), "revision_numbers.py"),
 }
 MS, TEX, GENERATOR = TARGETS["corrected"]
 GENERATED = ("numbers.tex", "numbers_full.csv")

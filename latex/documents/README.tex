@@ -4,11 +4,11 @@
 \chapter{krecord-kl}\label{doc-readme--krecord-kl}
 \label{doc-readme}\docpath{README.md}
 
-This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel, Kumar and Vehale, and its complete verification.
+This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel and Vehale, and its complete verification.
 
 \textbf{New to the project?} Start with \hyperref[doc-guide]{\texttt{GUIDE.\allowbreak{}md}}: a plain-language account of what was wrong in the paper, how it was corrected, why the corrections are right and how everything was checked.
 
-\textbf{Authors.} The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel, Vikas Kumar and Sarang Vehale. See \texttt{CITATION.\allowbreak{}cff} for how to cite the software.
+\textbf{Authors.} The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel and Sarang Vehale (Vikas Kumar co-wrote the original draft). See \texttt{CITATION.\allowbreak{}cff} for how to cite the software.
 
 \needspace{12\baselineskip}
 
@@ -94,8 +94,8 @@ Contents
 \texttt{src/\allowbreak{}krecord\_\allowbreak{}kl/\allowbreak{}apps/\allowbreak{}} & the applications toolkit: record sequences, coordinates and measures, the primary gate and record statistics, fits, extremes, insurance treaties, design calculations, the data layer, the report layer, four case studies and the command line \texttt{krecord-\allowbreak{}kl-\allowbreak{}apps} (\texttt{docs/\allowbreak{}apps.\allowbreak{}md}) \\
 \texttt{data/\allowbreak{}} & \texttt{manifest.\allowbreak{}csv} (SHA-256 of every downloaded and processed file), one card per data set in \texttt{cards/\allowbreak{}}, and the local cache \texttt{data/\allowbreak{}cache/\allowbreak{}} (not committed; \texttt{python -\allowbreak{}m krecord\_\allowbreak{}kl.\allowbreak{}apps data fetch -\allowbreak{}-\allowbreak{}all} fills it) \\
 \texttt{results/\allowbreak{}apps/\allowbreak{}} & the four case studies on the real data: reports, tables, figures with their data, provenance and run logs \\
-\texttt{manuscript/\allowbreak{}corrected/\allowbreak{}} & the corrected manuscript (\texttt{corrected.\allowbreak{}tex}, \texttt{corrected.\allowbreak{}pdf}), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published \\
-\texttt{manuscript/\allowbreak{}revised/\allowbreak{}} & the full revision built on the gamma-scale results, with an applications section (\texttt{revised.\allowbreak{}tex}, \texttt{revised.\allowbreak{}pdf}) and its supplementary material (\texttt{supplement.\allowbreak{}tex}, \texttt{supplement.\allowbreak{}pdf}), their generated numbers and figures, and \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md}; kept by the authors; not in the public repository until the paper is published \\
+\texttt{manuscript/\allowbreak{}corrected (\allowbreak{}record-\allowbreak{}only)/\allowbreak{}} & the corrected manuscript (\texttt{corrected.\allowbreak{}tex}, \texttt{corrected.\allowbreak{}pdf}), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published \\
+\texttt{manuscript/\allowbreak{}revised (\allowbreak{}to-\allowbreak{}submit)/\allowbreak{}} & the full revision built on the gamma-scale results, with an applications section (\texttt{revised.\allowbreak{}tex}, \texttt{revised.\allowbreak{}pdf}) and its supplementary material (\texttt{supplement.\allowbreak{}tex}, \texttt{supplement.\allowbreak{}pdf}), their generated numbers and figures, and \texttt{REVISION\_\allowbreak{}NOTES.\allowbreak{}md}; kept by the authors; not in the public repository until the paper is published \\
 \texttt{crosscheck/\allowbreak{}} & independent cross-checks of the core values: R with MPFR, Lean 4 proofs of the algebraic identities, Julia with Arb ball arithmetic, and a Maple check that was written and dry-run but never run in Maple (cancelled, D97; \texttt{docs/\allowbreak{}verification.\allowbreak{}md} §6) \\
 \end{longtable}
 }

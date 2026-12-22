@@ -3,7 +3,7 @@ r"""Compute every number printed in the revised manuscript and write them as LaT
 
 Usage::
 
-    python scripts/revision_numbers.py [--out-dir manuscript/revised]
+    python scripts/revision_numbers.py [--out-dir manuscript/revised (to-submit)]
 
 Writes ``numbers.tex`` (one ``\setval{key}{printed value}`` per number; the manuscript
 prints each through ``\val{key}``) and ``numbers_full.csv`` (key, printed value, value
@@ -507,6 +507,12 @@ def climate(c):
                 c.text(f"cs2.{tag}.p100{end[:2]}", r"\infty" if v > 0 else r"-\infty", f"t_profile_{end} (not reached)")
             else:
                 c.sig(f"cs2.{tag}.p100{end[:2]}", v, dg, f"t_profile_{end}")
+    exq = [one(rl, series=nm, T=100, k=1, n=2, m=1) for nm in
+           ("Fort Collins precipitation", "Central Park TMAX", "Central Park precipitation", "Potomac discharge")]
+    plo = min(f(r_, "true_exceedance_q05") for r_ in exq)
+    phi = max(f(r_, "true_exceedance_q95") for r_ in exq)
+    c.fix("cs2.D21lo", kk.D(2, 1, -math.log(plo)), 4, "D_{2,1}(-ln p) at the smallest 5 % point of the true exceedance (return_levels.csv)")
+    c.fix("cs2.D21hi", kk.D(2, 1, -math.log(phi)), 4, "D_{2,1}(-ln p) at the largest 95 % point of the true exceedance (return_levels.csv)")
     r = one(rl, series="Fort Collins precipitation", T=100, k=1, n=2, m=1)
     c.fix("cs2.D21", f(r, "measure_data_free"), 5, "return_levels.csv measure_data_free, (2, 1), T = 100")
     r3 = one(rl, series="Fort Collins precipitation", T=100, k=1, n=3, m=1)
@@ -616,6 +622,15 @@ def insurance(c):
     c.sig("cs3.dan.med", f(dm, "median"), 3, "premiums.csv median (Danish, ECOMOR r = 1)")
     c.sig("cs3.dan.medlo", f(dm, "median_param_low"), 3, "median_param_low")
     c.sig("cs3.dan.medhi", f(dm, "median_param_high"), 3, "median_param_high")
+    # profile-likelihood interval of xi (internal review, Dec 2026): scripts/insurance_profile.py
+    xp = rows(APPS / "insurance/tables/xi_profile.csv")
+    xp10 = one(xp, portfolio="Danish fire", threshold="10")
+    assert close(f(xp10, "xi"), f(dm, "xi"), 1e-8) and close(f(xp10, "wald_low"), f(dm, "xi_low"), 1e-5)
+    c.fix("cs3.dan.xiplo", f(xp10, "profile_low"), 3, "xi_profile.csv profile_low (Danish, u = 10)")
+    c.fix("cs3.dan.xiphi", f(xp10, "profile_high"), 3, "xi_profile.csv profile_high (Danish, u = 10)")
+    c.sig("cs3.dan.med5", f(sens[0], "median"), 3, "premiums.csv median (Danish, ECOMOR r = 1, u = 5)")
+    c.sig("cs3.dan.med20", f(sens[1], "median"), 3, "premiums.csv median (Danish, ECOMOR r = 1, u = 20)")
+    c.count("cs3.gateB", __import__("krecord_kl.apps.cases.cs3_insurance", fromlist=["GATE_B"]).GATE_B[0], "cs3_insurance.GATE_B (Monte Carlo draws of the gate and dispersion tests)")
     c.fix("cs3.sec.xi", f(sm, "xi"), 3, "premiums.csv xi (Secura)")
     c.sig("cs3.sec.u", f(sm, "threshold"), 2, "premiums.csv threshold (Secura)")
     dd = {(r["portfolio"], r["test"]): r for r in g}
@@ -720,7 +735,7 @@ def render(c):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "revised"))
+    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "revised (to-submit)"))
     a = ap.parse_args(argv)
     mp.mp.dps = DPS
     c = Collector()

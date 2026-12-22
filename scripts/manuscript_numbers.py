@@ -3,7 +3,7 @@
 
 Usage::
 
-    python scripts/manuscript_numbers.py [--out-dir manuscript/corrected]
+    python scripts/manuscript_numbers.py [--out-dir manuscript/corrected (record-only)]
 
 The script writes two files into ``--out-dir``:
 
@@ -175,7 +175,7 @@ def build():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "corrected"))
+    ap.add_argument("--out-dir", default=str(ROOT / "manuscript" / "corrected (record-only)"))
     args = ap.parse_args(argv)
     tex, csv_text = build()
     out = Path(args.out_dir)
