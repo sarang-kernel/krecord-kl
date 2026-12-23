@@ -162,6 +162,31 @@ Missing hypotheses, undefined symbols, several letters used with more than one m
   \textbf{Property 3 restated (Proposition 5.5).} Proved with ordinary hazard rates, it says that, with the earlier record fixed, the divergence never decreases as the index of the later record increases.
 \end{itemize}
 
+\needspace{7\baselineskip}
+
+\subsection{The three central results in plain words}\label{doc-guide--the-three-central-results-in-plain-words}
+
+All three results are about one number, written D. D says how easy it is to tell apart two record values (say the 1st and the 3rd record), if we only look at what happens beyond a level t. A large D means they are easy to tell apart; D = 0 means they cannot be told apart at all. The level t enters only through one quantity, s: roughly, how far out into the tail t lies. For ordinary records, s is the natural logarithm of one over the chance of exceeding t. For example, at the "100-year level" (a level exceeded once in 100 years on average) s = ln 100 ≈ 4.6.
+
+\textbf{Theorem 4.1: the further out you look, the harder it is to tell the records apart.} D falls steadily as s grows, and approaches zero. For the 3rd against the 1st record: D = 1.1524 with no cut-off, 0.4676 at s = 1, and only about 0.0002 at s = 100. At the 100-year level, D is 0.01454 for the 2nd against the 1st record.
+\emph{Why.} Picture the two records\textquotesingle{} distributions as two hills of different shape. If you keep only the part of each hill beyond a far-out level, both leftover pieces look the same: a slope falling away from that level. The proof makes "look the same" precise in two steps. First, the further out the cut, the narrower the leftover piece is on a logarithmic scale (in technical terms, the pieces are ordered in "dispersion"). Second, a narrower piece leaves less room for the two records to differ (a classical inequality of Chebyshev about averages). Together these give "D always goes down", with no exceptions.
+
+\textbf{Proposition 4.2: how fast D falls.} At each level, compare the two records\textquotesingle{} failure rates (for each record, the chance that its value ends just beyond the level, given that it has reached the level). This gives a "local difference" at that point. The proposition says three things:
+
+\begin{itemize}
+\tightlist
+\item
+  D falls at a speed set by how far D is below this local difference.
+\item
+  D can never be larger than the local difference. This is the simple upper bound of Theorem 5.3, which needs nothing but the two failure rates at t.
+\item
+  Equivalently, D is just the average of the local difference over everything beyond the level.
+\end{itemize}
+
+So D summarises, in one number, how different the two records\textquotesingle{} failure rates are from the level onwards.
+
+\textbf{Proposition 4.3: a quick formula far out in the tail.} Far out, D is approximately (difference of the record numbers)² / (2 × s²). For the 3rd against the 1st record the difference is 2, so at s = 100 the formula gives 4 / 20000 = 0.0002, against the exact 0.0001973. Adding the next term of the formula gives 0.0001973, correct to all four digits. A useful rule of thumb follows: doubling s divides D by about four. One warning: adding more and more terms does not keep improving the answer. For some pairs of records, such as the 1st against the 2nd, the full series diverges, so only the first one or two terms should be used.
+
 The full proofs are in the revised paper, its supplementary material and \texttt{docs/\allowbreak{}theory.\allowbreak{}md}. The newest results (Theorems 4.4 and 6.1) went through a separate proof review before the applications used them.
 
 \needspace{12\baselineskip}

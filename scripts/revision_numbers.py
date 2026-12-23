@@ -274,6 +274,16 @@ def design(c):
     # coverage study
     cov = rows(APPS / "design/tables/coverage.csv")
     c.count("des.cells", len(cov), "coverage.csv rows")
+    def _list(vals):
+        v = [f"{x:g}" for x in sorted(vals)]
+        return v[0] if len(v) == 1 else ", ".join(v[:-1]) + " and " + v[-1]
+    c.text("des.ps", _list({float(r["p"]) for r in cov if r["route"] in ("cp-upper", "np-bootstrap")}), "coverage.csv p (Clopper-Pearson and bootstrap routes)")
+    c.text("des.Ns", _list({float(r["N"]) for r in cov if r["route"] in ("cp-upper", "np-bootstrap")}), "coverage.csv N")
+    _names = {"exponential(a=1)": "exponential (rate 1)", "weibull(c=2)": "Weibull (shape 2)",
+              "lognormal(0,1)": "lognormal (log-mean 0, log-standard deviation 1)", "gev(xi=0.1)": "GEV (shape 0.1)"}
+    _par = sorted({r["parent"] for r in cov}, key=list(_names).index)
+    c.text("des.parents", ", ".join(_names[x] for x in _par[:-1]) + " and " + _names[_par[-1]], "coverage.csv parents")
+    c.text("des.Rs", _list({float(r["R"]) for r in cov if r["route"] in ("garwood-pass", "negbin-stopping")}), "coverage.csv R")
     reps = {r["route"]: int(float(r["reps"])) for r in cov}
     other = {v for k, v in reps.items() if k not in ("gev-return-level", "weibull-param-bootstrap")}
     assert len(other) == 1
@@ -369,6 +379,26 @@ def numerics(c):
     # constants quoted in Section S3 of the supplementary material
     assert dv.CANCEL_MAX == 1e3 and dv.NEAR_DIAGONAL == 0.25 and dv.S_SMALL == 1.0
     assert dv.GL_MAX_ORDER == 60.0 and dv.ASYM_TOL == 1e-15 and dv.ASYM_ORDER == 12
+    # calibration grid and reference precisions quoted in Section S3 (scripts/calibrate.py, crosscheck/)
+    import re
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("calibrate", ROOT / "scripts/calibrate.py")
+    cal = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cal)
+    orders = sorted(set(cal.ORDERS))
+    assert sorted({float(r["n"]) for r in acc if r["n"].strip() and r["function"] == "D"}) == [float(o) for o in orders]
+    c.text("num.orders", "\\{" + ", ".join(f"{o:g}" for o in orders) + "\\}", "scripts/calibrate.py ORDERS")
+    c.count("num.npairs", len(orders) * (len(orders) - 1), "ordered pairs of distinct ORDERS")
+    c.count("num.nsvals", len(cal.SVALS), "scripts/calibrate.py SVALS")
+    src = (ROOT / "scripts/calibrate.py").read_text(encoding="utf-8")
+    dps = sorted({int(x) for x in re.findall(r'backend="mp", dps=(\d+)', src)})
+    c.count("num.mpdps", min(dps), "scripts/calibrate.py reference precision (digits)")
+    rsrc = (ROOT / "crosscheck/r/krecord_mpfr.R").read_text(encoding="utf-8")
+    c.count("num.Rbits", int(re.search(r"KR_PREC <- (\d+)L", rsrc).group(1)), "crosscheck/r/krecord_mpfr.R KR_PREC")
+    jsrc = "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "crosscheck/julia").glob("*.jl")))
+    precs = [int(x) for x in re.search(r"const PRECS = \(([0-9, ]+)\)", jsrc).group(1).split(",")]
+    c.count("num.Arbbits0", min(precs), "crosscheck/julia PRECS (smallest)")
+    c.count("num.Arbbits1", max(precs), "crosscheck/julia PRECS (largest)")
 
 
 def ball_upper(text):
@@ -387,6 +417,10 @@ def r_is(r, q, n, m, s):
 
 # ---------------------------------------------------------------- applications
 def reliability(c):
+    import re as _re
+    _m = _re.search(r"Weibull bootstrap: (\d+) of (\d+) refits converged", (APPS / "reliability/run_log.txt").read_text(encoding="utf-8"))
+    c.count("cs1.bootB", int(_m.group(2)), "reliability run_log.txt Weibull bootstrap refits requested")
+    assert _m.group(1) == _m.group(2), "the supplement says all Weibull bootstrap refits converged"
     card = {r["field"]: r["value"] for r in rows(APPS / "reliability/tables/data_card.csv")}
     c.count("cs1.N", int(card["n"]), "reliability data_card n")
     co = rows(APPS / "reliability/tables/coordinates.csv")
@@ -588,6 +622,9 @@ def climate(c):
 
 
 def insurance(c):
+    _B = {r["bootstrap_B"] for r in rows(APPS / "insurance/tables/premiums.csv") if r["run"] == "main"}
+    assert len(_B) == 1, _B
+    c.count("cs3.bootB", float(_B.pop()), "premiums.csv bootstrap_B (main runs; parametric and year-block)")
     cards = rows(APPS / "insurance/tables/data_cards.csv")
     for tag, name in (("dan", "Danish fire"), ("sec", "Secura Re")):
         r = one(cards, portfolio=name)
