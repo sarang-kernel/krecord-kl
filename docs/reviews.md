@@ -607,3 +607,18 @@ The authors asked that every point be settled by a proof, not by rewording. The 
 | 6 | W had three meanings in the supplement | Renamed |
 | 7 | Author details were placeholders | Filled in from the authors' data |
 
+## Third referee review and final review before submission (2026-12-23)
+
+Every statement and proof of the paper and the supplementary material was re-derived by hand. All hold; the points found were presentation only.
+
+| Point | Finding | Outcome |
+|---|---|---|
+| 1 | In Section S1.1 the moment order was called k, the letter of the record order | Renamed r (summation index of the E_1 series: i) |
+| 2 | Corollary 3.2(c) used the undefined notation H(f_{n,k}/f_{n,l}; t) | Defined as H_{k,l}(t) |
+| 3 | Proposition 7.1 did not cover a lower Clopper–Pearson limit of 0 | Convention D_{n,m}(∞) = 0 stated |
+| 4 | The abstract said the applications "show" a consequence of Theorem 3.1 | "Illustrate" |
+| 5 | The Introduction said four proofs are in the supplement; there are five | "The remaining proofs" |
+| 6 | The paper reached 20 pages | End matter grouped under "Declarations"; back at 19 pages |
+
+A final review after the fixes found nothing further.
+
