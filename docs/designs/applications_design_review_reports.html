@@ -1396,7 +1396,7 @@
 <ul>
 <li><strong>Severity:</strong> Major</li>
 <li><strong>Affected scope:</strong> Lines 1267–1268, 1284–1288 (<code>threshold_for_information(kind=...)</code>).</li>
-<li><strong>What is wrong:</strong> <code>kind="lower"</code> is accepted, but s* is always <code>invert_D(...)</code>. Under <code>ORIENTATION</code>, a lower <em>residual</em> measure is D̄, which needs a D̄ inverse. The library has no <code>invert_D_past</code> in the attached <code>characterization.py</code>. The <code>side</code> parameter is missing. <code>kappa_t(κ, t*, parent)</code> on line 1286 omits <code>kind</code>, so the lower case falls to the upper default.</li>
+<li><strong>What is wrong:</strong> <code>kind="lower"</code> is accepted, but s<em> is always <code>invert_D(...)</code>. Under <code>ORIENTATION</code>, a lower </em>residual* measure is D̄, which needs a D̄ inverse. The library has no <code>invert_D_past</code> in the attached <code>characterization.py</code>. The <code>side</code> parameter is missing. <code>kappa_t(κ, t*, parent)</code> on line 1286 omits <code>kind</code>, so the lower case falls to the upper default.</li>
 <li><strong>Why it matters:</strong> The implementer must decide whether lower means "past" (a D row), or must write a D̄ inverter. Writing one breaks Rule 4 on line 854.</li>
 <li><strong>Fix:</strong></li>
 <li>Either restrict <code>kind</code> to the D rows (upper residual, lower past) and add <code>side</code>,</li>
@@ -1957,5 +1957,5 @@
 <li><strong>F3/F19/F20:</strong> Make the nulls valid and reproducible. Use a tie-aware permutation null for record counts, seed the cached nulls independently of run order, and replace "exact with ties" with the N ≤ 500 and N &gt; 500 split.</li>
 <li><strong>F4/F6/F10:</strong> Close the measure-layer gaps: lower-kind threshold inversion and <code>kappa_t</code> kind, full constraints for <code>matched_parents</code>, and a lint/CLI rule that fits data-free tables and shows both conditioning probabilities.</li>
 </ol></div></div></div>
-<div id="footer">Built from commit c873e80 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<div id="footer">Built from commit 697b324 on 2026-12-23 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
 <script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

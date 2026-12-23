@@ -387,7 +387,7 @@ at equal destroyed count and at equal loaded count. State the proof-load-damage 
 <h3 id="nits">Nits</h3>
 <ul>
 <li><strong>N1.</strong> "about ln N" should be H_N ≈ ln N + γ for k = 1, and about k(1 + ln(N/k)) in general.</li>
-<li><strong>N2.</strong> U4.2: a distribution-free order-statistic interval for the quantile at level p* = exp(−D⁻¹(h)/k) exists only when N is large relative to 1/p*. For extreme levels it does not exist; say so.</li>
+<li><strong>N2.</strong> U4.2: a distribution-free order-statistic interval for the quantile at level p<em> = exp(−D⁻¹(h)/k) exists only when N is large relative to 1/p</em>. For extreme levels it does not exist; say so.</li>
 <li><strong>N3.</strong> In U4.2, Corollary C's poor conditioning near s = 0 when min(n, m) ≥ 2 applies to the read-back of H as well. Use <code>recover_survival</code>, which reports κ.</li>
 <li><strong>N4.</strong> "About 90 % of a complete system" has no measurable definition. Replace it with an acceptance list: commands, tests and reports.</li>
 <li><strong>N5.</strong> U2.3: the r-largest values per year are within-year order statistics, not k-records of the annual maxima. Keep the two objects separate in the text.</li>
@@ -581,7 +581,7 @@ Fix n, m, k. By A + B + C, H is a strictly monotone function of the single numbe
 - Suggestion: model ECOMOR directly. The Rényi representation gives r largest excesses over the (r+1)th in the Λ-scale as i.i.d.-exponential-type spacings. Premium is then a tail integral, with a GPD fit for F̄. Drop the k-record framing for U3.1 unless the treaty is redefined as cumulative.</p>
 <p><strong>B3 (Blocker): Conditioning events in U3.3 (and the conditioning in U4.3) have negligible probability.</strong>
 - Residual laws are conditional on X_{n,k} &gt; t and X_{m,k} &gt; t. The probability is Γ(n,s)/Γ(n) ≈ e^{−s}s^{n−1}/Γ(n).
-- The threshold for D &lt; ε is s* ≈ |n−m|/√(2ε). For ε = 0.01 and gap 5, s* ≈ 35, so the event has probability about 10⁻¹³.
+- The threshold for D &lt; ε is s<em> ≈ |n−m|/√(2ε). For ε = 0.01 and gap 5, s</em> ≈ 35, so the event has probability about 10⁻¹³.
 - The pooling rule is therefore arithmetically right but practically vacuous. It also must hold over all index pairs in the pool, because D grows like (n−m)², and in both KL directions (Pinsker for TV).
 - Suggestion: report P(X_{n,k} &gt; t) next to every H(t). Express U3.3 as a pooling radius in (s, index gap, ε), and add the numbers showing where it is non-vacuous.</p>
 <p><strong>M1 (Major): U4.3 asks an artificial question.</strong>
@@ -870,8 +870,8 @@ For lower records the count is of records <em>at or above</em> t, with mean −k
 Record indices are labelled by occurrence, so "distinguish n from m" is never an inference task. Where the measure <em>could</em> matter is "how many replicate sequences are needed to detect departure from the assumed F̄(t) (or a trend) from the record process", for which the Poisson rate and its Fisher information R/s are the right tools.
 <em>Suggestion:</em> keep U4.3 as a bound with the conditional-sampling assumption stated. Replace U4.1 with "choose the (t, k) operating point that keeps s in a target range", which is a trivial calculation. Do not build a design module around it.</p>
 <p><strong>M6. U4.2 distribution-free interval fails exactly where the tool is wanted.</strong>
-The threshold t* is a quantile at exceedance level exp(−s<em>/k). For small H, s</em> is large (H = 0.001, n−m = 1 gives s ≈ 22, F̄ ≈ 3·10⁻¹⁰ at k = 1), far beyond any sample range, and the order-statistic interval does not exist.
-<em>Suggestion:</em> the module must return "no distribution-free interval available" when N·exceedance &lt; about 1/α, and optionally offer a GPD-tail interval labelled as model-based.</p>
+The threshold t<em> is a quantile at exceedance level exp(−s</em>/k). For small H, s<em> is large (H = 0.001, n−m = 1 gives s ≈ 22, F̄ ≈ 3·10⁻¹⁰ at k = 1), far beyond any sample range, and the order-statistic interval does not exist.
+</em>Suggestion:* the module must return "no distribution-free interval available" when N·exceedance &lt; about 1/α, and optionally offer a GPD-tail interval labelled as model-based.</p>
 <p><strong>M7. Architecture and dependency coupling.</strong>
 The library has numpy, scipy and mpmath as runtime dependencies. A toolkit that includes data fetchers (NOAA, USGS, CRAN), plotting, report generation and a CLI inside the same distribution would pull in pandas/requests/matplotlib and licence-bearing data, and every change to a data host becomes a library release.
 <em>Maintainability requirement:</em> one-way dependency (the toolkit imports the library, never the reverse), a separate optional extra or separate distribution for data access and reporting, and a pure-numerical core (record counts, Poisson/Garwood intervals, exponentialisation, D wrappers) with no I/O. Pin the library API surface actually used (the list in <code>docs/api.md</code>) in a contract test, since "must not be changed in the design phase" means any later change would silently break the toolkit.</p>
@@ -1070,5 +1070,5 @@ The library has numpy, scipy and mpmath as runtime dependencies. A toolkit that 
    - Make U2.2 a gate with a nonstationarity branch and a tie rule.</li>
 <li><strong>Rebuild Area 3 around per-period ECOMOR payments,</strong> simulated from a GPD tail plus Poisson frequency. Drop the n = 1 k-versus-l treaty comparison. Restrict pooling (U3.3) to bounded layers with an explicit total-variation bound. In parallel, start the data licence and access ledger.</li>
 </ol></div></div></div>
-<div id="footer">Built from commit c873e80 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<div id="footer">Built from commit 697b324 on 2026-12-23 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
 <script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

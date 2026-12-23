@@ -19,9 +19,9 @@ source files. The manuscripts of the paper and the material about its original d
 <tr><td>Why the code is as it is: designs, reviews and decisions</td><td><a href="docs/decisions.html">Decisions</a>, <a href="docs/reviews.html">Reviews</a>, the design records in the sidebar</td></tr>
 </tbody></table>
 
-<p>This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel, Kumar and Vehale, and its complete verification.</p>
+<p>This is a reference implementation of the residual Kullback–Leibler measure between k-record values, as defined by Goel and Kumar in "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". It includes the corrections from the internal review of that paper before submission, the full revision of the paper by Goel and Vehale, and its complete verification.</p>
 <p><strong>New to the project?</strong> Start with <span class="repo-path" title="repository file, not on this site: GUIDE.md"><code>GUIDE.md</code></span>: a plain-language account of what was wrong in the paper, how it was corrected, why the corrections are right and how everything was checked.</p>
-<p><strong>Authors.</strong> The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel, Vikas Kumar and Sarang Vehale. See <code>CITATION.cff</code> for how to cite the software.</p>
+<p><strong>Authors.</strong> The software, documentation and repository are by Sarang Vehale (corresponding author of the revised paper); the paper is by Ritu Goel and Sarang Vehale (Vikas Kumar co-wrote the original draft). See <code>CITATION.cff</code> for how to cite the software.</p>
 <h2 id="the-idea-in-one-line">The idea in one line</h2>
 <p>With s = −k ln F̄(t), the paper's residual measure is</p>
 <p>H(f_{n,k}/f_{m,k}; t) = D_{n,m}(s) = ln[Γ(m, s)/Γ(n, s)] + (n − m) J_n(s)/Γ(n, s),</p>
@@ -111,11 +111,11 @@ python scripts/build_docs_latex.py   # LaTeX editions: a .tex file per document 
 <td>the four case studies on the real data: reports, tables, figures with their data, provenance and run logs</td>
 </tr>
 <tr>
-<td><code>manuscript/corrected/</code></td>
+<td><code>manuscript/corrected (record-only)/</code></td>
 <td>the corrected manuscript (<code>corrected.tex</code>, <code>corrected.pdf</code>), the change list, the difference document and the numbers it quotes; kept by the authors; not in the public repository until the paper is published</td>
 </tr>
 <tr>
-<td><code>manuscript/revised/</code></td>
+<td><code>manuscript/revised (to-submit)/</code></td>
 <td>the full revision built on the gamma-scale results, with an applications section (<code>revised.tex</code>, <code>revised.pdf</code>) and its supplementary material (<code>supplement.tex</code>, <code>supplement.pdf</code>), their generated numbers and figures, and <code>REVISION_NOTES.md</code>; kept by the authors; not in the public repository until the paper is published</td>
 </tr>
 <tr>
@@ -141,5 +141,5 @@ python -m krecord_kl.apps report lint
 <p>The double-precision backend agrees with the 25-digit backend to within 1.3 × 10⁻¹² for D, 1.2 × 10⁻¹¹ for D′, 1.2 × 10⁻¹³ for the past measure and 6.0 × 10⁻¹³ for the k-versus-l measure. This was measured on n, m ∈ {0.5, …, 20} and s ∈ [10⁻⁶, 10⁸] (s ≤ 10⁶ for the past measure). Near-diagonal pairs, l/k near 1 and orders up to 1000 are measured separately and stay within 1.5 × 10⁻¹² (D′ just below the series switch: 7.6 × 10⁻¹¹). Orders up to 1 paired with orders above 60 at small s are also measured (≤ 4.5 × 10⁻¹³). Orders below about 0.01 are a documented limit. See <code>docs/numerics.md</code>. Mp results are mpf numbers; print them with <code>mp.nstr(value, digits)</code>, because their repr follows the context precision. Orders, k, l and parent parameters are taken as binary doubles; only t can be given as an exact decimal string.</p>
 <h2 id="licence">Licence</h2>
 <p>MIT (see <code>LICENSE</code>). The manuscripts (<code>manuscript/</code>) and the source of the submitted paper (<code>reference/</code>) belong to their authors and are not covered by this licence. They are not in the public repository until the paper is published (decision D100): <code>.gitignore</code> keeps both folders out of git, and the scripts that build the manuscripts stay in <code>scripts/</code>.</p></div></div></div>
-<div id="footer">Built from commit c873e80 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<div id="footer">Built from commit 697b324 on 2026-12-23 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
 <script src="search-index.js"></script><script src="assets/search.js"></script></body></html>

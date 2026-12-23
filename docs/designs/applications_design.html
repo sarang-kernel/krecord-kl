@@ -281,7 +281,7 @@
 <li>k and t enter only through s = kΛ(t): doubling k has the same effect on the measure as squaring F̄(t).</li>
 <li>The <em>indistinguishability radius</em> s_ε beyond which H &lt; ε (R10) is computed by <code>invert_D</code> and printed together with the probability of the conditioning event.</li>
 <li>
-<p>A target information level h converts to a threshold by Corollary C: t* is the parent quantile at survival level exp(−D⁻¹(h)/k). Two sensitivities go with it: the condition number κ for F̄, and dt<em>/d ln h = κ/hazard(t</em>) for t*, in data units (§"Technical Plan (Architecture)", <code>design.py</code>).</p>
+<p>A target information level h converts to a threshold by Corollary C: t<em> is the parent quantile at survival level exp(−D⁻¹(h)/k). Two sensitivities go with it: the condition number κ for F̄, and dt</em>/d ln h = κ/hazard(t<em>) for t</em>, in data units (§"Technical Plan (Architecture)", <code>design.py</code>).</p>
 </li>
 <li>
 <p><strong>A5. Inversion of reported values.</strong> A reported value of H with known (n, m, k) implies F̄(t) (Corollary C, <code>recover_survival</code>), with κ as its error amplification.</p>
@@ -1035,7 +1035,7 @@
 <li>How do k and t trade off along the isolines s = kΛ(t) = constant?</li>
 <li><strong>Q4.2 (replicates; R8).</strong> How many replicate units are at least needed to tell index n from index m, under the three observation schemes?</li>
 <li><strong>Q4.3 (inversion; Corollary C; Template D).</strong></li>
-<li>Which threshold t* gives a target information level h of the upper residual measure? How sensitive is it (κ for F̄, and dt<em>/d ln h for t</em>)? Does a distribution-free interval for t* exist? Such an interval needs order statistics on both sides of the quantile level.</li>
+<li>Which threshold t<em> gives a target information level h of the upper residual measure? How sensitive is it (κ for F̄, and dt</em>/d ln h for t<em>)? Does a distribution-free interval for t</em> exist? Such an interval needs order statistics on both sides of the quantile level.</li>
 <li>Read-back: read the review's reference values (<code>tests/data/appendix_a_values.csv</code>) back to F̄(t), and compare with the true F̄(t) of their parents.</li>
 <li><strong>Q4.4 (calibration).</strong> Do the intervals cover? The routes checked are the ten of <code>apps.studies.ROUTES</code> (§"Technical Plan (Architecture)"):</li>
 <li>Clopper–Pearson mapped to D (full sample, upper) and to D̄ (lower);</li>
@@ -1924,7 +1924,7 @@ def np_test_size(n: float, m: float, s: float, alpha: float = 0.05, beta: float 
   - Table 4.1 shows one-sided rows; the tests check both forms. For example, (6, 5) at ε = 0.1 has s_nm = 0 and s_two_sided = 1.001 (checks: group <code>radius</code>).
 - <strong><code>replicates_lower_bound</code>.</strong> All three schemes of R8, with <code>binary_kl</code> for the numerators. A scheme whose divergence is 0 gives ∞.
 - <strong><code>threshold_for_information</code></strong> (upper residual measure only, since the library inverts D and not D̄).
-  - s* = <code>invert_D(n, m, h)</code>, p* = exp(−s<em>/k) and κ = <code>condition_number(n, m, k, s*, h)</code>.
+  - s<em> = <code>invert_D(n, m, h)</code>, p</em> = exp(−s<em>/k) and κ = <code>condition_number(n, m, k, s*, h)</code>.
   - With a parent: t</em> = <code>parent.cumhaz_inv(s*/k)</code> and dt_dlnh from <code>threshold_sensitivity</code>.
   - Without one: the case study calls <code>coords.quantile_from_sample(x, 1 − p*)</code> and reports under Template D.
   - The function itself issues <code>krecord_kl.ConditioningWarning</code> when κ &gt; 10⁶; <code>invert_D</code> and <code>condition_number</code> do not warn.
@@ -3505,5 +3505,5 @@ tests/apps/fixtures/        synthetic only: fixtures/*.csv, fixtures/*.csv.gz, f
 <li><strong>Reproducibility:</strong> a second <code>case run all</code> on the same cache in the same environment, followed by a byte comparison of <code>results/apps/*/tables/*.csv</code>.</li>
 <li><strong>Reviews:</strong> P5 as above.</li>
 </ul></div></div></div>
-<div id="footer">Built from commit c873e80 on 2026-12-16 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<div id="footer">Built from commit 697b324 on 2026-12-23 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
 <script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

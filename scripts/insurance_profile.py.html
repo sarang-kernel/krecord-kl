@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scripts/insurance_profile.py - krecord-kl documentation</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/code.css"></head>
+<body data-root="../">
+<div id="archnavbar"><a class="logo" href="../index.html">krecord<span>-kl</span> docs</a><ul><li><a href="../index.html">Main page</a></li><li><a href="../docs/theory.html">Theory</a></li><li><a href="../docs/api.html">Library</a></li><li><a href="../docs/apps.html">Applications</a></li><li><a href="../data/README.html">Data</a></li><li><a href="../docs/verification.html">Verification</a></li><li><a href="../results-index.html">Results</a></li><li><a href="../source.html">Source</a></li></ul>
+<div id="search"><input id="q" type="search" placeholder="Search the documentation" autocomplete="off" aria-label="Search"><div id="search-results"></div></div></div>
+<div id="wrap"><div id="sidebar"><h3>Start</h3><ul><li><a href="../index.html">krecord-kl</a></li><li><a href="../docs/index.html">Documentation map</a></li></ul><h3>Mathematics</h3><ul><li><a href="../docs/theory.html">Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed</a></li><li><a href="../docs/numerics.html">Numerical methods and measured accuracy</a></li><li><a href="../docs/methodology.html">Methodology: how the review was done and how the codebase was built</a></li><li><a href="../docs/diagrams.html">Diagrams generated from the code</a></li></ul><h3>Library</h3><ul><li><a href="../docs/api.html">API reference</a></li><li><a href="../docs/api_apps.html">API reference: the applications toolkit</a></li><li><a href="../modules.html">Module outline</a></li></ul><h3>Applications</h3><ul><li><a href="../docs/apps.html">Applications toolkit (krecord_kl.apps)</a></li><li><a href="../results/apps/reliability/report.html">Case study 1: glass-fibre strength, proof loads and record-breaking tests</a></li><li><a href="../results/apps/climate/report.html">Case study 2: record extremes in climate and hydrology</a></li><li><a href="../results/apps/insurance/report.html">Case study 3: ECOMOR and largest-claims treaties</a></li><li><a href="../results/apps/design/report.html">Case study 4: choosing n, m, k and t; inversion; calibration</a></li></ul><h3>Data</h3><ul><li><a href="../data/README.html">Data for the applications toolkit</a></li><li><a href="../data/cards/danish_fire.html">Danish fire losses above 1 million DKK, 1980-1990</a></li><li><a href="../data/cards/fort_collins_precip.html">Daily precipitation at Fort Collins, Colorado, 1900-1999</a></li><li><a href="../data/cards/ghcn_daily.html">GHCN-Daily TMAX and PRCP at two US stations, to 2025-12-31</a></li><li><a href="../data/cards/glass_fibres.html">Breaking strengths of 1.5 cm glass fibres</a></li><li><a href="../data/cards/secura.html">Secura Re automobile claims above 1.2 million EUR, 1988-2001</a></li><li><a href="../data/cards/usgs_daily.html">Daily mean discharge at USGS-01646500, water years to 2025</a></li><li><a href="../data/cards/venice.html">Ten largest sea levels per year at Venice, 1887-2011</a></li></ul><h3>Verification</h3><ul><li><a href="../docs/verification.html">Verification: the check suite (C1–C24) and the tests</a></li><li><a href="../docs/reproducibility.html">Reproducibility</a></li><li><a href="../crosscheck/r/REPORT.html">Cross-verification in R with MPFR</a></li><li><a href="../crosscheck/julia/README.html">Julia/Arb cross-verification of krecord_kl</a></li><li><a href="../crosscheck/julia/REPORT.html">Cross-verification in Julia with Arb ball arithmetic</a></li><li><a href="../crosscheck/lean/REPORT.html">Lean 4 cross-check: machine-checked proofs of the elementary results behind the corrections</a></li><li><a href="../crosscheck/maple/README.html">Cross-verification in Maple (cancelled; never run in Maple)</a></li><li><a href="../tests.html">Test inventory</a></li></ul><h3>Design records</h3><ul><li><a href="../docs/designs/applications_brainstorm_input.html">Brainstorm input: applications of the residual KL measure of k-record values</a></li><li><a href="../docs/designs/applications_brainstorm_reports.html">Brainstorm reports (seven fresh-context reviewers, one per EGM lens)</a></li><li><a href="../docs/designs/applications_concepts_brief.html">Applications toolkit and case studies for the residual KL measure of k-records (krecord_kl.apps)</a></li><li><a href="../docs/designs/applications_design.html">Applications toolkit and case studies for the residual KL measure of k-record values</a></li><li><a href="../docs/designs/applications_design_review.html">Design review record: applications toolkit and case studies</a></li><li><a href="../docs/designs/applications_design_review_reports.html">Review reports: applications toolkit design</a></li><li><a href="../docs/designs/design_review_resolution.html">Design review of krecord-kl: findings and resolutions</a></li><li><a href="../docs/designs/krecord_kl_design.html">krecord-kl: a library for the residual Kullback–Leibler measure of k-record values</a></li><li><a href="../docs/decisions.html">Decision log</a></li><li><a href="../docs/reviews.html">Reviews of the codebase</a></li></ul><h3>Project</h3><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../results-index.html">Result files</a></li><li><a href="../figures.html">Figure gallery</a></li><li><a href="../source.html">Source code</a></li><li><a href="../LICENSE.html">LICENSE</a></li></ul></div>
+<div id="content"><div class="crumbs"><a href="../index.html">Main page</a> / <a href="index.html">scripts/</a></div><h1 class="firstHeading">scripts/insurance_profile.py</h1><div id="siteSub">Source file</div><div id="bodyContent"><p class="meta">96 lines &middot; <a href="insurance_profile.py">raw file</a> &middot; outline below the listing</p><div class="tablewrap"><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<span class="normal"><a href="#L-2"> 2</a></span>
+<span class="normal"><a href="#L-3"> 3</a></span>
+<span class="normal"><a href="#L-4"> 4</a></span>
+<span class="normal"><a href="#L-5"> 5</a></span>
+<span class="normal"><a href="#L-6"> 6</a></span>
+<span class="normal"><a href="#L-7"> 7</a></span>
+<span class="normal"><a href="#L-8"> 8</a></span>
+<span class="normal"><a href="#L-9"> 9</a></span>
+<span class="normal"><a href="#L-10">10</a></span>
+<span class="normal"><a href="#L-11">11</a></span>
+<span class="normal"><a href="#L-12">12</a></span>
+<span class="normal"><a href="#L-13">13</a></span>
+<span class="normal"><a href="#L-14">14</a></span>
+<span class="normal"><a href="#L-15">15</a></span>
+<span class="normal"><a href="#L-16">16</a></span>
+<span class="normal"><a href="#L-17">17</a></span>
+<span class="normal"><a href="#L-18">18</a></span>
+<span class="normal"><a href="#L-19">19</a></span>
+<span class="normal"><a href="#L-20">20</a></span>
+<span class="normal"><a href="#L-21">21</a></span>
+<span class="normal"><a href="#L-22">22</a></span>
+<span class="normal"><a href="#L-23">23</a></span>
+<span class="normal"><a href="#L-24">24</a></span>
+<span class="normal"><a href="#L-25">25</a></span>
+<span class="normal"><a href="#L-26">26</a></span>
+<span class="normal"><a href="#L-27">27</a></span>
+<span class="normal"><a href="#L-28">28</a></span>
+<span class="normal"><a href="#L-29">29</a></span>
+<span class="normal"><a href="#L-30">30</a></span>
+<span class="normal"><a href="#L-31">31</a></span>
+<span class="normal"><a href="#L-32">32</a></span>
+<span class="normal"><a href="#L-33">33</a></span>
+<span class="normal"><a href="#L-34">34</a></span>
+<span class="normal"><a href="#L-35">35</a></span>
+<span class="normal"><a href="#L-36">36</a></span>
+<span class="normal"><a href="#L-37">37</a></span>
+<span class="normal"><a href="#L-38">38</a></span>
+<span class="normal"><a href="#L-39">39</a></span>
+<span class="normal"><a href="#L-40">40</a></span>
+<span class="normal"><a href="#L-41">41</a></span>
+<span class="normal"><a href="#L-42">42</a></span>
+<span class="normal"><a href="#L-43">43</a></span>
+<span class="normal"><a href="#L-44">44</a></span>
+<span class="normal"><a href="#L-45">45</a></span>
+<span class="normal"><a href="#L-46">46</a></span>
+<span class="normal"><a href="#L-47">47</a></span>
+<span class="normal"><a href="#L-48">48</a></span>
+<span class="normal"><a href="#L-49">49</a></span>
+<span class="normal"><a href="#L-50">50</a></span>
+<span class="normal"><a href="#L-51">51</a></span>
+<span class="normal"><a href="#L-52">52</a></span>
+<span class="normal"><a href="#L-53">53</a></span>
+<span class="normal"><a href="#L-54">54</a></span>
+<span class="normal"><a href="#L-55">55</a></span>
+<span class="normal"><a href="#L-56">56</a></span>
+<span class="normal"><a href="#L-57">57</a></span>
+<span class="normal"><a href="#L-58">58</a></span>
+<span class="normal"><a href="#L-59">59</a></span>
+<span class="normal"><a href="#L-60">60</a></span>
+<span class="normal"><a href="#L-61">61</a></span>
+<span class="normal"><a href="#L-62">62</a></span>
+<span class="normal"><a href="#L-63">63</a></span>
+<span class="normal"><a href="#L-64">64</a></span>
+<span class="normal"><a href="#L-65">65</a></span>
+<span class="normal"><a href="#L-66">66</a></span>
+<span class="normal"><a href="#L-67">67</a></span>
+<span class="normal"><a href="#L-68">68</a></span>
+<span class="normal"><a href="#L-69">69</a></span>
+<span class="normal"><a href="#L-70">70</a></span>
+<span class="normal"><a href="#L-71">71</a></span>
+<span class="normal"><a href="#L-72">72</a></span>
+<span class="normal"><a href="#L-73">73</a></span>
+<span class="normal"><a href="#L-74">74</a></span>
+<span class="normal"><a href="#L-75">75</a></span>
+<span class="normal"><a href="#L-76">76</a></span>
+<span class="normal"><a href="#L-77">77</a></span>
+<span class="normal"><a href="#L-78">78</a></span>
+<span class="normal"><a href="#L-79">79</a></span>
+<span class="normal"><a href="#L-80">80</a></span>
+<span class="normal"><a href="#L-81">81</a></span>
+<span class="normal"><a href="#L-82">82</a></span>
+<span class="normal"><a href="#L-83">83</a></span>
+<span class="normal"><a href="#L-84">84</a></span>
+<span class="normal"><a href="#L-85">85</a></span>
+<span class="normal"><a href="#L-86">86</a></span>
+<span class="normal"><a href="#L-87">87</a></span>
+<span class="normal"><a href="#L-88">88</a></span>
+<span class="normal"><a href="#L-89">89</a></span>
+<span class="normal"><a href="#L-90">90</a></span>
+<span class="normal"><a href="#L-91">91</a></span>
+<span class="normal"><a href="#L-92">92</a></span>
+<span class="normal"><a href="#L-93">93</a></span>
+<span class="normal"><a href="#L-94">94</a></span>
+<span class="normal"><a href="#L-95">95</a></span>
+<span class="normal"><a href="#L-96">96</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="L-1" name="L-1"></a><span class="ch">#!/usr/bin/env python</span>
+<a id="L-2" name="L-2"></a><span class="sd">"""Profile-likelihood intervals for the GPD tail index of the Danish fire losses.</span>
+<a id="L-3" name="L-3"></a>
+<a id="L-4" name="L-4"></a><span class="sd">Usage::</span>
+<a id="L-5" name="L-5"></a>
+<a id="L-6" name="L-6"></a><span class="sd">    python scripts/insurance_profile.py [--check]</span>
+<a id="L-7" name="L-7"></a>
+<a id="L-8" name="L-8"></a><span class="sd">Writes ``results/apps/insurance/tables/xi_profile.csv``: for each threshold of the insurance case</span>
+<a id="L-9" name="L-9"></a><span class="sd">study (10 million DKK, and the sensitivity thresholds 5 and 20), the number of excesses, the maximum</span>
+<a id="L-10" name="L-10"></a><span class="sd">likelihood estimate of xi from ``fit_gpd_tail`` (the fit behind ``premiums.csv``), the 95 % profile</span>
+<a id="L-11" name="L-11"></a><span class="sd">likelihood interval and the 95 % Wald interval. The profile interval is {xi : 2 (l_max - l_p(xi)) &lt;=</span>
+<a id="L-12" name="L-12"></a><span class="sd">chi2_1(0.95)}, with l_p(xi) the GPD log-likelihood maximized over the scale. Near xi = 1/2 the Wald</span>
+<a id="L-13" name="L-13"></a><span class="sd">interval is too symmetric; the paper reports the profile interval (internal review, December 2026).</span>
+<a id="L-14" name="L-14"></a><span class="sd">Needs the data cache (``python -m krecord_kl.apps data fetch danish_fire``). ``--check`` recomputes</span>
+<a id="L-15" name="L-15"></a><span class="sd">and compares with the committed table without writing.</span>
+<a id="L-16" name="L-16"></a><span class="sd">"""</span>
+<a id="L-17" name="L-17"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<a id="L-18" name="L-18"></a>
+<a id="L-19" name="L-19"></a><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<a id="L-20" name="L-20"></a><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<a id="L-21" name="L-21"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<a id="L-22" name="L-22"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="L-23" name="L-23"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="L-24" name="L-24"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<a id="L-25" name="L-25"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="L-26" name="L-26"></a>
+<a id="L-27" name="L-27"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="L-28" name="L-28"></a><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimize</span><span class="p">,</span> <span class="n">stats</span>
+<a id="L-29" name="L-29"></a>
+<a id="L-30" name="L-30"></a><span class="n">ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<a id="L-31" name="L-31"></a><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"src"</span><span class="p">))</span>
+<a id="L-32" name="L-32"></a><span class="kn">from</span><span class="w"> </span><span class="nn">krecord_kl.apps.data.fetch</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>  <span class="c1"># noqa: E402</span>
+<a id="L-33" name="L-33"></a><span class="kn">from</span><span class="w"> </span><span class="nn">krecord_kl.apps.fitting</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit_gpd_tail</span>  <span class="c1"># noqa: E402</span>
+<a id="L-34" name="L-34"></a>
+<a id="L-35" name="L-35"></a><span class="n">OUT</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"results"</span> <span class="o">/</span> <span class="s2">"apps"</span> <span class="o">/</span> <span class="s2">"insurance"</span> <span class="o">/</span> <span class="s2">"tables"</span> <span class="o">/</span> <span class="s2">"xi_profile.csv"</span>
+<a id="L-36" name="L-36"></a><span class="n">THRESHOLDS</span> <span class="o">=</span> <span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>
+<a id="L-37" name="L-37"></a><span class="n">LEVEL</span> <span class="o">=</span> <span class="mf">0.95</span>
+<a id="L-38" name="L-38"></a>
+<a id="L-39" name="L-39"></a>
+<a id="L-40" name="L-40"></a><span class="k">def</span><span class="w"> </span><span class="nf">_nll</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">log_sigma</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+<a id="L-41" name="L-41"></a>    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">),</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+<a id="L-42" name="L-42"></a>        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+<a id="L-43" name="L-43"></a>        <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">genpareto</span><span class="o">.</span><span class="n">logpdf</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_sigma</span><span class="p">))))</span>
+<a id="L-44" name="L-44"></a>    <span class="k">return</span> <span class="o">-</span><span class="n">v</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">else</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span>
+<a id="L-45" name="L-45"></a>
+<a id="L-46" name="L-46"></a>
+<a id="L-47" name="L-47"></a><span class="k">def</span><span class="w"> </span><span class="nf">_profile</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">log_sigma0</span><span class="p">):</span>
+<a id="L-48" name="L-48"></a>    <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+<a id="L-49" name="L-49"></a>        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+<a id="L-50" name="L-50"></a>        <span class="n">r</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">minimize_scalar</span><span class="p">(</span><span class="k">lambda</span> <span class="n">ls</span><span class="p">:</span> <span class="n">_nll</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">ls</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="n">log_sigma0</span> <span class="o">-</span> <span class="mi">6</span><span class="p">,</span> <span class="n">log_sigma0</span> <span class="o">+</span> <span class="mi">6</span><span class="p">),</span>
+<a id="L-51" name="L-51"></a>                                     <span class="n">method</span><span class="o">=</span><span class="s2">"bounded"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"xatol"</span><span class="p">:</span> <span class="mf">1e-10</span><span class="p">})</span>
+<a id="L-52" name="L-52"></a>    <span class="k">return</span> <span class="o">-</span><span class="n">r</span><span class="o">.</span><span class="n">fun</span>
+<a id="L-53" name="L-53"></a>
+<a id="L-54" name="L-54"></a>
+<a id="L-55" name="L-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">table</span><span class="p">():</span>
+<a id="L-56" name="L-56"></a>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">"danish_fire"</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data"</span> <span class="o">/</span> <span class="s2">"cache"</span><span class="p">)[</span><span class="s2">"loss_mdkk"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="L-57" name="L-57"></a>    <span class="n">crit</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">LEVEL</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<a id="L-58" name="L-58"></a>    <span class="n">z95</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">+</span> <span class="n">LEVEL</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+<a id="L-59" name="L-59"></a>    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="L-60" name="L-60"></a>    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">THRESHOLDS</span><span class="p">:</span>
+<a id="L-61" name="L-61"></a>        <span class="n">m</span> <span class="o">=</span> <span class="n">fit_gpd_tail</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+<a id="L-62" name="L-62"></a>        <span class="n">xi</span><span class="p">,</span> <span class="n">sg</span><span class="p">,</span> <span class="n">se</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"xi"</span><span class="p">],</span> <span class="n">m</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">],</span> <span class="n">m</span><span class="o">.</span><span class="n">se</span><span class="p">[</span><span class="s2">"xi"</span><span class="p">]</span>
+<a id="L-63" name="L-63"></a>        <span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">x</span> <span class="o">&gt;</span> <span class="n">u</span><span class="p">]</span> <span class="o">-</span> <span class="n">u</span>
+<a id="L-64" name="L-64"></a>        <span class="n">lmax</span> <span class="o">=</span> <span class="o">-</span><span class="n">_nll</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">sg</span><span class="p">),</span> <span class="n">z</span><span class="p">)</span>
+<a id="L-65" name="L-65"></a>
+<a id="L-66" name="L-66"></a>        <span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">q</span><span class="p">):</span>
+<a id="L-67" name="L-67"></a>            <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">lmax</span> <span class="o">-</span> <span class="n">_profile</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">sg</span><span class="p">)))</span> <span class="o">-</span> <span class="n">crit</span>
+<a id="L-68" name="L-68"></a>        <span class="n">lo</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">brentq</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">xi</span> <span class="o">-</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<a id="L-69" name="L-69"></a>        <span class="n">hi</span> <span class="o">=</span> <span class="n">optimize</span><span class="o">.</span><span class="n">brentq</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">xi</span> <span class="o">+</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<a id="L-70" name="L-70"></a>        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"portfolio"</span><span class="p">:</span> <span class="s2">"Danish fire"</span><span class="p">,</span> <span class="s2">"threshold"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">u</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"n_excess"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+<a id="L-71" name="L-71"></a>                    <span class="s2">"xi"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">xi</span><span class="si">:</span><span class="s2">.10g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"profile_low"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lo</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"profile_high"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hi</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<a id="L-72" name="L-72"></a>                    <span class="s2">"wald_low"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">xi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">z95</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">se</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"wald_high"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">xi</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">z95</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">se</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">LEVEL</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">})</span>
+<a id="L-73" name="L-73"></a>    <span class="n">buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+<a id="L-74" name="L-74"></a>    <span class="n">w</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-75" name="L-75"></a>    <span class="n">w</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+<a id="L-76" name="L-76"></a>    <span class="n">w</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+<a id="L-77" name="L-77"></a>    <span class="k">return</span> <span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span>
+<a id="L-78" name="L-78"></a>
+<a id="L-79" name="L-79"></a>
+<a id="L-80" name="L-80"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="L-81" name="L-81"></a>    <span class="n">ap</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<a id="L-82" name="L-82"></a>    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--check"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
+<a id="L-83" name="L-83"></a>    <span class="n">a</span> <span class="o">=</span> <span class="n">ap</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+<a id="L-84" name="L-84"></a>    <span class="n">text</span> <span class="o">=</span> <span class="n">table</span><span class="p">()</span>
+<a id="L-85" name="L-85"></a>    <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">check</span><span class="p">:</span>
+<a id="L-86" name="L-86"></a>        <span class="n">ok</span> <span class="o">=</span> <span class="n">OUT</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">OUT</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">==</span> <span class="n">text</span>
+<a id="L-87" name="L-87"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"OK: xi_profile.csv is current"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"STALE: xi_profile.csv"</span><span class="p">)</span>
+<a id="L-88" name="L-88"></a>        <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="mi">1</span>
+<a id="L-89" name="L-89"></a>    <span class="n">OUT</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<a id="L-90" name="L-90"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wrote </span><span class="si">{</span><span class="n">OUT</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">ROOT</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="L-91" name="L-91"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<a id="L-92" name="L-92"></a>    <span class="k">return</span> <span class="mi">0</span>
+<a id="L-93" name="L-93"></a>
+<a id="L-94" name="L-94"></a>
+<a id="L-95" name="L-95"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="L-96" name="L-96"></a>    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+</div><h2 id="outline">Outline</h2><pre>Profile-likelihood intervals for the GPD tail index of the Danish fire losses.
+
+Usage::
+
+    python scripts/insurance_profile.py [--check]
+
+Writes ``results/apps/insurance/tables/xi_profile.csv``: for each threshold of the insurance case
+study (10 million DKK, and the sensitivity thresholds 5 and 20), the number of excesses, the maximum
+likelihood estimate of xi from ``fit_gpd_tail`` (the fit behind ``premiums.csv``), the 95 % profile
+likelihood interval and the 95 % Wald interval. The profile interval is {xi : 2 (l_max - l_p(xi)) &lt;=
+chi2_1(0.95)}, with l_p(xi) the GPD log-likelihood maximized over the scale. Near xi = 1/2 the Wald
+interval is too symmetric; the paper reports the profile interval (internal review, December 2026).
+Needs the data cache (``python -m krecord_kl.apps data fetch danish_fire``). ``--check`` recomputes
+and compares with the committed table without writing.</pre><dl class="outline"><dt><a href="#L-40">def _nll(xi, log_sigma, z)</a> <span class="meta">line 40</span></dt><dd></dd><dt><a href="#L-47">def _profile(xi, z, log_sigma0)</a> <span class="meta">line 47</span></dt><dd></dd><dt><a href="#L-55">def table()</a> <span class="meta">line 55</span></dt><dd></dd><dt><a href="#L-80">def main(argv=None)</a> <span class="meta">line 80</span></dt><dd></dd></dl></div></div></div>
+<div id="footer">Built from commit 697b324 on 2026-12-23 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<script src="../search-index.js"></script><script src="../assets/search.js"></script></body></html>

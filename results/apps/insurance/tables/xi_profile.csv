@@ -1,0 +1,4 @@
+portfolio,threshold,n_excess,xi,profile_low,profile_high,wald_low,wald_high,level
+Danish fire,5,254,0.6315430354,0.435758,0.875933,0.412738,0.850348,0.95
+Danish fire,10,109,0.4969857949,0.274528,0.818887,0.229874,0.764097,0.95
+Danish fire,20,36,0.6841521866,0.272434,1.411115,0.145017,1.223287,0.95
