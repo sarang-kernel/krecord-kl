@@ -622,3 +622,9 @@ Every statement and proof of the paper and the supplementary material was re-der
 
 A final review after the fixes found nothing further.
 
+## Readability and reference check (2026-12-30)
+
+At the authors' request Sections 4 and 6 of the revised paper were rewritten for readers outside the field: each result is followed by a reading in words, the proof of Theorem 4.1 is outlined in three ideas in the main text and given in full in the supplementary material, and Section 6 starts from two elementary facts about Poisson claim counts. No result changed.
+
+All 48 references were checked against Crossref (41), JSTOR, Numdam/EuDML, zbMATH, the Journal of Statistical Research archive, Shodhganga and citing articles. None is fabricated, retracted or corrected.
+
