@@ -437,7 +437,7 @@ I recomputed these by hand and they agree with the document:
   - D̄ (`D_past`), "residual" versus "past", and the k-versus-l measure `D_kvl` are never defined. D̄ can only be reverse-engineered from R5.
   - J_n(s) (line 15) and D′ (line 75) are undefined, and H_tot is used at line 56 but defined at line 66.
   - Propositions A, A′, B and Corollaries C and D are cited by name, with only fragments of their content restated.
-  - "Gate", "Foster–Stuart counts", "B10 life", "the review", "referee review", "Goel and Kumar" and "the lead" are undefined.
+  - "Gate", "Foster–Stuart counts", "B10 life", "the review", "referee review", "the original draft" and "the lead" are undefined.
   - The `Parent` interface (`cumhaz_inv`, `neglogcdf_inv`, `u_of_t`, `s_of_t`, `rvs`, `mp_capable`) is used throughout but never described.
 - *Why it matters.* A new reader cannot check line 15, the orientation table or the R5 limits. They also cannot tell what `SplicedGPD` must implement (lines 774, 1292).
 - *Fix.* Add a half-page "Definitions" block near the top:
@@ -705,7 +705,7 @@ All quoted values in lines 66, 74, 142, 150–154, 164–165, 192–193, 199–2
 - N1–N5: limits (lines 79–83) and nice-to-have items (lines 1120–1123).
 
 **F16. Nit, references (standard §6).**
-- Goel and Kumar, the paper the toolkit exists for, is not in the list.
+- The original draft, the paper the toolkit exists for, is not in the list.
 - Foster–Stuart, Garwood, Clopper–Pearson, Pinsker and arXiv:1905.05527 are used but not listed.
 - The 1988 Samaniego–Whitaker paper appeared in *Naval Research Logistics*, not the *Quarterly*.
 - Proposition E should cite the classical Poisson-process treatment of largest claims and state the difference.

@@ -1,6 +1,6 @@
 """krecord-kl: the residual Kullback-Leibler measure between k-record values.
 
-Reference implementation for Goel and Kumar, "Kullback Leibler Measure Between Two
+Reference implementation for the original draft of "Kullback Leibler Measure Between Two
 Residual Lifetime Distributions of k-Record Values", together with the corrections
 of its referee review.  Everything rests on Proposition A: with s = -k ln Fbar(t),
 the paper's residual measure is H(t) = D_{n,m}(s), the Kullback-Leibler divergence

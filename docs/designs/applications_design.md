@@ -17,7 +17,7 @@
 
 ## Overview
 
-`krecord_kl` computes the residual Kullback–Leibler (KL) measure of Goel and Kumar between the nth and the mth upper k-record values of a parent distribution F, with the corrections of the referee review (`docs/corrections.md`). Its central fact is Proposition A (`docs/theory.md` §2): for every continuous F, the measure H(t) equals a fixed function D_{n,m} of s = −k ln F̄(t). Section "Definitions and Notation" below restates every object this design uses.
+`krecord_kl` computes the residual Kullback–Leibler (KL) measure of the original draft between the nth and the mth upper k-record values of a parent distribution F, with the corrections of the referee review (`docs/corrections.md`). Its central fact is Proposition A (`docs/theory.md` §2): for every continuous F, the measure H(t) equals a fixed function D_{n,m} of s = −k ln F̄(t). Section "Definitions and Notation" below restates every object this design uses.
 
 This design adds a subpackage, `krecord_kl.apps`, and four reproducible case studies:
 1. reliability and destructive stress testing (glass-fibre strengths);
@@ -2088,7 +2088,7 @@ Each alternative is followed by the decision and the trade-off that decided it.
 - *Retrieved in this session* (web search on 2026-12-01, or a repository file): McNeil (1997); Samaniego and Whitaker (1986, 1988); Smith (1986); Smith and Naylor (1987, journal and pages); Katz, Parlange and Naveau (2002, journal and pages); Menne et al. (2012); arXiv:1905.05527; the rdata releases; the USGS notice; the GHCN readmes; Dziubdziela and Kopociński (1976), from `docs/corrections.md`.
 - *From general knowledge, not retrieved*, to be checked against the sources in P0: all other entries below, and the titles of Smith and Naylor (1987), Katz, Parlange and Naveau (2002) and Menne et al. (2012).
 
-**Source paper.** Goel, R. and Kumar, V. Kullback Leibler measure between two residual lifetime distributions of k-record values. Manuscript (`reference/paper_source.tex`).
+**Source paper.** The original draft, Kullback Leibler measure between two residual lifetime distributions of k-record values. Manuscript (`reference/paper_source.tex`).
 
 **Records.**
 - Arnold, B. C., Balakrishnan, N. and Nagaraja, H. N. (1998). *Records*. Wiley.

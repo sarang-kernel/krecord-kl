@@ -480,7 +480,7 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 **D98. Publication round: authors, guide, Overleaf bundle and layout review** (decisions of the authors and a layout review, 8–9 December 2026).
 - **Problem.** The paper was to be made ready for submission. Sarang Vehale joins the authors; a non-technical account of the corrections was requested; the paper should open in Overleaf; and a layout review of every PDF (the two manuscripts, the marked-up diff and the referee report) found 4 must-fix and 25 should-fix items, with many minor ones.
 - **Rule.**
-  - Authors: Ritu Goel, Vikas Kumar and Sarang Vehale, the corresponding author. His affiliation, e-mail and ORCID, and the funding statement, are placeholders for the authors to fill in. The revised paper gains author contributions, competing interests (none) and funding. The repository is to be made public on publication.
+  - Authors: the authors of the original draft and Sarang Vehale, the corresponding author. His affiliation, e-mail and ORCID, and the funding statement, are placeholders for the authors to fill in. The revised paper gains author contributions, competing interests (none) and funding. The repository is to be made public on publication.
   - `GUIDE.md` explains in plain language what was wrong in the original draft, how each calculation was corrected and how the proofs were checked, with each claim cross-checked against the draft's line numbers.
   - `scripts/make_overleaf.py` writes `manuscript/revised (to-submit)/krecord-kl-paper-overleaf.zip`, the seven files the paper reads; a test checks that it is current.
   - The figures of the revised paper are drawn at the text width with 8–9 pt serif type. Figures 1 and 3 are drawn by `scripts/revision_figures.py` itself, so that their labels follow the paper's numbering (Figure 3 named "Corollary D", a label of an earlier draft), while `src/` stays as it was when the case studies were run. The measure of the matched parents is printed to three decimals, like the estimate (0.320).
@@ -517,6 +517,6 @@ Findings are cited by reviewer label and number (`docs/reviews.md`, "Review roun
 - **Reason:** the authors' request to address every point of the review before submission (`manuscript/revised (to-submit)/REVISION_NOTES.md`, Section 11).
 
 **D102. Authors and title of the revised paper** (decision of the authors, 22 December 2026).
-- **Rule.** The revised paper is by Ritu Goel and Sarang Vehale (corresponding author); Vikas Kumar, who co-wrote the original draft and is no longer involved, is thanked in the Acknowledgements, and the author contributions record his part in the original manuscript. The paper keeps the title of the original draft, "Kullback Leibler Measure Between Two Residual Lifetime Distributions Of k-Record Values". The research received no specific grant.
+- **Rule.** The revised paper is by Ritu Goel and Sarang Vehale (corresponding author); the co-author of the original draft is no longer involved and is not named in the paper. The paper keeps the title of the original draft, "Kullback Leibler Measure Between Two Residual Lifetime Distributions Of k-Record Values". The research received no specific grant.
 - **Reason:** the authors' instruction.
 

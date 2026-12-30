@@ -1,6 +1,6 @@
 # Theory: the residual Kullback–Leibler measure of k-record values, corrected and completed
 
-This document states and proves every result the library implements. It covers the results of Goel and Kumar that are correct, the corrected forms of those that are not, and the new results found during the review (Propositions A, A′ and B, Corollaries C and D). Wherever a result is checked numerically, the check identifier (C1–C24) refers to `docs/verification.md`, and the code location is given.
+This document states and proves every result the library implements. It covers the results of the original draft that are correct, the corrected forms of those that are not, and the new results found during the review (Propositions A, A′ and B, Corollaries C and D). Wherever a result is checked numerically, the check identifier (C1–C24) refers to `docs/verification.md`, and the code location is given.
 
 Equation numbers such as (2.1) or (5.3) are the paper's **printed** numbers. The LaTeX labels in the source differ; `docs/corrections.md` §0 has the table of labels.
 

@@ -1,12 +1,12 @@
 # A plain-language guide to the krecord-kl project
 
-**Author:** Sarang Vehale, December 2026. The paper it describes is by Ritu Goel and Sarang Vehale (corresponding author); Vikas Kumar co-wrote the original draft.
+**Author:** Sarang Vehale, December 2026. The paper it describes is by Ritu Goel and Sarang Vehale (corresponding author).
 
 This guide is for readers who are not specialists. It explains what the project is, what was wrong in the original draft of the paper, how it was corrected, why the corrections are right, and how everything was checked. The technical details are in the documents it points to.
 
 ## 1. What this project is
 
-Ritu Goel and Vikas Kumar wrote a draft paper, "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values". Before it was sent to any journal, every formula, example and proof in it was checked in an internal review. Several results turned out to be false, and several proofs did not work. This project:
+An earlier draft of the paper "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values" existed before this project. Before it was sent to any journal, every formula, example and proof in it was checked in an internal review. Several results turned out to be false, and several proofs did not work. This project:
 
 - lists every problem, with the evidence for it (`docs/corrections.md`);
 - corrects the paper in two forms: a minimally corrected version with the original structure (`manuscript/corrected (record-only)/`), and a full revision for submission (`manuscript/revised (to-submit)/`);

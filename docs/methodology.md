@@ -18,7 +18,7 @@ The decision log is `docs/decisions.md`.
 
 ### I.1 Input
 
-The input was the LaTeX source of Goel and Kumar, "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values", supplied by the user. A line-numbered copy (`reference/paper_source_numbered.txt`) was made first, so that every comment could cite a line. The printed equation numbers were mapped to the LaTeX labels (`docs/corrections.md` §0), because the two disagree throughout.
+The input was the LaTeX source of the original draft, "Kullback Leibler Measure Between Two Residual Lifetime Distributions of k-Record Values", supplied by the user. A line-numbered copy (`reference/paper_source_numbered.txt`) was made first, so that every comment could cite a line. The printed equation numbers were mapped to the LaTeX labels (`docs/corrections.md` §0), because the two disagree throughout.
 
 ### I.2 First reading and the derivation standard
 
