@@ -1,6 +1,6 @@
 """The paper's printed formulas and claims, transcribed exactly, with true values.
 
-Each function evaluates one printed statement of Goel and Kumar (source:
+Each function evaluates one printed statement of the original draft (source:
 ``reference/paper_source.tex``; line numbers refer to that file) and returns a
 :class:`Claim` that records the statement, the value the printed formula gives,
 the true value and whether the printed statement holds.  The functions are

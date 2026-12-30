@@ -362,7 +362,7 @@
   - D̄ (<code>D_past</code>), "residual" versus "past", and the k-versus-l measure <code>D_kvl</code> are never defined. D̄ can only be reverse-engineered from R5.
   - J_n(s) (line 15) and D′ (line 75) are undefined, and H_tot is used at line 56 but defined at line 66.
   - Propositions A, A′, B and Corollaries C and D are cited by name, with only fragments of their content restated.
-  - "Gate", "Foster–Stuart counts", "B10 life", "the review", "referee review", "Goel and Kumar" and "the lead" are undefined.
+  - "Gate", "Foster–Stuart counts", "B10 life", "the review", "referee review", "the original draft" and "the lead" are undefined.
   - The <code>Parent</code> interface (<code>cumhaz_inv</code>, <code>neglogcdf_inv</code>, <code>u_of_t</code>, <code>s_of_t</code>, <code>rvs</code>, <code>mp_capable</code>) is used throughout but never described.
 - <em>Why it matters.</em> A new reader cannot check line 15, the orientation table or the R5 limits. They also cannot tell what <code>SplicedGPD</code> must implement (lines 774, 1292).
 - <em>Fix.</em> Add a half-page "Definitions" block near the top:
@@ -630,7 +630,7 @@
 - λ: claim rate and hazard (line 783).
 - N1–N5: limits (lines 79–83) and nice-to-have items (lines 1120–1123).</p>
 <p><strong>F16. Nit, references (standard §6).</strong>
-- Goel and Kumar, the paper the toolkit exists for, is not in the list.
+- The original draft, the paper the toolkit exists for, is not in the list.
 - Foster–Stuart, Garwood, Clopper–Pearson, Pinsker and arXiv:1905.05527 are used but not listed.
 - The 1988 Samaniego–Whitaker paper appeared in <em>Naval Research Logistics</em>, not the <em>Quarterly</em>.
 - Proposition E should cite the classical Poisson-process treatment of largest claims and state the difference.</p>
@@ -1957,5 +1957,5 @@
 <li><strong>F3/F19/F20:</strong> Make the nulls valid and reproducible. Use a tie-aware permutation null for record counts, seed the cached nulls independently of run order, and replace "exact with ties" with the N ≤ 500 and N &gt; 500 split.</li>
 <li><strong>F4/F6/F10:</strong> Close the measure-layer gaps: lower-kind threshold inversion and <code>kappa_t</code> kind, full constraints for <code>matched_parents</code>, and a lint/CLI rule that fits data-free tables and shows both conditioning probabilities.</li>
 </ol></div></div></div>
-<div id="footer">Built from commit eb7520f on 2026-12-30 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
+<div id="footer">Built from commit 599f493 on 2026-12-30 by <code>scripts/build_site.py</code>. Software under the MIT licence; the data keep the licences given on their data cards. The manuscripts are not part of this site.</div>
 <script src="../../search-index.js"></script><script src="../../assets/search.js"></script></body></html>

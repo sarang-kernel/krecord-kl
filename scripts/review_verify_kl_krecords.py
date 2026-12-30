@@ -1,5 +1,5 @@
 """Numerical verification of 'Kullback Leibler Measure Between Two Residual
-Lifetime Distributions of k-Record Values' (Goel and Kumar).
+Lifetime Distributions of k-Record Values' (original draft).
 
 Every check compares a formula or claim of the paper with a direct numerical
 integration of the defining integrals (mpmath, 30 digits).
